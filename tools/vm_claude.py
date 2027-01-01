@@ -199,26 +199,9 @@ PER_HEADING = """How the material is laid out for this job. It is the same mater
 <name> is the heading's number (11.7.1), "opening" for the chapter's opening and "recap" for the summary's recap.
 """
 
-# The lean way of the new-session writer (Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina
-# quality se samjhota kiye"; the goal: a chapter's script in about an hour on 1-2 % of the week's limit). Every turn
-# re-reads the whole context, so turns are the cost. On Chapter 12 (r3b, r4b, r5b) the new-session writer spent about 60
-# turns a heading: 13-25 searches of chapter_map.json and naksha.json for its own heading, 2-4 reads of BIE's script code
-# to learn the form, and up to 50 one-line edits after its self-check. The material and the skill stay as they are; only
-# the way of working changes, tried beside the plain new-session writer on the same headings and judged blind.
-LEAN = """How to work in few turns. Every turn of yours re-reads everything said so far, so the number of turns is what this
-job costs (Navin, 20 December 2026: a whole chapter's script in about an hour on 1-2 % of the week's limit, with teaching
-as good as today's or better). The teaching stays exactly as the skill asks; only the way of working changes:
-- Read the skill's files together, several in one turn.
-- The book's words for your heading, with every item's id, its terms (the ones the chapter opens there are starred), the
-  why steps, what must come first, what it leads to and a figure's labels, are in {cards}: BIE's chapter file, the same
-  material as {work}/chapter_map.json. Read it once instead of searching chapter_map.json, and search chapter_map.json or
-  {work}/naksha.json only for what it does not show.
-- The script's JSON form is {work}/FORMAT.json, and the gold standard's parts show it filled in: there is no need to read
-  BIE's code to learn it; the self-check names anything out of form.
-- Write the heading whole, in one write of {work}/script.json. Run the self-check, then fix all its findings together in
-  one write of {work}/script.json, not one small edit per line, and run it again; repeat only while findings are left.
-"""
-
+# The lean way of the new-session writer. Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina quality se samjhota kiye"; 25 December: "Lean naye writer jitna achha lage ... lean writer naye writer ki
+# quality par bhi aaye aur cost 2.1 ki tarah dramatically bahut kam kare to fayda hai". Until 1 January 2027 it was the plain writer told to take few turns (jobs v1c, v2c, ph3c, ph6c: a fifth to nine tenths of the tokens, one step
+# below in teaching). Now it is two sittings with two cold readers between them (``bie/brain/do_baithak.py``): the writer is given everything in one message, writes the heading once, and mends it once.
 
 # The teacher brief (20 December 2026, Navin: make the new writer and the lean way strong "jitne bhi reviews huye hai ...
 # chapter 11 aur chapter 12 ke chatgpt gemini ke and including your understanding un sbke adhaar par"): what both outside
@@ -747,7 +730,7 @@ def name_of(number: str) -> str:
     return number if number else '"" (the opening)'
 
 
-def script(args, *, run=subprocess.run, binary: str = "") -> dict:
+def script(args, *, run=subprocess.run, binary: str = "", client=None) -> dict:
     import vm_studio
     from bie.brain import studio_script
     out = Path(args.out)
@@ -822,14 +805,8 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
                 raise SystemExit("lean: only with fresh (a test of the new-session writer's way of working)")
             if verdict or verdicts or layout != "file":
                 raise SystemExit("lean: only for writing headings in the file layout")
-            names = lay_out(work, chapter, so_far)
-            cards = [f"{work}/{names[file_name(n)]}" for n in wanted if file_name(n) in names]
-            if not cards:
-                raise SystemExit("lean: the chapter file has no card for " + ", ".join(map(name_of, wanted)))
-            (work / "FORMAT.json").write_text(json.dumps(studio_script.SCHEMA, ensure_ascii=False, indent=1), encoding="utf-8")
-            job += "\n" + LEAN.format(work=work, cards=", ".join(cards))
-            summary["lean"] = True
-        if getattr(args, "fresh", False) and not (verdict or verdicts):
+            summary["lean"] = "do baithak"
+        if getattr(args, "fresh", False) and not (verdict or verdicts) and not summary.get("lean"):
             briefs = write_briefs(work, chapter, wanted)
             if briefs:
                 job += "\n" + BRIEF.format(briefs=", ".join(briefs))
@@ -841,7 +818,8 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         summary["base_session"] = bool(cmd.count("--fork-session"))
         summary["model"] = f"{model}, effort {EFFORT}"
         try:
-            result = call_writer(cmd, env, run)
+            result = (two_sittings(args, work, chapter, wanted, so_far, plans if isinstance(plans, dict) else None, binary=binary, model=model, env=env, run=run, client=client, out=out) if summary.get("lean")
+                      else call_writer(cmd, env, run))
         except Limit as stop:
             raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
         summary.update(usage=usage_of(result), turns=result.get("num_turns"),
@@ -894,6 +872,53 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
     summary["minutes"] = round((time.time() - started) / 60, 1)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return summary
+
+
+def reader_of(given=None):
+    """The other AI that reads a script cold: Codex on the ChatGPT plan, nothing billed in rupees; None where it is not signed in."""
+    if given is not None:
+        return given
+    try:
+        from bie.model_gateway.live.codex_client import CodexExecClient
+        client = CodexExecClient()
+        return client if (client.login_status() or {}).get("logged_in") else None
+    except Exception:
+        return None
+
+
+def two_sittings(args, work: Path, chapter: dict, wanted: list, so_far: dict, plans, *, binary: str, model: str, env: dict, run, client, out: Path) -> dict:
+    """Each wanted heading by ``do_baithak`` into script.json, in the chapter's order; the calls' tokens together, as one result."""
+    from bie.brain import do_baithak, studio_script
+    use, turns, records, script_ = {"input_tokens": 0, "output_tokens": 0}, [0], [], dict(so_far)
+    course = {"learners": args.course or "the learners of this class", "exam": args.course or "their exam", "subject": str(chapter.get("subject") or (chapter.get("map") or {}).get("subject") or "this subject")}
+    other = reader_of(client)
+    registers = {}
+    if (work / "jaanch.json").exists():
+        registers = json.loads((work / "jaanch.json").read_text(encoding="utf-8"))
+
+    def ask(words: str, sitting: str) -> tuple:
+        result = call_writer(command(words, work, binary=binary, base=sitting, model=model, env=env, fork=False), env, run)
+        got = usage_of(result)
+        for k in use:
+            use[k] += got.get(k) or 0
+        turns[0] += int(result.get("num_turns") or 0)
+        return str(result.get("session_id") or sitting), {**got, "turns": result.get("num_turns")}
+    heads = {h["number"]: h for h in studio_script.headings(chapter)}
+    try:
+        from bie.model_gateway.live.codex_client import DEFAULT_MODEL
+    except Exception:
+        DEFAULT_MODEL = ""
+    for number in wanted:
+        part, record = do_baithak.likho(ask, other, chapter, heads[number], list(script_.get("parts") or []), course=course, work=work, naksha=plans, language=args.language or "Hinglish", model=DEFAULT_MODEL,
+                                        register=do_baithak.register_ka(registers, heads[number]))
+        records.append(record)
+        script_ = dict(script_, parts=in_order([p for p in script_.get("parts") or [] if p.get("section") != number] + [part], chapter))
+        (work / "script.json").write_text(studio_script.dump(script_), encoding="utf-8")
+        (out / "baithak.json").write_text(json.dumps({"schema": do_baithak.SCHEMA, "headings": records}, ensure_ascii=False, indent=1), encoding="utf-8")
+    learnt = [f"- {name_of(r['heading'])}: {x}" for r in records for x in r.get("seekh") or []]
+    if learnt:
+        (work / "YAADEIN_NEW.md").write_text("\n".join(learnt) + "\n", encoding="utf-8")
+    return {"result": "; ".join(f"{name_of(r['heading'])}: {len(r['padhne'])} findings of the readers, {len(r['code'])} left by code" for r in records), "num_turns": turns[0], "usage": use}
 
 
 def read_verdicts(text: str, chapter: dict, so_far: dict) -> dict:

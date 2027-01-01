@@ -24,12 +24,13 @@ KRIYA = {
     "dabaav": "something presses on its wall: {\"dabaav\": place, \"disha\": \"bahar\" (from inside) or \"andar\" (from outside), \"zor\": 1, 2 or 3}",
     "jeev": "a small living thing moves as it does in life: {\"jeev\": \"cilia\" (a row of them beats in waves), \"flagellum\" (a cell that swims by it) or \"amoeba\", \"par\": where it is, \"tak\": to where it goes (not for cilia), \"disha\": \"right\" or \"left\", the way in which "
             "cilia carry what lies on them}",
+    "lau": "the flame of what burns (a candle, a lamp, a burner, a splinter): {\"lau\": thing, \"pehle\": how well it burns as the line begins, \"kitni\": how well at its end (0: it is out and smokes, 0.4: small, 1: well)}. It stays so for the next lines. The thing is painted without its flame",
     "bole": "someone in the picture says it aloud, in a bubble by the mouth: {\"bole\": words, \"par\": person}",
     "paimana": "how much of it there is, on a gauge in a corner of the screen that rises or falls on the word: {\"paimana\": its name, \"roop\": \"thermometer\", \"battery\", \"bottle\", \"gilaas\", \"baalti\", \"chammach\", \"parakhnali\" (a test tube; with \"rang\": [the colour before, the colour after] what is in it changes its colour) or \"meter\", \"pehle\": how full as the line begins, \"kitne\": how full at its "
                "end (both 0 to 1)}. A gauge that is painted cannot move; this one does",
     "sau": "a hundred parts of a thing, in a corner of the screen, and some of them: {\"sau\": thing, \"kitne\": how many of the hundred are lit, \"gaye\": how many of them are gone (0 to 100)}. For percent, and for \"one part in a hundred\"",
 }
-SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam"}      # what may stand beside them
+SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam", "kitni"}      # what may stand beside them
 PHIR = {"rahe": "", "laute": "rok", "atke": "atak", "ghul": "ghul"}             # what becomes of it there → the way the player has it go (studio_player ``manner``)
 CHAAL = {"ruka": 0.0, "dheema": 0.6, "tez": 2.4}
 SABSE = 12                                      # so many of one thing in a place, at the most: an eye still sees how many they are
@@ -192,6 +193,13 @@ def galti(e: dict, verb: str, world: dict, states: list, text: str, kosh: dict) 
             out.append(f"jeev is one of {', '.join(JEEV)}")
         if not kahan(world, e.get("par")):
             out.append("jeev needs par: where it is")
+    if verb == "lau":
+        if not kahan(world, e["lau"]):
+            out.append(f"{e['lau']!r} is no place of this picture: lau names the thing that burns")
+        elif lau_chitra_mein(world, e["lau"]):
+            out.append(f"the flame of {e['lau']!r} is painted, and a painted flame cannot go out: say it with haalat")
+        if not all(isinstance(e.get(k, 1), (int, float)) and not isinstance(e.get(k, 1), bool) and 0 <= e.get(k, 1) <= 1 for k in ("pehle", "kitni")):
+            out.append("pehle and kitni say how well it burns, 0 to 1")
     if verb == "bole" and not kahan(world, e.get("par")):
         out.append("bole needs par: who says it")
     if e.get("rang") is not None and not (isinstance(e["rang"], list) and len(e["rang"]) == 2 and all(rang_ka(x) for x in e["rang"])):
@@ -363,6 +371,13 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
                 ends = [[cf._clip(q[0], 6, 94), cf._clip(q[1], 10, cf.BAND_TOP - 4)] for q in (a, b)]
             s.setdefault("jeev", []).append({"id": sid, "kya": kya_, "points": [[round(c, 1) for c in q] for q in ends], "size": round(size, 2), "colour": cf.colour_of(w.vastu.get(cf.norm(e.get("naam"))) or {}, JEEV[kya_]), "disha": e.get("disha") or "right",
                                               "ms": round(max(3000.0, .75 * cf.seconds(text) * 1000)), "on": on, **({"pehle_se": 1} if e.get("rahe") else {})})
+        return True
+    if verb == "lau":
+        if not lau_chitra_mein(world, e["lau"]) and (at := lau_kahan(world, e["lau"])):
+            last = w.lau_khadi.get((cf.norm(row.get("duniya")), cf.norm(e["lau"])))
+            pehle = float(e.get("pehle", 1 if last is None else last))
+            s.setdefault("lau", []).append({"id": sid, **at, "pehle": pehle, "kitni": float(e.get("kitni", 1)), "on": on})
+            w.lau_khadi[(cf.norm(row.get("duniya")), cf.norm(e["lau"]))] = float(e.get("kitni", 1))
         return True
     if verb in ("paimana", "sau"):
         kone_mein(w, s, row, world, text, e, verb, on)
@@ -552,6 +567,49 @@ def khade(w, s: dict, row: dict) -> None:
     for (world, sid), d in w.dher_khade.items():
         if world == cf.norm(row.get("duniya")) and sid not in have and d["kitne"]:
             s.setdefault("dher", []).append({k: v for k, v in d.items() if k != "tab_tak"})
+    lau_khadi(w, s, row)
+
+
+LAU_CHITRA = re.compile(r"(?i)\b(?:with|has|bearing|showing|and|its|a|an|the|bright|small|yellow|orange)\s+(?:\w+\s+){0,2}flames?\b|\b(?:lit|burning|glowing)\b")
+LAU_NAHI = re.compile(r"(?i)\b(?:no|without(?: an?y?)?|not|un)[- ]?(?:\w+\s+){0,2}(?:flames?|lit|burning|glowing)\b")
+
+
+def lau_chitra_mein(world: dict, naam) -> bool:
+    """Is its flame painted? (the map's own words of how the part looks)"""
+    from . import chhaya_film as cf
+    part = next((p for p in world.get("parts") or [] if cf.norm(naam) in (cf.norm(p.get("name")), cf.norm(p.get("id")))), {})
+    looks = LAU_NAHI.sub("", str(part.get("looks") or ""))
+    return bool(LAU_CHITRA.search(looks))
+
+
+def lau_kahan(world: dict, naam) -> dict:
+    """{"jagah": [x, y], "size"}: the foot of its flame, on the middle of its upper end, and how large a flame suits its width."""
+    at, poly = kahan(world, naam), ghera_ka(world, naam)
+    part = next((p for p in world.get("parts") or [] if str(p.get("name") or p.get("id")).lower() == str(naam).lower()), {})
+    box = [min(q[0] for q in poly), min(q[1] for q in poly), max(q[0] for q in poly), max(q[1] for q in poly)] if len(poly) >= 3 else part.get("box") or []
+    if not at:
+        return {}
+    if len(box) != 4:
+        return {"jagah": [round(at[0], 1), round(at[1], 1)], "size": 1.0}
+    top = [q[0] for q in poly if q[1] < box[1] + .12 * (box[3] - box[1])] or [(box[0] + box[2]) / 2]
+    return {"jagah": [round(sum(top) / len(top), 1), round(box[1] + .6, 1)], "size": round(min(1.7, max(.7, (box[2] - box[0]) / 5)), 2)}
+
+
+def lau_khadi(w, s: dict, row: dict) -> None:
+    """A flame that a line of this world speaks of burns on its other lines too: as the last line left it, or, before the first of them, as that one finds it."""
+    from . import chhaya_film as cf
+    here = cf.norm(row.get("duniya"))
+    world, have = w.worlds.get(here) or {}, {tuple(d["jagah"]) for d in s.get("lau") or []}
+    for r in w.rows:
+        for e in r.get("karo") or [] if cf.norm(r.get("duniya")) == here else []:
+            if not isinstance(e, dict) or not e.get("lau"):
+                continue
+            key = (here, cf.norm(e["lau"]))
+            level = w.lau_khadi.get(key, w.lau_khadi.setdefault(key, float(e.get("pehle", 1))))
+            at = lau_kahan(world, e["lau"]) if not lau_chitra_mein(world, e["lau"]) else {}
+            if at and level and tuple(at["jagah"]) not in have:
+                have.add(tuple(at["jagah"]))
+                s.setdefault("lau", []).append({"id": f"lau-{len(have)}", **at, "pehle": level, "kitni": level, "on": ""})
 
 
 def nazar(s: dict) -> dict | None:

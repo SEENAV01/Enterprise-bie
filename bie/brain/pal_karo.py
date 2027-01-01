@@ -52,6 +52,13 @@ ANJAANI = ("koshika", "kan", "anu")             # what no one has seen with his 
 KAI_SAU = re.compile(r"(?i)\b(do|teen|chaar|char|paanch|chhe|chhah|saat|aath|nau|kai|\d+)\s+sau\b")      # three hundred are not a hundred
 BANE = re.compile(r"(?i)\b(ban\w*|paida|taiyaar)\b")
 LAGBHAG_SAB = re.compile(r"(?i)\b(lagbhag\s+saar\w*|lagbhag\s+sab|almost all|zyadatar)\b")
+LIKHA = re.compile(r"(?i)(?:^|\b(?:par|upar|neeche|mein|aage|saath)\s+(?:aage\s+)?)likha(?:\s+(?:ho|hua|aaye))?\s*:\s*([^;]+?)\s*(?:;|$)")      # "panne par likha: oxygen"
+JALTI = re.compile(r"(?i)\b(mombatti\w*|candles?|batti|diya|diye|deepak|laltern|lantern|burner|chulha\w*|teeli|splinter|splint|maachis|alaav|lakdi ki aag)\b")      # what burns with a flame of its own
+LAU = re.compile(r"(?i)\b(lau|aag|flame|jal\w*|bujh\w*|sulag\w*|bhadak\w*|dhak\s+se)\b")
+BUJHE = re.compile(r"(?i)(?<!nahi )(?<!na )\bbujh\w*(?!\s+nahi)\b")
+BUJHI = re.compile(r"(?i)\bbujh(?:i|a|e)\s+(?:hui\s+|hua\s+)?(?:mombatti\w*|candles?|batti|diya|diye|deepak|teeli|laltern|lau)\b")      # it is out already, and does not go out now
+JALE = re.compile(r"(?i)\b(jal\s+uth\w*|jal\s+pad\w*|jal\s+jaa\w*|jale|jala\w*|bhadk\w*|bhadak\w*|sulag\s+uth\w*|(?:dobara|phir\s+se|turant)\s+jal\w*)\b")
+CHHOTI_LAU = re.compile(r"(?i)\b(?:lau|aag)\b[^,;]*\b(?:chhoti|dheemi|kam|halki)\b|\b(?:chhoti|dheemi|kam|halki)\s+(?:lau|aag)\b")
 BUBBLE = re.compile(r"(?i)\bbubble\s*:\s*([^;]+?)\s*(?:;|$)")
 DISHA = re.compile(r"(?i)^(.+?)\s+(?:ke|ki|se)\s+(bahar|andar|upar|neeche)\b")
 CHEEZ_BOL = re.compile(r"(?i)\b(paani|bhaap|taazi hawa|hawa|thandak|dhuan|dhoop|roshni|kiran\w*|boond\w*|khoon|garmi)\b")      # what goes, when the moment names only who takes it: "Jad: mitti ka paani jad mein chadhe"
@@ -153,6 +160,7 @@ class Likhne:
         self.wahan: dict = {}                           # {(world, thing): where it was last}, and ("", ""): where the last thing of this line went
         self.mool: dict = {}                            # {(world, what it is drawn as): the place from which it came first}
         self.star: dict = {}                            # {(world, gauge): how full it stands}
+        self.lau_hai: dict = {}                         # {(world, what burns): how well it burns now}
         self.sau: dict = {}                             # {world: (the thing, how many are lit, how many are gone)}: the hundred in the corner
 
     def drawn(self, naam, w: dict | None = None) -> bool:
@@ -407,14 +415,14 @@ class Likhne:
             words = m.group(1).strip(" .'\"")
             if len(words) <= 24:
                 out.append({"bada": words})
-        for m in [*LABEL.finditer(dikhe), *CARD.finditer(dikhe)]:
+        for m in [*LABEL.finditer(dikhe), *CARD.finditer(dikhe), *LIKHA.finditer(dikhe)]:
             words = m.group(1).strip(" .'\"")
             if 0 < len(words) <= LAMBA_LIKHO:
                 out.append({"likho": words, **({"par": here or kahan_bola(dikhe[:m.start()], w)} if here or kahan_bola(dikhe[:m.start()], w) else {})})
         if m := BUBBLE.search(dikhe):                    # someone says it aloud
             if here and len(m.group(1)) <= LAMBA_LIKHO:
                 out.append({"bole": m.group(1).strip(" .'\""), "par": here})
-        bare = LABEL.sub("", BADE.sub("", CARD.sub("", BUBBLE.sub("", dikhe)))).strip(" ,;")
+        bare = LABEL.sub("", BADE.sub("", CARD.sub("", BUBBLE.sub("", LIKHA.sub("", dikhe))))).strip(" ,;")
         if self.drawn(naam, w) and CHEEZEIN.search(bare) and kitne(p) and (kitne(p) or 0) > 2:
             got, why = self.ginti(p, w, row)
             return ([*(got or []), *out], "") if got else (None, why)
@@ -430,6 +438,8 @@ class Likhne:
         elif bare and re.search(r"(?i)\bcham\w*|\broshan\b|\bghere\b|\bjal\w*|\bchamak\b", bare) or p.get("kriya") == "chamakna" or bare and not out:
             spot = kahan_bola(bare, w, [] if here else [naam]) if not here or p.get("kriya") == "chamakna" and re.search(r"(?i)\b(ke andar|ka ghol|deewar\w*)\b", bare) else here
             spot = spot or here
+            if not spot and norm(naam) == norm(row.get("duniya")) and not out:      # the whole picture is this very thing: it is seen, all of it
+                out.append({"camera": "poora"})
             if spot and set(norm(spot).split()) & set(norm(row.get("duniya")).split()) and not re.search(r"(?i)\bcham\w*|\bghere\b", bare):      # the very place that is seen: all of it is looked at, and no ring stands on an empty wall
                 out.insert(0, {"camera": "poora"})
             elif spot:
@@ -483,9 +493,41 @@ class Likhne:
         words = [x for x in RANG_BOL.findall(said)]
         return [{"paimana": str(p.get("cheez"))[:24], "roop": "parakhnali", "kitne": .75, "rang": [words[0], next(x for x in words if tasveer_karo.rang_ka(x) == rang[1])]}]
 
+    def lau(self, p: dict, w: dict, row: dict) -> list:
+        """The flame of what burns on this picture, when the moment speaks of it: it burns, grows small, goes out or is lit again; [] otherwise, and where the flame is painted (a painted one cannot go out)."""
+        naam, dikhe = str(p.get("cheez") or ""), str(p.get("dikhe") or "")
+        if not LAU.search(f"{naam} {dikhe}") or re.search(r"(?i)\bsoch\b", naam):
+            return []
+        burns = [n for n in jagahen(w) if JALTI.search(n) and tasveer_karo.kahan(w, n) and not tasveer_karo.lau_chitra_mein(w, n)]
+        thing = next((n for n in burns if norm(n) == norm(naam)), "") or next((n for n in burns if re.search(rf"(?<!\w){re.escape(norm(n))}(?!\w)", norm(dikhe))), "") or (burns[0] if len(burns) == 1 and (JALTI.search(naam) or re.search(r"(?i)\b(lau|flame)\b", dikhe)) else "")
+        if not thing:
+            return []
+        key = (norm(row.get("duniya")), norm(thing))
+        was = self.lau_hai.get(key)
+        again = bool(re.search(r"(?i)\b(jal|sulag)\s+uth\w*|\b(dobara|phir\s+se)\s+jal", dikhe))
+        out = bool(BUJHI.search(dikhe)) and not JALE.search(dikhe)
+        to = 0.0 if BUJHE.search(BUJHI.sub("", dikhe)) or out else 1.0 if JALE.search(dikhe) else .4 if CHHOTI_LAU.search(dikhe) else None
+        if to is None:                                   # it burns, and nothing becomes of it
+            to = 1.0 if was is None else was
+            if was == 0.0:                               # out it was, and the line sees it burn: another time of the same trial
+                to = 1.0
+            was = to
+        before = (0.0 if again or BUJHI.search(dikhe) else 1.0) if was is None else was
+        if out:
+            before = 0.0
+        elif to == 0.0 and before == 0.0:                  # it goes out once more: the trial is made again, and so it burns as the line begins
+            before = 1.0
+        self.lau_hai[key] = to
+        return [{"lau": thing, "pehle": before, "kitni": to}, *([{"likho": "?", "par": thing}] if SAWAAL.search(dikhe) else [])]
+
     def ek(self, p: dict, w: dict, row: dict, text: str) -> tuple:
         """([entries], "") for a moment that code can write, ([], "") for one that the drawn states show already, (None, why) for what it cannot."""
         k, n, naam = str(p.get("kriya") or ""), int(row.get("n") or 0), str(p.get("cheez") or "")
+        if got := self.lau(p, w, row):
+            if k in ("dikhna", "bas dikhana", "chamakna") and norm(got[0]["lau"]) != norm(naam):      # the flame burns in what else is shown
+                more, _ = self.dikhe(p, w, row, text)
+                got += [e for e in more or [] if "likho" not in e or e.get("likho") != "?"]
+            return got, ""
         if not (k in ROOP and self.sthir(n, p, w)) and (got := self.jeev(p, w, row)):
             return got, ""
         if k != "aana-jaana" and not (k in ROOP and self.sthir(n, p, w)):
@@ -530,6 +572,8 @@ class Likhne:
             denied = NAHI.search(text) if "✕" in str(p.get("dikhe") or "") else None
             if not mine and denied:                      # what the line denies is written, and struck out on its "nahi"
                 return [{"likho": denied.group(1).strip(), "par": self.nayi(w, row, "nahi wali baat"), "kaata": "nahi", "shabd": denied.group(1).split()[0]}], ""
+            if not mine and "✕" in str(p.get("dikhe") or "") and (at := naam if tasveer_karo.kahan(w, naam) else kahan_bola(p.get("dikhe"), w)):      # what is painted there is struck out
+                return [{"kaato": at}], ""
             if not mine:
                 return None, f"{naam}: none of it stands there ({p.get('dikhe')})"
             was, self.khade[mine[-1]] = self.khade[mine[-1]], 0

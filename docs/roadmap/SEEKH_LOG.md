@@ -9312,7 +9312,20 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
-## 1 January 2027, 16:20: a red gate that a rehearsal should have shown (PR #729)
+## 1 January 2027, 16:18: the script's cost, and a heading BIE had not met (research register)
+
+- **Problem.** Navin, 16:09: the road was taken so that films, notes and games come fast, right and by code, at the least cost; they do not yet. Where the time and the tokens go, by the records: the script (14 to 25 million tokens a heading, 120 to 160 turns, each of
+  which reads everything again), then the preparation, then the film's own AI steps; and the machine standing still between jobs.
+- **Baseline.** The production writer (S-18). The earlier lean way: −81 % tokens and one step below in teaching on 2.1; −9 % and below on 2.3.
+- **Existing solutions.** Draft, critique and revision by a second model is well known; a simulated learner as a critic too. What is BIE's here is what the readers are asked for (the kinds of fault that outside reviewers found in Chapters 2, 11 and 12 and code did not) and that decided rules
+  stand over them. No invention is claimed.
+- **Hypothesis.** The lean way lost its step not through less thinking but because nobody read its heading cold; with everything in one message, one writing, two readers and one mending, a heading costs about one to two million tokens and teaches as well as the new writer's.
+- **Changed in BIE (IMPLEMENTED):** `bie/brain/do_baithak.py`, `tools/vm_claude.py` (`two_sittings`; the old lean text is retired, its runs stay as evidence). The record keeps the first writing beside the last, so what the readers changed can be read.
+- **Next.** The same heading by both ways on the same memory, read blind; then a second heading. Nothing goes into production before that.
+- **Painted lines by code on a heading never met (11.2, job an2-a: 7 films, 277 lines, 28.6 minutes, form with 0 problems after three rounds):** written by code 169 of 232 painted lines before, 195 after what it lacked was built: a flame that goes out (nine times in the heading), words written on a page,
+  what is struck out, and a world that is itself the thing spoken of. Measured with stand-ins for its pictures, which are not drawn yet; whether the lines are understood with the sound off is not known.
+
+## 1 January 2027, 16:13: a red gate that a rehearsal should have shown (PR #729)
 
 - **Run:** the canonical gate of PR #729: two tests of `test_dabbe_chitra` failed with "No module named 'scipy'".
 - **Taught:** the rehearsal "as on the gates' machine" hid OpenCV only; the new cutting of small pictures used scipy, which that machine has not.
