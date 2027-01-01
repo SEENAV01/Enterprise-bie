@@ -15,7 +15,7 @@ from .chhaya_film import APNI, Writer, actor, measuring, needs, norm
 SCHEMA = "bie.chitra-suchi/1"
 SABSE = 24                                       # pictures of one heading at the most
 PEHCHAAN = re.compile(r"[^a-z0-9]+")
-SHABD = re.compile(r"(?i)^(?:kam|zyada|phir|wapas)(?:\s+wali\s+taraf)?$|\bteer\b|\bnishaan\b")      # what stands in a form's list and is a word or a sign: BIE's own to draw
+SHABD = re.compile(r"(?i)^(?:kam|zyada|phir|wapas)(?:\s+wali\s+taraf)?$|\bteer\b|\bnishaan\b|\b(?:soch|khayal|galatfahmi)\b")      # what stands in a form's list and is a word or a sign: BIE's own to draw
 
 POOCHHO = """You are BIE's writer. The form of what is to be seen in the films of heading {title} is written. Below are the {kitne} worlds of it that need a picture, each with what the picture must hold (over all the films of the
 heading: one picture serves them all). Write the order for each. An image model draws it from your words alone; BIE's code then moves things in it, lights them and writes every word. Open no other file.
@@ -278,6 +278,9 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
             rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
             continue
         there = {**there, "picture": chitra_haalat.naam(p["id"], 1), "haalat_at": {chitra_haalat.naam(p["id"], k): {"at": upar_rakho(s.get("at") or {})} for k, s in states.items()}}
+        for k, s in enumerate(p.get("haalat") or [], 1):           # in this state nothing goes on behind the lines
+            if s.get("ruka") and (k == 1 or k in states):
+                there["haalat_at"].setdefault(chitra_haalat.naam(p["id"], k), {"at": {}})["ruka"] = 1
         rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False, "haalat": [1, *sorted(states)]})
         out["shots"].update({s: name for s, name in opens.items() if s in out["shots"]})
         out["flips"].update(ways)

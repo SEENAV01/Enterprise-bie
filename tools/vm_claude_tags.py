@@ -719,7 +719,7 @@ def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sittin
     out, bad = {"worlds": len(want), "asked": len(left), "calls": 0}, []
     if not want:
         return {}
-    task = chitra_haalat.poochho(left, {w: by[chitra_haalat.norm(w)]["prompt"] for w in left}, title, work) if left else ""
+    task = chitra_haalat.poochho(left, {w: by[chitra_haalat.norm(w)]["prompt"] for w in left}, title, work, {w: str((by[chitra_haalat.norm(w)].get("need") or {}).get("flow") or "") for w in left}) if left else ""
     got: dict = {}
     while task and out["calls"] < 2:
         (work / "haalat.json").unlink(missing_ok=True) if not out["calls"] else None

@@ -26,6 +26,7 @@ world needs and where. Open no other file.
 - "kab": for each film the lines on which the state is another than on the line before it in that world: {{"<film>": {{"<line>": ["<state>"]}}}}. One state: it stands so from that line's beginning. Two: it goes from the first to the second on that line's own
   word. A film's first line in the world stands in the first state when nothing is said. Read every line: on a line that says "the pore is shut, so CO₂ turns back" the shut state stands, though nothing shuts there. After what was only supposed or compared,
   say where it goes back.
+- Where something "goes on behind the lines" of a world (vapour that leaves the pore), a state in which it does not go on says so: "ruka": 1. Nothing streams through what is shut.
 - When all that changes in a world is BIE's own (grains that are counted, a meter, water that sinks in a jar, a word), no state is needed: {{"world": "...", "ek_hi": "<why, a few words>"}}.
 
 THE WORLDS:
@@ -51,16 +52,16 @@ def kaunsi(films: dict) -> dict:
     return {w: rows for w, rows in out.items() if any(x["badle"] for x in rows)}
 
 
-def poochho(want: dict, orders: dict, title: str, work) -> str:
-    """The question for the states. ``orders``: {world: the order of its picture}."""
+def poochho(want: dict, orders: dict, title: str, work, flows: dict | None = None) -> str:
+    """The question for the states. ``orders``: {world: the order of its picture}; ``flows``: {world: what goes on behind its lines}."""
     rows = []
     for world, lines in want.items():
-        rows.append(f"- {world}\n  its picture: {orders[world]}\n  its lines:\n" + "\n".join(f"    {x['film']} {x['n']}{' *' if x['badle'] else ''}: {x['bol']} [seen: {x['dekhna'] or '-'}]" for x in lines))
+        rows.append(f"- {world}\n  its picture: {orders[world]}" + (f"\n  goes on behind the lines: {flows[world]}" if (flows or {}).get(world) else "") + "\n  its lines:\n" + "\n".join(f"    {x['film']} {x['n']}{' *' if x['badle'] else ''}: {x['bol']} [seen: {x['dekhna'] or '-'}]" for x in lines))
     return POOCHHO.format(title=title, work=work, duniya="\n".join(rows))
 
 
 def parkho(got, want: dict) -> tuple:
-    """({world: {"haalat": [{"naam", "hai"}], "kab": {film: {line: [state's number, ...]}}} or {"ek_hi": why}}, [what is wrong in the answer])."""
+    """({world: {"haalat": [{"naam", "hai", "ruka"}], "kab": {film: {line: [state's number, ...]}}} or {"ek_hi": why}}, [what is wrong in the answer])."""
     out, bad = {}, []
     rows = got.get("worlds") if isinstance(got, dict) else None
     for row in rows if isinstance(rows, list) else []:
@@ -103,7 +104,7 @@ def parkho(got, want: dict) -> tuple:
         if here:
             bad += [f"{world}: {b}" for b in here]
             continue
-        out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
+        out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
     bad += [f"{w}: nothing is said of it" for w in want if w not in out and not any(b.startswith(f"{w}: ") for b in bad)]
     return out, bad
 

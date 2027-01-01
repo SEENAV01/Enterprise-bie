@@ -47,6 +47,8 @@ class WhichWorldsChange(unittest.TestCase):
         self.assertIn("- Chhaate ki dukaan\n  its picture: A shop with a red umbrella.", said)
         self.assertIn("f1 2 *: Ab chhaata band hota hai. [seen: chhaata band ho]", said)
         self.assertIn("f1 3: Toh paani", said)
+        self.assertNotIn("goes on behind", said.split("THE WORLDS:")[1])
+        self.assertIn("goes on behind the lines: drops fall", ch.poochho(got, {"Chhaate ki dukaan": "A shop."}, "Baarish", "/w", {"Chhaate ki dukaan": "drops fall"}))
 
     def test_measuring_worlds_and_bies_own_are_not_among_them(self):
         self.assertEqual(ch.kaunsi({"f": (form("f", [("Naap", "bharna-khaali", "x", "y")], "abstract"), [{"roman": "Bhar gaya."}])}), {})
@@ -103,6 +105,18 @@ class OnTheLinesOfAFilm(unittest.TestCase):
         self.assertEqual(w.haalat_ka(world, "S1|2")["areas"]["Chhaata"]["poly"][0], [65, 50])
         self.assertEqual(world["at"]["Chhaata"], [30, 30])
         self.assertTrue(w.shots())
+
+    def test_nothing_streams_through_what_is_shut(self):
+        rows = [("Chhaate ki dukaan", "aana-jaana", "paani", "paani gire"), ("Chhaate ki dukaan", "khulna-band", "band", "paani ruke"), ("Chhaate ki dukaan", "aana-jaana", "paani", "paani phir gire")]
+        shadow = form("f1", rows)
+        shadow["duniya"][0]["peeche_chalti"] = "paani girta rahe"
+        said = [{"roman": x} for x in ("Paani girta hai.", "Ab paani band hai.", "Phir paani girta hai.")]
+        suchi = {"pictures": [{"id": "g", "world": "Chhaate ki dukaan", "prompt": "p", "haalat": [{"naam": "khula"}, {"naam": "band", "hai": "x", "ruka": 1}], "kab": {"f1": {"2": [1, 2], "3": [1]}}}]}
+        maps = {"worlds": {"Chhaate ki dukaan": {"picture": "g", "type": "photo", "at": {"Chhaata": [30, 30]}, "flow": {"what": "water", "points": [[30, 10], [30, 70]]}, "haalat": [{"k": 2, "naam": "band", "at": {}}]}}}
+        got = cs.film_ke(suchi, maps, [{"id": "S1", "world": "Chhaate ki dukaan", "lines": [1, 2, 3]}], {"Chhaate ki dukaan": {"names": ["Chhaata"]}}, film="f1")
+        self.assertEqual(got["worlds"]["Chhaate ki dukaan"]["haalat_at"], {"g-2": {"at": {}, "ruka": 1}})
+        lines = Writer(shadow, {"worlds": got["worlds"]}, said, {"lines": got["flips"]}).shots()[0]["sentences"]
+        self.assertEqual([bool(x.get("hush")) for x in lines], [False, True, False])
 
 
 def shop(band=False, kona=(40, 40, 40), shade=0):

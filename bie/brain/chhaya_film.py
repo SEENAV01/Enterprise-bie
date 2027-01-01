@@ -3381,6 +3381,8 @@ class Writer:
         if not getattr(self, "flowing", False) or not flow:
             return False
         what = actor(flow.get("what") or "") or flow.get("what") or "H+"
+        if world.get("ruka"):
+            return True                      # the picture stands in a state in which it does not go on: vapour streamed out of a pore that was shut (11.10.4, 1 January 2027)
         if set(self.kaam(row)) & self.QUIET_KAAM:
             return True
         if re.search(r"(?i)\bnahi\s+(guzar|jaa|ja\b|chal|beh|bah|pahunch|aa)\w*", self.text(row)):
@@ -5315,7 +5317,7 @@ class Writer:
         row = (w.get("haalat_at") or {}).get(self.khadi_haalat.get(line)) or {}
         if not row:
             return w
-        return dict(w, at={**(w.get("at") or {}), **(row.get("at") or {})}, **({"areas": row["areas"]} if row.get("areas") else {}))
+        return dict(w, at={**(w.get("at") or {}), **(row.get("at") or {})}, **({"areas": row["areas"]} if row.get("areas") else {}), **({"ruka": 1} if row.get("ruka") else {}))
 
     def side_words(self, s: dict, row: dict, world: dict, text: str) -> None:
         """The line's own words for the two sides ("ek taraf zyada aur ek taraf kam", "bahut saare H⁺ ... thode-se")

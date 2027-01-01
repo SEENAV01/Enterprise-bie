@@ -9323,6 +9323,8 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A gain by the way.** The frames between two states are drawn only for the part that differs (`badla_hissa`): they took 17 of the 60 minutes of the blind film, whole frames each time. Expected: a few minutes; to be measured.
 - **Also.** The writer says once, for all films, which state stands from which line on (one message, in the session that wrote the orders); eyes look at each state beside the first ("is the change seen at a glance?") and say where a thing now lies, so a name is on the
   leaf where it hangs; a state that cannot be seen is drawn once more with the reason, then left out.
+- **Tried on the film of 11.10.4 b** with a pore that Claude shut by hand ("Claude's sample, not BIE output"): the picture changed on the words of lines 14 and 17 and stood shut where the lines say so. And it showed a fault that had been there all along: vapour
+  streamed out through the shut pore. A state can now say that what goes on behind the lines does not go on in it. A cloud for "the old idea" had been painted into the sky: a thought is BIE's own to draw, and is no longer ordered.
 - **Maturity:** IMPLEMENTED, with tests. The next run is the same heading: its pictures are kept, only their states are asked for and drawn; then its film again, looked at by the same eyes.
 
 ## 1 January 2027, 11:25 · A heading BIE had never met, made by BIE alone; and the lines that told nothing shown anew (`sudhaar`, `tasveer_karo`)

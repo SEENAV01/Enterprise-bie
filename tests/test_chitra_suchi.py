@@ -67,6 +67,8 @@ class TheList(unittest.TestCase):
         self.assertIn("Sikke", got["Dukaan"]["parts"])                              # asked for before the picture is drawn, not found missing in it
         self.assertLessEqual({"CO₂", "Sawaal ka nishaan"} & {*got["Dukaan"]["names"], *got["Dukaan"]["parts"], *got["Dukaan"]["apna"]}, set(got["Dukaan"]["apna"]))
         self.assertNotIn("CO₂", got["Dukaan"]["names"])
+        old = cs.maang({"f3": (form("f3", [("Dukaan", ["Purani soch"], "tootna", "")]), lines[:1])})["Dukaan"]      # what people think is a cloud that BIE draws and breaks: one was painted into the sky over a leaf (11.10.4)
+        self.assertEqual((old["apna"], old["names"], old["parts"]), (["Purani soch"], [], []))
         self.assertIn("galla", got["Dukaan"]["names"])
         self.assertFalse(got["Jhilli"]["people"])                                   # nobody stands among molecules
         self.assertIn("BIE draws itself, never painted: ", cs.poochho(got, [], "Dukaan", "/w"))
