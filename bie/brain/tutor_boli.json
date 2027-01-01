@@ -1,0 +1,387 @@
+{
+ "motion": {
+  "base": "Earth",
+  "values": [
+   {
+    "gun": "a",
+    "maan": "-8/5",
+    "label": "Moon",
+    "aliases": [
+     "moon",
+     "chand",
+     "chaand",
+     "chnd",
+     "lunar",
+     "chandrama",
+     "chandrma",
+     "chandrama par"
+    ]
+   }
+  ],
+  "speeds": [
+   0,
+   5,
+   10,
+   12,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "horizon": 60
+ },
+ "elements": {
+  "C": [
+   "carbon",
+   "crbn",
+   "c"
+  ],
+  "O": [
+   "oxygen"
+  ],
+  "H": [
+   "hydrogen"
+  ],
+  "P": [
+   "phosphorus"
+  ],
+  "N": [
+   "nitrogen"
+  ]
+ },
+ "spoken": [
+  [
+   "ball",
+   "boll",
+   "bol",
+   "gend",
+   "gaind"
+  ],
+  [
+   "tyre",
+   "tire",
+   "pahiya",
+   "wheel",
+   "cycle ki tyre",
+   "tyar",
+   "tayar"
+  ],
+  [
+   "cell",
+   "koshika",
+   "patti ka cell"
+  ],
+  [
+   "patti",
+   "patta",
+   "leaf",
+   "patte",
+   "pattiyan"
+  ],
+  [
+   "paudha",
+   "plant",
+   "paudhe",
+   "podha"
+  ],
+  [
+   "paani",
+   "pani",
+   "water",
+   "jal"
+  ],
+  [
+   "pore",
+   "chhed",
+   "randhra",
+   "chidra",
+   "opening",
+   "stomatal pore",
+   "ched",
+   "hole"
+  ],
+  [
+   "stomata",
+   "stoma",
+   "stomta",
+   "stometa"
+  ],
+  [
+   "light",
+   "roshni",
+   "dhoop"
+  ],
+  [
+   "sugar",
+   "cheeni"
+  ],
+  [
+   "air",
+   "hawa",
+   "hava"
+  ],
+  [
+   "PC",
+   "plastocyanin"
+  ],
+  [
+   "PQ",
+   "plastoquinone"
+  ],
+  [
+   "ferredoxin",
+   "fd"
+  ],
+  [
+   "water splitting complex",
+   "water splitter"
+  ],
+  [
+   "cycle",
+   "bicycle"
+  ],
+  [
+   "steam",
+   "vapour",
+   "vapor",
+   "bhaap"
+  ],
+  [
+   "carbon dioxide",
+   "co2",
+   "co 2"
+  ],
+  [
+   "oxygen",
+   "o2",
+   "o 2"
+  ],
+  [
+   "atom",
+   "paramanu"
+  ],
+  [
+   "stoma",
+   "stomata",
+   "darwaza",
+   "darwaze",
+   "stomatal pores"
+  ],
+  [
+   "carbon",
+   "crbn"
+  ],
+  [
+   "leaf cell",
+   "patti ka cell"
+  ],
+  [
+   "potted plant",
+   "gamle ka paudha"
+  ],
+  [
+   "soil",
+   "mitti"
+  ]
+ ],
+ "state_words": {
+  "open": [
+   "khula",
+   "open",
+   "khul",
+   "khol"
+  ],
+  "closed": [
+   "band",
+   "closed",
+   "close",
+   "shut"
+  ],
+  "narrow": [
+   "sikuda",
+   "sikudi",
+   "sikod",
+   "narrow",
+   "shrink",
+   "contract",
+   "aadha khula"
+  ],
+  "empty": [
+   "pichka",
+   "pichki",
+   "flat",
+   "collapsed",
+   "deflated",
+   "khaali",
+   "empty"
+  ],
+  "full": [
+   "tani",
+   "tana",
+   "bhara",
+   "bhari",
+   "full",
+   "inflated",
+   "firm",
+   "tight"
+  ],
+  "loose": [
+   "dheela",
+   "dheeli",
+   "murjha",
+   "wilt",
+   "limp"
+  ],
+  "hang": [
+   "latki",
+   "latka",
+   "droop",
+   "hanging"
+  ],
+  "curl": [
+   "lipti",
+   "lipta",
+   "lapet",
+   "rolled",
+   "curled"
+  ]
+ },
+ "display": {
+  "tani": "Inflated",
+  "tana": "Upright",
+  "pichki": "Flat",
+  "pichka": "Deflated",
+  "bhara": "Full",
+  "khula": "Open",
+  "band": "Closed",
+  "sikuda": "Narrow",
+  "latki": "Drooping",
+  "lipti": "Curled",
+  "dheela": "Limp",
+  "Paudha": "Plant",
+  "Mitti": "Soil",
+  "Stomatal pore": "Stomatal pore",
+  "Gamle ka paudha": "Potted plant",
+  "Patti ka cell": "Leaf cell",
+  "Patti": "Leaf",
+  "Paani": "Water",
+  "Bhaap": "Vapour",
+  "Cycle ki tyre": "Bicycle tyre",
+  "Ghuli cheezein": "Solutes",
+  "Roshni": "Light",
+  "Paani todne wala hissa": "Water splitter"
+ },
+ "language": {
+  "unsupported": [
+   "price",
+   "rate",
+   "kharcha",
+   "keemat",
+   "kimat",
+   "paisa",
+   "paise",
+   "cost",
+   "buy",
+   "rs",
+   "rupee*",
+   "salary",
+   "news",
+   "today",
+   "weather",
+   "score",
+   "currency",
+   "capital",
+   "population",
+   "match",
+   "wifi",
+   "laptop",
+   "mobile",
+   "phone",
+   "computer",
+   "internet",
+   "online",
+   "youtube",
+   "fridge",
+   "television",
+   "ac",
+   "train",
+   "school",
+   "cricket",
+   "market",
+   "shop",
+   "battery",
+   "motorcycle",
+   "petrol",
+   "cylinder",
+   "aadmi",
+   "aqi",
+   "tb",
+   "gb",
+   "mass",
+   "weight",
+   "wazan",
+   "vajan",
+   "pascal*",
+   "kilogram*",
+   "kg",
+   "km",
+   "watt",
+   "mph",
+   "kph",
+   "gram",
+   "location",
+   "temperature",
+   "mars",
+   "grah",
+   "frequency",
+   "bar",
+   "mile",
+   "miles",
+   "degree",
+   "degrees"
+  ],
+  "medium": [
+   "air",
+   "hawa",
+   "hava",
+   "pani",
+   "paani",
+   "water"
+  ],
+  "tools": [
+   "pump",
+   "valve",
+   "valv"
+  ]
+ },
+ "letterNames": [
+  "e",
+  "bi",
+  "si",
+  "di",
+  "i",
+  "eph",
+  "ji",
+  "ech",
+  "ai",
+  "je",
+  "ke",
+  "el",
+  "em",
+  "en",
+  "o",
+  "pi",
+  "kyu",
+  "ar",
+  "es",
+  "ti",
+  "yu",
+  "vi",
+  "dabalyu",
+  "eks",
+  "vai",
+  "jed"
+ ]
+}

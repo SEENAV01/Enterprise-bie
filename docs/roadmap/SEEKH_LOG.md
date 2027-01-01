@@ -10416,3 +10416,22 @@ Run by Claude with BIE's code of 1 January. Its 12 tests pass, BIE's 22 connecte
 
 The 40 were on a film, a chain and a throw it had not had; Claude wrote the bindings for them from the film's own list of things. Why it failed: one word that it does not know refuses the whole question; a new film needs a file written by hand; "band na ho to" was taken for "band". Also: "PS I · 2.2 s" is that part's last work before PC was stopped at 9 s, and reads as if it had stopped first. Part 2 of the work went back with these, a new film with its states, and a new paper whose first count alone is to be reckoned (sent at 00:55).
 
+## 2 January 2027, 02:01: Astra's Kaam 42, second part: the tutor that changes the picture is joined; a child's own words are still half understood
+
+**Joined (IMPLEMENTED with tests; laid on no film):** `tutor_bandhan.py` (a film's things, states, chain, motion and ready answers found from its own folder; nothing written by hand for a film), `tutor_badlav.py` (the true world and the changed one from BIE's models, the film's own picture of a state), `tutor_badlav.js` (both side by side, the first difference, the next question asked in the same layer), `tutor_samajh.js` (a question in Roman or Devanagari to one of the film's actions, two buttons where two are near, a refusal where nothing is sure), `tutor_boli.json` (how things, units and states are said). Changed of BIE's own: `tutor.py`, `tutor.js`, `khel/ghatna_khel.js` (its clock waits while the tutor is open). Claude's own test is a flour mill; it was found whole at the first run.
+
+**Looked at by Claude:** its 21 tests pass here; "hawa nikal jaaye to" flattens the tyre by the film's own photo, "phir se bhar do" fills it again without going back; "first difference 10.7 s" stands where "2.2 s" misled; a phone's row of buttons is not cut. Of a film it had not had, 25 things were found.
+
+**Questions it had not seen** (Claude's; the new paper was written and locked before its code was opened):
+
+| | part 1 | part 2 | after Claude's four repairs |
+|---|---|---|---|
+| the 40 of 1 January: right | 12 | 23 | 23 |
+| 26 on a film it had not had (11.10.4 d): right | | 13 | 15 |
+| wrong and sure, of the 66 | 1 of 40 | 6 | 0 (these papers are known now: no proof) |
+| its own new 60, first run | | 52 | 60, as after its own repairs |
+
+An older Physics film without a form of today gave 2 of 14 and is not reckoned. Repairs: a state denied by its own name is the other one; "andar" turns a molecule only when something is to be looked at; a count asked for switches nothing off; a reason that does not speak of both things asked about is no answer.
+
+- **Two tries have been made by rules of spelling and grammar, and each writer's own paper flatters him.** A third by the same way is not asked for (NIYAM K-3). To be tried when the tutor's stage opens: BIE's writer puts down, as a film is made, twenty to thirty ways in which a child would ask each thing the film can answer, and code finds the nearest; no AI while a child asks. In Astra's trial an AI got 28 of 30 hard ones.
+
