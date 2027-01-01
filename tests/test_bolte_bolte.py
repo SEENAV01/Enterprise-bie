@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bie.brain import chhaya_film, soch_karo
+from bie.brain import chhaya_film, soch_karo, studio_film
 from tests.test_apni_jagah import film
 from tests.test_saamaan import pal
 
@@ -34,6 +34,23 @@ class AChainOfEquals(unittest.TestCase):
     def test_a_number_inside_another_is_not_its_word(self):
         got = chhaya_film.barabar_tukde("k = 5 + 10 = 15", "k mein 105 nahi, 5 + 10 aata hai, yaani 15.", "k")
         self.assertEqual([w for _, w in got], ["", "5 + 10", "15"])
+
+
+class TheChecksKnowIt(unittest.TestCase):
+    """The rehearsal of film 2.4 g (1 January 2027): three faults were reported of a film that had none, and a maker would have been asked to mend them."""
+
+    def test_the_opener_of_the_next_piece_is_no_text_without_its_text(self):
+        def said(**more):
+            shot = {"id": "S1", "sentences": [{"roman": "a + b = 7 + 8 = 15", "sketch": [dict({"id": "j", "kind": "text", "points": [[50, 20]], "style": "ink", "text": ""}, **more)]}]}
+            return [p for p in studio_film.dream_problems({"shots": [shot]}) if "without its text" in p]
+        self.assertEqual(said(khole="i", k=1), [])
+        self.assertEqual(len(said()), 1)
+
+    def test_a_sum_of_measures_on_its_board_asks_for_no_beads(self):
+        line = "Kul lambai 7 + 8 = 15 m hui."
+        said = lambda **more: [p for p in studio_film.teaching_problems({"shots": [dict({"id": "S1", "sentences": [{"roman": line}]}, **more)]}, {"teacher_lines": [{"roman": line}]}) if "beads" in p]
+        self.assertEqual(said(vastu={"cheezein": []}), [])
+        self.assertEqual(len(said()), 1)
 
 
 class AColumnReadDown(unittest.TestCase):

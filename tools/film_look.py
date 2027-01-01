@@ -146,6 +146,75 @@ COVER_S = 0.8               # two words covering each other this long in a line 
                             # to 7.8 s; the golden's question card met a fading map word for 0.6 s (line 7)
 
 
+# The page's own clock, stopped. Playwright takes the moment to stop at in SECONDS. Until 1 January 2027 it was given the page's milliseconds,
+# so the clock was sent to the year 58,900 and every timer that was waiting went there with it. On a quick machine the page then lived on in
+# that year and nothing was seen of it; on the studio's slow one the page's running clock could write its own "now" back in the same moment,
+# and the timers that were waiting (the player's drawing loop, and the watch that starts it again) lay 56,000 years ahead and never rang: the
+# words went on and no thing was drawn. All four looks that stood still (bi9-d twice, bi10-f, ph35-a) began at 0.7 s, all fifty that moved
+# at 1.79e15 ms; the MP4s with an empty stage have the same cause.
+AAGE_S = 2.0                # the stop is set this far ahead, so that the running clock is not past it when the word arrives
+
+
+def ghadi_rok(tab, aage: float = AAGE_S) -> None:
+    """The page's clock stopped a moment ahead of now; from here it moves only when a tool moves it."""
+    for aur in (1, 3, 10):                            # a page that is busy for longer than that has gone past the moment
+        try:
+            return tab.clock.pause_at(tab.evaluate("() => Date.now()") / 1000 + aage * aur)
+        except Exception as exc:  # noqa: BLE001
+            if "past" not in str(exc) or aur == 10:
+                raise
+
+
+def chal_raha(tab, ms: int = 200) -> bool:
+    """Whether the player's drawing loop goes with the clock (``nabz``, its last beat). A page from before it had one is believed."""
+    beat = "() => typeof nabz === 'undefined' ? null : nabz"
+    pehle = tab.evaluate(beat)
+    tab.clock.run_for(ms)
+    return pehle is None or tab.evaluate(beat) > pehle
+
+
+# the pictures of the page opened (decoded), told to the page and not waited for inside it
+KHOLO_JS = ("sel => { window.__khuli = 0; Promise.all([...document.querySelectorAll(sel)].filter(i => i.decode).map(i => i.decode().catch(() => 0)))"
+            ".then(() => { window.__khuli = 1; }); }")
+
+
+def tasveerein_kholo(tab, sel: str, frame=None, hadd: float = 20.0) -> bool:
+    """Every picture of the page opened. ``frame`` makes the browser take a frame, where its frames are under our own hand: the studio machine's
+    browser (Chromium 131) opens a picture only with its next frame, and a page that was asked to wait for its pictures with no frame coming
+    waited for ever. Each half of each MP4 stood so for four minutes before it was taken again with screenshots (found 1 January 2027, with
+    that very browser on the workspace; the newer one opens them without a frame)."""
+    tab.evaluate(KHOLO_JS, sel)
+    end = time.monotonic() + hadd
+    while not tab.evaluate("() => window.__khuli"):
+        if time.monotonic() > end:
+            return False
+        if frame:
+            frame()
+        else:
+            time.sleep(0.01)
+    return True
+
+
+def khol(browser, page: Path, tries: int = 3, frame=None):
+    """(its context, the film's page) open and ready to play, silent, on a clock that only the tool moves, with its drawing loop seen to go
+    with that clock; a page whose loop does not is closed and opened afresh, and after ``tries`` of them it is an error. ``frame``: (context,
+    page) → what makes that page's browser take a frame (``tasveerein_kholo``)."""
+    for _ in range(tries):
+        ctx = browser.new_context(viewport=VIEW)
+        tab = ctx.new_page()
+        tab.clock.install()
+        tab.goto(Path(page).resolve().as_uri() + "#cinema")
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
+        tasveerein_kholo(tab, "img", frame(ctx, tab) if frame else None)
+        ghadi_rok(tab)
+        tab.evaluate(SILENT_JS)
+        tab.clock.run_for(300)
+        if chal_raha(tab):
+            return ctx, tab
+        ctx.close()
+    raise RuntimeError(f"the film's page does not move on its clock, opened {tries} times")
+
+
 def drives(before, after) -> bool:
     """Something small moved between two frames of a road scene: at least one pixel in 2,500 changed clearly."""
     from PIL import ImageChops
@@ -169,16 +238,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     rows, kept = [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        ctx = browser.new_context(viewport=VIEW)
-        tab = ctx.new_page()
-        tab.clock.install()
-        tab.goto(page.resolve().as_uri() + "#cinema")
-        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
-        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
-        # from here the page's time moves only when this tool moves it
-        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
-        tab.evaluate(SILENT_JS)
-        tab.clock.run_for(500)
+        ctx, tab = khol(browser, page)                # from here the page's time moves only when this tool moves it
         step_js = STEP_JS.replace("__UNDER__", film_watch.UNDER_JS)
         tab.evaluate("() => window.BIEFilm.play()")
         t0 = tab.evaluate("() => performance.now()")
