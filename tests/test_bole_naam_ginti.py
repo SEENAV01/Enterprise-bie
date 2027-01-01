@@ -359,6 +359,17 @@ class NothingStandsStill(unittest.TestCase):
         self.assertEqual(studio_film.quiet_turns(busy, [{"x": 20, "y": 30, "at": 1.0}]), [])
         self.assertEqual(studio_film.quiet_turns(self.line(), []), [])
 
+    def test_a_picture_that_changes_once_stands_still_before_and_after(self):
+        # 11.10.4 b (1 January 2027): 33 of its 41 lines lay on pictures with drawn states, each held to be busy to its end; eight stood still for 3.5 s and more
+        clip = {"fps": 12, "at": 0, "frames": ["a", "b"], "order": [0] * 60 + [1] * 48}
+        here = [{"x": 20, "y": 30, "at": 1.0}]
+        self.assertIn((4.9, 5.5), [(round(a, 1), round(b, 1)) for a, b in studio_film.busy_times(self.line(clip=clip), 9.0)])
+        self.assertTrue(studio_film.quiet_turns(self.line(clip=clip), here))
+        self.assertEqual(studio_film.quiet_turns(self.line(clip={"fps": 12, "frames": ["a", "b"]}), here), [])      # a clip that runs is movement all along
+        still = self.line(track=[{"at": 3.0, "x": 50, "y": 50, "scale": 1.0, "ms": 1400}])
+        self.assertEqual(studio_film.busy_times(still, 9.0), [(0.0, 0.6)])      # a turn to where the camera stands moves nothing
+        self.assertIn((3.0, 4.8), studio_film.busy_times(self.line(dher=[{"pehle": 0, "kitne": 3, "at": 3.0}]), 9.0))
+
     def test_where_the_camera_cannot_come_closer_the_named_thing_lights(self):
         names = [{"on": "til", "x": 20, "y": 30, "at": 2.0}, {"on": "tel", "x": 80, "y": 60, "at": 5.0, "poly": [[70, 50], [90, 50], [90, 70]]}]
         held = self.line(track=[{"at": 0.6, "x": 20, "y": 30, "scale": 1.0, "light": 1, "ms": 1600, "quiet": 1}])
