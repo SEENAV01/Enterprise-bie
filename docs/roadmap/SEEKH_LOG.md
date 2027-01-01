@@ -9312,6 +9312,20 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 16:20: a red gate that a rehearsal should have shown (PR #729)
+
+- **Run:** the canonical gate of PR #729: two tests of `test_dabbe_chitra` failed with "No module named 'scipy'".
+- **Taught:** the rehearsal "as on the gates' machine" hid OpenCV only; the new cutting of small pictures used scipy, which that machine has not.
+- **Changed in BIE:** `dabbe_chitra` cuts with numpy and Pillow alone (the joined pieces by `manch._label`, the opening by a cross written out; the same result as scipy on 40 random masks). The rehearsal now hides OpenCV, scipy and soundfile.
+  The player loop's test reads the steps from the page's own list, so a new step cannot make it fail.
+- **Measured:** the two tests pass without scipy (18 s, with it 9 s). Lost: one round of the gates, about 80 minutes.
+
+## 1 January 2027, 15:25 · The two ways that were missing whole in Biology: living things that move by themselves, and a flower from its formula (TG-230)
+
+- **Why:** two of the ways that Biology's 270 ideas need did not exist at all: how cilia, a flagellum and an amoeba move (5 ideas), and a flower's formula that draws its diagram (2).
+- **Built (IMPLEMENTED with tests, branch jaan94):** the three, by their own laws, in the player: each of the cilia beats a little after its neighbour, quick and straight one way, slow and bent back; the flagellum's bend runs from the cell to the tip; the amoeba's outline keeps its area. The form asks for them with one word (`jeev`), and the form's moments find them by themselves. Beside them: what divides doubles generation by generation, and a test tube whose liquid takes another colour. A floral formula ("⊕ ⚥ K₍₅₎ C₍₅₎ A₅ G₍₂₎") is read into numbers and its diagram drawn from them, ring by ring.
+- **Measured:** the laws themselves, in a browser: the crest moves towards the tip, the stroke forward is quicker than the one back, the amoeba's area stays within 0.5 percent. Looked at: the waves over a row of cilia are seen at once. Petals stand midway between sepals, and every part is there as often as the formula says, for four families of the syllabus. With these two, no way that Biology needs is missing whole: 26 ideas whole, 134 weak, 110 begun. No film has them.
+
 ## 1 January 2027, 15:06 · The form had said it all, word by word, and the film threw it away (TG-228, TG-229)
 
 - **Why:** the film of a heading BIE had never met (11.10.4 b) was understood without its sound in 15 of 41 lines. Read beside the heading's form, most of the lines that said nothing had been told exactly in the form: on "bahar hawa" twelve beads stand outside, on "bahut kam" one goes in. Code had kept one happening of a line for painted places and guessed the rest from free words.

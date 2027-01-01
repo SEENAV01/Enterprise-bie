@@ -75,7 +75,7 @@
    "id": "gauge",
    "naam": "speedometer aur odometer ki suee",
    "state": "aadha",
-   "kahan": "naap.meter aur naap.ank bane aur tested; kisi film mein nahi chale",
+   "kahan": "naap.meter aur naap.ank; tasveer par kone mein naap.star; kisi film mein nahi chale",
    "words": "\\b(speedometer|odometer|suee|needle|meter)\\b"
   },
   {
@@ -222,13 +222,13 @@
    "id": "lab",
    "naam": "lab: jaar, test tube, rang badalna, filter",
    "state": "aadha",
-   "kahan": "rasayan.beaker bana; film mein nahi chala"
+   "kahan": "rasayan.beaker; naap.star ki test tube rang badalti hai; film mein nahi chale"
   },
   {
    "id": "jeev_chaal",
    "naam": "jeev ka asli chalna: cilia, amoeba, flagellum",
-   "state": "nahi",
-   "kahan": ""
+   "state": "aadha",
+   "kahan": "tasveer_karo jeev, player jeevStep; 1 January bana, kisi film mein nahi chala"
   },
   {
    "id": "bahav",
@@ -245,8 +245,8 @@
   {
    "id": "phool_sutra",
    "naam": "phool ka formula jo diagram banaye",
-   "state": "nahi",
-   "kahan": ""
+   "state": "aadha",
+   "kahan": "phool.naksha card, phool.padho; 1 January bana, kisi film mein nahi chala"
   },
   {
    "id": "seedhi",
@@ -258,7 +258,7 @@
    "id": "bheed",
    "naam": "bahut saari cheezein: 1 se 2 se 4, lakhon ka andaaza",
    "state": "aadha",
-   "kahan": "jagah.bheed bana; film mein nahi chala"
+   "kahan": "jagah.bheed; tasveer_karo ginti phoote (1, 2, 4, 8) aur naap.sau; film mein nahi chale"
   },
   {
    "id": "lehar",

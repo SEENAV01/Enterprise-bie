@@ -1,5 +1,6 @@
 """One step of the film player that fails does not stop the film (1 January 2027, job ph35-a: on two looks and in one MP4 the ball, the bars and the told world stood still or were not there at all, while words and marks went on)."""
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -7,7 +8,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("camStep", "edgeCut", "stageStep", "ghatnaStep", "thingsStep", "partsStep", "patriStep", "aliveStep", "deepStep", "clipStep", "ridersStep", "fieldsStep", "followStep", "dherStep", "placeLabels", "placeSides", "declutter", "readable", "actorsStep")
+
+
+def naam(page: str) -> list:
+    """The steps of the player's loop by the page's own list of them (a step of a new kind needs nothing said here)."""
+    row = page[page.index("const KADAM=["):]
+    return sorted({*re.findall(r"\b([a-z]\w*Step|edgeCut|declutter|readable)\b", row[:row.index("];")]), "placeLabels", "placeSides"})
 
 
 def chalao(body: str) -> dict:
@@ -17,7 +23,7 @@ def chalao(body: str) -> dict:
     code = "\n".join(["let now=0,due=[],nth=0,lost=()=>false;const window={},addEventListener=()=>{},BLK=null;let token=0,si=0,ki=0,playing=true;const performance={now:()=>now};",
                       "const requestAnimationFrame=f=>{const id=++nth;if(!lost())due.push({id,at:now+16,f});return id;},cancelAnimationFrame=id=>{due=due.filter(d=>d.id!==id);};",
                       "const setTimeout=(f,ms)=>{const id=++nth;due.push({id,at:now+ms,f});return id;},clearTimeout=cancelAnimationFrame,setInterval=(f,ms)=>{const go=()=>{f();setTimeout(go,ms);};setTimeout(go,ms);};",
-                      "const count={};" + "".join(f"function {n}(t){{count.{n}=(count.{n}||0)+1;if(hook.{n})hook.{n}(t);}}" for n in NAMES), "const hook={};", loop,
+                      "const count={};" + "".join(f"function {n}(t){{count.{n}=(count.{n}||0)+1;if(hook.{n})hook.{n}(t);}}" for n in naam(page)), "const hook={};", loop,
                       "const chalo=ms=>{const end=now+ms;for(;;){due.sort((a,b)=>a.at-b.at);if(!due.length||due[0].at>end)break;const d=due.shift();now=d.at;d.f(now);}now=end;};", body])
     with tempfile.TemporaryDirectory() as folder:
         js = Path(folder) / "t.js"

@@ -18,16 +18,18 @@ KRIYA = {
              "back: the way is shut), \"atke\" (it is stuck there), \"ghul\" (it is used up there and gone), \"chaal\": \"tez\" or \"dheema\" (optional)}. Light goes this way too. A cut part of the picture goes with \"tak\" alone",
     "ginti": "so many of a thing stand in a place, and their number changes on the word: {\"ginti\": thing, \"par\": place, \"pehle\": how many stand there as the line begins, \"kitne\": how many at its end (0 to 12), \"aaye\": the place the new "
              "ones come from, \"jaaye\": the place to which those go that leave (both optional), \"chaal\": how lively they are, \"ruka\", \"dheema\" or \"tez\", or two of these [before the word, after it], \"chamak\": 1 when they react with each other "
-             "(small sparks, more the livelier they are)}. This is how more and less, much and little, rising and falling are shown",
+             "(small sparks, more the livelier they are), \"phoote\": 1 when each parts into two and they double (a dividing cell)}. This is how more and less, much and little, rising and falling are shown",
     "badle": "things become other things there: {\"badle\": [what goes in], \"ban\": [what comes out], \"par\": place}; a thing twice in a list is two of it",
     "haalat": "the picture goes from the state it is in to another of its drawn states: {\"haalat\": the state's name}; it stays so for the next lines. Two of them on one line: as the first the line begins, and it goes to the second on its word",
     "dabaav": "something presses on its wall: {\"dabaav\": place, \"disha\": \"bahar\" (from inside) or \"andar\" (from outside), \"zor\": 1, 2 or 3}",
+    "jeev": "a small living thing moves as it does in life: {\"jeev\": \"cilia\" (a row of them beats in waves), \"flagellum\" (a cell that swims by it) or \"amoeba\", \"par\": where it is, \"tak\": to where it goes (not for cilia), \"disha\": \"right\" or \"left\", the way in which "
+            "cilia carry what lies on them}",
     "bole": "someone in the picture says it aloud, in a bubble by the mouth: {\"bole\": words, \"par\": person}",
-    "paimana": "how much of it there is, on a gauge in a corner of the screen that rises or falls on the word: {\"paimana\": its name, \"roop\": \"thermometer\", \"battery\", \"bottle\", \"gilaas\", \"baalti\", \"chammach\" or \"meter\", \"pehle\": how full as the line begins, \"kitne\": how full at its "
+    "paimana": "how much of it there is, on a gauge in a corner of the screen that rises or falls on the word: {\"paimana\": its name, \"roop\": \"thermometer\", \"battery\", \"bottle\", \"gilaas\", \"baalti\", \"chammach\", \"parakhnali\" (a test tube; with \"rang\": [the colour before, the colour after] what is in it changes its colour) or \"meter\", \"pehle\": how full as the line begins, \"kitne\": how full at its "
                "end (both 0 to 1)}. A gauge that is painted cannot move; this one does",
     "sau": "a hundred parts of a thing, in a corner of the screen, and some of them: {\"sau\": thing, \"kitne\": how many of the hundred are lit, \"gaye\": how many of them are gone (0 to 100)}. For percent, and for \"one part in a hundred\"",
 }
-SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona"}      # what may stand beside them
+SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam"}      # what may stand beside them
 PHIR = {"rahe": "", "laute": "rok", "atke": "atak", "ghul": "ghul"}             # what becomes of it there → the way the player has it go (studio_player ``manner``)
 CHAAL = {"ruka": 0.0, "dheema": 0.6, "tez": 2.4}
 SABSE = 12                                      # so many of one thing in a place, at the most: an eye still sees how many they are
@@ -45,10 +47,11 @@ ROOP = ((re.compile(r"(?i)\b(?:boond\w*|drops?|aansu|paseen\w*)\b"), "drop", "bl
         (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
 DRAV = re.compile(r"(?i)\b(?:paani|pani|jal|water|ghol|ras|khoon|tel|doodh|boond\w*)\b")      # what is wet: at sizes that one sees it goes as drops, and as a stream along a way that the picture has for it
 BAHTE = ("drop", "water", "bhaap", "hawa")      # never one alone, unless the line says one
+JEEV = {"cilia": "gold", "flagellum": "green", "amoeba": "blue"}      # what lives and moves by itself in the player (``jeevStep``), and its colour when the form gives none
 ROK_DOOR = 20                                   # what is stopped at a place comes from at least so far
 MUH = 7                                         # a way that ends so near the place leads into it: nothing bends back to the point that the map has for its middle
 PAAS_RAAH = 13                                  # so near a painted way the two ends of a going lie, and it goes along that way
-PAIMANE = {"thermometer": 1, "battery": 2, "bottle": 3, "gilaas": 4, "chammach": 5, "baalti": 6, "meter": 7}      # the gauge's looks (card naap.star); a meter with a needle is a card of its own
+PAIMANE = {"thermometer": 1, "battery": 2, "bottle": 3, "gilaas": 4, "chammach": 5, "baalti": 6, "parakhnali": 7, "meter": 8}      # the gauge's looks (card naap.star); a meter with a needle is a card of its own
 STATE = re.compile(r"^(.*?)-(\d+)$")
 
 
@@ -168,7 +171,7 @@ def galti(e: dict, verb: str, world: dict, states: list, text: str, kosh: dict) 
         if e.get("kitne") is not None and not whole(e["kitne"], 1, EK):
             out.append(f"kitne is a whole number, 1 to {EK}")
     if verb == "ginti":
-        if not kind(e["ginti"]):
+        if not kind(e["ginti"]) and not e.get("phoote"):
             out.append(f"{e['ginti']!r} is nothing that BIE draws (a molecule, an ion, an electron); say it with haalat or likho")
         if not e.get("par"):
             out.append("ginti needs par (in which place)")
@@ -184,8 +187,15 @@ def galti(e: dict, verb: str, world: dict, states: list, text: str, kosh: dict) 
             out += [f"{x!r} is nothing that BIE draws" for side in sides for x in side if not kind(x)]
         if not e.get("par"):
             out.append("badle needs par (where)")
+    if verb == "jeev":
+        if e["jeev"] not in JEEV:
+            out.append(f"jeev is one of {', '.join(JEEV)}")
+        if not kahan(world, e.get("par")):
+            out.append("jeev needs par: where it is")
     if verb == "bole" and not kahan(world, e.get("par")):
         out.append("bole needs par: who says it")
+    if e.get("rang") is not None and not (isinstance(e["rang"], list) and len(e["rang"]) == 2 and all(rang_ka(x) for x in e["rang"])):
+        out.append("rang is two colours: [before, after]")
     part = lambda x, most: isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= most
     if verb == "paimana":
         if e.get("roop") not in PAIMANE:
@@ -282,6 +292,8 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
     if verb == "ginti":
         (what, rang), at = kya(e["ginti"], w.vastu, world), kahan(world, e.get("par"))
         kitne, pehle = int(e.get("kitne") or 0), int(e.get("pehle", e.get("kitne")) or 0)
+        if not what and e.get("phoote"):                                 # what divides is a small round cell when BIE has no drawing of its own of it
+            what, rang = "cell", cf.colour_of(w.vastu.get(cf.norm(e["ginti"])) or {}, "green")
         speed = e.get("chaal") or "dheema"
         speed = speed if isinstance(speed, list) else [speed, speed]
         if not what or not at or not max(kitne, pehle):
@@ -290,7 +302,7 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         size = {"drop": 1.1, "hawa": 1.3, "bhaap": 1.3}.get(what, size)
         spots, size = baitho(world, e["par"], at, max(kitne, pehle), what, cf.fit_size(what, size))
         row_ = {"id": f"{cf.norm(e['ginti'])}|{cf.norm(e['par'])}", "what": what, "colour": rang, "spots": spots, "pehle": pehle, "kitne": kitne, "size": size,
-                "chaal": [CHAAL[speed[0]], CHAAL[speed[1]]], "on": on, **({"chamak": 1} if e.get("chamak") else {})}
+                "chaal": [CHAAL[speed[0]], CHAAL[speed[1]]], "on": on, **({"chamak": 1} if e.get("chamak") else {}), **({"phoote": 1} if e.get("phoote") and 0 < pehle < kitne else {})}
         for k in ("aaye", "jaaye"):
             if e.get(k) and kahan(world, e[k]):
                 row_[k] = [round(c, 1) for c in kahan(world, e[k])]
@@ -336,6 +348,21 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         if at:
             x, y = face if face and math.hypot(face[0] - at[0], (face[1] - at[1]) * .5625) < 20 else (at[0], max(at[1] - 20, 16))
             s["pins"].append({"label": str(e["bole"])[:40], "x": cf._clip(x), "y": cf._clip(y, 8, cf.BAND_TOP), "card": False, "bubble": True})
+        return True
+    if verb == "jeev":
+        kya_, a = e["jeev"], kahan(world, e.get("par"))
+        if kya_ in JEEV and a:
+            b, poly = kahan(world, e.get("tak")) if e.get("tak") else [], ghera_ka(world, e["par"])
+            size = 1.3
+            if kya_ == "cilia":                                          # along the upper edge of what bears them, or in a row through its point
+                xs = [q[0] for q in poly] or [a[0] - 15, a[0] + 15]
+                y = min((q[1] for q in poly), default=a[1])
+                ends, size = [[cf._clip(min(xs), 4, 96), cf._clip(y, 14, cf.BAND_TOP)], [cf._clip(max(xs), 4, 96), cf._clip(y, 14, cf.BAND_TOP)]], min(1.7, max(.9, (max(xs) - min(xs)) / 24))
+            else:
+                b = b or [cf._clip(a[0] + (26 if a[0] < 56 else -26), 8, 92), a[1]]
+                ends = [[cf._clip(q[0], 6, 94), cf._clip(q[1], 10, cf.BAND_TOP - 4)] for q in (a, b)]
+            s.setdefault("jeev", []).append({"id": sid, "kya": kya_, "points": [[round(c, 1) for c in q] for q in ends], "size": round(size, 2), "colour": cf.colour_of(w.vastu.get(cf.norm(e.get("naam"))) or {}, JEEV[kya_]), "disha": e.get("disha") or "right",
+                                              "ms": round(max(3000.0, .75 * cf.seconds(text) * 1000)), "on": on, **({"pehle_se": 1} if e.get("rahe") else {})})
         return True
     if verb in ("paimana", "sau"):
         kone_mein(w, s, row, world, text, e, verb, on)
@@ -412,10 +439,20 @@ def kone_mein(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str,
         card, k = ("naap.meter", "maan") if dial else ("naap.star", "bhara")
         before, after = {k: float(e.get("pehle", e["kitne"]))}, {k: float(e["kitne"])}
         maan.update({"ank": 0, "se": 0, "tak": 1, "kadam": .25, "ikai": ""} if dial else {"roop": PAIMANE[e["roop"]], "rang": "red" if e["roop"] == "thermometer" else "green" if e["roop"] == "battery" else "blue"})
+        if e.get("rang") and not dial:                                   # its colour is what changes, and not how much of it there is
+            maan.update(rang=rang_ka(e["rang"][0]), rang2=rang_ka(e["rang"][1]), bhara=.75)
+            before, after = {"mila": 0}, {"mila": 1}
     maan = {**vastu.defaults(vastu.cards()[card]), **maan}
     w.kone_khade[(cf.norm(row.get("duniya")), cf.norm(naam))] = dict(after)
     s.setdefault("kone", []).append({"naam": naam, "card": card, "maan": {**maan, **before}, "baad": after, "on": on, "x": e.get("kona") if e.get("kona") in ("left", "right") else khaali_kona(world, [x.get(k) for x in row.get("karo") or [] if isinstance(x, dict) for k in ("par", "tak", "chamke") if isinstance(x.get(k), str)]), "neeche": "?" in text,
                                      "ms": round(max(900.0, min(2400.0, 450 * cf.seconds(text))))})
+
+
+def rang_ka(naam) -> str:
+    """A colour by the word that says it ("neeli-kaali": the first of them), as a drawing takes it; ""."""
+    from . import khep
+    said = str(naam or "").lower()
+    return next((c for _, c in sorted((said.find(w), c) for w, c in [*khep.RANG, *RANG_AUR] if w in said)), "")
 
 
 def khaali_kona(world: dict, naam=()) -> str:
@@ -435,6 +472,7 @@ def chhota_naam(naam: str, most: int = 17) -> str:
     return naam[:24]
 
 
+RANG_AUR = (("saaf", "#dff1fa"), ("berang", "#dff1fa"), ("red", "#d8412f"), ("blue", "#3a7bdc"), ("green", "#3fa85c"), ("yellow", "#f4c62f"), ("brown", "#7a4a22"), ("black", "#1b1d22"), ("purple", "#8a5bd0"), ("pink", "#e58ab0"), ("orange", "#ec8a2e"), ("white", "#f2f4f5"))
 KONA = {"left": 11.5, "right": 88.5}            # where a gauge stands on the screen, in percent of its width
 KONA_Y, KONA_NEECHE = 16.5, 22.0                # and how far down (of 56.25), higher when no question lies over the top
 
@@ -519,6 +557,7 @@ def khade(w, s: dict, row: dict) -> None:
 def nazar(s: dict) -> dict | None:
     """Where the camera looks on a line of the form that does not say it: near all that the line shows, and never so near that any of it is cut off; None when it shows nothing at a place."""
     pts = [p for m in s["moves"] for p in m["points"]] + [p for d in s.get("dher") or [] for p in [*([q[0] + side, q[1]] for q in d["spots"] for side in (-4, 4)), *([d["aaye"]] if d.get("aaye") else []), *([d["jaaye"]] if d.get("jaaye") else [])]]
+    pts += [p for d in s.get("jeev") or [] for p in d["points"]]
     pts += [p for r in s["reacts"] for p in [r["at"], *(i["from"] for i in r["inputs"]), *(o["to"] for o in r["outputs"])]]
     pts += [p for x in s["sketch"] for p in x.get("points") or []]
     if not pts:
