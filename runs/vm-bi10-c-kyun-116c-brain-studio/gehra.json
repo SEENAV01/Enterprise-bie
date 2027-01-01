@@ -1,0 +1,116 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "THE ELECTRON TRANSPORT",
+ "films": {
+  "h11-6c": {
+   "h11-6c.k5.k1": {
+    "pehle": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai.",
+    "q": "Electron transport chain se PS I tak pahunche electron ko dobara roshni ka dhakka kyun chahiye?",
+    "baat": "Kadi mein electron har kadam par energy khota hai (kuch ATP banane mein lagti hai); PS I tak NADP⁺ ko reduce karne layak energy nahi bachti, isliye roshni use phir upar uthati hai.",
+    "aur": {
+     "q": "Electron se chhooti hui energy jaati kahan hai, aur usse ATP kaise banta hai?",
+     "a": "Kadi mein electron ki chhooti energy se cytochrome b6f complex H⁺ ko thylakoid ke andar (lumen) pahunchaata hai; pani tootne se bhi andar H⁺ badhte hain. H⁺ ATP synthase ke raaste bahar behte hain, us behaav se ADP + iP jud kar ATP banta hai.",
+     "tal": "cytochrome b6f complex H⁺ ko lumen mein bhejta hai; H⁺ ka ATP synthase se bahar behaav ADP + iP ko jodta hai"
+    },
+    "srot": "NCERT Biology Class XI, Chapter 11 (Photosynthesis in Higher Plants), 11.7 The Chemiosmotic Hypothesis; Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.k2": {
+    "pehle": "Zyada negative potential wala acceptor electron ko dheela pakadta hai, isliye woh aasaani se aage jaata hai.",
+    "q": "PS I ke acceptor se electron itni aasaani se aage kyun chala jaata hai?",
+    "baat": "PS I ka acceptor bahut negative redox potential ka hai: wahan electron ki energy zyada hai aur pakad dheeli, isliye woh agle, kam negative carrier ki taraf aasaani se chala jaata hai.",
+    "aur": {
+     "q": "Kam negative (zyada positive) carrier ki taraf electron apne aap kyun jaata hai?",
+     "a": "Zyada positive potential wala carrier electron ko zyada zor se kheenchta hai, wahan electron ki energy kam hoti hai. Zyada energy se kam energy ki taraf jaana apne aap hota hai, jaise paani dhalaan se neeche; potential ka jitna farak, utni energy free hoti hai (ΔG = −nFΔE).",
+     "tal": "potential farak se free energy"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.k3": {
+    "pehle": "PS II ka electron PC ke zariye P700 tak aata hai, isliye wahi khaali jagah bharta hai.",
+    "q": "Roshni se electron chhodne ke baad P700 ki khaali jagah kaun bharta hai, aur kyun wahi?",
+    "baat": "PS II se nikla electron kadi (plastoquinone, cytochrome b6f) se hote hue PC (plastocyanin) tak aata hai, aur PC use P700⁺ ko de deta hai; isliye wahi khaali jagah bharta hai.",
+    "aur": {
+     "q": "PC apna electron P700⁺ ko hi kyun deta hai, ulta kyun nahi?",
+     "a": "Electron kho kar P700⁺ ek positive charge wala, bahut zor se electron kheenchne wala molecule ban jaata hai: uska redox potential PC se zyada positive hai. Isliye electron PC ke copper (Cu⁺ → Cu²⁺) se P700⁺ ki taraf, neeche ki energy ki taraf, jaata hai.",
+     "tal": "P700⁺ ka positive potential"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g1": {
+    "pehle": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai.",
+    "lagta": "Chemistry mein greater reduction potential ka matlab sach mein zyada positive hota hai, aur roz ki baat mein 'greater' bada number hi hota hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g2": {
+    "pehle": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai.",
+    "lagta": "Book khud 'downhill' kehti hai aur figure mein teer dhalaan ki tarah neeche utarte dikhte hain, jaise koi cheez dhalaan par fisalti hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g3": {
+    "pehle": "PC lumen mein tair kar khud PS I tak jaata hai.",
+    "lagta": "Electron ka ek ke baad ek aage jaana bijli ke current jaisa hai, aur figure mein kadi ek jude hue rectangle ki tarah bani hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g4": {
+    "pehle": "PS II ka electron use har baar phir poora kar deta hai.",
+    "lagta": "Electron dene ke baad P700 sach mein ek electron kam, yaani oxidised, ho jaata hai; us pal woh doosra electron nahi de sakta.",
+    "sach": "Non-cyclic flow mein PS II ka electron use phir poora karta hai; cyclic flow mein uska apna electron ghoom kar laut aata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n1": {
+    "pehle": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n2": {
+    "pehle": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n3": {
+    "pehle": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n4": {
+    "pehle": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-6c.k5.k1": {
+   "faisla": "kachcha",
+   "kya": "Jawab sirf batata hai ki kadi mein electron ki energy ghatti hai; asli kaaran nahi kehta: PS I tak pahunche electron (P700 ka redox potential lagbhag +0.4 V) mein itni energy nahi bachi ki wo NADP⁺ (lagbhag −0.32 V) ko reduce kar sake, isliye roshni use phir upar (zyada negative potential) uthati hai. Gehra jawab sahi hai (H⁺ cytochrome b6f se lumen mein, pani tootne se bhi lumen mein H⁺), par diya gaya paath 11.7 nahi rakhta.",
+   "theek": "Kadi ka har agla carrier zyada positive redox potential wala hai, isliye electron har kadam par energy khota hai (kuch ATP banane mein lagti hai); PS I tak aate-aate uski energy NADP⁺ ko reduce karne layak nahi bachti, isliye roshni use dobara upar uthati hai.",
+   "srot": "NCERT Biology Class XI, Chapter 11 (Photosynthesis in Higher Plants), 11.7 The Chemiosmotic Hypothesis; Taiz & Zeiger, Plant Physiology, Ch. 7"
+  }
+ },
+ "rakha": {},
+ "ginti": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 10,
+  "calls": 9,
+  "dastakhat": {
+   "h11-6c.k5.k1": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "Jawab sirf batata hai ki kadi mein electron ki energy ghatti hai; asli kaaran nahi kehta: PS I tak pahunche electron (P700 ka redox potential lagbhag +0.4 V) mein itni energy nahi bachi ki wo NADP⁺ (lagbhag −0.32 V) ko reduce kar sake, isliye roshni use phir upar (zyada negative potential) uthati hai. Gehra jawab sahi hai (H⁺ cytochrome b6f se lumen mein, pani tootne se bhi lumen mein H⁺), par diya gaya paath 11.7 nahi rakhta.",
+     "theek": "Kadi ka har agla carrier zyada positive redox potential wala hai, isliye electron har kadam par energy khota hai (kuch ATP banane mein lagti hai); PS I tak aate-aate uski energy NADP⁺ ko reduce karne layak nahi bachti, isliye roshni use dobara upar uthati hai.",
+     "srot": "NCERT Biology Class XI, Chapter 11 (Photosynthesis in Higher Plants), 11.7 The Chemiosmotic Hypothesis; Taiz & Zeiger, Plant Physiology, Ch. 7"
+    },
+    "ab": "sahi"
+   }
+  },
+  "gehre": 3,
+  "pehli_nazar": {
+   "sahi": 0,
+   "kachcha": 1,
+   "galat": 0
+  },
+  "badle": 1,
+  "vivaad": [],
+  "giraye": 0
+ }
+}

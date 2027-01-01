@@ -1,0 +1,116 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6c,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi10-a-kyun-116c-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6c": {
+   "lines": 32,
+   "ankahi": 21,
+   "pal": 70,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 1,
+   "notes": 4
+  }
+ },
+ "karo": {
+  "h11-6c": {
+   "naapne": 7,
+   "bane": 7,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 32,
+  "happening": 20,
+  "happening_percent": 62.5,
+  "still": 12,
+  "trips": 17,
+  "changes": 3,
+  "worlds": 4,
+  "worlds_flowing": 1,
+  "asks": 2,
+  "asks_by_action": 2,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 10,
+   "dikhna": 5,
+   "bas dikhana": 4,
+   "chamakna": 4,
+   "ginna": 3,
+   "bharna-khaali": 2,
+   "le jaana": 2,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 32,
+ "films": [
+  "h11-6c"
+ ],
+ "gehra": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 10,
+  "calls": 9,
+  "dastakhat": {
+   "h11-6c.k5.k1": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "Jawab sirf batata hai ki kadi mein electron ki energy ghatti hai; asli kaaran nahi kehta: PS I tak pahunche electron (P700 ka redox potential lagbhag +0.4 V) mein itni energy nahi bachi ki wo NADP⁺ (lagbhag −0.32 V) ko reduce kar sake, isliye roshni use phir upar (zyada negative potential) uthati hai. Gehra jawab sahi hai (H⁺ cytochrome b6f se lumen mein, pani tootne se bhi lumen mein H⁺), par diya gaya paath 11.7 nahi rakhta.",
+     "theek": "Kadi ka har agla carrier zyada positive redox potential wala hai, isliye electron har kadam par energy khota hai (kuch ATP banane mein lagti hai); PS I tak aate-aate uski energy NADP⁺ ko reduce karne layak nahi bachti, isliye roshni use dobara upar uthati hai.",
+     "srot": "NCERT Biology Class XI, Chapter 11 (Photosynthesis in Higher Plants), 11.7 The Chemiosmotic Hypothesis; Taiz & Zeiger, Plant Physiology, Ch. 7"
+    },
+    "ab": "sahi"
+   }
+  },
+  "gehre": 3,
+  "pehli_nazar": {
+   "sahi": 0,
+   "kachcha": 1,
+   "galat": 0
+  },
+  "badle": 1,
+  "vivaad": [],
+  "giraye": 0,
+  "baaki": [
+   "h11-6c.k5.k1 baat: 35 words, at most 34"
+  ]
+ },
+ "usage": {
+  "input_tokens": 796036,
+  "output_tokens": 11253
+ },
+ "minutes": 2.7,
+ "kachcha": {
+  "h11-6c": [
+   7,
+   7
+  ]
+ }
+}
