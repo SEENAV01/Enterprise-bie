@@ -511,6 +511,29 @@ def likha(baatein: list, lines: list, *, heading: str = "") -> list:
     return texts({"panna": panna_soch(baatein, [{"id": "film", "kind": "tasveer", "src": "film", "lines": lines or [heading or "-"], "ns": list(range(1, len(lines) + 1)), "hisse": []}], heading=heading, sawaal=sawaal_ka(lines) or heading)})
 
 
+def _jad(word: str) -> str:
+    """What of a state's name stays when it is said another way: "khula", "khulta", "khule" are one; a short word is only itself."""
+    word = word.lower()
+    return re.escape(word[:max(4, len(word) - 2)]) + r"\w*" if len(word) > 4 else re.escape(word[:-1]) + "[aei]" if len(word) == 4 and word[-1] in "aei" else re.escape(word)
+
+
+def haalat_par(rows: list, known: dict, maps: dict) -> None:
+    """A sentence that names the state of a painted thing ("paani jaate hi pore band hota hai") is read over that state, when the line it was matched with stands over another of the same picture. ``maps``: the film's, whose worlds say what the states of their
+    picture are called ("haalat_naam"). In place."""
+    for world in maps.values():
+        names = {k: v for k, v in (world.get("haalat_naam") or {}).items() if k in known and v.strip()}
+        if len(names) < 2:
+            continue
+        things = {w for n in world.get("at") or {} for w in re.findall(r"\w+", n.lower())}      # "band darwaza" says "band"; the door is there in every state
+        words = {k: [w for w in re.findall(r"\w+", v.lower()) if w not in things and sum(w in re.findall(r"\w+", x.lower()) for x in names.values()) == 1] for k, v in names.items()}
+        said = {k: re.compile(r"(?i)\b(?:" + "|".join(map(_jad, ws)) + r")\b") for k, ws in words.items() if ws}
+        for q in (q for r in rows for q in [*r["lines"], *((r.get("aur") or {}).get("lines") or [])]):
+            if q.get("drishya") in names:
+                own = [k for k, how in said.items() if how.search(q["text"])]
+                if len(own) == 1 and own[0] != q["drishya"]:
+                    q["drishya"] = own[0]
+
+
 def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None, khadi: dict | None = None, khadi_ki=None) -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
@@ -567,6 +590,7 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
         raise PannaError("no picture of this film is known to this page")
     drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
     p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=sawaal_ka([str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]) or heading))
+    haalat_par(p["rows"], {d["id"]: d for d in drishya}, worlds)
     if scenes:
         dabbon_par(p["rows"], [scenes], {d["id"]: d for d in drishya})
     said = {"kyun": [sum(r["kism"] == "kyun" for r in p["rows"]), sum(bool(r.get("aur")) for r in p["rows"])], "vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}

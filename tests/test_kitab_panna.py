@@ -209,6 +209,12 @@ class ThePaintedThingInTheStateOfItsLine(unittest.TestCase):
         door = [next(h["box"] for h in d["hisse"] if h["naam"] == "Darwaza") for d in data["panna"]["drishya"]]
         self.assertEqual(door[1][0] - door[0][0], 10)                                      # it lies elsewhere when it is shut
         self.assertEqual(data["pictures"], uri)
+        # one line of the film told both ("hawa aaye to khulta hai, jaate hi band"): each sentence has the state it names
+        maps["worlds"]["Ghar"]["haalat_naam"] = {"ghar-1": "khula", "ghar-2": "band darwaza"}
+        soch["films"]["f"]["baatein"][0]["kyun"] = [{"n": 2, "baat": "Hawa dheemi ho to darwaza khulta hai; hawa aate hi band ho jaata hai; hawa tez chali."}]
+        html, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|0": "ghar-1", "S1|1": "ghar-2", "S1|2": "ghar-2"}, khadi_ki=lambda n: uri.get(n, ""))
+        why = next(r for r in json.loads(html.split('id="data">')[1].split("</script>")[0])["panna"]["rows"] if r["kism"] == "kyun")
+        self.assertEqual([q["drishya"] for q in why["lines"]], ["ghar-1", "ghar-2", "ghar-2"])
         lost, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|1": "ghar-9"}, khadi_ki=lambda n: uri.get(n, ""))      # a state that was not drawn: as it was
         self.assertEqual([d["id"] for d in json.loads(lost.split('id="data">')[1].split("</script>")[0])["panna"]["drishya"]], ["ghar-1"])
 
