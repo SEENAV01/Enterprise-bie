@@ -1987,7 +1987,7 @@ class Writer:
             amount = any((new.get("maan") or {}).keys() & {p for p, x in (now[new["thing"]]["card"].get("maan") or {}).items()
                                                            if x.get("dheere")})
             s.setdefault("badlo", []).append(dict(new, on=on_word(text, e.get("shabd") or "") or word,
-                                                  ms=200 if e.get("jhat") else 500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
+                                                  ms=1 if e.get("jhat") else 500 if quick else round(max(900.0, min(2600.0, 450 * seconds(text)))),
                                                   **({"dheere": True} if amount and not quick else {}), **({"kshan": float(e["kshan"])} if isinstance(e.get("kshan"), (int, float)) else {})))      # kshan: the moment of its own motion it gets to
         # a mark on a thing this line moves is drawn where the thing goes, not where it leaves (job ph19-k1b, 2.1d line
         # 21: the arrows stayed on the rail car's old place as it went, and the labels ran into each other)
@@ -5313,7 +5313,7 @@ class Writer:
         """The line's own words for the two sides ("ek taraf zyada aur ek taraf kam", "bahut saare H⁺ ... thode-se")
         written where each side is, on its word, once a shot, unless an arrow "zyada → kam" already says it (job cf5t's
         review: L43 and L45 said the two sides and showed neither)."""
-        if self.sides_here or not re.search(r"(?i)\b(taraf|side|zyada|kam|bahut|thod[eai]|bheed|lakeer|dhalaan)\b", str(row.get("dekhna") or "")):
+        if self.sides_here or str(row.get("dekhna") or "").strip() and not re.search(r"(?i)\b(taraf|side|zyada|kam|bahut|thod[eai]|bheed|lakeer|dhalaan)\b", str(row["dekhna"])):
             return                                      # the form asks for no two sides here: "asar zyada paudhe par ... photosynthesis par kam" is no more and less of a thing, and both words stood in the air for five lines (11.10.4, 1 January 2027)
         shown = [v[2] for v in getattr(self, "texts_here", {}).values()] + [x.get("text") or "" for x in s["sketch"]]
         if any("→" in t for t in shown):

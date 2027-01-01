@@ -175,6 +175,18 @@ class TheFirstPhysicsFilmOnTheScreen(unittest.TestCase):
         soch_karo.jhat(lines, [self.GIRNA], {"Girne ka teer": "ball"}, swing)
         self.assertNotIn("jhat", lines["1"][0])                                        # this one does change, and its change is seen
 
+    def test_the_dots_of_a_way_go_when_it_is_gone_anew_and_come_back_when_spoken_of(self):
+        things = [{"naam": "Raah", "card": "naap.raasta", "par": "L", "maan": {"tak": 5}}, {"naam": "Gend", "card": "naap.bindu", "par": "L", "maan": {"kshan": 0}, "chaal": {}},
+                  {"naam": "Jaate hue", "card": "naap.bindu", "par": "L", "maan": {"naam": "jaate", "kshan": 1.0, "dikhe": 0}}, {"naam": "Aate hue", "card": "naap.bindu", "par": "L", "maan": {"naam": "aate", "kshan": 3.0, "dikhe": 0}}]
+        way = lambda t, w: {"badlo": "Raah", "maan": {"tak": t}, "shabd": w}
+        show = lambda c, w: {"badlo": c, "maan": {"dikhe": 1}, "shabd": w}
+        lines = {"1": [way(5.0, "girti"), show("Jaate hue", "pehla"), show("Aate hue", "doosra")], "2": [way(0.0, "phir")], "3": [{"chamke": "Aate hue", "shabd": "wahi"}], "10": [way(5.0, "girti")], "11": [way(2.0, "upar")]}
+        soch_karo.naya_raasta(lines, things)
+        self.assertEqual(lines["2"][1:], [{"badlo": c, "maan": {"dikhe": 0}, "shabd": "phir"} for c in ("Aate hue", "Jaate hue")])
+        self.assertEqual(lines["3"], [show("Aate hue", "wahi"), {"chamke": "Aate hue", "shabd": "wahi"}])
+        self.assertEqual(lines["11"][1:], [{"badlo": "Aate hue", "maan": {"dikhe": 0}, "shabd": "upar"}])      # it is not at the third second yet
+        self.assertEqual(lines["1"][0], way(5.0, "girti"))
+
     def test_plus_the_other_way_turns_the_scale_and_all_that_stands_on_it(self):
         rows = [("Gend chhat par hai", pal("chhat", "A (chhat)", seen="A dikhe")), ("Ab neeche ko plus maano", pal("neeche", LINE["naam"], "ghoomna", "line ulti ghoome, + ab neeche")), ("Phir wahi purani line", pal("wahi", LINE["naam"], "chamakna", "line chamke"))]
         got, why, after = film(rows, [KHADI, MARK, GEND, CHAAL])

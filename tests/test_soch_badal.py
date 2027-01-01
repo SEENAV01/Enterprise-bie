@@ -34,6 +34,20 @@ class WhatTheThoughtIs(unittest.TestCase):
         self.assertTrue(soch_badal.galat_soch(row(1, pal("Dabbe", "Hisaab", seen="badal: roz 5 dabbe")), "Dabbe roz barabar bikte hain"))
 
 
+class WhatIsOnlySupposed(unittest.TestCase):
+    def test_what_is_not_so_is_told_from_what_can_come_true(self):
+        self.assertEqual(soch_badal.agar("Agar chhat na hoti, toh paani andar aata."), ("Agar chhat na hoti", "Agar"))
+        self.assertEqual(soch_badal.agar("Dekho, agar dukaan band rehti aur koi khareedta hi nahi, toh dabbe wahin pade rehte.")[0], "Agar dukaan band rehti")
+        for real in ("Agar paani girta hai, toh zameen geeli hoti hai.", "Agar light na ho, toh paudha murjha jaata hai.", "Chhat na hoti."):
+            self.assertEqual(soch_badal.agar(real), ("", ""), real)
+
+    def test_it_stands_in_a_cloud_for_its_line_and_nothing_breaks_it(self):
+        rows = [("Dabbe ginne ki line dekho", pal("line", "Bikri ki line", seen="line bane")), ("Agar dukaan band rehti, toh line seedhi chalti", pal("line", "Bikri ki line", "bas dikhana", "line chamke")), ("Ab teesre din ko dekho", pal("teesre", "Bikri ki line", "bas dikhana", "line chamke"))]
+        got, _, _ = film(rows, [AXES, MUDI, BOARD])
+        self.assertEqual([e for e in got["2"] if "soch" in e], [{"soch": "Agar dukaan band rehti", "shabd": "Agar"}])
+        self.assertFalse([e for es in got.values() for e in es if "soch_toot" in e])
+
+
 class WhereItIsDenied(unittest.TestCase):
     def test_on_the_line_itself_after_the_thought_or_on_one_of_the_two_after_it(self):
         ask = lambda *texts, **pals: soch_badal.inkaar(1, {int(k[1:]): row(int(k[1:]), *v) for k, v in pals.items()}, list(texts))

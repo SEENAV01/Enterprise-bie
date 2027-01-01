@@ -3675,6 +3675,36 @@ def jhat(lines: dict, things: list, kiska: dict, model: dict | None) -> None:
                 e["jhat"] = 1
 
 
+def naya_raasta(lines: dict, things: list) -> None:
+    """The dots on a way go when the way is gone anew: "jaate hue" and "aate hue" stood by the ball for twelve more lines, which were about its arrow, its signs and its turning (2.4 g). A dot that a later line speaks of comes back with it."""
+    ways = {x["naam"]: x.get("par") for x in things if x.get("card") == "naap.raasta"}
+    dots = {x["naam"]: x for x in things if x.get("card") == "naap.bindu" and (x.get("maan") or {}).get("naam") and "kshan" in (x.get("maan") or {}) and not x.get("chaal")}
+    shown, hidden, upto = {k for k, x in dots.items() if x["maan"].get("dikhe", 1)}, set(), {}
+    for n in sorted(lines, key=int):
+        own, said = lines[n], set()
+        for e in own:
+            said |= {str(e.get(k) or "").split(":")[0] for k in ("badlo", "chamke", "par", "kaato", "tak")}
+        for k in sorted(hidden & said):
+            e = next(e for e in own if k in {str(e.get(q) or "").split(":")[0] for q in ("badlo", "chamke", "par", "kaato", "tak")})
+            if (e.get("maan") or {}).get("dikhe") is None:
+                own.insert(own.index(e), {"badlo": k, "maan": {"dikhe": 1}, "shabd": e.get("shabd", "")})
+            hidden.discard(k)
+        more = []
+        for i, e in enumerate(own):
+            maan = e.get("maan") or {}
+            if e.get("badlo") in dots and "dikhe" in maan:
+                (shown.add if maan["dikhe"] else shown.discard)(e["badlo"])
+            if e.get("badlo") in ways and isinstance(maan.get("tak"), (int, float)):
+                was, upto[e["badlo"]] = upto.get(e["badlo"]), float(maan["tak"])
+                if was is not None and upto[e["badlo"]] < was:
+                    gone = [k for k in sorted(shown) if k not in said and dots[k].get("par") == ways[e["badlo"]] and upto[e["badlo"]] <= float(dots[k]["maan"]["kshan"]) <= was]
+                    more += [(i + 1, {"badlo": k, "maan": {"dikhe": 0}, "shabd": e.get("shabd", "")}) for k in gone]
+                    shown -= set(gone)
+                    hidden |= set(gone)
+        for at, e in reversed(more):
+            own.insert(at, e)
+
+
 def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, points: list = ()) -> dict:
     """The film's fixed form for its measuring worlds: {"karo": bie.karo/1, "bane": [lines code wrote whole], "baaki":
     {line: [what is left for a maker]}, "naapne": how many lines stand in such worlds}."""
@@ -3703,6 +3733,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         zameen.roshni(got["n"], rows, karo["duniya"][name])
         palto(got["n"], rows, got["vastu"]["cheezein"])
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
+        naya_raasta(got["n"], got["vastu"]["cheezein"])
         soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})
         baaki.update(got["baaki"])
         for r in rows:
