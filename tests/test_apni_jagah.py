@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from bie.brain import manch, naap_aankh, saamaan, soch, soch_karo, vastu  # noqa: E402
+from bie.brain import manch, naap_aankh, saamaan, soch, soch_film, soch_karo, vastu  # noqa: E402
 from tests.test_saamaan import LINE, MARK, MODEL, W, pal, there  # noqa: E402
 
 KHADI = {**LINE, "maan": dict(LINE["maan"], khadi=1)}
@@ -186,6 +186,18 @@ class TheFirstPhysicsFilmOnTheScreen(unittest.TestCase):
         self.assertEqual(lines["3"], [show("Aate hue", "wahi"), {"chamke": "Aate hue", "shabd": "wahi"}])
         self.assertEqual(lines["11"][1:], [{"badlo": "Aate hue", "maan": {"dikhe": 0}, "shabd": "upar"}])      # it is not at the third second yet
         self.assertEqual(lines["1"][0], way(5.0, "girti"))
+
+    def test_what_ends_where_another_begins_stands_on_it_and_a_measure_stands_by_its_scale(self):
+        line = "Oonchai ki patri"
+        things = [{"naam": line, "card": "naap.rekha", "maan": {"se": 0, "tak": 50, "khadi": 1, "chaudai": 31}}, *({"naam": n, "card": "naap.patti", "par": line, "maan": {"shuru": a, "lambai": b, "naam": "", "ikai": "m"}} for n, a, b in (("Deewar", 0, 20), ("Seedhi", 20, 15), ("Khamba", 0, 35)))]
+        seen = [{line, "Deewar"}, {line, "Deewar", "Seedhi", "Khamba"}]
+        apart = soch_film.kataar(things, None, seen)
+        tall = {"Deewar": (0, 20), "Seedhi": (20, 35), "Khamba": (0, 35)}
+        on = soch_film.kataar(things, None, seen, [{"Deewar": (0, 20)}, tall])
+        self.assertEqual(len({apart[n]["hat_x"] for n in tall}), 3)
+        self.assertEqual(on["Deewar"]["hat_x"], on["Seedhi"]["hat_x"])                 # 20 and 15 stand on each other ...
+        self.assertGreater(on["Khamba"]["hat_x"], on["Deewar"]["hat_x"] + 5)           # ... beside the 35 that they make
+        self.assertLess(on["Khamba"]["hat_x"], max(apart[n]["hat_x"] for n in tall))
 
     def test_plus_the_other_way_turns_the_scale_and_all_that_stands_on_it(self):
         rows = [("Gend chhat par hai", pal("chhat", "A (chhat)", seen="A dikhe")), ("Ab neeche ko plus maano", pal("neeche", LINE["naam"], "ghoomna", "line ulti ghoome, + ab neeche")), ("Phir wahi purani line", pal("wahi", LINE["naam"], "chamakna", "line chamke"))]

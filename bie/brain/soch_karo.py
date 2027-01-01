@@ -1901,6 +1901,33 @@ def saath_saath(spec: dict, got: dict, rows: list, sab: bool = False) -> list:
     return out
 
 
+def unchaiyan(spec: dict, got: dict, rows: list) -> list:
+    """For each line from what height to what height each bar and each arrow between two heights goes on its upright number line: {thing: (from, to)}, over all that it is on that line."""
+    world, out = vastu.things(spec), []
+    def ab(x):
+        m = x["maan"]
+        if x["card"]["id"] == "naap.patti":
+            a, b = float(m.get("shuru") or 0), float(m.get("shuru") or 0) + float(m.get("lambai") or 0)
+        elif x["card"]["id"] == "naap.teer" and "se_par" in m and not m.get("sire_par"):
+            a, b = float(m.get("se_par") or 0), float(m.get("se_par") or 0) + float(m.get("maan") or 0)
+        else:
+            return None
+        return min(a, b), max(a, b)
+    for row in rows:
+        here: dict = {}
+        def dekho():
+            for k, x in world.items():
+                if x["maan"].get("dikhe") and (q := ab(x)):
+                    here[k] = (min(q[0], here[k][0]), max(q[1], here[k][1])) if k in here else q
+        for e in got.get(str(row["n"])) or []:
+            if e.get("badlo") and e.get("maan"):
+                vastu.change(world, e["badlo"], e["maan"])
+                dekho()
+        dekho()
+        out.append(here)
+    return out
+
+
 def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = ()) -> dict:
     """One measuring world: {"vastu", "n": {line: entries}, "baaki": {line: [why]}}. It is walked twice: once to know which
     things ever stand together, and then with the picture set for those alone."""
@@ -1913,13 +1940,13 @@ def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict,
         return {"vastu": {"tasveer": "neela", "cheezein": []}, "n": {}, "baaki": {int(r["n"]): list(dict.fromkeys(f"{k}: {v}" for k, v in chhoda.items())) for r in rows}}
     got = _ek_duniya(naam, things, rows, texts, soch_form, model, points)
     if sum(not x.get("par") for x in got["vastu"]["cheezein"]) > 1 or any(soch_film.khadi(x) for x in got["vastu"]["cheezein"]):
-        got = _ek_duniya(naam, things, rows, texts, soch_form, model, points, saath_saath(got["vastu"], got["n"], rows), saath_saath(got["vastu"], got["n"], rows, True))
+        got = _ek_duniya(naam, things, rows, texts, soch_form, model, points, saath_saath(got["vastu"], got["n"], rows), saath_saath(got["vastu"], got["n"], rows, True), unchaiyan(got["vastu"], got["n"], rows))
     for n, why in got["baaki"].items():                  # a thing that was left out: why, and not that it is not there
         got["baaki"][n] = list(dict.fromkeys(next((f"{k}: {v}" for k, v in chhoda.items() if w.endswith(f": {k} is not among this world's things")), w) for w in why))
     return got
 
 
-def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = (), needs: list | None = None, sab: list | None = None) -> dict:
+def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = (), needs: list | None = None, sab: list | None = None, hadd: list = ()) -> dict:
     points_ka: dict = {}
     khinchi: set = set()                                 # the graphs whose axis a line has drawn in
     naye = {x["naam"]: x["jaisa"] for x in things if x.get("jaisa")}      # a second thing's curve, and the one whose place it takes
@@ -2037,7 +2064,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
     else:
         point = [points[int(r["n"]) - 1] if 0 < int(r["n"]) <= len(points) else "" for r in rows]
         cuts = [c for c in soch_film.mandal(needs, [i for i in range(1, len(rows)) if point[i] != point[i - 1]], {x["naam"]: x["card"] for x in cheezein}) if c[2]]
-        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], zamin, sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else ())
+        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], zamin, sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else (), hadd=[[hadd[k] for k in range(c[0], c[1])] for c in cuts] if hadd else ())
         seats = {next((int(r["n"]) for r in rows[c[0]:c[1]] if r.get("pal")), 0): s for c, s in zip(cuts, set_)}
     world = vastu.things(spec)                          # it goes along with the lines only to read names and the last values
     owner = {x["naam"]: x.get("gati") or "" for x in cheezein}

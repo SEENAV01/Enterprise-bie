@@ -68,33 +68,44 @@ class TheWritersList(unittest.TestCase):
         self.assertEqual(got, {"gehrai = 12 m": "depth = 12 m", "das litre": "ten litres"})
         self.assertEqual([x.split(":")[0] for x in bad], ["'2 kuan'", "'rassi'", "'charkhi'"])
 
-    def film(self, answers, heading=None, **files):
-        told = []
+    def film(self, answers, heading=None):
+        told, data = [], {"shots": [{"place": "Kuan", "sentences": [{"text": "Rassi kitni lambi hai?", "en": "How long is the rope?", "ask": {"q": "Rassi kitni lambi hai?"}, "pins": [{"t": "rassi </b>"}]}], "ghatna": {"film": {"shabd": [[0, 2, "pehli baalti"]], "naye_naam": {"k": "Charkhi"}}}}]}
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            for name, x in {"film.json": {"shots": [{"place": "Kuan", "sentences": [{"roman": "Rassi kitni lambi hai?", "pins": [{"label": "rassi"}]}]}]}, **files}.items():
-                (work / name.replace("_", ".")).write_text(json.dumps(x), encoding="utf-8")
+            with mock.patch.object(vm_studio, "maybe_json", lambda source, name: heading if name == "shabd.json" else None):
+                vm_claude_film.parda_ghar(work, "a-run")
+            kosh = json.loads((work / vm_claude_film.PARDA).read_text(encoding="utf-8"))
+            page = "<script>const F=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";const NS=1;</script>"
+            html, said = pb.page_par(page, kosh)                                       # the build does it so with the list its heading was given
+            (work / "film.html").write_text(html, encoding="utf-8")
 
             def baithak(name, task, sitting, effort=""):
                 told.append((name, task, sitting))
                 (work / "parda.json").write_text(json.dumps(answers.pop(0)), encoding="utf-8")
                 return "s1"
-            with mock.patch.object(vm_studio, "maybe_json", lambda source, name: heading if name == "shabd.json" else None):
-                out = vm_claude_film.parda(work, {"heading": {"title": "Kuan"}}, "a-run", baithak)
-            return out, json.loads((work / vm_claude_film.PARDA).read_text(encoding="utf-8")), told
+            out = vm_claude_film.parda(work, {"heading": {"title": "Kuan"}}, {"page": str(work / "film.html"), "parda": said}, baithak)
+            html = (work / "film.html").read_text(encoding="utf-8")
+            self.assertTrue(html.startswith("<script>const F={") and html.endswith(";const NS=1;</script>") and html.count("</") == 1)
+            return out, json.JSONDecoder().raw_decode(html[len("<script>const F="):])[0]["shots"][0], told
 
-    def test_a_film_takes_its_headings_list_and_asks_once_for_what_that_lacks(self):
-        out, kosh, told = self.film([], {"parda": {"Kuan": "Well", "rassi": "rope"}})
-        self.assertEqual((out, kosh, told), ({"texts": 2, "asked": 0, "calls": 0}, {"Kuan": "Well", "rassi": "rope"}, []))
-        out, kosh, told = self.film([{"rassi": ""}, {"rassi": "rope"}], {"parda": {"Kuan": "Well"}})
-        self.assertEqual((out["asked"], out["calls"], kosh["rassi"], [x[2] for x in told]), (1, 2, "rope", ["", "s1"]))
+    LIST = {"Kuan": "Well", "rassi </b>": "rope </b>", "pehli baalti": "first bucket", "Charkhi": "Pulley"}
+
+    def test_a_film_takes_its_headings_list_and_asks_nobody(self):
+        out, shot, told = self.film([], {"parda": self.LIST})
+        self.assertEqual((out["asked"], out["calls"], told), (0, 0, []))
+        self.assertEqual((shot["place"], shot["sentences"][0]["pins"][0]["t"], shot["sentences"][0]["ask"]["q"]), ("Well", "rope </b>", "How long is the rope?"))
+        self.assertEqual(shot["ghatna"]["film"], {"shabd": [[0, 2, "first bucket"]], "naye_naam": {"k": "Pulley"}})
+
+    def test_what_the_list_lacks_is_asked_once_and_put_into_the_page_as_it_stands(self):
+        out, shot, told = self.film([{"rassi </b>": ""}, {"rassi </b>": "rope </b>"}], {"parda": {k: v for k, v in self.LIST.items() if k != "rassi </b>"}})
+        self.assertEqual((out["asked"], out["calls"], [x[2] for x in told], shot["sentences"][0]["pins"][0]["t"]), (1, 2, ["", "s1"], "rope </b>"))
         self.assertIn("- rassi", told[0][1])
         self.assertNotIn("- Kuan\n", told[0][1])
 
     def test_a_writer_who_cannot_come_stops_no_film(self):
-        out, kosh, _ = self.film([], {"parda": {"Kuan": "Well"}})
+        out, shot, _ = self.film([], {"parda": {"Kuan": "Well"}})
         self.assertIn("IndexError", out["error"])
-        self.assertEqual(kosh, {"Kuan": "Well"})
+        self.assertEqual((shot["place"], out["bina"]), ("Well", ["rassi </b>", "pehli baalti", "Charkhi"]))
 
     def test_the_heading_is_asked_once_for_all_its_films(self):
         tags = {f: {"film": f, "duniya": [{"naam": "Gaon ka kuan", "scale": "roz", "jagahen": ["paani"]}], "vastu_kosh": [], "lines": [{"n": 1, "duniya": "Gaon ka kuan", "kriya": "chamakna", "cheezein": ["Rassi"], "shabd": "rassi", "dekhna": "rassi chamke", "kaam": ["samjhaana"]}]} for f in ("f1", "f2")}

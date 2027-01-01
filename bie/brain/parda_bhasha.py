@@ -75,6 +75,12 @@ def jagahen(data: dict):
         for t in shot.get("vastu") or []:
             yield from card(t.get("maan") or {})
         yield from duniya((shot.get("ghatna") or {}).get("g") or {})
+        told = (shot.get("ghatna") or {}).get("film") or {}
+        for row in told.get("shabd") or [] if isinstance(told.get("shabd"), list) else []:      # [from, to, the words that stand over the world then]
+            if isinstance(row, list) and len(row) > 2 and isinstance(row[2], str) and row[2].strip():
+                yield row, 2
+        if isinstance(told.get("naye_naam"), dict):
+            yield from har(told["naye_naam"], list(told["naye_naam"]))
         for s in shot.get("sentences") or []:
             for name in ("pins", "moves", "grows", "fuses", "cycles", "reacts"):
                 for x in s.get(name) or []:
@@ -135,14 +141,14 @@ def lagao(data: dict, kosh: dict, english: dict | None = None) -> dict:
     """The film's data with what is read put into the screen's language, in place: {"badle": how many texts, "bina": [those with words that the list does not hold]}. ``english``: the lines' own English, by their text: a question that is a whole line is read as the
     line under it. A card's word that was measured before it was changed is measured again by the card."""
     known = {**{_saaf(k): str(v) for k, v in (english or {}).items() if v}, **{_saaf(k): str(v) for k, v in (kosh or {}).items() if str(v).strip()}}
-    done, bina = 0, []
+    done, bina, naye = 0, [], {x.lower() for v in known.values() for x in (v, *v.split(" = "))}      # what has been put there already
     for x, k in list(jagahen(data)):
         text = str(x[k])
         told = DHAARA.match(_saaf(text))
         mool = told.group(1) if told else _saaf(text)
         naya = known.get(mool)
         if naya is None:
-            if padha(text) and mool not in bina:
+            if padha(text) and mool not in bina and mool.lower() not in naye:
                 bina.append(mool)
             continue
         if told:
@@ -156,6 +162,19 @@ def lagao(data: dict, kosh: dict, english: dict | None = None) -> dict:
             x["naam_w"] = 0
         done += 1
     return {"badle": done, "bina": bina}
+
+
+def page_par(page: str, kosh: dict) -> tuple:
+    """(a built film's page with what is read on it put into the screen's language, what ``lagao`` says of it): in a second, and nothing is built again. So is a finished film given another language of the screen."""
+    import json
+    at = re.search(r"\bconst F\s*=\s*", page)
+    if not at:
+        return page, {"badle": 0, "bina": []}
+    data, end = json.JSONDecoder().raw_decode(page[at.end():])
+    if not isinstance(data, dict):
+        return page, {"badle": 0, "bina": []}
+    said = lagao(data, kosh, {str(s.get("text")): str(s.get("en") or "") for sh in data.get("shots") or [] for s in sh.get("sentences") or []})
+    return page[:at.end()] + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + page[at.end() + end:], said
 
 
 POOCHHO = """You are BIE's writer. These texts are read on the screen in the films of heading {title}: names of things and places, words beside them, lines of a board, short questions. The voice stays as it is, in Hinglish; the screen is English. Write each in English,

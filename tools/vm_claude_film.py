@@ -902,32 +902,36 @@ def phir_dikhao(work: Path, shadow: dict, question: dict, film: dict, baithak, d
 PARDA = "parda-kosh.json"          # {a text as the form has it: as it is read on the screen} (bie/brain/parda_bhasha.py)
 
 
-def parda(work: Path, question: dict, source: str, baithak) -> dict:
-    """What is read on the screen of this film, in English (NIYAM TG-214): from the list its heading was given (``shabd.json``, "parda"), and the writer asked once for what that lacks. Nothing that goes wrong here stops a film: a text without its English is
-    read as the form has it, and the build says which."""
+def parda_ghar(work: Path, source: str) -> None:
+    """What is read on the screen, in English (NIYAM TG-214), as the heading was told it once for all its films (``shabd.json``, "parda"): laid where the build finds it."""
     import vm_studio
+    have = json.loads((work / PARDA).read_text(encoding="utf-8")) if (work / PARDA).exists() else {}
+    (work / PARDA).write_text(json.dumps({**((vm_studio.maybe_json(source, "shabd.json") or {}).get("parda") or {} if source else {}), **have}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def parda(work: Path, question: dict, built: dict, baithak) -> dict:
+    """What the built page still has in the form's words (``built["parda"]["bina"]``) asked of the writer in one message, and put into the page as it stands: nothing is built again. Nothing that goes wrong here stops a film: a text without its English is read as
+    the form has it, and the summary says which."""
     from bie.brain import parda_bhasha
-    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
-    kosh, english = {**((vm_studio.maybe_json(source, "shabd.json") or {}).get("parda") or {} if source else {}), **read(PARDA)}, read("english.json")
-    film, karo = read("film.json"), read("karo.json")
-    rows = list(dict.fromkeys([*parda_bhasha.texts(film), *parda_bhasha.form_ke(karo=karo, parchi=[k.get("parchi") or {} for k in read("dhaara.json").get("khel") or [] if isinstance(k, dict)])]))
-    left = [x for x in rows if x not in kosh and not english.get(x)]
-    out, sitting = {"texts": len(rows), "asked": len(left), "calls": 0}, ""
-    title = str((question.get("heading") or {}).get("title") or "")
+    left, page = list((built.get("parda") or {}).get("bina") or []), Path(str(built.get("page") or ""))
+    out, sitting, kosh = {"badle": (built.get("parda") or {}).get("badle", 0), "asked": len(left), "calls": 0}, "", json.loads((work / PARDA).read_text(encoding="utf-8"))
+    if not left or not page.is_file():
+        return out
     try:
-        task = parda_bhasha.poochho(left, title, work) if left else ""
+        task = parda_bhasha.poochho(left, str((question.get("heading") or {}).get("title") or ""), work)
         while task and out["calls"] < 2:
             (work / "parda.json").unlink(missing_ok=True) if not out["calls"] else None
             sitting = baithak("parda", task, sitting, effort="low")
             out["calls"] += 1
-            got, bad = parda_bhasha.parkho(read("parda.json"), left)
+            got, bad = parda_bhasha.parkho(json.loads((work / "parda.json").read_text(encoding="utf-8")), left)
             kosh.update(got)
             task = parda_bhasha.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60])) if bad else ""
-            out["baaki"] = bad[:20]
     except (Exception, SystemExit) as exc:
         out["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
     (work / PARDA).write_text(json.dumps(kosh, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {k: v for k, v in out.items() if v not in ([], None)}
+    html, said = parda_bhasha.page_par(page.read_text(encoding="utf-8"), kosh)
+    page.write_text(html, encoding="utf-8")
+    return {**out, "badle": out["badle"] + said["badle"], **({"bina": said["bina"][:40]} if said["bina"] else {})}
 
 
 def not_ready(tools: dict) -> list:
@@ -2235,6 +2239,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if flips.get("lines") and python:
                 with timed(summary, f"in-between frames {rounds}"):
                     tween_pairs(flips, work / "pictures", work / "tween", python, run)
+            if form == "code" and chhaya_from:
+                parda_ghar(work, chhaya_from)
             spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",
                            three=str(summary["tools"].get("three") or ""),
                            mathjax=str(summary["tools"].get("mathjax") or ""))
@@ -2244,6 +2250,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     built = film_build.build(spec)
                 else:
                     built = build(spec)
+            if (work / PARDA).exists() and brain == "claude" and "parda" not in summary:      # once: what a later round writes anew is written in English
+                summary["parda"] = parda(work, question, built, baithak)
             (work / "build-report.json").write_text(json.dumps(built, ensure_ascii=False, indent=1), encoding="utf-8")
             watched = {}
             folder = work / f"watch-{rounds}"
@@ -2275,8 +2283,6 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 return len(list((work / "frames").glob("*.jpg")))
             return frames_of(folder / "film.mp4", watched, work / "frames", run)
 
-        if form == "code" and brain == "claude" and chhaya_from and not again:
-            summary["parda"] = parda(work, question, chhaya_from, baithak)
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
         # what the first look found and code's own form, kept beside the review's (the fixed-form experiment measures the
