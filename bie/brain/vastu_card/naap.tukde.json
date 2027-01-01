@@ -133,6 +133,13 @@
    "min": -1000000.0,
    "max": 1000000.0,
    "kya": "and up to here; not over r_se: the whole of it glows"
+  },
+  "gol": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "how far along, on each side of a corner, the line is round; a step becomes a slope that wide; 0: sharp"
   }
  },
  "hisaab": {
@@ -155,18 +162,51 @@
     "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
     "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
     "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
-    "s0": "agar(r_tak > r_se, max(xa, r_se), xa)",
-    "e": "min(agar(r_tak > r_se, min(xb, r_tak), xb), max(xa, tak))",
-    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)",
-    "ys": "ya + (yb - ya) * (s0 - xa) / (xb - xa)"
+    "sa": "agar(xb > xa, xa + agar(i > 0, gol, 0), xa - gol)",
+    "sb": "agar(xb > xa, xb - agar(i < n - 2, gol, 0), xb + gol)",
+    "m": "agar(xb > xa, (yb - ya) / (xb - xa), (yb - ya) / (sb - sa))",
+    "ka": "agar(xb > xa, ya + m * (sa - xa), ya)",
+    "s0": "agar(r_tak > r_se, max(sa, r_se), sa)",
+    "e": "min(agar(r_tak > r_se, min(sb, r_tak), sb), max(sa, tak))",
+    "ye": "ka + m * (e - sa)",
+    "ys": "ka + m * (s0 - sa)"
    },
-   "kab": "roshan * (tak > xa) * (e > s0)",
+   "kab": "roshan * (tak > sa) * (e > s0)",
    "line": [
     "X(s0)",
     "Y(ys)",
     "X(e)",
     "Y(ye)"
    ],
+   "mota": 2.2,
+   "rang": "rang",
+   "op": 0.3
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "n - 2"
+   },
+   "mano": {
+    "ax": "agar(j == 0, x1, agar(j == 1, x2, x3))",
+    "ay": "agar(j == 0, y1, agar(j == 1, y2, y3))",
+    "kx": "agar(j == 0, x2, agar(j == 1, x3, x4))",
+    "ky": "agar(j == 0, y2, agar(j == 1, y3, y4))",
+    "bx": "agar(j == 0, x3, agar(j == 1, x4, x5))",
+    "by": "agar(j == 0, y3, agar(j == 1, y4, y5))",
+    "ml": "(ky - ay) / (kx - ax)",
+    "mr": "(by - ky) / (bx - kx)",
+    "e": "min(kx + gol, max(kx - gol, tak))"
+   },
+   "kab": "roshan * (kx > ax) * (bx > kx) * (gol > 0) * (tak > kx - gol) * agar(r_tak > r_se, (kx >= r_se) * (kx <= r_tak), 1)",
+   "curve": {
+    "i": "u",
+    "se": "kx - gol",
+    "tak": "e",
+    "n": 24,
+    "x": "X(u)",
+    "y": "Y(ky + ml * (u - kx) + (mr - ml) * pow(u - kx + gol, 2) / (4 * gol))"
+   },
    "mota": 2.2,
    "rang": "rang",
    "op": 0.3
@@ -180,17 +220,72 @@
     "xa": "agar(i == 0, x1, agar(i == 1, x2, agar(i == 2, x3, x4)))",
     "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
     "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
-    "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
-    "e": "min(xb, max(xa, tak))",
-    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)"
+    "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))"
    },
-   "kab": "tak > xa",
+   "kab": "(gol > 0) * (tak > xa)",
    "line": [
     "X(xa)",
     "Y(ya)",
+    "X(xb)",
+    "Y(yb)"
+   ],
+   "mota": 0.3,
+   "rang": "white",
+   "op": 0.4
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n - 1"
+   },
+   "mano": {
+    "xa": "agar(i == 0, x1, agar(i == 1, x2, agar(i == 2, x3, x4)))",
+    "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
+    "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
+    "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
+    "sa": "agar(xb > xa, xa + agar(i > 0, gol, 0), xa - gol)",
+    "sb": "agar(xb > xa, xb - agar(i < n - 2, gol, 0), xb + gol)",
+    "m": "agar(xb > xa, (yb - ya) / (xb - xa), (yb - ya) / (sb - sa))",
+    "ka": "agar(xb > xa, ya + m * (sa - xa), ya)",
+    "e": "min(sb, max(sa, tak))",
+    "ye": "ka + m * (e - sa)"
+   },
+   "kab": "tak > sa",
+   "line": [
+    "X(sa)",
+    "Y(ka)",
     "X(e)",
     "Y(ye)"
    ],
+   "mota": 0.6,
+   "rang": "rang",
+   "chamak": 0.7
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "n - 2"
+   },
+   "mano": {
+    "ax": "agar(j == 0, x1, agar(j == 1, x2, x3))",
+    "ay": "agar(j == 0, y1, agar(j == 1, y2, y3))",
+    "kx": "agar(j == 0, x2, agar(j == 1, x3, x4))",
+    "ky": "agar(j == 0, y2, agar(j == 1, y3, y4))",
+    "bx": "agar(j == 0, x3, agar(j == 1, x4, x5))",
+    "by": "agar(j == 0, y3, agar(j == 1, y4, y5))",
+    "ml": "(ky - ay) / (kx - ax)",
+    "mr": "(by - ky) / (bx - kx)",
+    "e": "min(kx + gol, max(kx - gol, tak))"
+   },
+   "kab": "(kx > ax) * (bx > kx) * (gol > 0) * (tak > kx - gol)",
+   "curve": {
+    "i": "u",
+    "se": "kx - gol",
+    "tak": "e",
+    "n": 24,
+    "x": "X(u)",
+    "y": "Y(ky + ml * (u - kx) + (mr - ml) * pow(u - kx + gol, 2) / (4 * gol))"
+   },
    "mota": 0.6,
    "rang": "rang",
    "chamak": 0.7
