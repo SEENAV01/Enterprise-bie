@@ -15,7 +15,7 @@ SOCHTE = re.compile(r"(?i)\b(?:aksar|log|hum|kai)\b[^.;]*?\b(sochte|samajhte|sam
 BADAL = re.compile(r"(?i)\bbadal\b[^:;]*:\s*([^,;]{2,60})")
 AGAR = re.compile(r"(?i)\b(agar\b[^;:.?]*?\b(?:hota|hoti|hote|jaata|jaati|jaate|rehta|rehti|rehte|deta|deti|dete|karta|karti|karte)\b)[^;:.?]*?\b(?:toh|to)\b[^;.?]*\b\w+(?:ta|ti|te)\s*(?:[.!]|$)")      # "agar chhat na hoti, toh paani andar aata": what is not so, and what would come of it
 INKAAR = re.compile(r"(?i)\b(?:aisa|yeh|woh)\s+(?:\w+\s+){0,2}?nahi\b|\bgalat\b|\bsach\s+nahi\b|\bsahi\s+nahi\b|\bkoi\s+matlab\s+nahi\b")
-LAMBAI = 44                                              # letters of a thought that can be read at a glance
+LAMBAI = 48                                              # letters of a thought that can be read at a glance
 
 
 def khayal(row: dict, text: str) -> str:

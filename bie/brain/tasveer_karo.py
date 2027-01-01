@@ -293,6 +293,10 @@ def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: di
             s["moves"].append({**one, "points": [clip([a[0] + (i % 3 - 1) * (2.2 if n > 1 else 0), a[1] + (i // 3) * 2.4]), clip(end)], "count": 1, "ms": ms, "stay": True, "der": round(.28 * i, 2), **({} if e.get("rahe") else {"till": 0}),
                                **({"how": speed} if speed else {})})
     else:
+        if phir in ("laute", "atke"):                                    # it does not get through: it comes up to the place, and not into it (the CO₂ that was stopped lay on the water that stood in the pore)
+            far = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625)
+            k = max(.5, 1 - 4.5 / far) if far else 1
+            b = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
         s["moves"].append({**one, "points": [clip(a), clip(b)], "count": n, "ms": ms, "how": PHIR[phir]})
     if what == "dot":                                                    # a bead says what it is once, where it has come, and only on this line
         s["pins"].append({"label": str(e["chale"])[:24], "x": cf._clip(b[0]), "y": cf._clip(b[1], 4, cf.BAND_TOP), "card": False, "bubble": False, "passing": True})

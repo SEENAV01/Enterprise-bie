@@ -423,12 +423,12 @@ function textLayer(){const base=$('world').querySelector('.svg.base');if(!base)r
 let lastSk=0;
 function skEdge(now,force){if(!wsvg||(!force&&now-lastSk<150))return;lastSk=now;const S=$('stage').getBoundingClientRect(),W=wsvg.getBoundingClientRect(),M=Math.max(6,S.width*.015),
   ux=W.width/100,uy=W.height/56.25;if(!ux||!uy)return;
-  wsvg.querySelectorAll('g.skg text.skt').forEach(q=>{const r=q.getBoundingClientRect();if(!r.width)return;let dx=0,dy=0;
+  wsvg.querySelectorAll('g.skg text.skt').forEach(q=>{const b=q.getBoundingClientRect();if(!b.width)return;let dx=0,dy=0;const x0=+q.dataset.dx||0,y0=+q.dataset.dy||0,r={left:b.left-x0*ux,right:b.right-x0*ux,top:b.top-y0*uy,bottom:b.bottom-y0*uy};      // where it was written: a word that made way for the edge while the camera was near goes back when the camera does (11.10.4 b line 5: the thought's words lay below their cloud)
     // a margin wide enough for the word's dark outline (job k10: INTERMEMBRANE SPACE and ACTIVATION OF ELECTRONS sat
     // 4 px from the edge with their outline cut; Claude's demo v2 kept every word clear of it)
     if(r.left<S.left+M)dx=S.left+M-r.left;else if(r.right>S.right-M)dx=S.right-M-r.right;
     if(r.top<S.top+M)dy=S.top+M-r.top;else if(r.bottom>S.bottom-M)dy=S.bottom-M-r.bottom;
-    if(dx||dy){const ox=(+q.dataset.dx||0)+dx/ux,oy=(+q.dataset.dy||0)+dy/uy;q.dataset.dx=ox;q.dataset.dy=oy;q.setAttribute('transform',`translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);}});}
+    const ox=dx/ux,oy=dy/uy;if(Math.abs(ox-x0)>.02||Math.abs(oy-y0)>.02){q.dataset.dx=ox;q.dataset.dy=oy;q.setAttribute('transform',`translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);}});}
 function edgeCut(now){skEdge(now);if(!texts.length||now-lastCut<120)return;lastCut=now;const S=$('stage').getBoundingClientRect();
   for(const t of texts){const r=t.getBoundingClientRect();if(!r.width)continue;
     t.classList.toggle('cut',r.left<S.left-1||r.right>S.right+1||r.top<S.top-1||r.bottom>S.bottom+1);}}

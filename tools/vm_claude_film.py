@@ -438,6 +438,29 @@ def own_english(question: dict, work: Path) -> int:
     return len(own)
 
 
+def pal_ki_lines(work: Path, source: str, film: str, shadow: dict, question: dict) -> dict:
+    """The lines on painted pictures that code can write from the form's moments (``bie/brain/pal_karo.py``, NIYAM TG-228), put into karo.json where nothing is written yet: {"lines": how many, "baaki": {line: why not, or not wholly}}; {} when the run holds no such form."""
+    import vm_studio
+    from bie.brain import pal_karo, sudhaar
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
+    form = (((vm_studio.maybe_json(source, "soch.json") or {}).get("films") or {}).get(film)) or {}
+    if not form.get("lines"):
+        return {}
+    here = read("karo.json") or {"schema": "bie.karo/1", "duniya": {}, "lines": {}}
+    maps, texts = read("maps.json"), [str(x.get("roman") or "") for x in question.get("teacher_lines") or []]
+    flips = ghar_ke_flips(work, read("flips.json"))
+    names = {p.stem: p for p in (work / "pictures").glob("*.*") if p.suffix in (".png", ".jpg")}
+    free = {n for n in range(1, len(texts) + 1) if str(n) not in (here.get("lines") or {})}
+    try:
+        got = pal_karo.likho(form, shadow, texts, maps, shadow.get("vastu_kosh") or [], flips.get("lines") or {}, read("shots.json") or [], sudhaar.haalaten(maps, names), sirf=free)
+    except Exception as exc:                             # code's own fault costs no film: its lines are shown as before
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    if got["lines"]:
+        here.update(lines={**got["lines"], **(here.get("lines") or {})}, jagah={w: {**(got["jagah"].get(w) or {}), **((here.get("jagah") or {}).get(w) or {})} for w in {*got["jagah"], *(here.get("jagah") or {})}}, se_pal=sorted({*(here.get("se_pal") or []), *map(int, got["lines"])}))
+        (work / "karo.json").write_text(json.dumps(here, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"lines": len(got["lines"]), "baaki": got["baaki"]}
+
+
 def dabbon_ki_tasveer(work: Path, source: str, film: str, coded: dict) -> dict:
     """The small pictures that the heading had drawn for the boxes of its boards (``bie/brain/dabbe_chitra.py``, NIYAM TG-227), put beside this film's own and into its boards, in place: {world: how many boxes have one}; {} when the run has none."""
     import vm_studio
@@ -2360,6 +2383,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             things = lay_things(work)                    # the worlds made of cards (bie/brain/vastu.py), over the eyes' maps
             if things:
                 summary["things"] = things
+        if form == "code" and chhaya_from and not moved and "review" not in done and (not getattr(args, "resume_from", "") or purani.get("se_pal")):      # the painted worlds' lines, from the form's own moments (bie/brain/pal_karo.py); a film that was made without it goes on as it was
+            said_ = pal_ki_lines(work, chhaya_from, args.videos, shadow, question)
+            if said_:
+                summary["pal"] = said_
         if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
             with timed(summary, "code: form"):
                 written = code_form(work, shadow, question, passed=passed, again=again)
