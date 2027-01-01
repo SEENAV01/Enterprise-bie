@@ -60,7 +60,7 @@ SHOTS = {"long": (5, 12), "short": (2, 5)}
 # haze (Navin, 2 December 2026, a scent seen as a soft mist) is described below and played by the player, but it was
 # missing here, so a maker's form could not ask for it (the VM film of 3 December showed white sparkles instead)
 EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke", "haze")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
@@ -3100,6 +3100,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
+                      **({"kona": shot["kona"]} if shot.get("kona") else {}),      # gauges and hundreds in a corner of the screen, over a painted picture (bie/brain/tasveer_karo.py)
                       # a chain's world: the diary of its game, bent to this voice (bie/brain/ghatna_film.py)
                       **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences, kahani, images.get(shot.get("id")) or None)} if shot.get("ghatna") else {}),
                       # a thing that runs on a way of the picture by the law of energy (bie/brain/patri.py)
@@ -3112,7 +3113,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     data = finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
                               "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
-    used = [x["card"] for shot in shots for x in shot.get("vastu") or []]
+    used = [x["card"] for shot in shots for x in [*(shot.get("vastu") or []), *(shot.get("kona") or [])]]
     if used:
         from . import vastu
         data["vastu"] = vastu.cards_of(used)

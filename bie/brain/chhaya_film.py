@@ -664,7 +664,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
     by_code = by_code or set()
     maps = tasveer_karo.jodo_jagah(maps, (karo or {}).get("jagah"))
     kosh, drawn = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}, {norm(k): v for k, v in (haalatein or {}).items()}
-    worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+    worlds = tasveer_karo.naapwali(maps, chhaya)
     given = (karo or {}).get("lines") or {}
     out = tasveer_karo.jagah_problems((karo or {}).get("jagah"), worlds)
     places = {norm(r.get("duniya")) for r in chhaya.get("lines") or []}
@@ -764,7 +764,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             for x in ([what] if verb == "chale" else []) + ([e["saath"]] if e.get("saath") else []):
                 if INSTRUMENT.search(str(x or "")):
                     out.append(f"line {n}, karo {k + 1}: {x!r} measures or shows; it does not go or push (job ph19a)")
-            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal", "soch") else "") or "")
+            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal", "soch", "bole") else "") or "")
             if len(words) > (24 if verb == "bada" else soch_badal.LAMBAI if verb == "soch" else LAMBA_LIKHO):
                 out.append(f"line {n}, karo {k + 1}: {words[:30]!r}… is too long for the screen")
             if e.get("shabd") and not on_word(text, e["shabd"]):
@@ -1229,7 +1229,7 @@ class Writer:
         self.process_lines = {str(k) for k, v in flips.items() if isinstance(v, list) and len(v) >= 2 and
                               {str(x).rsplit(".", 1)[0] for x in v} <= states.get(str(k).split("|")[0], set())}
         self.shot_id = ""
-        self.worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+        self.worlds = tasveer_karo.naapwali(maps, chhaya)
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
         self.molecules = chhaya_molecules(chhaya)    # the chhaya's molecules drawn from their smiles (any chapter)
@@ -1253,6 +1253,7 @@ class Writer:
         self.last_zoom = dict(FIRST_ZOOM)
         self.soch_khule: list = []         # the cloud of a wrong thought that still stands (``soch_badal``)
         self.dher_khade: dict = {}         # the things that stand in numbers in a world till a line changes them (``tasveer_karo``)
+        self.kone_khade: dict = {}         # how full each gauge in a corner stood last, by world (``tasveer_karo.kone_mein``)
         self.haalat: dict = {}             # {line: [the drawn state its picture goes to, the word]} (``tasveer_karo``)
         self.poochha: list = []            # the "?" that stand on things till their question is answered: [(line, its id)]
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
@@ -7255,6 +7256,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
     w.feelings(shots)
+    tasveer_karo.kone(shots)
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})

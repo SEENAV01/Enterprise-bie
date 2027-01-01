@@ -1,0 +1,146 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.sau",
+ "naam": "Sau hisse (a hundred parts)",
+ "kya": "a hundred small equal parts of one thing in ten rows of ten, so that one in a hundred, or ninety of them, is seen and not only said: some are lit, some are gone; it stands in a corner of the screen",
+ "shabd": [
+  "sau hisse",
+  "percent"
+ ],
+ "ghar": "kona",
+ "maan": {
+  "roshan_n": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "kya": "how many of the hundred are lit",
+   "dheere": true
+  },
+  "gaye": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "kya": "how many of the hundred have gone (the last ones)",
+   "dheere": true
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "what they are parts of, under them"
+  },
+  "rang": {
+   "type": "color",
+   "default": "blue",
+   "kya": "their colour"
+  },
+  "roshan_rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the colour of those that are lit"
+  }
+ },
+ "banao": [
+  {
+   "rect": [
+    "-10.4",
+    "-13.6",
+    "20.8",
+    "28"
+   ],
+   "gol": 1.8,
+   "bhara": 1,
+   "rang": "#0d1d2a",
+   "op": 0.88
+  },
+  {
+   "rect": [
+    "-10.4",
+    "-13.6",
+    "20.8",
+    "28"
+   ],
+   "gol": 1.8,
+   "mota": 0.16,
+   "rang": "#ffffff",
+   "op": 0.28
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "100"
+   },
+   "mano": {
+    "x": "-8.55 + 1.9 * mod(i, 10)",
+    "y": "-11.4 + 2.05 * floor(i / 10)"
+   },
+   "kab": "i >= 100 - gaye",
+   "circle": [
+    "x",
+    "y",
+    "0.62"
+   ],
+   "mota": 0.12,
+   "rang": "white",
+   "op": 0.34
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "100"
+   },
+   "mano": {
+    "x": "-8.55 + 1.9 * mod(i, 10)",
+    "y": "-11.4 + 2.05 * floor(i / 10)"
+   },
+   "kab": "(i >= roshan_n) * (i < 100 - gaye)",
+   "circle": [
+    "x",
+    "y",
+    "0.66"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "min(100, ceil(roshan_n))"
+   },
+   "mano": {
+    "x": "-8.55 + 1.9 * mod(i, 10)",
+    "y": "-11.4 + 2.05 * floor(i / 10)"
+   },
+   "kab": "i < roshan_n",
+   "circle": [
+    "x",
+    "y",
+    "agar(roshan_n < 12, 0.95, 0.72)"
+   ],
+   "bhara": 1,
+   "rang": "roshan_rang",
+   "chamak": 1
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "12.4"
+   ],
+   "size": "min(1.9, 15.6 / max(5, naam_l * 0.56))",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-13.6"
+  ]
+ }
+}

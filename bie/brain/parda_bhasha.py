@@ -72,7 +72,7 @@ def jagahen(data: dict):
             for i, x in enumerate(shot["path"]):
                 if isinstance(x, str) and x.strip():
                     yield shot["path"], i
-        for t in shot.get("vastu") or []:
+        for t in [*(shot.get("vastu") or []), *(shot.get("kona") or [])]:
             yield from card(t.get("maan") or {})
         yield from duniya((shot.get("ghatna") or {}).get("g") or {})
         told = (shot.get("ghatna") or {}).get("film") or {}
@@ -124,7 +124,7 @@ def form_ke(shots: list = (), karo: dict | None = None, parchi=(), duniya=()) ->
     own = {"shots": [*shots, *({"vastu": d.get("cheezein") or []} for d in (karo.get("duniya") or {}).values() if isinstance(d, dict)),
                      *({"ghatna": {"g": p}} for p in parchi), *({"place": str(w)} for w in duniya)]}
     lines = [e for es in (karo.get("lines") or {}).values() if isinstance(es, list) for e in es if isinstance(e, dict)]
-    own["shots"].append({"sentences": [{"badlo": [{"maan": dict(e["maan"])} for e in lines if isinstance(e.get("maan"), dict)], "sketch": [{"text": e[k]} for e in lines for k in ("likho", "bada", "soch", "sawaal") if isinstance(e.get(k), str)]}]})
+    own["shots"].append({"sentences": [{"badlo": [{"maan": dict(e["maan"])} for e in lines if isinstance(e.get("maan"), dict)], "sketch": [{"text": e[k]} for e in lines for k in ("likho", "bada", "soch", "sawaal", "bole", "paimana", "sau") if isinstance(e.get(k), str)]}]})
     return texts(own)
 
 

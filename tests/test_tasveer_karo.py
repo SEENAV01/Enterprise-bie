@@ -39,7 +39,7 @@ class WhatStandsInNumbers(unittest.TestCase):
     def test_five_stand_there_and_on_the_word_four_go(self):
         _, s, _ = likha([{"karo": [{"ginti": "Paani", "par": "Khet ki mitti", "pehle": 5, "kitne": 1, "jaaye": "Aasmaan", "shabd": "kam"}]}, {"dekhna": "khet"}])
         d = s[0]["dher"][0]
-        self.assertEqual((d["what"], d["pehle"], d["kitne"], len(d["spots"]), d["on"], d["jaaye"]), ("H2O", 5, 1, 5, "kam", [60.0, 8.0]))
+        self.assertEqual((d["what"], d["pehle"], d["kitne"], len(d["spots"]), d["on"], d["jaaye"]), ("drop", 5, 1, 5, "kam", [60.0, 8.0]))
         self.assertTrue(all(chhaya_film.in_poly(GOL, q) for q in d["spots"]))                  # inside the place that is named, and not round a point of it
         near = min(((a[0] - b[0]) ** 2 + ((a[1] - b[1]) * .5625) ** 2) ** .5 for i, a in enumerate(d["spots"]) for b in d["spots"][:i])
         self.assertGreater(near, 3.0)                                                          # each to be told from the next

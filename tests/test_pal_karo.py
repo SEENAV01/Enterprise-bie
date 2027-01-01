@@ -76,9 +76,9 @@ class HowMany(unittest.TestCase):
         self.assertEqual([(got[n][0]["par"], got[n][0]["pehle"], got[n][0]["kitne"]) for n in "1234"], [("bahar ki gali", 0, 12), ("kamre ke andar", 0, 2), ("kamre ke andar", 2, 5), ("kamre ke andar", 5, 1)])
 
     def test_a_number_that_the_line_says_is_never_shown_as_another(self):
-        got, all_ = likho([("Kamre mein sau moti hain", {}, pal("sau", "O₂", "ginna", "kamre ke andar sau moti", tak="100 moti"))])
+        got, all_ = likho([("Kamre mein teen sau moti hain", {}, pal("teen sau", "O₂", "ginna", "kamre ke andar teen sau moti", tak="300 moti"))])
         self.assertEqual(got, {})
-        self.assertIn("100 are too many", all_["baaki"][1][0])
+        self.assertIn("300 are too many", all_["baaki"][1][0])
         got, all_ = likho([("Bottle mein 30 ml hai", {}, pal("30", "O₂", "ginna", "kamre ke andar", tak="30 ml"))])
         self.assertIn("not told how many", all_["baaki"][1][0])
 
@@ -97,7 +97,7 @@ class HowMany(unittest.TestCase):
         """11.10.4 b, rehearsal: two CO₂ that line 20 had counted stood in the cell for five more lines, with twelve beads over them."""
         got, _ = likho([("Andar do O₂ hain", {}, pal("do", "O₂", "ginna", "kamre ke andar moti", tak="2 moti")), ("Ab teen ho gaye", {}, pal("teen", "O₂", "ginna", "kamre ke andar moti", tak="3 moti")),
                         ("Khidki dekho", {}, pal("Khidki", "Khidki", "chamakna", "khidki chamke")), ("Phir do O₂ aaye", {}, pal("do", "O₂", "ginna", "kamre ke andar moti", tak="2 moti"))])
-        self.assertEqual([(got[n][0].get("rahe"), got[n][0]["pehle"]) for n in "124"], [(1, 0), (None, 2), (None, 0)])
+        self.assertEqual([(got[n][0].get("rahe"), got[n][0]["pehle"]) for n in "124"], [(2, 0), (None, 2), (None, 0)])
 
 
 class WhatIsSaidOfIt(unittest.TestCase):
