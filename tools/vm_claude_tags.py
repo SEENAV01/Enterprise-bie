@@ -562,6 +562,40 @@ def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> di
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
+def parda_kaam(ask, work: Path, title: str, questions: list, tags: dict, drawn: dict, before: dict) -> dict:
+    """What will be read on the screen in the heading's films, in English (``bie/brain/parda_bhasha.py``, NIYAM TG-214), put into shabd.json ("parda"): asked once for all of them. ``drawn``: {film: what code wrote of its measuring worlds}; ``before``: what an
+    earlier run was told. A film asks for itself only what it has that is not here."""
+    import copy
+    from bie.brain import chhaya_film, chitra_suchi, parda_bhasha
+    slips, rows, nahi = read_json(work / "khel-dhaara.json", "khel-dhaara.json")[0] or {}, [], []
+    for q in questions:
+        lines = [{"roman": x} for x in line_texts(q)]
+        shots, karo = [], (drawn.get(q["id"]) or {}).get("karo") or {}
+        try:
+            shadow = chhaya_film.close_ups(copy.deepcopy(tags[q["id"]]))
+            shots = chitra_suchi.bina_tasveer(shadow, lines).ghar_ke_shots
+        except Exception as exc:                         # its film asks for its own then
+            nahi.append(f"{q['id']}: {type(exc).__name__}: {str(exc)[:120]}")
+        rows += parda_bhasha.form_ke(shots, karo, duniya=[d.get("naam") for d in tags[q["id"]].get("duniya") or [] if d.get("naam")])
+    rows += parda_bhasha.form_ke(parchi=[r.get("parchi") or {} for r in slips.get("khel") or []])
+    shabd = read_json(work / "shabd.json", "shabd.json")[0] or {"schema": "bie.shabd-heading/1"}
+    have = {k: v for k, v in (before.get("parda") or {}).items()}
+    left = [x for x in dict.fromkeys(rows) if x not in have and not (shabd.get("english") or {}).get(x)]
+    out, sitting, bad = {"texts": len(set(rows)), "asked": len(left), "calls": 0}, "", []
+    task = parda_bhasha.poochho(left, title, work) if left else ""
+    while task and out["calls"] < 2:
+        (work / "parda.json").unlink(missing_ok=True) if not out["calls"] else None
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        got, bad = parda_bhasha.parkho(read_json(work / "parda.json", "parda.json")[0], left)
+        have.update(got)
+        task = parda_bhasha.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60])) if bad else ""
+    (work / "parda.json").unlink(missing_ok=True)
+    if have:
+        (work / "shabd.json").write_text(json.dumps({**shabd, "parda": have}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, **({"baaki": bad[:40]} if bad else {}), **({"nahi": nahi} if nahi else {})}
+
+
 def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: str, sawaal: list, course: str = "") -> dict:
     """The deeper layer under every KYUN of the notes, and a second reader's judgement of every sentence of theirs (``bie/brain/kyun_gehra.py``). What an earlier run was told of a
     sentence that still stands is kept. Puts it into each film's thought ("gehra") and writes gehra.json, the whole account; returns what the summary says of it."""
@@ -952,6 +986,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 summary["shabd"] = shabd_kaam(ask, work, fill["title"], questions, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
             except (Exception, SystemExit) as exc:       # the plan's limit too: the form stands, and the films' maker is asked then, as before
                 summary["shabd"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            try:                                          # and what is read on their screen, in English
+                summary["parda"] = parda_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, drawn, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
+            except (Exception, SystemExit) as exc:
+                summary["parda"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
         if thought and not problems and not bas_kyun and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",

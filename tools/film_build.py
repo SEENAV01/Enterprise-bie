@@ -281,6 +281,10 @@ def build(spec_path: Path) -> dict:
                                    clips=clips, formulas=rendered, stages=stages)
     if peeche:
         data["hisse"] = {**(data.get("hisse") or {}), **peeche}
+    parda = {}
+    if spec.get("parda"):                                # what is read on the screen, in the screen's language (bie/brain/parda_bhasha.py): the last thing before the page is written
+        from bie.brain import parda_bhasha
+        parda = parda_bhasha.lagao(data, json.loads(_p(base, spec["parda"]).read_text(encoding="utf-8")), {str(s.get("text")): str(s.get("en") or "") for sh in data["shots"] for s in sh["sentences"]})
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
@@ -293,6 +297,7 @@ def build(spec_path: Path) -> dict:
               "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems + stage_problems,
               "missing": studio_film.missing_pictures(film, images) + studio_film.missing_stages(film, stages), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               **({"jagah_peeche": {"bane": sorted(peeche), "nahi": no_place}} if peeche or no_place else {}),
+              **({"parda": parda} if parda else {}),
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
               # a chain's world and a thing on its way, looked at from their own clocks with the sound off (``ghatna_kahani.teen_pal``, ``patri.jaanch``): what a line tells and the eye would not see, and an answer seen before its question

@@ -49,14 +49,21 @@ PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, c
 KOI_NAHI = ("kan", "anu", "koshika", "dharti", "antariksh", "abstract")      # the sizes of world in which nobody stands
 
 
+def bina_tasveer(shadow: dict, lines: list, want: dict | None = None) -> Writer:
+    """Code's own film of a form for which no picture is there yet: every name of its worlds has a place of some kind. For what is asked of it before the pictures: what it will need, and what will be read in it."""
+    want = want or needs(shadow, lines)["worlds"]
+    grid = lambda names: {n: [10 + (i * 37) % 80, 15 + (i * 23) % 65] for i, n in enumerate(names)}
+    w = Writer(shadow, {"worlds": {k: {"picture": "p", "type": "cutaway", "at": grid(dict.fromkeys([*x["names"], *x["parts"]])), "clear": [[50, 8]]} for k, x in want.items()}}, lines)
+    w.ghar_ke_shots = w.shots()
+    return w
+
+
 def sab_kuchh(shadow: dict, lines: list) -> dict:
     """What the worlds of a form need, read twice: once with no picture, as ``needs`` does, and once more as if every name of that first list had its place. A line asks for some things only then: that the purse of coins in the shop is to
     be a thing of its own, which can be taken and put, was asked for only once the picture was there, too late ("its road is drawn": 11.7.2, 31 December 2026)."""
     want = needs(shadow, lines)["worlds"]
     for _ in range(3):
-        grid = lambda names: {n: [10 + (i * 37) % 80, 15 + (i * 23) % 65] for i, n in enumerate(names)}
-        w = Writer(shadow, {"worlds": {k: {"picture": "p", "type": "cutaway", "at": grid(dict.fromkeys([*x["names"], *x["parts"]])), "clear": [[50, 8]]} for k, x in want.items()}}, lines)
-        w.shots()
+        w = bina_tasveer(shadow, lines, want)
         more = {k: {key: [x for x in (w.wants.get(k) or {}).get(key) or [] if x and norm(x) not in {norm(y) for y in want[k][key]}] for key in ("names", "parts")} for k in want}
         if not any(x for row in more.values() for x in row.values()):
             break

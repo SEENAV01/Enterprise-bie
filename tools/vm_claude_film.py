@@ -618,10 +618,10 @@ PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
            "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
-           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json", "mook-baad.json", "sudhaar.json")
+           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json", "mook-baad.json", "sudhaar.json", "parda-kosh.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
-             "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json")
+             "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json", "parda-kosh.json")
 # Padav 5, kadam 3: a picture keeps its id (the sha1 of its published JPEG, the key of its card in the almaari) from run
 # to run: a resumed run keeps each taken-back JPEG and publishes it again unchanged while its picture is not redrawn
 JPEG_QUALITY = 92
@@ -897,6 +897,37 @@ def phir_dikhao(work: Path, shadow: dict, question: dict, film: dict, baithak, d
             pehle_jaisa()
             dobara("")
     return out
+
+
+PARDA = "parda-kosh.json"          # {a text as the form has it: as it is read on the screen} (bie/brain/parda_bhasha.py)
+
+
+def parda(work: Path, question: dict, source: str, baithak) -> dict:
+    """What is read on the screen of this film, in English (NIYAM TG-214): from the list its heading was given (``shabd.json``, "parda"), and the writer asked once for what that lacks. Nothing that goes wrong here stops a film: a text without its English is
+    read as the form has it, and the build says which."""
+    import vm_studio
+    from bie.brain import parda_bhasha
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
+    kosh, english = {**((vm_studio.maybe_json(source, "shabd.json") or {}).get("parda") or {} if source else {}), **read(PARDA)}, read("english.json")
+    film, karo = read("film.json"), read("karo.json")
+    rows = list(dict.fromkeys([*parda_bhasha.texts(film), *parda_bhasha.form_ke(karo=karo, parchi=[k.get("parchi") or {} for k in read("dhaara.json").get("khel") or [] if isinstance(k, dict)])]))
+    left = [x for x in rows if x not in kosh and not english.get(x)]
+    out, sitting = {"texts": len(rows), "asked": len(left), "calls": 0}, ""
+    title = str((question.get("heading") or {}).get("title") or "")
+    try:
+        task = parda_bhasha.poochho(left, title, work) if left else ""
+        while task and out["calls"] < 2:
+            (work / "parda.json").unlink(missing_ok=True) if not out["calls"] else None
+            sitting = baithak("parda", task, sitting, effort="low")
+            out["calls"] += 1
+            got, bad = parda_bhasha.parkho(read("parda.json"), left)
+            kosh.update(got)
+            task = parda_bhasha.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60])) if bad else ""
+            out["baaki"] = bad[:20]
+    except (Exception, SystemExit) as exc:
+        out["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    (work / PARDA).write_text(json.dumps(kosh, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {k: v for k, v in out.items() if v not in ([], None)}
 
 
 def not_ready(tools: dict) -> list:
@@ -1391,7 +1422,7 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "placed": "placed.json" if (work / "placed.json").exists() else "", "cache": "cache", "python": python,
             "tweens": ["tween.json"] if (work / "tween.json").exists() else [], "trust": flips.get("trust") or [],
             "flips": {k: [f"pictures/{f}" for f in v] for k, v in (flips.get("lines") or {}).items()}, "flip_par": flips.get("par") or {},
-            "english": "english.json" if (work / "english.json").exists() else "", "out": "built", "page": "film.html",
+            "english": "english.json" if (work / "english.json").exists() else "", "parda": PARDA if (work / PARDA).exists() else "", "out": "built", "page": "film.html",
             "states": {sid: [names[n] for n in ns if n in names] for sid, ns in (pictures.get("states") or {}).items()
                        if isinstance(ns, list) and all(n in names for n in ns)},
             "depth": [sid for sid in pictures.get("depth") or [] if sid in shots]}
@@ -2244,6 +2275,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 return len(list((work / "frames").glob("*.jpg")))
             return frames_of(folder / "film.mp4", watched, work / "frames", run)
 
+        if form == "code" and brain == "claude" and chhaya_from and not again:
+            summary["parda"] = parda(work, question, chhaya_from, baithak)
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
         # what the first look found and code's own form, kept beside the review's (the fixed-form experiment measures the
