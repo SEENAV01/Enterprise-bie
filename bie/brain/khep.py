@@ -455,7 +455,7 @@ def apni(world: dict, kosh: list, films: list) -> list:
 # ---- in a film -----------------------------------------------------------------------------------------------------------
 BADAL = .9                                      # so many seconds a thing takes to become another
 LAMBA = 1.5                                     # so many seconds one goes, when there is time
-RANG = (("teal", "#1fa7a0"), ("peel", "#f4c62f"), ("sunehr", "#e8ac28"), ("neel", "#3a7bdc"), ("laal", "#d8412f"), ("hara", "#3fa85c"), ("hari", "#3fa85c"), ("baingan", "#8a5bd0"), ("narang", "#ec8a2e"), ("gulab", "#e58aa6"), ("bhoor", "#9a6a3c"), ("dhoos", "#b9c3c9"), ("safed", "#eef2f4"), ("kaal", "#3a4048"))
+RANG = (("teal", "#1fa7a0"), ("peel", "#f4c62f"), ("sunehr", "#e8ac28"), ("neel", "#3a7bdc"), ("laal", "#d8412f"), ("hara", "#3fa85c"), ("hari", "#3fa85c"), ("hare", "#3fa85c"), ("baingan", "#8a5bd0"), ("narang", "#ec8a2e"), ("gulab", "#e58aa6"), ("bhoor", "#9a6a3c"), ("dhoos", "#b9c3c9"), ("safed", "#eef2f4"), ("kaal", "#3a4048"))
 
 
 def _rang(rang: str) -> str:

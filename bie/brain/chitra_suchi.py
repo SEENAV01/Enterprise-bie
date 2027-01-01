@@ -48,6 +48,8 @@ PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, c
 
 
 NAHI_BANTI = ("kan", "anu", "abstract")           # the sizes of thing that no painter is asked for
+JAGAH_NAHI = re.compile(r"(?i)[\d=+→✕?%]|\b(khaali|bhara|bhari|aadh[aie]|poora|chhoti|saal|din|ghante|minute|second|baad|aage|screen|molecule|label|board|dabba|panna)\b")      # a level, a time or a mark, and no place
+INSAAN = re.compile(r"(?i)\b(man|woman|boy|girl|child|person|farmer|scientist|teacher|student|people|worker|aadmi|aurat|bachch\w*)\b")      # nobody is cut out and slid over a picture
 KOI_NAHI = ("kan", "anu", "koshika", "dharti", "antariksh", "abstract")      # the sizes of world in which nobody stands
 
 
@@ -99,15 +101,41 @@ def maang(films: dict, pal: dict | None = None) -> dict:
             things = {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and str(t.get("scale")) not in NAHI_BANTI}
             row["_jagahen"] += [norm(c) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for c in r.get("cheezein") or [] if norm(c) in things and norm(c) != norm(world) and not actor(c)]      # a thing that a line has in this place is painted here, though a closer look at it is a world of its own (the bell jars on Ingenhousz's table, 11.2: the order left them out, and two lines carried nothing)
             row["jagah"] = row["jagah"] or "; ".join(x for x in (", ".join(map(str, here.get("jagahen") or [])), str(here.get("cheezon_ki_jagah") or ""), str(here.get("misaal_ka_mel") or "")) if x)
+            row["_pal"] = [*row.get("_pal", []), *(p for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for p in (pal or {}).get(film, {}).get(str(r.get("n"))) or [] if isinstance(p, dict))]
+            row["_chhoti"] = row.get("_chhoti", set()) | {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and (str(t.get("scale")) in NAHI_BANTI or INSAAN.search(str(t.get("asli_shakal") or "")))}
             row["_khep"] = [*row.get("_khep", []), *khep.apni(here, shadow.get("vastu_kosh") or [], [[{"n": n, "bol": "", "pal": (pal or {}).get(film, {}).get(str(n)) or []} for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for n in [int(r.get("n") or 0)]]])]
             row["bol"] += [str(lines[int(r["n"]) - 1]["roman"]) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) and 0 < int(r.get("n") or 0) <= len(lines)]
     for world, row in out.items():                                    # what code knows to be BIE's own: a molecule of its kit, a word, a sign, another world; a place the form itself names in this world is none of these
+        pal_ke(row, row.pop("_pal", []), row.pop("_chhoti", set()))
         places, others = set(row.pop("_jagahen")), {norm(w) for w in out if w != world}
         going = {norm(x) for x in row.pop("_khep")}
         apna = lambda n: norm(n) in going or str(n).startswith(APNI) or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
         row["apna"] = list(dict.fromkeys(n for n in [*row["names"], *row["parts"]] if apna(n)))
         row["names"], row["parts"] = [n for n in row["names"] if not apna(n)], [n for n in row["parts"] if not apna(n)]
     return out
+
+
+def khud(naam: str, dikhe: str) -> bool:
+    """Is it the thing itself that goes, by the moment's words? "cork nali ke munh par baith jaaye" says so of the cork; "mitti ka paani jad mein chadhe" not of the root, nor "calendar ke panne palte" of the calendar."""
+    low = norm(dikhe)
+    return any(re.search(rf"(?<!\w){re.escape(w)}(?!\w)(?!\s+(?:mein|tak|se|par|ke|ki|ka|ko|aur)\b)", low) for w in norm(naam).split() if len(w) > 2)
+
+
+def pal_ke(row: dict, pal: list, chhoti: set) -> None:
+    """What the form's own moments ask of a world's picture, put into its ``row``: the places from which and to which something goes, by the form's names for them, and the painted things that are carried, taken away or put on (each a part that can be cut out). Until
+    1 January 2027 only the way of the line's main happening was read: 11.1 had "kaagaz ki sataah" and "poori patti" in its moments and in no picture, and its experiment, which takes one thing away at a time, could take nothing away."""
+    from . import pal_karo, tasveer_karo
+    have = lambda text: any(set(norm(n).split()) <= set(norm(text).split()) for n in [*row["names"], *row["parts"]])
+    for p in pal:
+        naam, kriya, dikhe = str(p.get("cheez") or "").strip(), str(p.get("kriya") or ""), str(p.get("dikhe") or "")
+        if kriya in (*pal_karo.CHALNA, "pakadna-chhodna", "mitna") and "✕" not in dikhe and "✕" not in naam:
+            apni = bool(tasveer_karo.kya(naam, {}, {"naap": "roz"})[0]) or norm(naam) in chhoti or bool(re.search(r"(?i)\b(soch|label|teer|nishaan|dabba|board|graph)\b", naam)) or bool(pal_karo.JALTI.search(naam))
+            if naam and not apni and khud(naam, dikhe) and norm(naam) not in {norm(x) for x in row["parts"]}:
+                row["parts"].append(naam)
+        for key in ("se", "tak") if kriya in (*pal_karo.CHALNA, "failna", "dhoondhna", "pakadna-chhodna") else ():
+            text = " ".join(str(p.get(key) or "").split())
+            if text and len(text.split()) <= 4 and len(text) <= 32 and not JAGAH_NAHI.search(text) and norm(text) != norm(naam) and not have(text):
+                row["names"].append(text)
 
 
 def pid(world: str, taken=()) -> str:

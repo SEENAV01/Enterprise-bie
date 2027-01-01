@@ -25,6 +25,8 @@ KRIYA = {
     "jeev": "a small living thing moves as it does in life: {\"jeev\": \"cilia\" (a row of them beats in waves), \"flagellum\" (a cell that swims by it) or \"amoeba\", \"par\": where it is, \"tak\": to where it goes (not for cilia), \"disha\": \"right\" or \"left\", the way in which "
             "cilia carry what lies on them}",
     "lau": "the flame of what burns (a candle, a lamp, a burner, a splinter): {\"lau\": thing, \"pehle\": how well it burns as the line begins, \"kitni\": how well at its end (0: it is out and smokes, 0.4: small, 1: well)}. It stays so for the next lines. The thing is painted without its flame",
+    "hatao": "a painted thing is taken away, and its place stands empty: {\"hatao\": thing}; it stays away until \"laao\": {\"laao\": thing} puts it back. (Each is a cut part of the picture.) This is how one thing of several is left out in a trial",
+    "laao": "what was taken away comes back: {\"laao\": thing}",
     "bole": "someone in the picture says it aloud, in a bubble by the mouth: {\"bole\": words, \"par\": person}",
     "paimana": "how much of it there is, on a gauge in a corner of the screen that rises or falls on the word: {\"paimana\": its name, \"roop\": \"thermometer\", \"battery\", \"bottle\", \"gilaas\", \"baalti\", \"chammach\", \"parakhnali\" (a test tube; with \"rang\": [the colour before, the colour after] what is in it changes its colour) or \"meter\", \"pehle\": how full as the line begins, \"kitne\": how full at its "
                "end (both 0 to 1)}. A gauge that is painted cannot move; this one does",
@@ -46,8 +48,9 @@ ROOP = ((re.compile(r"(?i)\b(?:boond\w*|drops?|aansu|paseen\w*)\b"), "drop", "bl
         (re.compile(r"(?i)\b(?:thandak|thand|thandi hawa|neel[ie] lehr\w*)\b"), "hawa", "blue"), (re.compile(r"(?i)\b(?:garam hawa|garmi|loo|heat)\b"), "hawa", "red"), (re.compile(r"(?i)\b(?:hawa|air|wind|jhonk\w*|saans)\b"), "hawa", "white"),
         (re.compile(r"(?i)\b(?:sikk\w*|rupa\w*|coins?|paise|paisa)\b"), "sikka", "gold"), (re.compile(r"(?i)\b(?:gend\w*|balls?|kankad\w*|patthar\w*|goli|goliyan)\b"), "gend", "red"),
         (re.compile(r"(?i)\b(?:bulbul\w*|bubbles?)\b"), "bubble", "white"), (re.compile(r"(?i)\b(?:bacteri\w*|jeevanu\w*)\b"), "jeevanu", "green"), (re.compile(r"(?i)\b(?:magnifier|magnifying glass|aatshi sheesha|khojne wala lens)\b"), "lens", "white"),
-        (re.compile(r"(?i)\b(?:bindu|dots?)\b"), "dot", "gold"), (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
+        (re.compile(r"(?i)\b(?:daan[ae]|grains?|granules?)\b"), "daana", "white"), (re.compile(r"(?i)\b(?:bindu|dots?)\b"), "dot", "gold"), (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
 DRAV = re.compile(r"(?i)\b(?:paani|pani|jal|water|ghol|ras|khoon|tel|doodh|boond\w*)\b")      # what is wet: at sizes that one sees it goes as drops, and as a stream along a way that the picture has for it
+MAND = re.compile(r"(?i)^\s*(?:naya |purana |jama )?(?:starch|mand|glycogen)\s*$")
 BAHTE = ("drop", "water", "bhaap", "hawa", "bubble")      # never one alone, unless the line says one
 JEEV = {"cilia": "gold", "flagellum": "green", "amoeba": "blue"}      # what lives and moves by itself in the player (``jeevStep``), and its colour when the form gives none
 ROK_DOOR = 20                                   # what is stopped at a place comes from at least so far
@@ -132,6 +135,8 @@ def kya(naam, kosh: dict, world: dict | None = None) -> tuple:
         return what, cf.COLOUR.get(what, "gold")
     if looks:
         return looks
+    if MAND.search(cf.norm(naam)) and (world or {}).get("naap") == "koshika":      # the food that a cell has laid by lies in it as grains
+        return "daana", "white"
     return ("dot", cf.colour_of(row)) if row.get("scale") in CHHOTI else ("", "")
 
 
@@ -201,6 +206,8 @@ def galti(e: dict, verb: str, world: dict, states: list, text: str, kosh: dict) 
             out.append(f"the flame of {e['lau']!r} is painted, and a painted flame cannot go out: say it with haalat")
         if not all(isinstance(e.get(k, 1), (int, float)) and not isinstance(e.get(k, 1), bool) and 0 <= e.get(k, 1) <= 1 for k in ("pehle", "kitni")):
             out.append("pehle and kitni say how well it burns, 0 to 1")
+    if verb in ("hatao", "laao") and not chhaya_film.part_of(world, e[verb]):
+        out.append(f"{e[verb]!r} is no cut part of this picture, so it cannot be taken away or put back")
     if verb == "bole" and not kahan(world, e.get("par")):
         out.append("bole needs par: who says it")
     if e.get("rang") is not None and not (isinstance(e["rang"], list) and len(e["rang"]) == 2 and all(rang_ka(x) for x in e["rang"])):
@@ -298,6 +305,12 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         if cf.part_of(world, e["chale"]) and not flows or not (e.get("se") or e.get("kitne") or e.get("phir") or e.get("chaal")):
             return False
         return _chale(s, world, text, e, sid, on, w.vastu)
+    if verb in ("hatao", "laao"):
+        part = cf.part_of(world, e[verb])
+        box = part.get("box") or []
+        if len(box) == 4:                                                # it goes up a little as it goes, and comes down into its place
+            s["acts"].append({"part": part["id"], "do": "leave" if verb == "hatao" else "arrive", "toward": [round((box[0] + box[2]) / 2, 1), round(max(3.0, (box[1] + box[3]) / 2 - 14), 1)], "turns": 0, "rider": "", "with_part": "", "follow": False, "on": on})
+        return True
     if verb == "ginti":
         (what, rang), at = kya(e["ginti"], w.vastu, world), kahan(world, e.get("par"))
         kitne, pehle = int(e.get("kitne") or 0), int(e.get("pehle", e.get("kitne")) or 0)
@@ -528,7 +541,7 @@ def baitho(world: dict, naam, at: list, n: int, what: str, size: float) -> tuple
     return _kataar(at, n, what, size), size
 
 
-NAAP = {"drop": (2.9, 4.4), "hawa": (6.1, 2.2), "bhaap": (3.9, 4.3), "sikka": (3.7, 3.7), "gend": (3.2, 3.2), "bubble": (4.2, 3.4), "jeevanu": (5.0, 3.6), "lens": (5.4, 5.4)}      # how wide and how high these are at size 1
+NAAP = {"drop": (2.9, 4.4), "hawa": (6.1, 2.2), "bhaap": (3.9, 4.3), "sikka": (3.7, 3.7), "gend": (3.2, 3.2), "bubble": (4.2, 3.4), "jeevanu": (5.0, 3.6), "lens": (5.4, 5.4), "daana": (3.4, 2.8)}      # how wide and how high these are at size 1
 
 
 def _naap(what: str, size: float, n: int) -> tuple:

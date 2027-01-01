@@ -60,7 +60,7 @@ SHOTS = {"long": (5, 12), "short": (2, 5)}
 # haze (Navin, 2 December 2026, a scent seen as a soft mist) is described below and played by the player, but it was
 # missing here, so a maker's form could not ask for it (the VM film of 3 December showed white sparkles instead)
 EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke", "haze")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend", "bubble", "jeevanu", "lens")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend", "bubble", "jeevanu", "lens", "daana")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
@@ -2988,6 +2988,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or "",
                                                   **({"with": a["with_part"]} if a.get("with_part") in cut else {}),
                                                   **({"follow": True} if a.get("follow") else {}),
+                                                  **({"on": a["on"]} if a.get("on") else {}),      # the word on which it acts, where the form says one
                                                   **({"road": a["road"]} if a.get("road") else {}),      # the way it goes on: a rail, a slope
                                                   **({"named": False} if a.get("named") is False else {})}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
@@ -4325,6 +4326,7 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
     n = max(1, len(acts))
     for i, act in enumerate(acts):
         act = dict(act)
+        word = said_at([act.pop("on", "")], roman, seconds) if act.get("on") else None
         # a molecule's name in the part's name ("ATP" of "ATP synthase ka sir") does not name the part: the line that says
         # "ATP ka banna" does not say ATP synthase (job k13, L1: the head's name card came up on a line that never said it)
         words = [w for w in _content_words(names.get(act.get("part")) or "") if len(w) > 2 and not molecule_name(w)]
@@ -4332,7 +4334,7 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
         guess = min(found) / max(1, len(low)) * seconds - 0.2 if found and low else seconds * (0.1 + 0.7 * i / n)
         if found:
             cursor = min(found) + 1
-        at = min(max(0.3, guess, last + 1.2), max(0.3, seconds - 1.6))
+        at = min(max(0.3, guess, last + 1.2) if word is None else max(0.3, word), max(0.3, seconds - 1.6))
         act["at"] = round(at, 2)
         # the player names a part on screen only when the line says its name, and never when the form says not to
         act["named"] = act.get("named") is not False and any(says_name(low, w) for w in words)

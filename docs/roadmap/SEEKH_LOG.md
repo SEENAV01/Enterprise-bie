@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 17:11: a third heading, and one thing taken away at a time (work 2 of the mission)
+
+- **Run:** job an3-a (11.1, 155 lines, never met before), its form read by code with stand-ins for its pictures.
+- **Taught:** of its 135 painted lines code could write 100. What it lacked was of a kind and not of the heading: the trial that leaves out one of several things ("kabhi aag bujhao, kabhi tawa hatao, kabhi aata") had no way of showing; the places in the line's moments ("kaagaz ki sataah", "poori patti", "nali ka munh") were in no picture order, for only the way of the line's main happening was read; grains of starch had no drawing.
+- **Changed in BIE:** `hatao` and `laao` in the fixed form (a cut part leaves and comes back, on the word that the form gives: `act_times` takes it); a fire is a flame; what BIE draws is gone one by one; a going with no told beginning comes from beside, light from above; `chitra_suchi.pal_ke` asks the pictures for the places and the carried things of all moments (nobody is cut out and slid). TG-235. IMPLEMENTED.
+- **Measured (offline, with stand-ins):** 11.1: 100 → 121 of 135; 11.2: 200 → 216 of 232; 11.10.4, which has real pictures, unchanged at 122 of 139. Of what is left nearly all waits for a drawn state of its picture, which a real picture has and a stand-in has not.
+
 ## 1 January 2027, 17:02: where a heading's preparation spends its time, and a screen that waits
 
 - **Run:** jobs an2-a and an2-b (11.2, 277 lines), an3-a (11.1, 155 lines), Claude plan, no key, ₹0; a rehearsal of film 11.10.4 b with today's code on the workspace.
