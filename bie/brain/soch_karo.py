@@ -2034,6 +2034,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 vastu.change(world, name, {"dikhe": 1})
             if one.get("apne_aap"):                      # a number of the row that is being filled, said by the voice and by no moment
                 more = _apni_row(world[name], float(one["apne_aap"]), int(one.get("row") or 0), str(one.get("ikai") or "")) if world[name]["maan"].get("dikhe") else {}
+                if more and one.get("khaana"):           # a column that is read down is lit, not the one before it
+                    more = dict(more, roshan_k=one["khaana"], roshan_p=0)
                 if more:
                     moments.append({"shabd": word, "cheez": name, "kriya": "dikhna", "tak": more})
                     vastu.change(world, name, more)
@@ -3192,10 +3194,32 @@ def table_ke_number(world: dict, pal: list, text: str) -> list:
             copy = {"maan": dict(world[table]["maan"]), "poora": list(world[table].get("poora") or []), "row": world[table].get("row", 0)}
             if copy["poora"] and _khaane(copy, p, text):
                 line_row = line_row or int(copy.get("row") or 0)
+    neeche = _column_bola(world[table], text)
+    out += [(at, len(out) + i, {"shabd": said, "cheez": table, "kriya": "dikhna", "apne_aap": v, "row": i, "ikai": unit, "khaana": k}) for i, (at, said, v, unit, k) in enumerate(neeche, 1)]
     for m in re.finditer(r"(?<![\w.])\d+(?:\.\d+)?(?![\w²³])", text):
-        if not any(abs(float(m.group(0)) - v) < 1e-9 for v in own):
+        if not any(abs(float(m.group(0)) - v) < 1e-9 for v in own) and not any(q[0] == m.start() for q in neeche):
             out.append((soch_film.soch_place(text, m.group(0)), len(out), {"shabd": m.group(0), "cheez": table, "kriya": "dikhna", "apne_aap": m.group(0), "row": line_row, "ikai": next((u for v, u in soch.numbers(f"{text} ") if u and abs(float(v)) == float(m.group(0))), "")}))
     return [p for _, _, p in sorted(out, key=lambda x: x[:2])] if len(out) > len(pal) else pal
+
+
+def _column_bola(thing: dict, text: str) -> list:
+    """[(place in the line, the words, the number, its unit, the column)], one for each row, when the voice reads a column of the table down from its first row to
+    its last ("10 m, 20 m, 34 m aur 50 m aayi"): each number opens the box of its own row, whatever else shows it. The bars beside the table
+    said it, and the column stood empty for six lines (2.4 k lines 21 to 26). [] when no column that is still closed is read so."""
+    rows = [[c.strip() for c in str(r).split("|")] for r in (thing.get("poora") or []) if str(r).strip(" |")]
+    if len(rows) < 3:
+        return []
+    said = [(m.start(), m.group(0), m.group(1), m.group(2) or "") for m in re.finditer(r"(?<![\w.])(\d+(?:\.\d+)?)(?![\w²³]|\.\d)(?:\s(m/s²|m/s|km/h|km|cm|mm|m|s|kg|g|N|°C)(?![\w/²]))?", text)]
+    units, close = [u.strip() for u in str(thing["maan"].get("ikai") or "").split("|")], lambda q, u: not q or not u or q == u
+    for k in range(1, max(map(len, rows))):
+        down = [r[k] if k < len(r) else "" for r in rows]
+        if not all(re.fullmatch(r"\d+(?:\.\d+)?", c) for c in down) or any(len(q) > k and q[k] for q in ([c.strip() for c in str(thing["maan"].get(f"p{i}") or "").split("|")] for i in range(1, len(rows) + 1))):
+            continue
+        for at in range(len(said) - len(down) + 1):
+            part = said[at:at + len(down)]
+            if all(float(q[2]) == float(c) for q, c in zip(part, down)) and close(part[-1][3], units[k] if k < len(units) else ""):
+                return [(q[0], q[1], q[2], part[-1][3], k + 1) for q in part]
+    return []
 
 
 def _apni_row(thing: dict, v: float, row: int = 0, unit: str = "") -> dict:
