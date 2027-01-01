@@ -1215,6 +1215,24 @@ def _file_sign(path: Path) -> str:
         return "missing"
 
 
+def duniya_gayab(was: dict | None, chains: dict | None) -> str:
+    """The living world that the film this one goes on from was told on, when no run that this job names holds it now; "" when it is there, or there was
+    none. Then nothing is made and nothing spent: job bi10-d (1 January 2027) made 33 minutes of film without its pictures."""
+    shots = (was or {}).get("shots") or {}
+    return ("the world of the film it goes on from, " + ", ".join(shots) + ",") if shots and not (chains or {}).get("shots") else ""
+
+
+def khaali_film(built: dict, work: Path) -> str:
+    """Why this is no film to look at without sound, nor to make an MP4 of: a quarter of its shots, and two at least, have no picture. "" when it is one.
+    Job bi10-d (1 January 2027) asked a silent viewer about an empty stage and made an MP4 of it for 26 minutes."""
+    try:
+        shots = len(json.loads((work / "film.json").read_text(encoding="utf-8")).get("shots") or [])
+    except (OSError, ValueError, AttributeError):
+        shots = 0
+    gone = len(built.get("missing") or [])
+    return f"{gone} of {shots} shots have no picture: no silent look and no MP4 were made" if gone >= max(2, 0.25 * shots) else ""
+
+
 def frozen(watched: dict) -> bool:
     """A look whose page did not move: on most of its lines the screen stood still almost the whole line (a film made to
     stand still is rarer than a look that failed: the second looks of jobs cf5s and cf5t stood still on 43 and 39 of 48
@@ -1734,6 +1752,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 shadow, chains = chain_lines(chhaya_from, shadow, question, work, getattr(args, "course", "") or "")
                 if chains:
                     summary["dhaara"] = chains
+                gayab = duniya_gayab(vm_studio.maybe_json(args.resume_from, "dhaara.json") if getattr(args, "resume_from", "") else None, chains)
+                if gayab:
+                    raise SystemExit(f"{gayab} is not found from {chhaya_from}")
                 if coded:                                # what those shots show, code's boards and lines do not: they are found again as those lines left them
                     from bie.brain import dhaara_shot, soch_karo
                     coded = soch_karo.bina(coded, [r["n"] for r in shadow["lines"] if str(r.get("duniya") or "").startswith((dhaara_shot.DUNIYA, manch.WORLD))], {str(r.get("duniya")) for r in shadow["lines"]},
@@ -2173,7 +2194,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 except Exception as exc:                 # the check is help, never the run's end
                     summary["film_check"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
             built, watched, folder = make("2")
-        if form == "code" and brain == "claude" and watch is None:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); of a film that is gone on from, at the one before it too: what has got better, by the same eyes
+        bina_tasveer = khaali_film(built, work)
+        if bina_tasveer:
+            summary["ruka"] = bina_tasveer
+        if form == "code" and brain == "claude" and watch is None and not bina_tasveer:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); of a film that is gone on from, at the one before it too: what has got better, by the same eyes
             if watched.get("frozen"):                    # nothing moved on what he would be shown: he would ask of every line why the picture stands still (job bi9-d: 0.8 million tokens for that)
                 summary["mook"] = {"nahi": "the look's page stood still"}
             elif (folder / "mook").is_dir():
@@ -2190,7 +2214,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
                 with timed(summary, "notes page"):
                     summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
-        if getattr(args, "mp4", False) and watch is None and look is None and page.is_file():
+        if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock
             # (tools/film_render.py; job k17, 10 December 2026: recorded on this slow machine, the camera moved at 12.5
