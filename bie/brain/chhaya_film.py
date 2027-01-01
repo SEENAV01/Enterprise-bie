@@ -1221,6 +1221,7 @@ class Writer:
         flips = flips or {}
         flips = flips.get("lines") if isinstance(flips.get("lines"), dict) else flips     # flips.json: {"lines": {...}}
         self.flipped = {str(k).split("|")[0] for k, v in flips.items() if v and isinstance(v, list)}
+        self.khadi_haalat = {str(k): str(v[-1]).rsplit("/", 1)[-1].rsplit(".", 1)[0] for k, v in flips.items() if v and isinstance(v, list)}      # the state in which each line leaves its picture
         # a line whose flip-book plays its shot's process states (cloud → electron going → proton alone) shows the
         # change itself: a kit move of it on top doubles it (job cf5s's review: two electrons left one hydrogen, L27)
         states = {str(k): {str(x).rsplit(".", 1)[0] for x in v} for k, v in (states or {}).items() if isinstance(v, list)}
@@ -1475,7 +1476,7 @@ class Writer:
             self.shot_id = sid
             for row in run["rows"]:
                 self.cur_shot = shot
-                shot["sentences"].append(self.sentence(row, w, d))
+                shot["sentences"].append(self.sentence(row, self.haalat_ka(w, f"{sid}|{len(shot['sentences'])}"), d))
                 tasveer_karo.khade(self, shot["sentences"][-1], row)
                 if first and len(shot["sentences"]) == 1 and shot.get("vastu"):
                     self.as_it_opens(shot, str(self.text(row)))
@@ -5308,6 +5309,13 @@ class Writer:
             ends = [(p["x"], p["y"]) for p in s["pins"] if not p["card"]][:2]
             if len(ends) == 2:
                 s["sketch"].append(sk(f"teer{row.get('n')}", "arrow", [list(ends[0]), list(ends[1])], "gold", word, hand=True))
+
+    def haalat_ka(self, w: dict, line: str) -> dict:
+        """The world as its picture stands on this line: where a state (``chitra_haalat``) has a thing elsewhere, the line finds it there, with its outline there."""
+        row = (w.get("haalat_at") or {}).get(self.khadi_haalat.get(line)) or {}
+        if not row:
+            return w
+        return dict(w, at={**(w.get("at") or {}), **(row.get("at") or {})}, **({"areas": row["areas"]} if row.get("areas") else {}))
 
     def side_words(self, s: dict, row: dict, world: dict, text: str) -> None:
         """The line's own words for the two sides ("ek taraf zyada aur ek taraf kam", "bahut saare H⁺ ... thode-se")

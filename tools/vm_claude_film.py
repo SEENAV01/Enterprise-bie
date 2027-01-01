@@ -442,14 +442,14 @@ def heading_pictures(work: Path, source: str) -> dict:
     """The pictures that the heading had drawn once for all its films (tools/vm_khel_tasveer.py, ``chitra``), put where this film's maker would have had them made: {"worlds": how many, "baaki": {world: why it is still asked
     for}}; {} when its run has none."""
     import vm_studio
-    from bie.brain import chitra_suchi
+    from bie.brain import chitra_haalat, chitra_suchi
     suchi, maps = vm_studio.maybe_json(source, "chitra.json"), vm_studio.maybe_json(source, "chitra-maps.json")
     if not suchi or not maps:
         return {}
     read = lambda name: json.loads((work / name).read_text(encoding="utf-8"))
     shots = read("shots.json")
     shadow, zinda = (read(n) if (work / n).exists() else {} for n in ("chhaya.json", "zinda.json"))
-    got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"), shadow.get("duniya") or [], zinda or [])
+    got = chitra_suchi.film_ke(suchi, maps, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], read("needs.json"), shadow.get("duniya") or [], zinda or [], str(shadow.get("film") or ""))
     got["worlds"] = {w: {**m, "at": chitra_suchi.upar_rakho(m.get("at") or {})} for w, m in got["worlds"].items()}
 
     def bytes_of(p: dict) -> bytes:
@@ -466,19 +466,29 @@ def heading_pictures(work: Path, source: str) -> dict:
             return vm_studio.read_bytes(source, f"pictures/{p['se']}.jpg")
     (work / "pictures").mkdir(parents=True, exist_ok=True)
     for p in list(got["pictures"]):
+        mine = {p["id"], *(chitra_haalat.naam(p["id"], k) for k in p.get("haalat") or [])}
         try:
-            data = bytes_of(p)
             from PIL import Image
             import io
-            Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{p['id']}.png")
+            for k in p.get("haalat") or [0]:              # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
+                data = bytes_of(p) if k < 2 else vm_studio.read_bytes(source, f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg")
+                Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{chitra_haalat.naam(p['id'], k) if k else p['id']}.png")
         except Exception as exc:                          # not to be had: asked for as before
-            world = next(w for w, m in got["worlds"].items() if m.get("picture") == p["id"])
+            world = next(w for w, m in got["worlds"].items() if m.get("picture") in mine)
             got["baaki"][world] = f"its picture could not be read: {type(exc).__name__}"
             got["pictures"].remove(p)
             got["worlds"].pop(world)
-            got["shots"] = {k: v for k, v in got["shots"].items() if v != p["id"]}
+            got["flips"] = {k: v for k, v in got["flips"].items() if got["shots"].get(k.split("|")[0]) not in mine}
+            got["shots"] = {k: v for k, v in got["shots"].items() if v not in mine}
     (work / "chitra-film.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {"worlds": len(got["worlds"]), "baaki": got["baaki"]}
+    return {"worlds": len(got["worlds"]), "baaki": got["baaki"], **({"haalat": sum(len(v) > 1 for v in got["flips"].values())} if got["flips"] else {})}
+
+
+def ghar_ke_flips(work: Path, flips) -> dict:
+    """flips.json with what the heading's pictures do on this film's lines (``chitra_haalat.flips``); what stands in it already, the maker's or the fixed form's, stays."""
+    path, flips = work / "chitra-film.json", flips if isinstance(flips, dict) else {}
+    own = (json.loads(path.read_text(encoding="utf-8")).get("flips") or {}) if path.exists() else {}
+    return {**flips, "lines": {**own, **(flips.get("lines") or {})}} if own else flips
 
 
 def ghar_milao(work: Path, pictures: dict, report: dict) -> dict:
@@ -490,7 +500,7 @@ def ghar_milao(work: Path, pictures: dict, report: dict) -> dict:
     ids = {p["id"] for p in got["pictures"]}
     out = {**pictures, "pictures": [p for p in pictures.get("pictures") or [] if p.get("id") not in ids] + got["pictures"], "shots": {**(pictures.get("shots") or {}), **got["shots"]}}
     (work / "pictures.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    report["made"].update({i: [f"{i}.png"] for i in ids})
+    report["made"].update({p["id"]: [f"{p['id']}-{k}.png" for k in p["haalat"]] if p.get("haalat") else [f"{p['id']}.png"] for p in got["pictures"]})
     return out
 
 
@@ -856,7 +866,7 @@ def phir_dikhao(work: Path, shadow: dict, question: dict, film: dict, baithak, d
         for name in ("karo.json", "flips.json"):
             (work / name).write_bytes(before[name]) if name in before else (work / name).unlink(missing_ok=True)
     try:
-        sitting = baithak("sudhaar", sudhaar.chitthi(asked, dekha, film, fixed, maps, states, read("english.json"), read("pal.json"), picture, work), "", work, [ROOT], "high")
+        sitting = baithak("sudhaar", sudhaar.chitthi(asked, dekha, film, fixed, maps, states, read("english.json"), read("pal.json"), picture, work, (read("flips.json") or {}).get("lines")), "", work, [ROOT], "high")
         form, bure = read("sudhaar.json"), []
         for again in (False, True):
             bure = sudhaar.galti(form, asked, maps, fixed, lines, states)
@@ -1372,7 +1382,8 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
         if p.get("grid"):
             for k in (1, 2, 3, 4):
                 names[f"{p['id']}-{k}"] = f"pictures/{p['id']}-{k}.png"
-        names[p["id"]] = f"pictures/{p['id']}-1.png" if p.get("grid") else f"pictures/{p['id']}.png"
+        names.update({f"{p['id']}-{k}": f"pictures/{p['id']}-{k}.png" for k in p.get("haalat") or []})
+        names[p["id"]] = f"pictures/{p['id']}-1.png" if p.get("grid") or p.get("haalat") else f"pictures/{p['id']}.png"
     shots = pictures.get("shots") or {}
     spec = {"film": "film.json", "question": question_file.name, "chapter": "chapter.txt",
             "subject": (json.loads(question_file.read_text(encoding="utf-8")).get("course") or ""),
@@ -1471,7 +1482,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     voices = json.loads((work / "voices.json").read_text(encoding="utf-8")) if (work / "voices.json").exists() else {}
     lines = [{"roman": str(x.get("roman") or ""), "voice": str(voices.get(str(x.get("roman") or "")) or "")}
              for x in question.get("teacher_lines") or []]
-    flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
+    flips = ghar_ke_flips(work, json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {})
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
     maps = chhaya_film.clean_part_ids(maps)          # part ids the film may carry (job k13: "atp-sir")
     fixed = []

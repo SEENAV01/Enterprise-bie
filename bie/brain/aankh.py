@@ -886,6 +886,12 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
             report.setdefault("wheels", []).extend({"world": name, "part": p["id"], "box": p["box"]} for p in added)
         if missed:
             report.setdefault("wheels_not_found", []).extend({"world": name, "name": m} for m in missed)
+    for name, w in (laid.get("worlds") or {}).items():   # a picture's other states (bie/brain/chitra_haalat.py): a leaf that hangs has its outline where it hangs
+        for stem, row in (w.get("haalat_at") or {}).items():
+            png = work / "pictures" / f"{stem}.png"
+            if png.exists() and w.get("at"):
+                row["areas"] = areas(load(png), {**w["at"], **(row.get("at") or {})})
+                report.setdefault("haalat", []).append(stem)
     (work / "maps.json").write_text(json.dumps(laid, ensure_ascii=False, indent=1), encoding="utf-8")
     report["faces_by_eyes"] = _detector() is not None
     report["sam"] = _SAM[0] is not None if _SAM else sam_cutter() is not None     # whether SAM cut any area this run

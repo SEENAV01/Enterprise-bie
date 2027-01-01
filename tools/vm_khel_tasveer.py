@@ -158,7 +158,7 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
     import ek_nazar
     import vm_studio
     from PIL import Image
-    from bie.brain import rang_kunji
+    from bie.brain import chitra_haalat, rang_kunji
     from vm_claude_film import JPEG_QUALITY, science_look
     suchi = vm_studio.maybe_json(source, "chitra.json") or {}
     if not suchi.get("pictures"):
@@ -178,14 +178,58 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
         kept = {q["world"]: worlds[q["world"]] for q in suchi["pictures"] if q["world"] in worlds}      # in the order they were asked for, whichever came first
         (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], kept)} for w, m in kept.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    def haalatein(p):
+        """The states of one picture, each drawn as an edit of the first (bie/brain/chitra_haalat.py), looked at beside it, and drawn once more with the reason when the change cannot be seen in it. One that does not come is left out, and the film stays in the state before it."""
+        world, first, rows = p["world"], folder / f"{p['id']}.jpg", []
+        for k, state in enumerate(p.get("haalat") or [], 1):
+            hai, name = state.get("hai"), chitra_haalat.naam(p["id"], k)
+            if not hai:
+                continue
+            sign = hashlib.sha1(f"{worlds[world]['hukm']}|{hai}".encode()).hexdigest()[:12]
+            was = next((x for x in before.get(world, {}).get("haalat") or [] if x.get("k") == k and x.get("hukm") == sign), None)
+            target, bad = folder / f"{name}.jpg", []
+            try:
+                if was:
+                    target.write_bytes(vm_studio.read_bytes(source, f"chitra/{name}.jpg"))
+                    rows.append(was)
+                    continue
+                for baar in range(2):
+                    png = folder / f"{name}.png"
+                    vm_studio.draw(client, chitra_haalat.NAYI.format(hai=hai) + (khel_tasveer.PHIR.format(why="; ".join(bad)[:600]) if bad else ""), png, reference=first)
+                    with taala:
+                        said["haalat"] = said.get("haalat", 0) + 1
+                    new, share = chitra_haalat.jodo(Image.open(first), Image.open(png))
+                    png.unlink()
+                    new.save(target, "JPEG", quality=JPEG_QUALITY)
+                    moved, bad, _ = chitra_haalat.dekho(client, model, first, target, hai, worlds[world].get("at") or {})
+                    if not bad:
+                        rows.append({"k": k, "naam": state["naam"], "hukm": sign, "at": moved, "badla": round(share, 2)})
+                        break
+            except Exception as exc:
+                bad = [f"{type(exc).__name__}: {str(exc)[:160]}"]
+            if bad:
+                target.unlink(missing_ok=True)
+                with taala:
+                    said["baaki"][f"{world}: {state['naam']}"] = "; ".join(bad)[:300]
+        with taala:
+            if rows:
+                worlds[world] = {**worlds[world], "haalat": rows}
+            naksha()
+
     def ek_tasveer(p):
+        pehli(p)
+        if p["world"] in worlds and p.get("haalat"):
+            haalatein(p)
+
+    def pehli(p):
         world, target = p["world"], folder / f"{p['id']}.jpg"
         hukm = hashlib.sha1(p["prompt"].encode()).hexdigest()[:12]
         if before.get(world, {}).get("picture") == p["id"] and before[world].get("hukm", hukm) == hukm:      # ordered anew, it is drawn anew
             try:
                 target.write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
                 with taala:
-                    worlds[world] = before[world]
+                    worlds[world] = {k: v for k, v in before[world].items() if k != "haalat"}      # its states are asked for again below, each kept by its own words
+                    worlds[world].setdefault("hukm", hukm)
                     said["kept"] += 1
                 return
             except Exception:                            # its picture is not there: drawn again

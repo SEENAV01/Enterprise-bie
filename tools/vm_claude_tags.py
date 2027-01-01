@@ -694,10 +694,40 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
         p["id"] = p["id"] if p["id"] not in taken else chitra_suchi.pid(p["world"], taken)
         taken.add(p["id"])
     pictures, bina = [*kept, *got["pictures"]], {**bina, **got["nahi"]}
+    states = haalat_kaam(ask, work, title, films, pictures, sitting)
     (work / "chitra.json").unlink(missing_ok=True)
     if pictures:
         (work / "chitra.json").write_text(json.dumps({"schema": chitra_suchi.SCHEMA, "pictures": pictures, "nahi": bina}, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {**out, "pictures": len(pictures), **({"nahi": bina} if bina else {}), **({"baaki": bad[:40]} if bad else {})}
+    return {**out, "pictures": len(pictures), **({"haalat": states} if states else {}), **({"nahi": bina} if bina else {}), **({"baaki": bad[:40]} if bad else {})}
+
+
+def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sitting: str = "") -> dict:
+    """The states of the heading's pictures (``bie/brain/chitra_haalat.py``), put into ``pictures`` ("haalat", "kab"): asked once for all films, in the session that wrote the orders. A picture of an earlier run whose states were told already, for these very
+    lines, keeps them; one that was ordered before there were states is asked about now, and is not drawn again for it."""
+    import hashlib
+    from bie.brain import chitra_haalat
+    by = {chitra_haalat.norm(p["world"]): p for p in pictures}
+    want = {w: rows for w, rows in chitra_haalat.kaunsi(films).items() if chitra_haalat.norm(w) in by}
+    sign = {w: hashlib.sha1(json.dumps([[x["film"], x["n"], x["bol"], x["dekhna"]] for x in rows], ensure_ascii=False).encode()).hexdigest()[:12] for w, rows in want.items()}
+    left = {w: rows for w, rows in want.items() if by[chitra_haalat.norm(w)].get("haalat_hukm") != sign[w]}
+    out, bad = {"worlds": len(want), "asked": len(left), "calls": 0}, []
+    if not want:
+        return {}
+    task = chitra_haalat.poochho(left, {w: by[chitra_haalat.norm(w)]["prompt"] for w in left}, title, work) if left else ""
+    got: dict = {}
+    while task and out["calls"] < 2:
+        (work / "haalat.json").unlink(missing_ok=True) if not out["calls"] else None
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        got, bad = chitra_haalat.parkho(read_json(work / "haalat.json", "haalat.json")[0], left)
+        task = chitra_haalat.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:40])) if bad else ""
+    (work / "haalat.json").unlink(missing_ok=True)
+    for w, row in got.items():
+        p = by[chitra_haalat.norm(w)]
+        for k in ("haalat", "kab", "ek_hi"):
+            p.pop(k, None)
+        p.update(row, haalat_hukm=sign[w])
+    return {**out, "haalat": sum(len(p.get("haalat") or []) - 1 for p in pictures if p.get("haalat")), **({"baaki": bad[:40]} if bad else {})}
 
 
 def run_tags(args, *, run=None, binary: str = "") -> dict:

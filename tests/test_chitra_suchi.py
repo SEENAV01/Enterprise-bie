@@ -106,7 +106,7 @@ class TheList(unittest.TestCase):
 
     def test_two_worlds_never_share_a_picture_name(self):
         self.assertEqual(cs.pid("CO₂ ki dukaan"), "ghar-co2-ki-dukaan")
-        self.assertEqual(cs.pid("CO2 ki dukaan", {"ghar-co2-ki-dukaan"}), "ghar-co2-ki-dukaan-2")
+        self.assertEqual(cs.pid("CO2 ki dukaan", {"ghar-co2-ki-dukaan"}), "ghar-co2-ki-dukaan-b")
         self.assertEqual(cs.pid("चक्की"), "ghar-chitra")
 
     def test_a_film_takes_only_a_picture_that_holds_all_it_names(self):
@@ -160,7 +160,7 @@ class NobodyIsAskedForAPlainGround(unittest.TestCase):
         maps, shots = {"worlds": {"Mandi": {"picture": "ghar-mandi", "at": {"godaam": [1, 2], "ghoda": [5, 5]}}}}, [{"id": "S1", "world": "Mandi"}]
         zinda = [{"id": "dhaara-1", "ghar": "Mandi", "world": {"at": {"Godaam": [20, 30]}}}]
         got = cs.film_ke(suchi, maps, shots, {"Mandi": {"names": ["godaam", "Sawaal ka nishaan", "Mela"]}}, [{"naam": "Mela"}], zinda)      # another world's name is no thing of this one
-        self.assertEqual((got["pictures"][0]["se"], got["worlds"]["Mandi"]["at"], got["shots"]), ("dhaara-1", {"Godaam": [20, 30]}, {"S1": "ghar-mandi-2"}))
+        self.assertEqual((got["pictures"][0]["se"], got["worlds"]["Mandi"]["at"], got["shots"]), ("dhaara-1", {"Godaam": [20, 30]}, {"S1": "ghar-mandi-b"}))
         got = cs.film_ke(suchi, maps, shots, {"Mandi": {"names": ["godaam", "ghoda"]}}, [], zinda)
         self.assertEqual(got["shots"], {"S1": "ghar-mandi"})                         # it names what the living world does not hold: the ordered one
 

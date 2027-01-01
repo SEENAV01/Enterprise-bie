@@ -89,8 +89,8 @@ def _pal(rows) -> str:
     return "; ".join(f"on \"{p.get('shabd')}\": {p.get('dikhe')}" for p in rows or [] if p.get("dikhe"))
 
 
-def chitthi(asked: list, dekha: dict, film: dict, chhaya: dict, maps: dict, states: dict, english: dict, pal: dict, tasveer, work) -> str:
-    """The one message to the maker. ``tasveer(name)``: where a picture with its ruler lies, or ""; ``pal``: {line: what the form wants seen, word by word}."""
+def chitthi(asked: list, dekha: dict, film: dict, chhaya: dict, maps: dict, states: dict, english: dict, pal: dict, tasveer, work, flips: dict | None = None) -> str:
+    """The one message to the maker. ``tasveer(name)``: where a picture with its ruler lies, or ""; ``pal``: {line: what the form wants seen, word by word}; ``flips``: flips.json's lines, the drawn states that stand on each line now."""
     by, seen, want = {int(r["n"]): r for r in dekha.get("lines") or []}, dekha.get("dekha") or {}, {int(r.get("n") or 0): r for r in chhaya.get("lines") or []}
     lines, worlds, n = [], [], 0
     for shot in film.get("shots") or []:
@@ -102,14 +102,16 @@ def chitthi(asked: list, dekha: dict, film: dict, chhaya: dict, maps: dict, stat
         if world not in worlds:
             worlds.append(world)
         lines.append(f"\n## {world}")
-        for k, s in zip(here, shot["sentences"]):
+        for i, (k, s) in enumerate(zip(here, shot["sentences"])):
+            state = [tasveer_karo.naam_haalat(x) for x in (flips or {}).get(f"{shot.get('id')}|{i}") or []]
+            state = list(dict.fromkeys([state[0], state[-1]])) if state else []
             text, saw = str(s.get("roman") or ""), str((seen.get(str(k)) or {}).get("dekha") or "")
             if k not in asked:
-                lines.append(f"{k}. \"{text}\" · stays; seen: {saw}")
+                lines.append(f"{k}. \"{text}\" · stays{'; the picture is ' + ' → '.join(state) if state else ''}; seen: {saw}")
                 continue
             en = english.get(text) or ""
             lines.append(f"{k}. LIKHO \"{text}\"" + (f"\n   in English: {en}" if en else "") + f"\n   the form wants: {_pal(pal.get(str(k)) or pal.get(k)) or str(want.get(k, {}).get('dekhna') or '')}"
-                         + f"\n   seen: {saw}\n   why that does not tell it: {by[k]['kyun']}")
+                         + (f"\n   the picture is now: {' → '.join(state)}" if state else "") + f"\n   seen: {saw}\n   why that does not tell it: {by[k]['kyun']}")
     at = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     duniya, pics = [], []
     for world in worlds:

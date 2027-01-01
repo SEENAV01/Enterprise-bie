@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 
+from . import chitra_haalat
 from .chhaya_film import APNI, Writer, actor, measuring, needs, norm
 
 SCHEMA = "bie.chitra-suchi/1"
@@ -101,9 +102,10 @@ def maang(films: dict, pal: dict | None = None) -> dict:
 def pid(world: str, taken=()) -> str:
     """The picture's name for a world."""
     base = PEHCHAAN.sub("-", str(world).lower().translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))).strip("-")[:30].strip("-") or "chitra"
-    name, n = f"ghar-{base}", 2
-    while name in taken:
-        name, n = f"ghar-{base}-{n}", n + 1
+    name, n = f"ghar-{base}", 0
+    while name in taken:                                             # a letter, for "-2" is a picture's second state (``chitra_haalat``)
+        n += 1
+        name = f"ghar-{base}-{'bcdefghijklmnopqrstuvwxyz'[n - 1]}"
     return name
 
 
@@ -235,15 +237,16 @@ def zameen_ki_tasveer() -> bytes:
     return out.getvalue()
 
 
-def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=()) -> dict:
-    """What a film takes of its heading's pictures: {"pictures": pictures.json's, "shots": {shot: picture}, "worlds": the maps of its worlds, "baaki": {world: why it is still to be asked for}}. ``shots``: shots.json; ``wants``: needs.json.
+def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=(), film: str = "") -> dict:
+    """What a film takes of its heading's pictures: {"pictures": pictures.json's, "shots": {shot: picture}, "worlds": the maps of its worlds, "baaki": {world: why it is still to be asked for}, "flips": {a shot's line: the states it shows}}. ``shots``: shots.json; ``wants``: needs.json.
+    ``film``: its name in the heading, by which the states of a picture (``chitra_haalat``) are told for it.
 
     ``duniya``: the form's worlds; one that the order said cannot be a picture (``nahi``: beads on a counter, one molecule's atoms) stands on a plain ground that code makes (``zameen``), and nobody is asked. ``zinda``: the film's living worlds
     [{"id", "ghar", "world"}] (``dhaara_shot``): a line of the very place that the living world cannot show stands on the living world's own picture, never on another painting of the same place."""
     by = {norm(p["world"]): p for p in (suchi or {}).get("pictures") or []}
     laid = {norm(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
     bina, rows, homes = {norm(w) for w in (suchi or {}).get("nahi") or {}}, {norm(d.get("naam")): d for d in duniya or []}, {norm(k["ghar"]): k for k in zinda or [] if k.get("ghar") and (k.get("world") or {}).get("at")}
-    out = {"pictures": [], "shots": {}, "worlds": {}, "baaki": {}}
+    out = {"pictures": [], "shots": {}, "worlds": {}, "baaki": {}, "flips": {}}
 
     def rakho(world, there, picture):
         out["worlds"][world] = there
@@ -268,5 +271,14 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         if lost:                                                     # a name of a later form
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue
-        rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
+        states = {int(s["k"]): s for s in there.get("haalat") or []}
+        ways, opens = chitra_haalat.flips(p["id"], p.get("kab") or {}, film, shots, world, states)
+        there = {k: v for k, v in there.items() if k != "haalat"}
+        if not ways:
+            rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
+            continue
+        there = {**there, "picture": chitra_haalat.naam(p["id"], 1), "haalat_at": {chitra_haalat.naam(p["id"], k): {"at": upar_rakho(s.get("at") or {})} for k, s in states.items()}}
+        rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False, "haalat": [1, *sorted(states)]})
+        out["shots"].update({s: name for s, name in opens.items() if s in out["shots"]})
+        out["flips"].update(ways)
     return out
