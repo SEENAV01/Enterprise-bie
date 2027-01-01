@@ -22,10 +22,11 @@ from __future__ import annotations
 import math
 import re
 
-from . import aatma, bal_film, ek_pal, kahe, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
+from . import aatma, bal_film, ek_pal, kahe, kata_hissa, kiski, lewis_film, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
+APNE = {"bal": bal_film, "lewis": lewis_film}      # what a world may hold in place of a list of things: a run of forces, a molecule's electrons. Each gives the world, its lines and what it could not read
 CHORDS, FOLLOW = ("naap.jeeva",), ("naap.patti", "naap.tikona", "naap.bindu")
 VALUE = {"naap.bindu": "maan", "naap.khadi": "maan", "naap.gaadi": "maan", "naap.nishan": "maan", "naap.meter": "maan", "naap.teer": "maan",
          "naap.leti": "maan", "naap.patti": "lambai", "naap.ghadi": "pal", "naap.ank": "maan"}
@@ -434,6 +435,15 @@ KISKI_CURVE = "a curve draws the motion of its kiska: say whose each curve is"
 BINDU_DO = ": give its points in gati_aur, and name them for it in kiska"
 
 
+def apna(soch_form: dict, world: str) -> tuple:
+    """(the module that makes this world from its model, the model) where the form gives one (``APNE``), else (None, {})."""
+    return next(((mod, got[world]) for key, mod in APNE.items() if isinstance(got := soch_form.get(key), dict) and got.get(world)), (None, {}))
+
+
+def apne_problems(soch_form: dict, tags: dict) -> list:
+    return [x for mod in APNE.values() for x in mod.problems(soch_form, tags)]
+
+
 def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     """What is missing or wrong in the things a film's measuring worlds are said to hold."""
     from .saancha import gati
@@ -446,7 +456,7 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     used: dict = {}
     for r in soch_form.get("lines") or []:
         for p in r.get("pal") or []:
-            if where.get(r.get("n")) in worlds and where[r["n"]] not in (soch_form.get("bal") or {}):      # a world that forces move has its run, not a list
+            if where.get(r.get("n")) in worlds and not apna(soch_form, where[r["n"]])[0]:      # a world that forces move has its run, not a list
                 used.setdefault(where[r["n"]], {}).setdefault(str(p.get("cheez")), None)
     if not used:
         return []
@@ -3780,9 +3790,10 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         total += len(rows)
         if not rows:
             continue
-        if (soch_form.get("bal") or {}).get(name):       # what forces move: its run is the picture (bal_film)
+        khud, spec = apna(soch_form, name)
+        if khud:                                         # what forces move, a molecule's electrons: the model is the picture
             try:
-                got = bal_film.ek_duniya(soch_form["bal"][name], rows)
+                got = khud.ek_duniya(spec, rows)
             except Exception as exc:
                 baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
                 continue

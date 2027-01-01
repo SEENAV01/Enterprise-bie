@@ -55,6 +55,13 @@
    "min": 0,
    "max": 1,
    "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "poore": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: whole numbers only while it changes (1): things that are counted, not measured"
   }
  },
  "hisaab": {
@@ -88,7 +95,18 @@
    "chamak": 1
   },
   {
+   "kab": "poore < 0.5",
    "text": "{naam} = {maan|~2} {ikai}",
+   "at": [
+    "0",
+    "aks * 0.34"
+   ],
+   "size": "aks",
+   "rang": "rang"
+  },
+  {
+   "kab": "poore > 0.5",
+   "text": "{naam} = {maan|~0} {ikai}",
    "at": [
     "0",
     "aks * 0.34"
