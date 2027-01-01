@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from bie.brain import chhaya_film, soch_badal, studio_film, vastu
+from bie.brain import chhaya_film, manch, soch_badal, studio_film, vastu
 from tests import test_vastu
 from tests.test_kata_aur_gol import AXES, MUDI
 from tests.test_saamaan import film, pal
@@ -95,6 +95,12 @@ class OnTheFilm(unittest.TestCase):
         ids = {x["id"] for x in said[0]["sketch"] if x.get("style") == "soch"}
         self.assertEqual({u["id"] for u in said[0]["unsketch"] if u["how"] == "shatter"}, ids)
         self.assertEqual(len(ids), 2)
+
+    def test_a_scene_of_photographs_leaves_these_lines_to_their_own_world(self):
+        rows = [{"n": n, "duniya": "Dukaan ka hisaab"} for n in (1, 2, 3, 4)]
+        karo = {"duniya": {"Dukaan ka hisaab": {"cheezein": [{"naam": "Board", "card": "naap.board"}]}}, "lines": {"1": [{"likho": "5", "par": "Board"}], "2": [{"soch": "roz 5 dabbe"}], "3": [{"soch_toot": 1}], "4": [{"likho": "3", "par": "Board"}]}}
+        got = manch.apni_jagah({"scenes": [{"naam": "Dukaan", "lines": [0, 1, 2, 3], "model": "m", "cheez": []}]}, {"lines": rows}, karo)
+        self.assertEqual(got["scenes"][0]["lines"], [0, 3])
 
     def test_the_player_draws_it_and_the_check_of_a_film_knows_it(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
