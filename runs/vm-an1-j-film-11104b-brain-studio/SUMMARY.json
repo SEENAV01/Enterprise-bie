@@ -1,0 +1,726 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "parda",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 72630,
+    "output_tokens": 289
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write work/parda.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 36144,
+     "last": 36486,
+     "max": 36486,
+     "per_call": [
+      36144,
+      36486
+     ]
+    }
+   },
+   "notional_usd": 0.20034520000000003,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 49546,
+    "cache_creation_input_tokens": 23080,
+    "output_tokens": 289
+   }
+  },
+  {
+   "step": "mook: dekhna",
+   "reply": "DONE — I wrote `mook.json` with all 41 parts. I couldn't run a JSON syntax check because shell commands aren't allowed here.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 413891,
+    "output_tokens": 8523
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 15,
+     "Bash": 1,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/patra-15.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26008,
+     "last": 94246,
+     "max": 94246,
+     "per_call": [
+      26008,
+      48373,
+      67932,
+      86732,
+      90600,
+      94246
+     ]
+    }
+   },
+   "notional_usd": 0.8679238,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 335079,
+    "cache_creation_input_tokens": 78800,
+    "output_tokens": 8523
+   }
+  },
+  {
+   "step": "mook: milana",
+   "reply": "\" stands over three water drops.\n  - **Part 8:** I could not tell that the plant's changed state is what stops sugar-making.\n  - **Part 19:** nothing showed the CO₂ in the leaf going down.\n  - **Part 20:** nothing showed how much CO₂ is ready to be had.\n  - **Part 32:** the plant turns fresh again while the line only says what surface area is.\n  - **Part 36:** the dial says \"Enzyme action\", not metabolic activity.\n- **adhoora (3):**\n  - **Part 2:** nothing showed the water being used up.\n  - **Part 4:** there was no light reaction to see.\n  - **Part 17:** I did not see the guard cells go limp.",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 198656,
+    "output_tokens": 2124
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-j-film-11104b/mook-3rezljbv/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 97025,
+     "last": 101631,
+     "max": 101631,
+     "per_call": [
+      97025,
+      101631
+     ]
+    }
+   },
+   "notional_usd": 1.0077532,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 191267,
+    "cache_creation_input_tokens": 7385,
+    "output_tokens": 2124
+   }
+  },
+  {
+   "step": "sudhaar",
+   "reply": "I wrote `sudhaar.json` with new steps for all 10 lines and left none out: water now splits into O₂, H⁺ and electrons at PS II; \"reactant\" sits on the water itself; both arrows come from the wet soil, so \"photosynthesis\" is on a leaf and not on drops; the guard cells lose water and are labelled \"limp\"; CO₂ bounces off the shut pore and inside CO₂ falls from 6 to 2; and the reacting molecules slow under \"metabolic activity\". Line 32 stays on the curled state instead of the plant turning fresh again, but kept line 33 still opens fresh, so the viewer may see the \"recovery\" there instead.",
+   "turns": 12,
+   "usage": {
+    "input_tokens": 163602,
+    "output_tokens": 15431
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Read": 10,
+     "Write": 1
+    },
+    "reads": {
+     "work/pictures/ruled/ghar-ps-ii-paas-se.jpg": 1,
+     "work/pictures/ruled/ghar-water-stress-wala-paudha-1.jpg": 1,
+     "work/pictures/ruled/ghar-water-stress-wala-paudha-2.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-1.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-2.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-3.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ke-andar-1.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ke-andar-2.jpg": 1,
+     "work/pictures/ruled/ghar-sookha-gamla-1.jpg": 1,
+     "work/pictures/ruled/ghar-sookha-gamla-2.jpg": 1
+    },
+    "writes": {
+     "Write work/sudhaar.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 33444,
+     "last": 72223,
+     "max": 72223,
+     "per_call": [
+      33444,
+      57935,
+      72223
+     ]
+    }
+   },
+   "notional_usd": 0.7842238,
+   "split": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 106819,
+    "cache_creation_input_tokens": 56777,
+    "output_tokens": 15431
+   }
+  },
+  {
+   "step": "sudhaar: again",
+   "reply": "I mended all three by adding a new place, \"PS II ke neeche paani\" (the water just under PS II, [40, 82] with ghera [5, 4]), and pointing line 3's two labels and line 4's light-up at it instead of \"Paani\". I also sent the water on line 3 (karo 1 and 4) there instead of to \"PS II\", so the labels stand on it; nothing else changed.",
+   "turns": 6,
+   "usage": {
+    "input_tokens": 229905,
+    "output_tokens": 2211
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Edit": 4,
+     "Bash": 1
+    },
+    "reads": {},
+    "writes": {
+     "Edit work/sudhaar.json": 4
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 73482,
+     "last": 78910,
+     "max": 78910,
+     "per_call": [
+      73482,
+      77513,
+      78910
+     ]
+    }
+   },
+   "notional_usd": 0.9266062,
+   "split": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 223212,
+    "cache_creation_input_tokens": 6687,
+    "output_tokens": 2211
+   }
+  },
+  {
+   "step": "mook-baad: dekhna",
+   "reply": "DONE",
+   "turns": 17,
+   "usage": {
+    "input_tokens": 343063,
+    "output_tokens": 9189
+   },
+   "turn_log": {
+    "calls": 5,
+    "tools": {
+     "Read": 14,
+     "Bash": 1,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/patra-14.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 25981,
+     "last": 91070,
+     "max": 91070,
+     "per_call": [
+      25981,
+      56173,
+      82800,
+      87039,
+      91070
+     ]
+    }
+   },
+   "notional_usd": 0.8422978,
+   "split": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 267429,
+    "cache_creation_input_tokens": 75624,
+    "output_tokens": 9189
+   }
+  },
+  {
+   "step": "mook-baad: milana",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 191859,
+    "output_tokens": 1387
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-j-film-11104b/mook-rnn5_wea/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 93804,
+     "last": 98055,
+     "max": 98055,
+     "per_call": [
+      93804,
+      98055
+     ]
+    }
+   },
+   "notional_usd": 0.9629078000000001,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 184870,
+    "cache_creation_input_tokens": 6985,
+    "output_tokens": 1387
+   }
+  },
+  {
+   "step": "parda: notes",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 69971,
+    "output_tokens": 214
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write work/parda.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 33449,
+     "last": 36522,
+     "max": 36522,
+     "per_call": [
+      33449,
+      36522
+     ]
+    }
+   },
+   "notional_usd": 0.18268220000000002,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 48891,
+    "cache_creation_input_tokens": 21076,
+    "output_tokens": 214
+   }
+  }
+ ],
+ "dabbe": {
+  "Do shaakhon ka chitra": 3
+ },
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-k-poora-11104-brain-studio",
+  "lines": 41,
+  "worlds": 8,
+  "things": 26
+ },
+ "form": {
+  "by": "code",
+  "shots": 14,
+  "worlds": 7,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 5,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "Patti ka cell",
+   "Thylakoid membrane"
+  ],
+  "dekha": 3,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 41,
+  "english": 41,
+  "of": 41,
+  "words": []
+ },
+ "ghar": {
+  "worlds": 7,
+  "baaki": {},
+  "haalat": 7
+ },
+ "khel_ka": {
+  "lines": 0,
+  "pictures_left": 0
+ },
+ "plan": "none asked: every shot has its world already (its game's, or a picture of its heading's), and code has each line's voice and its English",
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "times": {
+  "codex: pictures": 0.0,
+  "pairs measured": 0.0,
+  "eyes": 0.91,
+  "code: form": 0.01,
+  "in-between frames 1": 2.13,
+  "build 1": 1.25,
+  "claude: parda": 0.14,
+  "look 1": 1.71,
+  "claude: mook: dekhna": 1.2,
+  "claude: mook: milana": 0.42,
+  "claude: sudhaar": 2.36,
+  "claude: sudhaar: again": 0.37,
+  "code: form, again": 0.0,
+  "in-between frames sudhaar": 0.0,
+  "build sudhaar": 0.17,
+  "look sudhaar": 1.57,
+  "claude: mook-baad: dekhna": 1.29,
+  "claude: mook-baad: milana": 0.33,
+  "in-between frames antim": 0.0,
+  "build antim": 0.16,
+  "look antim": 1.58,
+  "notes page": 0.01,
+  "claude: parda: notes": 0.11,
+  "render mp4": 3.36,
+  "watch for mp4": 6.06,
+  "mp4": 0.47
+ },
+ "pictures": {
+  "wanted": 0,
+  "made": 0,
+  "failed": []
+ },
+ "karo": {
+  "problems": 0,
+  "by_code": 4,
+  "asked": 0,
+  "kachche": {}
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 7,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "things": {
+  "worlds": {
+   "Do shaakhon ka chitra": 8
+  }
+ },
+ "pal": {
+  "lines": 37,
+  "baaki": {
+   "3": [
+    "Paani: tootna is shown from its sum or its model, not from here"
+   ],
+   "9": [
+    "Mitti: no drawn state of this picture shows it (mitti ka paani ghat kar daraarein)"
+   ]
+  }
+ },
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L1: PS II lights as a whole — PS II not lit",
+   "L4: 'paani' is on the screen — 'paani' not shown",
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L12: H2O gathers in patti ke andar — 0 of 6 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ },
+ "notional_usd": 5.7747,
+ "parda": {
+  "badle": 61,
+  "asked": 9,
+  "calls": 1
+ },
+ "first_build": {
+  "problems": [
+   "S10: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [
+   "ghar-sookha-gamla-1|ghar-sookha-gamla-2",
+   "ghar-tani-cell-1|ghar-tani-cell-2",
+   "ghar-water-stress-wala-paudha-2|ghar-water-stress-wala-paudha-1"
+  ],
+  "minutes": 3.7
+ },
+ "first_look": {
+  "problems": 3
+ },
+ "mook": {
+  "ulta": [
+   3,
+   6,
+   8,
+   19,
+   20,
+   32,
+   36
+  ],
+  "adhoora": [
+   2,
+   4,
+   17
+  ],
+  "sawaal": 12
+ },
+ "mook_baad": {
+  "ulta": [
+   3,
+   4,
+   6,
+   15,
+   20,
+   21,
+   23,
+   38
+  ],
+  "adhoora": [],
+  "sawaal": 14
+ },
+ "sudhaar": {
+  "maange": [
+   2,
+   3,
+   4,
+   6,
+   8,
+   17,
+   19,
+   20,
+   32,
+   36
+  ],
+  "likhi": [
+   2,
+   3,
+   4,
+   6,
+   8,
+   17,
+   19,
+   20,
+   32,
+   36
+  ],
+  "galti": [],
+  "nahi": {},
+  "pehle": {
+   "sahi": 31,
+   "adhoora": 3,
+   "ulta": 7
+  },
+  "baad": {
+   "sahi": 33,
+   "adhoora": 0,
+   "ulta": 8
+  },
+  "behtar": [
+   2,
+   8,
+   17,
+   19,
+   32,
+   36
+  ],
+  "waisi": [
+   3,
+   6,
+   20
+  ],
+  "wapas": [
+   4
+  ],
+  "aur": [
+   15,
+   21,
+   23,
+   38
+  ]
+ },
+ "session_steps": 7,
+ "panna": {
+  "kyun": [
+   3,
+   3
+  ],
+  "vaakya": 25,
+  "chhune": 0,
+  "kadam": 0,
+  "kami": [
+   "pictures of the film that no sentence is read with: ghar-patti-ki-sateh-2, ghar-sookha-gamla-1, ghar-cycle-ki-tyre-1"
+  ]
+ },
+ "panna_parda": {
+  "asked": 7,
+  "calls": 1,
+  "badle": 55
+ },
+ "tutor": {
+  "cheez": 21,
+  "poochhe": 16,
+  "sawaal": 26,
+  "lines": 41,
+  "khaali_lines": [
+   40
+  ]
+ },
+ "mp4_how": "recording",
+ "problems": [
+  "S1 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 3: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 2: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: a meeting and 3 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "line 5 (S1): the screen stays still for 4.0 s",
+  "line 10 (S2): the stroke karo10-2~k runs through the word 'mental stress'",
+  "on a phone held upright the line's thing is under 40' on 4 of 11 lines: line 11 38.4', line 12 37.1', line 13 37.7', line 38 35.3'"
+ ],
+ "film": "h11-10-4b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 16
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "place",
+   "plan",
+   "pictures"
+  ],
+  "pictures": [
+   "ghar-cycle-ki-tyre-1",
+   "ghar-cycle-ki-tyre-2",
+   "ghar-patti-ke-andar-1",
+   "ghar-patti-ke-andar-2",
+   "ghar-patti-ki-sateh-1",
+   "ghar-patti-ki-sateh-2",
+   "ghar-patti-ki-sateh-3",
+   "ghar-ps-ii-paas-se",
+   "ghar-sookha-gamla-1",
+   "ghar-sookha-gamla-2",
+   "ghar-tani-cell-1",
+   "ghar-tani-cell-2",
+   "ghar-water-stress-wala-paudha-1",
+   "ghar-water-stress-wala-paudha-2",
+   "vastu-do-shaakhon-ka-chitra"
+  ],
+  "ids": {
+   "ghar-cycle-ki-tyre-1": "6a514aec66778a9213bc39135b6ef1820eef032a",
+   "ghar-cycle-ki-tyre-2": "3ec5762fb3c6ba5fb5e3c724e504320cde87b8e1",
+   "ghar-patti-ke-andar-1": "6837d262e58bc1c8050ce4accf1a914cf3df215a",
+   "ghar-patti-ke-andar-2": "67d99ae900d7bea39c0b8f28149f99866792e7f4",
+   "ghar-patti-ki-sateh-1": "8d3e65ebe4820cf1bb22072afd2caa04250317a7",
+   "ghar-patti-ki-sateh-2": "0f681be624ded5ebfbbf38b4b397dd342a5bd2aa",
+   "ghar-patti-ki-sateh-3": "ea2132b671c9aa12d1052c252b67047969710233",
+   "ghar-ps-ii-paas-se": "5a87dc07c6ebf9cd2d20d3d59a665c0fdeb00df3",
+   "ghar-sookha-gamla-1": "5acbb72f6f9eb0c96abcf179fa9878f3e70fd47d",
+   "ghar-sookha-gamla-2": "846559337f05df4f56bd5ff6c0b6ebdb2af409ac",
+   "ghar-tani-cell-1": "43d6040a8b2fc1cbc9599b350c926167832867bb",
+   "ghar-tani-cell-2": "dea0833637be33a3ae89659d2bb2af8fa1563c1d",
+   "ghar-water-stress-wala-paudha-1": "036ceeeaeccec49dd307682214b21c76964db362",
+   "ghar-water-stress-wala-paudha-2": "7dedbf6d8e5c6e31ceacb92278b55f291ce2675b",
+   "vastu-do-shaakhon-ka-chitra": "3755753eec2c4f4d9d57f9dd235b0b87b067583a"
+  }
+ },
+ "usage": {
+  "input_tokens": 1683577,
+  "output_tokens": 39368
+ },
+ "minutes": 26.4
+}

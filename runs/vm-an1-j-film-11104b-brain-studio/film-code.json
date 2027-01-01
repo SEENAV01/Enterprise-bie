@@ -1,0 +1,8471 @@
+{
+ "title": "Water",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "PS II paas se",
+   "key": "Ab us baat par lautte hain, jahan se hamari soch shuru hui thi.",
+   "covers": [
+    0
+   ],
+   "place": "PS II paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway, 16:9, a piece of thylakoid membrane seen edge-on from the side, soft light, matte natural surfaces. The membrane is a thick lipid band running across the frame at 45 % down. In its middle at 45 % across and 45 % down sits the large PS II protein complex in its true structural shape, deep green, whole, spanning the membrane. Above the membrane, 15 to 30 % down, is the stroma, pale green fluid, open and plain. Below it, 58 to 72 % down, is the lumen, a slightly darker watery space, open and plain. The top-right corner at 85 % across and 15 % down fades into soft pale haze, the outside of the leaf, with plain empty room there. The lowest quarter is only more plain lumen. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab us baat par lautte hain, jahan se hamari soch shuru hui thi.",
+     "voice": "अब उस बात पर लौटते हैं, जहाँ से हमारी सोच शुरू हुई थी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66.7,
+      "y": 66.7,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|paani ki jagah",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         70.0,
+         75.3
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 1,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "shuru"
+      }
+     ],
+     "names": [
+      {
+       "on": "shuru",
+       "x": 70.0,
+       "y": 76.0
+      }
+     ]
+    },
+    {
+     "roman": "Paani light reaction mein sach mein kharch hota hai.",
+     "voice": "पानी लाइट रिएक्शन में सच में ख़र्च होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 55.0,
+      "y": 64.5,
+      "scale": 1.5
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "kharch",
+       "jaldi": 1,
+       "points": [
+        [
+         70.0,
+         76.0
+        ],
+        [
+         40.0,
+         53.0
+        ]
+       ],
+       "count": 2,
+       "ms": 2101,
+       "how": "ghul"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "kharch",
+       "x": 40.0,
+       "y": 53.0
+      }
+     ]
+    },
+    {
+     "roman": "Kisi reaction mein jo cheezein kachche maal ki tarah jaakar badal jaati hain, unhe reactants kehte hain.",
+     "voice": "किसी रिएक्शन में जो चीज़ें कच्चे माल की तरह जाकर बदल जाती हैं, उन्हें रिएक्टेंट्स कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66.7,
+      "y": 66.7,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REACTANTS",
+       "do": "show",
+       "on": "reactants",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo3-1",
+       "kind": "text",
+       "points": [
+        [
+         70.0,
+         69.0
+        ]
+       ],
+       "text": "kachcha maal",
+       "style": "ink",
+       "on": "kachche"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|paani ki jagah",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         70.0,
+         75.3
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 1,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "kachche"
+      }
+     ],
+     "names": [
+      {
+       "on": "kachche",
+       "x": 70.0,
+       "y": 76.0
+      },
+      {
+       "on": "kachche",
+       "x": 70.0,
+       "y": 76.0
+      }
+     ]
+    },
+    {
+     "roman": "Light reaction ke reactants mein se ek paani hai.",
+     "voice": "लाइट रिएक्शन के रिएक्टेंट्स में से एक पानी है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66.7,
+      "y": 66.7,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REACTANTS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "REACTANTS",
+       "do": "show",
+       "on": "Light",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo3-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|paani ki jagah",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         70.0,
+         75.3
+        ]
+       ],
+       "pehle": 1,
+       "kitne": 1,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "paani"
+      }
+     ],
+     "names": [
+      {
+       "on": "paani",
+       "x": 70.0,
+       "y": 76.0
+      }
+     ]
+    },
+    {
+     "roman": "Aksar hum sochte hain ki paani ki kami isi kachche maal ki kami se photosynthesis rokti hai, par aisa nahi hai.",
+     "voice": "अक्सर हम सोचते हैं कि पानी की कमी इसी कच्चे माल की कमी से फ़ोटोसिंथेसिस रोकती है, पर ऐसा नहीं है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REACTANTS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo5-0",
+       "kind": "cloud",
+       "points": [
+        [
+         18.8,
+         5.8
+        ],
+        [
+         81.2,
+         15.0
+        ],
+        [
+         22.9,
+         17.8
+        ]
+       ],
+       "text": "",
+       "style": "soch",
+       "on": "Aksar"
+      },
+      {
+       "id": "karo5-0t",
+       "kind": "text",
+       "points": [
+        [
+         50,
+         11.2
+        ]
+       ],
+       "text": "paani kam→kachcha maal kam→photosynthesis kam",
+       "style": "soch",
+       "on": "Aksar"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo5-0",
+       "how": "shatter",
+       "on": "aisa"
+      },
+      {
+       "id": "karo5-0t",
+       "how": "shatter",
+       "on": "aisa"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      21.6,
+      28.3,
+      57.8,
+      78.1
+     ]
+    ],
+    "subject": [
+     21.6,
+     28.3,
+     57.8,
+     78.1
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Water stress wala paudha",
+   "key": "Factor ke roop mein paani ka asar zyada paudhe par uske asar ke zariye aata hai, seedhe photosynthesis par kam.",
+   "covers": [
+    0
+   ],
+   "place": "Water stress wala paudha",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "Photoreal photograph, 16:9, a green plant in dry, deeply cracked brown soil under harsh afternoon sun, seen from the side at eye level. The plant stands in the middle at 50 % across and 42 % down, whole, its leaves drooping and partly curled; one leaf on the left at 38 % across, 38 % down stands clear. The cracked soil spreads from 60 % down to the bottom, centred 50 % across, 66 % down, darker and damp only in a thin band deep at a cut edge on the right. The upper left corner at 15 % across, 18 % down is plain pale sky, left empty, and the upper right corner too. The lowest quarter is only more cracked soil. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Factor ke roop mein paani ka asar zyada paudhe par uske asar ke zariye aata hai, seedhe photosynthesis par kam.",
+     "voice": "फ़ैक्टर के रूप में पानी का असर ज़्यादा पौधे पर उसके असर के ज़रिये आता है, सीधे फ़ोटोसिंथेसिस पर कम।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 55.2,
+      "y": 44.8,
+      "scale": 1.12
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo6-1",
+       "kind": "text",
+       "points": [
+        [
+         86.0,
+         51.0
+        ]
+       ],
+       "text": "paani",
+       "style": "ink",
+       "on": "paudhe"
+      },
+      {
+       "id": "karo6-2",
+       "kind": "arrow",
+       "points": [
+        [
+         86.0,
+         44.0
+        ],
+        [
+         50.0,
+         44.0
+        ]
+       ],
+       "text": "zyada asar",
+       "style": "gold",
+       "on": "paudhe",
+       "mota": 3
+      },
+      {
+       "id": "karo6-4",
+       "kind": "arrow",
+       "points": [
+        [
+         86.0,
+         44.0
+        ],
+        [
+         86.0,
+         28.0
+        ]
+       ],
+       "text": "kam asar",
+       "style": "gold",
+       "on": "seedhe",
+       "mota": 1
+      },
+      {
+       "id": "karo6-5",
+       "kind": "text",
+       "points": [
+        [
+         86.0,
+         13.0
+        ]
+       ],
+       "text": "photosynthesis",
+       "style": "ink",
+       "on": "seedhe"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|paani ki jagah",
+       "what": "drop",
+       "colour": "blue",
+       "spots": [
+        [
+         86.0,
+         20.0
+        ],
+        [
+         81.7,
+         20.0
+        ],
+        [
+         90.3,
+         20.0
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 3,
+       "size": 1.1,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "seedhe"
+      }
+     ],
+     "names": [
+      {
+       "on": "paudhe",
+       "x": 50.0,
+       "y": 44.0
+      },
+      {
+       "on": "paudhe",
+       "x": 86.0,
+       "y": 58.0
+      },
+      {
+       "on": "seedhe",
+       "x": 86.0,
+       "y": 20.0
+      },
+      {
+       "on": "seedhe",
+       "x": 86.0,
+       "y": 20.0
+      }
+     ]
+    },
+    {
+     "roman": "Yaani paani ki kami pehle poore paudhe ka haal badalti hai.",
+     "voice": "यानी पानी की कमी पहले पूरे पौधे का हाल बदलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 44,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo6-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo6-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo6-4",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo6-5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "poore",
+       "x": 50.0,
+       "y": 44.0
+      },
+      {
+       "on": "poore",
+       "x": 50.0,
+       "y": 44.0
+      }
+     ]
+    },
+    {
+     "roman": "Phir paudhe ka yeh badla haal sugar banana rokta hai.",
+     "voice": "फिर पौधे का यह बदला हाल शुगर बनाना रोकता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52.0,
+      "y": 44.0,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo8-1",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         44.0
+        ],
+        [
+         54.0,
+         44.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "badla"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "raftaar": [
+      {
+       "id": "karo8-2",
+       "what": "glucose",
+       "colour": "gold",
+       "points": [
+        [
+         31.7,
+         37.5
+        ],
+        [
+         11.7,
+         49.5
+        ]
+       ],
+       "pehle": 3,
+       "kitne": 0,
+       "size": 1.5,
+       "chaudi": 11.7,
+       "on": "sugar"
+      }
+     ],
+     "names": [
+      {
+       "on": "sugar",
+       "x": 21.9,
+       "y": 16.7
+      },
+      {
+       "on": "badla",
+       "x": 50.0,
+       "y": 44.0
+      },
+      {
+       "on": "badla",
+       "x": 50.0,
+       "y": 44.0
+      },
+      {
+       "on": "sugar",
+       "x": 11.7,
+       "y": 49.5
+      }
+     ]
+    },
+    {
+     "roman": "Jab paudhe ko uski zaroorat se kam paani mile, toh is haalat ko water stress kehte hain.",
+     "voice": "जब पौधे को उसकी ज़रूरत से कम पानी मिले, तो इस हालत को वॉटर स्ट्रेस कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WATER STRESS",
+       "do": "show",
+       "on": "water",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo8-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "kam",
+       "x": 49.0,
+       "y": 75.0
+      }
+     ]
+    },
+    {
+     "roman": "Stress yahan paani ki kami ka dabaav hai, mann ka tanaav nahi.",
+     "voice": "स्ट्रेस यहाँ पानी की कमी का दबाव है, मन का तनाव नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WATER STRESS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo10-1",
+       "kind": "text",
+       "points": [
+        [
+         49.0,
+         68.0
+        ]
+       ],
+       "text": "stress = paani ki kami ka dabaav",
+       "style": "ink",
+       "on": "dabaav"
+      },
+      {
+       "id": "karo10-2",
+       "kind": "text",
+       "points": [
+        [
+         62.0,
+         15.0
+        ]
+       ],
+       "text": "mann ka tanaav",
+       "style": "ink",
+       "on": "mann"
+      },
+      {
+       "id": "karo10-2~k",
+       "kind": "line",
+       "points": [
+        [
+         52.3,
+         13.7
+        ],
+        [
+         71.7,
+         13.7
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "nahi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "dabaav",
+       "x": 49.0,
+       "y": 75.0
+      },
+      {
+       "on": "dabaav",
+       "x": 49.0,
+       "y": 75.0
+      },
+      {
+       "on": "mann",
+       "x": 62.0,
+       "y": 22.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      27.2,
+      27.8,
+      37.3,
+      53.6
+     ]
+    ],
+    "subject": [
+     27.2,
+     10.0,
+     72.8,
+     66.4
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Patti ki sateh",
+   "key": "Ab socho, aisi haalat mein patti kis mushkil mein hai.",
+   "covers": [
+    0
+   ],
+   "place": "Patti ki sateh",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway of a green leaf surface, 16:9, seen from the side and slightly above, cut open halfway so the surface and the tissue below show together; soft diffuse daylight from above, matte natural surfaces. The broad green leaf surface runs across the picture at about 45 % down. In the middle, at 50 % across and 45 % down, two large bean-shaped green guard cells lie side by side with a dark open pore between them, painted whole with plain leaf surface all round them and nothing in front. Smaller stomata, each a pore with its two green guard cells, dot the leaf surface at 20 % and 80 % across, 44 % down. Above the leaf, from 5 % to 30 % down, clear empty dry outside air, pale and plain. Below the surface, at 50 % across and 64 % down, the open air spaces inside the leaf among rounded green mesophyll cells. The lowest quarter is only more plain leaf tissue. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab socho, aisi haalat mein patti kis mushkil mein hai.",
+     "voice": "अब सोचो, ऐसी हालत में पत्ती किस मुश्किल में है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "mushkil",
+       "jaldi": 1,
+       "points": [
+        [
+         48.8,
+         72.0
+        ],
+        [
+         47.7,
+         14.1
+        ]
+       ],
+       "count": 1,
+       "ms": 2255,
+       "stay": true,
+       "der": 0.0,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "mushkil",
+       "jaldi": 1,
+       "points": [
+        [
+         51.0,
+         72.0
+        ],
+        [
+         52.5,
+         14.1
+        ]
+       ],
+       "count": 1,
+       "ms": 2255,
+       "stay": true,
+       "der": 0.28,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "mushkil",
+       "jaldi": 1,
+       "points": [
+        [
+         53.2,
+         72.0
+        ],
+        [
+         51.3,
+         23.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2255,
+       "stay": true,
+       "der": 0.56,
+       "till": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 29.0,
+       "y": 48.0,
+       "poly": [
+        [
+         0.0,
+         53.3
+        ],
+        [
+         10.0,
+         51.9
+        ],
+        [
+         18.4,
+         53.6
+        ],
+        [
+         24.5,
+         51.9
+        ],
+        [
+         43.9,
+         54.7
+        ],
+        [
+         39.2,
+         49.2
+        ],
+        [
+         45.3,
+         50.8
+        ],
+        [
+         45.0,
+         48.9
+        ],
+        [
+         46.7,
+         48.3
+        ],
+        [
+         46.1,
+         37.8
+        ],
+        [
+         46.9,
+         36.4
+        ],
+        [
+         52.2,
+         37.2
+        ],
+        [
+         53.3,
+         44.2
+        ],
+        [
+         52.3,
+         49.4
+        ],
+        [
+         54.2,
+         41.4
+        ],
+        [
+         53.4,
+         37.2
+        ],
+        [
+         51.4,
+         35.0
+        ],
+        [
+         45.3,
+         37.5
+        ],
+        [
+         43.4,
+         43.9
+        ],
+        [
+         40.9,
+         39.4
+        ],
+        [
+         41.7,
+         37.5
+        ],
+        [
+         36.9,
+         38.6
+        ],
+        [
+         35.2,
+         34.7
+        ],
+        [
+         27.2,
+         36.1
+        ],
+        [
+         26.6,
+         34.7
+        ],
+        [
+         27.8,
+         33.9
+        ],
+        [
+         17.2,
+         35.3
+        ],
+        [
+         3.9,
+         33.9
+        ],
+        [
+         0.0,
+         35.3
+        ]
+       ]
+      },
+      {
+       "on": "patti",
+       "x": 51.0,
+       "y": 72.0,
+       "poly": [
+        [
+         57.3,
+         68.1
+        ],
+        [
+         56.1,
+         67.2
+        ],
+        [
+         54.8,
+         65.0
+        ],
+        [
+         54.4,
+         64.7
+        ],
+        [
+         52.8,
+         65.0
+        ],
+        [
+         52.2,
+         64.4
+        ],
+        [
+         50.0,
+         64.2
+        ],
+        [
+         49.2,
+         65.0
+        ],
+        [
+         47.0,
+         65.8
+        ],
+        [
+         46.2,
+         67.2
+        ],
+        [
+         46.1,
+         68.1
+        ],
+        [
+         46.2,
+         69.2
+        ],
+        [
+         47.0,
+         71.1
+        ],
+        [
+         47.0,
+         74.4
+        ],
+        [
+         46.7,
+         75.8
+        ],
+        [
+         45.6,
+         77.8
+        ],
+        [
+         45.6,
+         78.6
+        ],
+        [
+         45.9,
+         79.2
+        ],
+        [
+         46.9,
+         79.2
+        ],
+        [
+         48.0,
+         78.3
+        ],
+        [
+         49.1,
+         80.3
+        ],
+        [
+         50.0,
+         80.8
+        ],
+        [
+         53.3,
+         77.5
+        ],
+        [
+         54.1,
+         77.8
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         55.9,
+         76.7
+        ],
+        [
+         56.1,
+         73.9
+        ],
+        [
+         57.5,
+         70.6
+        ]
+       ]
+      },
+      {
+       "on": "mushkil",
+       "x": 50.0,
+       "y": 18.0
+      }
+     ]
+    },
+    {
+     "roman": "Paani pehle se kam hai, aur khule darwaze se transpiration mein woh lagaataar ud raha hai.",
+     "voice": "पानी पहले से कम है, और खुले दरवाज़े से ट्रांसपिरेशन में वो लगातार उड़ रहा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         48.8,
+         72.0
+        ],
+        [
+         51.3,
+         17.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 0.0,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         54.4,
+         71.7
+        ],
+        [
+         46.4,
+         17.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 0.28,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         53.2,
+         72.0
+        ],
+        [
+         47.7,
+         24.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 0.56,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         48.8,
+         74.4
+        ],
+        [
+         55.9,
+         24.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 0.84,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         54.4,
+         74.2
+        ],
+        [
+         47.7,
+         10.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 1.12,
+       "till": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "lagaataar",
+       "jaldi": 1,
+       "points": [
+        [
+         56.6,
+         74.4
+        ],
+        [
+         52.5,
+         10.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 1.4,
+       "till": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|patti ke andar",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         51.0,
+         75.5
+        ],
+        [
+         48.6,
+         68.5
+        ],
+        [
+         53.4,
+         68.5
+        ],
+        [
+         43.7,
+         68.5
+        ],
+        [
+         58.3,
+         68.5
+        ]
+       ],
+       "pehle": 5,
+       "kitne": 2,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "pehle"
+      }
+     ],
+     "names": [
+      {
+       "on": "pehle",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "pehle",
+       "x": 51.0,
+       "y": 72.0
+      },
+      {
+       "on": "lagaataar",
+       "x": 50.0,
+       "y": 18.0
+      }
+     ]
+    },
+    {
+     "roman": "Ruko, pehle khud socho: paani bachaane ke liye patti kya karegi, aur us kadam ka sugar banane par kya asar padega?",
+     "voice": "रुको, पहले ख़ुद सोचो: पानी बचाने के लिए पत्ती क्या करेगी, और उस कदम का शुगर बनाने पर क्या असर पड़ेगा?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 65.3,
+      "y": 36.1,
+      "scale": 1.44
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo13-1",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         38.3
+        ]
+       ],
+       "text": "?",
+       "style": "ink",
+       "on": "pehle"
+      },
+      {
+       "id": "karo13-3",
+       "kind": "text",
+       "points": [
+        [
+         78.1,
+         34.0
+        ]
+       ],
+       "text": "?",
+       "style": "ink",
+       "on": "sugar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "sugar|sugar ki jagah",
+       "what": "glucose",
+       "colour": "gold",
+       "spots": [
+        [
+         86.0,
+         34.0
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 1,
+       "size": 1.52,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "sugar"
+      }
+     ],
+     "names": [
+      {
+       "on": "patti",
+       "x": 29.0,
+       "y": 48.0,
+       "poly": [
+        [
+         0.0,
+         53.3
+        ],
+        [
+         10.0,
+         51.9
+        ],
+        [
+         18.4,
+         53.6
+        ],
+        [
+         24.5,
+         51.9
+        ],
+        [
+         43.9,
+         54.7
+        ],
+        [
+         39.2,
+         49.2
+        ],
+        [
+         45.3,
+         50.8
+        ],
+        [
+         45.0,
+         48.9
+        ],
+        [
+         46.7,
+         48.3
+        ],
+        [
+         46.1,
+         37.8
+        ],
+        [
+         46.9,
+         36.4
+        ],
+        [
+         52.2,
+         37.2
+        ],
+        [
+         53.3,
+         44.2
+        ],
+        [
+         52.3,
+         49.4
+        ],
+        [
+         54.2,
+         41.4
+        ],
+        [
+         53.4,
+         37.2
+        ],
+        [
+         51.4,
+         35.0
+        ],
+        [
+         45.3,
+         37.5
+        ],
+        [
+         43.4,
+         43.9
+        ],
+        [
+         40.9,
+         39.4
+        ],
+        [
+         41.7,
+         37.5
+        ],
+        [
+         36.9,
+         38.6
+        ],
+        [
+         35.2,
+         34.7
+        ],
+        [
+         27.2,
+         36.1
+        ],
+        [
+         26.6,
+         34.7
+        ],
+        [
+         27.8,
+         33.9
+        ],
+        [
+         17.2,
+         35.3
+        ],
+        [
+         3.9,
+         33.9
+        ],
+        [
+         0.0,
+         35.3
+        ]
+       ]
+      },
+      {
+       "on": "patti",
+       "x": 51.0,
+       "y": 72.0,
+       "poly": [
+        [
+         57.3,
+         68.1
+        ],
+        [
+         56.1,
+         67.2
+        ],
+        [
+         54.8,
+         65.0
+        ],
+        [
+         54.4,
+         64.7
+        ],
+        [
+         52.8,
+         65.0
+        ],
+        [
+         52.2,
+         64.4
+        ],
+        [
+         50.0,
+         64.2
+        ],
+        [
+         49.2,
+         65.0
+        ],
+        [
+         47.0,
+         65.8
+        ],
+        [
+         46.2,
+         67.2
+        ],
+        [
+         46.1,
+         68.1
+        ],
+        [
+         46.2,
+         69.2
+        ],
+        [
+         47.0,
+         71.1
+        ],
+        [
+         47.0,
+         74.4
+        ],
+        [
+         46.7,
+         75.8
+        ],
+        [
+         45.6,
+         77.8
+        ],
+        [
+         45.6,
+         78.6
+        ],
+        [
+         45.9,
+         79.2
+        ],
+        [
+         46.9,
+         79.2
+        ],
+        [
+         48.0,
+         78.3
+        ],
+        [
+         49.1,
+         80.3
+        ],
+        [
+         50.0,
+         80.8
+        ],
+        [
+         53.3,
+         77.5
+        ],
+        [
+         54.1,
+         77.8
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         55.9,
+         76.7
+        ],
+        [
+         56.1,
+         73.9
+        ],
+        [
+         57.5,
+         70.6
+        ]
+       ]
+      },
+      {
+       "on": "pehle",
+       "x": 50.1,
+       "y": 45.3
+      },
+      {
+       "on": "pehle",
+       "x": 50.1,
+       "y": 45.3
+      },
+      {
+       "on": "sugar",
+       "x": 86.0,
+       "y": 34.0
+      },
+      {
+       "on": "sugar",
+       "x": 86.0,
+       "y": 34.0
+      }
+     ]
+    },
+    {
+     "roman": "Aapne socha hoga ki paani bachaane ke liye patti apne darwaze band kar legi, aur bilkul yahi hota hai.",
+     "voice": "आपने सोचा होगा कि पानी बचाने के लिए पत्ती अपने दरवाज़े बंद कर लेगी, और बिल्कुल यही होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52.2,
+      "y": 45.5,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo14-2",
+       "kind": "ring",
+       "points": [
+        [
+         50.2,
+         45.5
+        ],
+        [
+         54.2,
+         45.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "bilkul"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo13-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo13-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "patti",
+       "x": 51.0,
+       "y": 72.0,
+       "poly": [
+        [
+         57.3,
+         68.1
+        ],
+        [
+         56.1,
+         67.2
+        ],
+        [
+         54.8,
+         65.0
+        ],
+        [
+         52.8,
+         65.0
+        ],
+        [
+         52.2,
+         64.4
+        ],
+        [
+         50.0,
+         64.2
+        ],
+        [
+         49.2,
+         65.0
+        ],
+        [
+         47.0,
+         65.8
+        ],
+        [
+         46.2,
+         67.2
+        ],
+        [
+         46.1,
+         68.1
+        ],
+        [
+         46.2,
+         69.2
+        ],
+        [
+         47.0,
+         71.1
+        ],
+        [
+         47.0,
+         74.4
+        ],
+        [
+         46.7,
+         75.8
+        ],
+        [
+         45.6,
+         77.8
+        ],
+        [
+         45.6,
+         78.6
+        ],
+        [
+         45.9,
+         79.2
+        ],
+        [
+         46.9,
+         79.2
+        ],
+        [
+         48.0,
+         78.3
+        ],
+        [
+         49.1,
+         80.3
+        ],
+        [
+         50.0,
+         80.8
+        ],
+        [
+         53.3,
+         77.5
+        ],
+        [
+         54.1,
+         77.8
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         55.9,
+         76.7
+        ],
+        [
+         56.1,
+         73.9
+        ],
+        [
+         57.5,
+         70.6
+        ]
+       ]
+      },
+      {
+       "on": "darwaze",
+       "x": 50.1,
+       "y": 45.3
+      },
+      {
+       "on": "bilkul",
+       "x": 50.2,
+       "y": 45.5
+      }
+     ]
+    },
+    {
+     "roman": "Stomatal pores ko unke guard cells ke saath stomata kehte hain.",
+     "voice": "स्टोमेटल पोर्स को उनके गार्ड सेल्स के साथ स्टोमेटा कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 45.3,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "STOMATA",
+       "do": "show",
+       "on": "stomata",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo15-1",
+       "kind": "area",
+       "points": [
+        [
+         38.1,
+         44.4
+        ],
+        [
+         38.1,
+         46.9
+        ],
+        [
+         39.1,
+         49.7
+        ],
+        [
+         41.2,
+         51.9
+        ],
+        [
+         46.2,
+         55.0
+        ],
+        [
+         48.8,
+         55.3
+        ],
+        [
+         50.3,
+         54.2
+        ],
+        [
+         51.6,
+         55.3
+        ],
+        [
+         55.2,
+         54.7
+        ],
+        [
+         58.9,
+         52.8
+        ],
+        [
+         60.3,
+         51.4
+        ],
+        [
+         62.0,
+         47.8
+        ],
+        [
+         61.7,
+         43.3
+        ],
+        [
+         60.2,
+         40.0
+        ],
+        [
+         57.3,
+         37.2
+        ],
+        [
+         53.6,
+         35.3
+        ],
+        [
+         51.2,
+         35.6
+        ],
+        [
+         50.2,
+         36.9
+        ],
+        [
+         48.3,
+         35.3
+        ],
+        [
+         46.4,
+         35.3
+        ],
+        [
+         43.9,
+         36.4
+        ],
+        [
+         40.0,
+         40.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "guard"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo14-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "Stomatal",
+       "x": 50.2,
+       "y": 45.5,
+       "poly": [
+        [
+         50.0,
+         38.6
+        ],
+        [
+         50.3,
+         38.6
+        ],
+        [
+         51.1,
+         40.3
+        ],
+        [
+         51.7,
+         41.9
+        ],
+        [
+         52.0,
+         43.6
+        ],
+        [
+         52.0,
+         46.9
+        ],
+        [
+         51.2,
+         50.6
+        ],
+        [
+         50.3,
+         53.6
+        ],
+        [
+         50.2,
+         53.6
+        ],
+        [
+         48.1,
+         45.6
+        ],
+        [
+         48.1,
+         43.3
+        ],
+        [
+         48.3,
+         42.2
+        ],
+        [
+         49.1,
+         40.3
+        ]
+       ]
+      },
+      {
+       "on": "guard",
+       "x": 44.0,
+       "y": 45.0,
+       "poly": [
+        [
+         38.1,
+         44.4
+        ],
+        [
+         38.1,
+         46.9
+        ],
+        [
+         39.1,
+         49.7
+        ],
+        [
+         41.2,
+         51.9
+        ],
+        [
+         46.2,
+         55.0
+        ],
+        [
+         48.8,
+         55.3
+        ],
+        [
+         50.3,
+         54.2
+        ],
+        [
+         51.6,
+         55.3
+        ],
+        [
+         55.2,
+         54.7
+        ],
+        [
+         58.9,
+         52.8
+        ],
+        [
+         60.3,
+         51.4
+        ],
+        [
+         62.0,
+         47.8
+        ],
+        [
+         61.7,
+         43.3
+        ],
+        [
+         60.2,
+         40.0
+        ],
+        [
+         57.3,
+         37.2
+        ],
+        [
+         53.6,
+         35.3
+        ],
+        [
+         51.2,
+         35.6
+        ],
+        [
+         50.2,
+         36.9
+        ],
+        [
+         48.3,
+         35.3
+        ],
+        [
+         46.4,
+         35.3
+        ],
+        [
+         43.9,
+         36.4
+        ],
+        [
+         40.0,
+         40.0
+        ]
+       ]
+      },
+      {
+       "on": "stomata",
+       "x": 14.3,
+       "y": 44.4
+      }
+     ]
+    },
+    {
+     "roman": "Ek ho toh stoma, kai hon toh stomata; stoma yaani muh.",
+     "voice": "एक हो तो स्टोमा, कई हों तो स्टोमेटा; स्टोमा यानी मुँह।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "STOMATA",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo16-1",
+       "kind": "text",
+       "points": [
+        [
+         14.3,
+         37.4
+        ]
+       ],
+       "text": "stoma",
+       "style": "ink",
+       "on": "stoma"
+      },
+      {
+       "id": "karo16-2",
+       "kind": "ring",
+       "points": [
+        [
+         14.3,
+         44.4
+        ],
+        [
+         18.3,
+         44.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stomata"
+      },
+      {
+       "id": "karo16-3",
+       "kind": "ring",
+       "points": [
+        [
+         85.5,
+         44.0
+        ],
+        [
+         89.5,
+         44.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stomata"
+      },
+      {
+       "id": "karo16-4",
+       "kind": "text",
+       "points": [
+        [
+         14.3,
+         37.4
+        ]
+       ],
+       "text": "stoma = muh",
+       "style": "ink",
+       "on": "muh"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo15-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo16-1",
+       "how": "fade",
+       "on": "muh"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "stoma",
+       "x": 14.3,
+       "y": 44.4
+      },
+      {
+       "on": "stoma",
+       "x": 14.3,
+       "y": 44.4
+      },
+      {
+       "on": "stomata",
+       "x": 14.3,
+       "y": 44.4
+      },
+      {
+       "on": "stomata",
+       "x": 85.5,
+       "y": 44.0
+      },
+      {
+       "on": "muh",
+       "x": 14.3,
+       "y": 44.4
+      }
+     ]
+    },
+    {
+     "roman": "Paani kam hote hi guard cells pichak jaate hain, jaisa humne shuruaat mein dekha tha.",
+     "voice": "पानी कम होते ही गार्ड सेल्स पिचक जाते हैं, जैसा हमने शुरुआत में देखा था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo16-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo16-3",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "karo16-4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "guard",
+       "x": 44.0,
+       "y": 45.0,
+       "poly": [
+        [
+         50.2,
+         42.5
+        ],
+        [
+         50.2,
+         49.7
+        ],
+        [
+         48.4,
+         51.1
+        ],
+        [
+         45.6,
+         51.1
+        ],
+        [
+         43.1,
+         50.6
+        ],
+        [
+         40.3,
+         49.2
+        ],
+        [
+         39.1,
+         47.8
+        ],
+        [
+         38.8,
+         46.9
+        ],
+        [
+         39.1,
+         45.3
+        ],
+        [
+         39.8,
+         44.2
+        ],
+        [
+         42.0,
+         41.9
+        ],
+        [
+         43.9,
+         40.8
+        ],
+        [
+         45.5,
+         40.3
+        ],
+        [
+         47.8,
+         40.3
+        ],
+        [
+         49.2,
+         40.8
+        ]
+       ]
+      },
+      {
+       "on": "pichak",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "pichak",
+       "x": 50.1,
+       "y": 45.3
+      }
+     ]
+    },
+    {
+     "roman": "Tab unke beech ka chhed sikud kar band ho jaata hai.",
+     "voice": "तब उनके बीच का छेद सिकुड़ कर बंद हो जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 46,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "sikud",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "sikud",
+       "x": 50.2,
+       "y": 45.5
+      }
+     ]
+    },
+    {
+     "roman": "Water stress se stomata band ho jaate hain, aur isliye patti mein CO₂ ki availability ghat jaati hai.",
+     "voice": "वॉटर स्ट्रेस से स्टोमेटा बंद हो जाते हैं, और इसलिए पत्ती में CO₂ की अवेलेबिलिटी घट जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 35.9,
+      "scale": 1.39
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "CO₂",
+       "jaldi": 1,
+       "points": [
+        [
+         49.9,
+         9.9
+        ],
+        [
+         50.1,
+         37.5
+        ]
+       ],
+       "count": 3,
+       "ms": 3483,
+       "how": "rok"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "patti",
+       "x": 51.0,
+       "y": 72.0,
+       "poly": [
+        [
+         57.3,
+         68.1
+        ],
+        [
+         56.1,
+         67.2
+        ],
+        [
+         54.8,
+         65.0
+        ],
+        [
+         52.8,
+         65.0
+        ],
+        [
+         52.2,
+         64.4
+        ],
+        [
+         50.0,
+         64.2
+        ],
+        [
+         49.2,
+         65.0
+        ],
+        [
+         47.0,
+         65.8
+        ],
+        [
+         46.2,
+         67.2
+        ],
+        [
+         46.1,
+         68.1
+        ],
+        [
+         46.2,
+         69.2
+        ],
+        [
+         47.0,
+         71.1
+        ],
+        [
+         47.0,
+         74.4
+        ],
+        [
+         46.7,
+         75.8
+        ],
+        [
+         45.6,
+         77.8
+        ],
+        [
+         45.6,
+         78.6
+        ],
+        [
+         45.9,
+         79.2
+        ],
+        [
+         46.9,
+         79.2
+        ],
+        [
+         48.0,
+         78.3
+        ],
+        [
+         49.1,
+         80.3
+        ],
+        [
+         50.0,
+         80.8
+        ],
+        [
+         53.3,
+         77.5
+        ],
+        [
+         54.1,
+         77.8
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         55.9,
+         76.7
+        ],
+        [
+         56.1,
+         73.9
+        ],
+        [
+         57.5,
+         70.6
+        ]
+       ]
+      },
+      {
+       "on": "band",
+       "x": 14.3,
+       "y": 44.4
+      },
+      {
+       "on": "CO₂",
+       "x": 50.2,
+       "y": 45.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      38.1,
+      35.3,
+      62.0,
+      55.3
+     ],
+     [
+      45.6,
+      64.2,
+      57.5,
+      80.8
+     ],
+     [
+      48.1,
+      38.6,
+      52.0,
+      53.6
+     ],
+     [
+      37.8,
+      34.7,
+      62.4,
+      55.9
+     ]
+    ],
+    "subject": [
+     38.1,
+     35.3,
+     62.0,
+     80.8
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Patti ke andar",
+   "key": "Availability yaani kitni CO₂ milne ko taiyaar hai.",
+   "covers": [
+    0
+   ],
+   "place": "Patti ke andar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway inside a green leaf, close view of a few plant cells side by side, 16:9, matte natural surfaces, soft light. The leaf's green outer skin runs along the top at 50 % across and 10 % down, with two green bean-shaped guard cells around a small opening at 30 % across and 12 % down. Below, large cells with wet green cell walls fill the middle; inside the central cell the clear pale watery cell solution fills the space at 50 % across and 50 % down. Three light-orange round globular proteins in their true structural shape float in the solution at 40 %, 52 % and 62 % across, 48 % down, each whole, apart, with plain solution all round. The top-right corner at 85 % across and 20 % down is plain pale cell wall. Plain green tissue below 70 % down. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Availability yaani kitni CO₂ milne ko taiyaar hai.",
+     "voice": "अवेलेबिलिटी यानी कितनी CO₂ मिलने को तैयार है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49.5,
+      "y": 51.8,
+      "scale": 1.2
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "co2|cell ke andar ka ghol",
+       "what": "CO2",
+       "colour": "gold",
+       "spots": [
+        [
+         45.8,
+         34.5
+        ],
+        [
+         53.5,
+         34.5
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 2,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "milne"
+      }
+     ],
+     "names": [
+      {
+       "on": "milne",
+       "x": 50.0,
+       "y": 8.0
+      },
+      {
+       "on": "milne",
+       "x": 49.0,
+       "y": 36.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 50,
+    "y": 8
+   },
+   "frame": {
+    "things": [
+     [
+      43.9,
+      55.6,
+      53.1,
+      67.2
+     ],
+     [
+      16.2,
+      5.3,
+      25.3,
+      26.7
+     ],
+     [
+      25.4,
+      35.4,
+      74.0,
+      69.0
+     ]
+    ],
+    "subject": [
+     16.2,
+     5.3,
+     83.3,
+     78.6
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Patti ki sateh",
+   "key": "Darwaza band hua toh paani ka udna bahut kam ho gaya, par wahi darwaza CO₂ ka bhi tha.",
+   "covers": [
+    0
+   ],
+   "place": "Patti ki sateh",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway of a green leaf surface, 16:9, seen from the side and slightly above, cut open halfway so the surface and the tissue below show together; soft diffuse daylight from above, matte natural surfaces. The broad green leaf surface runs across the picture at about 45 % down. In the middle, at 50 % across and 45 % down, two large bean-shaped green guard cells lie side by side with a dark open pore between them, painted whole with plain leaf surface all round them and nothing in front. Smaller stomata, each a pore with its two green guard cells, dot the leaf surface at 20 % and 80 % across, 44 % down. Above the leaf, from 5 % to 30 % down, clear empty dry outside air, pale and plain. Below the surface, at 50 % across and 64 % down, the open air spaces inside the leaf among rounded green mesophyll cells. The lowest quarter is only more plain leaf tissue. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Darwaza band hua toh paani ka udna bahut kam ho gaya, par wahi darwaza CO₂ ka bhi tha.",
+     "voice": "दरवाज़ा बंद हुआ तो पानी का उड़ना बहुत कम हो गया, पर वही दरवाज़ा CO₂ का भी था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "CO₂",
+       "jaldi": 1,
+       "points": [
+        [
+         49.9,
+         9.9
+        ],
+        [
+         50.1,
+         29.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3483,
+       "how": "atak",
+       "stay": true,
+       "till": 0,
+       "der": 0.0
+      },
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "CO₂",
+       "jaldi": 1,
+       "points": [
+        [
+         49.9,
+         9.9
+        ],
+        [
+         50.1,
+         37.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3483,
+       "how": "atak",
+       "stay": true,
+       "till": 0,
+       "der": 0.28
+      },
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "CO₂",
+       "jaldi": 1,
+       "points": [
+        [
+         49.9,
+         9.9
+        ],
+        [
+         50.1,
+         46.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3483,
+       "how": "atak",
+       "stay": true,
+       "till": 0,
+       "der": 0.56
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "raftaar": [
+      {
+       "id": "karo21-1",
+       "what": "H2O",
+       "colour": "blue",
+       "points": [
+        [
+         51.0,
+         72.0
+        ],
+        [
+         50.2,
+         45.5
+        ]
+       ],
+       "pehle": 3,
+       "kitne": 1,
+       "size": 1.5,
+       "chaudi": 4.7,
+       "on": "udna"
+      }
+     ],
+     "names": [
+      {
+       "on": "udna",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "udna",
+       "x": 50.2,
+       "y": 45.5
+      },
+      {
+       "on": "CO₂",
+       "x": 50.2,
+       "y": 45.5
+      }
+     ]
+    },
+    {
+     "roman": "Ab bahar hawa mein CO₂ bhari ho, tab bhi woh andar bahut kam aa paati hai.",
+     "voice": "अब बाहर हवा में CO₂ भरी हो, तब भी वो अंदर बहुत कम आ पाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "on": "bahut",
+       "jaldi": 1,
+       "points": [
+        [
+         50.0,
+         18.0
+        ],
+        [
+         51.0,
+         72.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "stay": true,
+       "der": 0.0,
+       "till": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "co2|bahar ki hawa",
+       "what": "CO2",
+       "colour": "gold",
+       "spots": [
+        [
+         49.9,
+         18.8
+        ],
+        [
+         48.3,
+         13.5
+        ],
+        [
+         48.3,
+         24.2
+        ],
+        [
+         54.8,
+         13.5
+        ],
+        [
+         49.9,
+         8.1
+        ],
+        [
+         54.8,
+         24.2
+        ],
+        [
+         56.4,
+         18.8
+        ],
+        [
+         43.5,
+         18.8
+        ],
+        [
+         49.9,
+         29.6
+        ],
+        [
+         56.4,
+         8.1
+        ],
+        [
+         41.9,
+         13.5
+        ],
+        [
+         43.5,
+         8.1
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 12,
+       "size": 1.3,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "bahar"
+      }
+     ],
+     "names": [
+      {
+       "on": "hawa",
+       "x": 50.0,
+       "y": 18.0,
+       "poly": [
+        [
+         99.8,
+         0.0
+        ],
+        [
+         99.8,
+         30.8
+        ],
+        [
+         18.1,
+         33.9
+        ],
+        [
+         0.0,
+         32.5
+        ],
+        [
+         0.0,
+         0.0
+        ]
+       ]
+      },
+      {
+       "on": "bahar",
+       "x": 29.0,
+       "y": 48.0
+      },
+      {
+       "on": "bahut",
+       "x": 51.0,
+       "y": 72.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 29,
+    "y": 48
+   },
+   "frame": {
+    "things": [
+     [
+      38.1,
+      35.3,
+      62.0,
+      55.3
+     ],
+     [
+      45.6,
+      64.2,
+      57.5,
+      80.8
+     ],
+     [
+      48.1,
+      38.6,
+      52.0,
+      53.6
+     ],
+     [
+      37.8,
+      34.7,
+      62.4,
+      55.9
+     ]
+    ],
+    "subject": [
+     38.1,
+     35.3,
+     62.0,
+     80.8
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Patti ke andar",
+   "key": "Toh paani bachaane ka yahi kadam sugar banane ka kachcha maal rok deta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Patti ke andar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway inside a green leaf, close view of a few plant cells side by side, 16:9, matte natural surfaces, soft light. The leaf's green outer skin runs along the top at 50 % across and 10 % down, with two green bean-shaped guard cells around a small opening at 30 % across and 12 % down. Below, large cells with wet green cell walls fill the middle; inside the central cell the clear pale watery cell solution fills the space at 50 % across and 50 % down. Three light-orange round globular proteins in their true structural shape float in the solution at 40 %, 52 % and 62 % across, 48 % down, each whole, apart, with plain solution all round. The top-right corner at 85 % across and 20 % down is plain pale cell wall. Plain green tissue below 70 % down. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh paani bachaane ka yahi kadam sugar banane ka kachcha maal rok deta hai.",
+     "voice": "तो पानी बचाने का यही कदम शुगर बनाने का कच्चा माल रोक देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo23-1",
+       "kind": "area",
+       "points": [
+        [
+         24.1,
+         5.0
+        ],
+        [
+         25.2,
+         6.9
+        ],
+        [
+         25.5,
+         10.3
+        ],
+        [
+         25.2,
+         23.9
+        ],
+        [
+         24.8,
+         25.0
+        ],
+        [
+         24.1,
+         26.1
+        ],
+        [
+         22.8,
+         26.7
+        ],
+        [
+         21.6,
+         26.7
+        ],
+        [
+         19.1,
+         24.7
+        ],
+        [
+         17.0,
+         20.6
+        ],
+        [
+         16.4,
+         16.9
+        ],
+        [
+         16.4,
+         15.0
+        ],
+        [
+         18.1,
+         10.6
+        ],
+        [
+         19.7,
+         7.5
+        ],
+        [
+         20.6,
+         6.4
+        ],
+        [
+         22.5,
+         5.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "yahi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "sugar",
+       "x": 25.0,
+       "y": 58.3
+      },
+      {
+       "on": "yahi",
+       "x": 21.0,
+       "y": 15.0
+      },
+      {
+       "on": "yahi",
+       "x": 21.0,
+       "y": 15.0
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "CO₂ ka meter",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "",
+       "ms": 400
+      },
+      {
+       "thing": "CO₂ ka meter",
+       "maan": {
+        "maan": 0.2
+       },
+       "on": "kachcha",
+       "ms": 2400,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 50,
+    "y": 8
+   },
+   "frame": {
+    "things": [
+     [
+      43.9,
+      55.6,
+      53.1,
+      67.2
+     ],
+     [
+      16.2,
+      5.3,
+      25.3,
+      26.7
+     ],
+     [
+      25.4,
+      35.4,
+      74.0,
+      69.0
+     ]
+    ],
+    "subject": [
+     16.2,
+     5.3,
+     83.3,
+     78.6
+    ]
+   },
+   "kona": [
+    {
+     "naam": "CO₂ ka meter",
+     "card": "naap.meter",
+     "x": 88.5,
+     "y": 16.5,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "maan": 0.9,
+      "se": 0,
+      "tak": 1,
+      "kadam": 0.25,
+      "ikai": "",
+      "naam": "CO₂ ka meter",
+      "rang": "red",
+      "roshan": 0,
+      "ank": 0,
+      "kam": "kam",
+      "zyada": "zyada"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "title": "Do shaakhon ka chitra",
+   "key": "Paani ne photosynthesis ko CO₂ ke raaste roka.",
+   "covers": [
+    0
+   ],
+   "place": "Do shaakhon ka chitra",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Do shaakhon ka chitra. Upar water stress, do shaakhein baayein-daayein, dono neeche photosynthesis kam par milen. Water stress dabba: dabba 'Water stress', narangi; Band stomata dabba: dabba 'Band stomata', neeche 'CO₂ kam', dhoosar-kaala; Wilt dabba: dabba 'Wilt', neeche 'sateh aur metabolic activity kam', bhoora; Photosynthesis kam dabba: dabba 'Photosynthesis kam', hara. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Paani ne photosynthesis ko CO₂ ke raaste roka.",
+     "voice": "पानी ने फ़ोटोसिंथेसिस को CO₂ के रास्ते रोका।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Water stress dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "Paani",
+       "ms": 500
+      },
+      {
+       "thing": "Band stomata dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "CO₂",
+       "ms": 500
+      },
+      {
+       "thing": "Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "roka",
+       "ms": 500
+      },
+      {
+       "thing": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "on": "CO₂",
+       "ms": 1753,
+       "dheere": true
+      },
+      {
+       "thing": "Band stomata dabba → Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "on": "roka",
+       "ms": 1753,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Par water stress ka ek doosra raasta bhi hai, jo khud patti ki shakal par dikhta hai.",
+     "voice": "पर वॉटर स्ट्रेस का एक दूसरा रास्ता भी है, जो ख़ुद पत्ती की शक्ल पर दिखता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Wilt dabba",
+       "maan": {
+        "naam": "?",
+        "neeche": "",
+        "neeche2": ""
+       },
+       "on": "Par",
+       "ms": 2600
+      },
+      {
+       "thing": "Wilt dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "doosra",
+       "ms": 500
+      },
+      {
+       "thing": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "on": "doosra",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Water stress dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 50.0,
+     "y": 10.524375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Water stress",
+      "neeche": "paani zaroorat se kam",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:water-stress"
+     }
+    },
+    {
+     "naam": "Band stomata dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 26.5,
+     "y": 25.3125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Band stomata",
+      "neeche": "CO₂ kam",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:band-stomata"
+     }
+    },
+    {
+     "naam": "Wilt dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 73.5,
+     "y": 25.3125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Wilt",
+      "neeche": "sateh aur metabolic activity kam",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:wilt"
+     }
+    },
+    {
+     "naam": "Photosynthesis kam dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 50.0,
+     "y": 40.10062500000001,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Photosynthesis kam",
+      "neeche": "",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": ""
+     }
+    },
+    {
+     "naam": "Water stress dabba → Band stomata dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 40.78,
+     "y": 16.32375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Water stress dabba",
+      "tak": "Band stomata dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -147.82,
+      "bana": 0,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Band stomata dabba → Photosynthesis kam dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 35.72,
+     "y": 31.111875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Band stomata dabba",
+      "tak": "Photosynthesis kam dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -32.18,
+      "bana": 0,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Water stress dabba → Wilt dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 59.22,
+     "y": 16.32375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Water stress dabba",
+      "tak": "Wilt dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -32.18,
+      "bana": 0,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Wilt dabba → Photosynthesis kam dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 64.28,
+     "y": 31.111875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Wilt dabba",
+      "tak": "Photosynthesis kam dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -147.82,
+      "bana": 0,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  },
+  {
+   "id": "S8",
+   "title": "Sookha gamla",
+   "key": "Garmi ki dopahar mein bina paani ke gamle ka paudha yaad karo: uski pattiyan dheeli padkar latak jaati hain.",
+   "covers": [
+    0
+   ],
+   "place": "Sookha gamla",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "Photoreal photograph of a hot summer afternoon on a sunlit stone window sill, seen from the front at sill height, 16:9, strong light falling from above. A brown clay pot of dry cracked brown soil stands in the middle at 45 % across and 60 % down, holding a green broad-leaved plant whose leaves droop, its stems at 45 % across and 38 % down. One broad green leaf is painted whole on its own stalk at 66 % across and 40 % down, drooping, with plain wall all round it and nothing in front of it. Bright sunlight pours from the top of the frame at 50 % across and 8 % down, plain. The grey stone sill runs across the width from 68 % down to the bottom. Plain wall on the left at 15 % across and 35 % down. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Garmi ki dopahar mein bina paani ke gamle ka paudha yaad karo: uski pattiyan dheeli padkar latak jaati hain.",
+     "voice": "गर्मी की दोपहर में बिना पानी के गमले का पौधा याद करो: उसकी पत्तियाँ ढीली पड़कर लटक जाती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 69,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "gamle",
+       "x": 37.0,
+       "y": 69.0,
+       "poly": [
+        [
+         47.2,
+         56.7
+        ],
+        [
+         45.9,
+         56.4
+        ],
+        [
+         44.2,
+         58.9
+        ],
+        [
+         41.2,
+         60.0
+        ],
+        [
+         32.7,
+         60.3
+        ],
+        [
+         29.2,
+         58.9
+        ],
+        [
+         29.5,
+         61.7
+        ],
+        [
+         28.6,
+         63.9
+        ],
+        [
+         29.4,
+         64.4
+        ],
+        [
+         29.7,
+         65.6
+        ],
+        [
+         28.6,
+         67.2
+        ],
+        [
+         27.8,
+         65.8
+        ],
+        [
+         26.6,
+         68.1
+        ],
+        [
+         28.3,
+         76.9
+        ],
+        [
+         33.3,
+         81.1
+        ],
+        [
+         33.8,
+         82.2
+        ],
+        [
+         35.8,
+         82.8
+        ],
+        [
+         37.5,
+         81.9
+        ],
+        [
+         40.3,
+         79.2
+        ],
+        [
+         42.5,
+         78.3
+        ],
+        [
+         43.9,
+         76.1
+        ],
+        [
+         44.2,
+         71.4
+        ],
+        [
+         45.3,
+         68.1
+        ],
+        [
+         45.3,
+         65.6
+        ],
+        [
+         47.0,
+         60.3
+        ]
+       ]
+      },
+      {
+       "on": "pattiyan",
+       "x": 43.0,
+       "y": 35.0,
+       "poly": [
+        [
+         41.6,
+         24.2
+        ],
+        [
+         40.6,
+         25.8
+        ],
+        [
+         40.2,
+         29.2
+        ],
+        [
+         40.3,
+         31.9
+        ],
+        [
+         41.7,
+         37.8
+        ],
+        [
+         42.7,
+         39.4
+        ],
+        [
+         42.8,
+         44.2
+        ],
+        [
+         43.4,
+         47.2
+        ],
+        [
+         45.0,
+         50.3
+        ],
+        [
+         45.5,
+         52.8
+        ],
+        [
+         46.1,
+         52.2
+        ],
+        [
+         47.7,
+         54.4
+        ],
+        [
+         47.5,
+         59.2
+        ],
+        [
+         47.8,
+         59.4
+        ],
+        [
+         49.1,
+         58.1
+        ],
+        [
+         48.4,
+         58.1
+        ],
+        [
+         47.8,
+         57.2
+        ],
+        [
+         47.8,
+         56.1
+        ],
+        [
+         48.6,
+         55.0
+        ],
+        [
+         48.1,
+         54.2
+        ],
+        [
+         47.7,
+         46.9
+        ],
+        [
+         45.9,
+         38.1
+        ],
+        [
+         46.1,
+         36.9
+        ],
+        [
+         45.0,
+         32.8
+        ],
+        [
+         44.8,
+         30.0
+        ],
+        [
+         45.2,
+         28.6
+        ],
+        [
+         43.6,
+         25.0
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      26.6,
+      56.4,
+      47.2,
+      82.8
+     ],
+     [
+      66.6,
+      21.1,
+      77.2,
+      58.9
+     ],
+     [
+      40.2,
+      24.2,
+      49.1,
+      59.4
+     ],
+     [
+      67.0,
+      21.5,
+      77.5,
+      60.0
+     ]
+    ],
+    "subject": [
+     26.6,
+     21.1,
+     77.2,
+     82.8
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Tani cell",
+   "key": "Har cell paani se bhara ho, toh andar se apni deewar par dabaav daalta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Tani cell",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway, 16:9, one leaf cell seen close, soft light, matte natural surfaces, on plain pale background. The cell fills the middle at 55 % across and 45 % down: a green cell wall, and inside it a large vacuole full of blue water pressing the wall outward, with a faint line inside the wall where the water stood when the cell was fuller. On the left at 15 % across and 50 % down, a small brown clay pot with a broad-leaved green plant, whole, with plain ground round it. The lowest quarter is plain pale ground. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Har cell paani se bhara ho, toh andar se apni deewar par dabaav daalta hai.",
+     "voice": "हर सेल पानी से भरा हो, तो अंदर से अपनी दीवार पर दबाव डालता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 56.4,
+      "y": 43.6,
+      "scale": 1.15
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo27-1~0",
+       "kind": "arrow",
+       "points": [
+        [
+         70.8,
+         48.8
+        ],
+        [
+         77.2,
+         52.5
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      },
+      {
+       "id": "karo27-1~1",
+       "kind": "arrow",
+       "points": [
+        [
+         61.6,
+         52.6
+        ],
+        [
+         61.6,
+         58.9
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      },
+      {
+       "id": "karo27-1~2",
+       "kind": "arrow",
+       "points": [
+        [
+         47.7,
+         51.5
+        ],
+        [
+         38.1,
+         57.1
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      },
+      {
+       "id": "karo27-1~3",
+       "kind": "arrow",
+       "points": [
+        [
+         47.8,
+         35.5
+        ],
+        [
+         38.1,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      },
+      {
+       "id": "karo27-1~4",
+       "kind": "arrow",
+       "points": [
+        [
+         61.6,
+         31.0
+        ],
+        [
+         61.6,
+         22.3
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      },
+      {
+       "id": "karo27-1~5",
+       "kind": "arrow",
+       "points": [
+        [
+         68.2,
+         39.7
+        ],
+        [
+         72.8,
+         37.0
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dabaav",
+       "mota": 2
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "cell",
+       "x": 55.0,
+       "y": 43.0,
+       "poly": [
+        [
+         34.1,
+         37.2
+        ],
+        [
+         35.2,
+         53.3
+        ],
+        [
+         37.8,
+         60.3
+        ],
+        [
+         38.0,
+         58.3
+        ],
+        [
+         39.8,
+         58.6
+        ],
+        [
+         40.3,
+         56.9
+        ],
+        [
+         43.1,
+         60.0
+        ],
+        [
+         44.8,
+         58.6
+        ],
+        [
+         52.3,
+         61.9
+        ],
+        [
+         62.7,
+         59.4
+        ],
+        [
+         64.8,
+         61.4
+        ],
+        [
+         64.1,
+         63.1
+        ],
+        [
+         70.2,
+         64.2
+        ],
+        [
+         72.3,
+         62.8
+        ],
+        [
+         74.7,
+         56.7
+        ],
+        [
+         77.5,
+         54.4
+        ],
+        [
+         79.4,
+         49.2
+        ],
+        [
+         78.8,
+         46.4
+        ],
+        [
+         77.7,
+         47.2
+        ],
+        [
+         76.6,
+         45.8
+        ],
+        [
+         75.8,
+         39.4
+        ],
+        [
+         72.8,
+         36.1
+        ],
+        [
+         72.7,
+         32.2
+        ],
+        [
+         70.6,
+         27.5
+        ],
+        [
+         68.3,
+         26.4
+        ],
+        [
+         69.1,
+         24.7
+        ],
+        [
+         72.0,
+         24.4
+        ],
+        [
+         75.6,
+         28.9
+        ],
+        [
+         75.5,
+         26.9
+        ],
+        [
+         74.2,
+         25.0
+        ],
+        [
+         67.3,
+         24.2
+        ],
+        [
+         65.8,
+         21.9
+        ],
+        [
+         50.9,
+         19.2
+        ],
+        [
+         43.1,
+         21.7
+        ],
+        [
+         37.3,
+         28.1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [],
+    "subject": [
+     34.1,
+     19.2,
+     79.4,
+     64.2
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Cycle ki tyre",
+   "key": "Bilkul waise, jaise hawa bhari cycle ki tyre tani rehti hai.",
+   "covers": [
+    0
+   ],
+   "place": "Cycle ki tyre",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal photograph, 16:9, a bicycle wheel seen from the side, standing upright against a plain pale wall, soft daylight. The wheel with its black tyre fills the middle at 45 % across and 45 % down, whole, the tyre full and firm. On the right at 82 % across and 48 % down stands a hand air pump, its hose reaching to the valve, whole. A clean cutaway window in the upper part of the tyre at 45 % across, 20 % down shows its inside, the inflated tube. The lowest quarter is plain floor. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Bilkul waise, jaise hawa bhari cycle ki tyre tani rehti hai.",
+     "voice": "बिल्कुल वैसे, जैसे हवा भरी साइकिल की टायर तनी रहती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 25,
+      "y": 46,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "hawa",
+       "x": 44.7,
+       "y": 12.4,
+       "poly": [
+        [
+         39.4,
+         10.6
+        ],
+        [
+         39.2,
+         14.4
+        ],
+        [
+         39.4,
+         15.3
+        ],
+        [
+         40.0,
+         16.1
+        ],
+        [
+         42.7,
+         15.0
+        ],
+        [
+         46.1,
+         15.0
+        ],
+        [
+         46.2,
+         15.3
+        ],
+        [
+         47.5,
+         15.3
+        ],
+        [
+         48.3,
+         15.8
+        ],
+        [
+         49.5,
+         15.8
+        ],
+        [
+         50.2,
+         14.2
+        ],
+        [
+         50.2,
+         10.6
+        ],
+        [
+         49.1,
+         8.1
+        ],
+        [
+         47.2,
+         7.8
+        ],
+        [
+         47.0,
+         7.5
+        ],
+        [
+         45.3,
+         7.5
+        ],
+        [
+         45.2,
+         7.2
+        ],
+        [
+         45.0,
+         7.5
+        ],
+        [
+         44.4,
+         7.2
+        ],
+        [
+         44.2,
+         7.5
+        ],
+        [
+         43.6,
+         7.2
+        ],
+        [
+         43.3,
+         7.5
+        ],
+        [
+         42.2,
+         7.5
+        ],
+        [
+         40.3,
+         8.3
+        ]
+       ]
+      },
+      {
+       "on": "cycle",
+       "x": 24.6,
+       "y": 45.5,
+       "poly": [
+        [
+         66.2,
+         51.1
+        ],
+        [
+         65.6,
+         57.5
+        ],
+        [
+         64.4,
+         63.6
+        ],
+        [
+         62.8,
+         69.2
+        ],
+        [
+         60.6,
+         74.2
+        ],
+        [
+         58.1,
+         78.6
+        ],
+        [
+         55.3,
+         82.2
+        ],
+        [
+         52.2,
+         85.0
+        ],
+        [
+         48.9,
+         86.7
+        ],
+        [
+         45.5,
+         87.5
+        ],
+        [
+         42.0,
+         87.5
+        ],
+        [
+         38.6,
+         86.4
+        ],
+        [
+         35.5,
+         84.2
+        ],
+        [
+         32.3,
+         81.1
+        ],
+        [
+         29.7,
+         77.2
+        ],
+        [
+         27.3,
+         72.8
+        ],
+        [
+         25.5,
+         67.5
+        ],
+        [
+         24.1,
+         61.7
+        ],
+        [
+         23.0,
+         55.6
+        ],
+        [
+         22.7,
+         49.2
+        ],
+        [
+         22.8,
+         42.8
+        ],
+        [
+         23.4,
+         36.7
+        ],
+        [
+         24.5,
+         30.6
+        ],
+        [
+         26.2,
+         25.0
+        ],
+        [
+         28.3,
+         20.0
+        ],
+        [
+         30.8,
+         15.6
+        ],
+        [
+         33.8,
+         11.9
+        ],
+        [
+         36.9,
+         9.2
+        ],
+        [
+         40.2,
+         7.2
+        ],
+        [
+         43.4,
+         6.4
+        ],
+        [
+         46.9,
+         6.7
+        ],
+        [
+         50.3,
+         7.8
+        ],
+        [
+         53.6,
+         10.0
+        ],
+        [
+         56.6,
+         13.1
+        ],
+        [
+         59.2,
+         16.7
+        ],
+        [
+         61.6,
+         21.4
+        ],
+        [
+         63.6,
+         26.7
+        ],
+        [
+         65.0,
+         32.5
+        ],
+        [
+         65.9,
+         38.6
+        ],
+        [
+         66.4,
+         44.7
+        ]
+       ]
+      },
+      {
+       "on": "tani",
+       "x": 62.9,
+       "y": 43.5,
+       "poly": [
+        [
+         66.2,
+         50.8
+        ],
+        [
+         65.6,
+         57.2
+        ],
+        [
+         64.4,
+         63.3
+        ],
+        [
+         62.8,
+         68.9
+        ],
+        [
+         60.8,
+         73.9
+        ],
+        [
+         58.3,
+         78.3
+        ],
+        [
+         55.5,
+         81.9
+        ],
+        [
+         52.3,
+         84.7
+        ],
+        [
+         49.1,
+         86.7
+        ],
+        [
+         45.6,
+         87.5
+        ],
+        [
+         42.2,
+         87.5
+        ],
+        [
+         38.8,
+         86.4
+        ],
+        [
+         35.6,
+         84.2
+        ],
+        [
+         32.5,
+         81.4
+        ],
+        [
+         29.8,
+         77.5
+        ],
+        [
+         27.5,
+         72.8
+        ],
+        [
+         25.6,
+         67.5
+        ],
+        [
+         24.1,
+         61.9
+        ],
+        [
+         23.1,
+         55.8
+        ],
+        [
+         22.7,
+         49.4
+        ],
+        [
+         22.8,
+         43.1
+        ],
+        [
+         23.4,
+         36.9
+        ],
+        [
+         24.5,
+         30.8
+        ],
+        [
+         26.1,
+         25.3
+        ],
+        [
+         28.3,
+         20.3
+        ],
+        [
+         30.8,
+         15.8
+        ],
+        [
+         33.6,
+         11.9
+        ],
+        [
+         36.7,
+         9.2
+        ],
+        [
+         40.0,
+         7.5
+        ],
+        [
+         43.3,
+         6.7
+        ],
+        [
+         46.7,
+         6.7
+        ],
+        [
+         50.2,
+         7.8
+        ],
+        [
+         53.4,
+         9.7
+        ],
+        [
+         56.4,
+         12.8
+        ],
+        [
+         59.1,
+         16.7
+        ],
+        [
+         61.4,
+         21.1
+        ],
+        [
+         63.4,
+         26.4
+        ],
+        [
+         64.8,
+         32.2
+        ],
+        [
+         65.9,
+         38.3
+        ],
+        [
+         66.2,
+         44.4
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      39.2,
+      7.2,
+      50.2,
+      16.1
+     ]
+    ],
+    "subject": [
+     22.7,
+     6.4,
+     66.4,
+     87.5
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Tani cell",
+   "key": "Paani ghata, toh cells dheele padte hain, aur patti latak jaati hai.",
+   "covers": [
+    0
+   ],
+   "place": "Tani cell",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway, 16:9, one leaf cell seen close, soft light, matte natural surfaces, on plain pale background. The cell fills the middle at 55 % across and 45 % down: a green cell wall, and inside it a large vacuole full of blue water pressing the wall outward, with a faint line inside the wall where the water stood when the cell was fuller. On the left at 15 % across and 50 % down, a small brown clay pot with a broad-leaved green plant, whole, with plain ground round it. The lowest quarter is plain pale ground. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S9",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Paani ghata, toh cells dheele padte hain, aur patti latak jaati hai.",
+     "voice": "पानी घटा, तो सेल्स ढीले पड़ते हैं, और पत्ती लटक जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 48,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "cells",
+       "x": 55.0,
+       "y": 43.0,
+       "poly": [
+        [
+         64.1,
+         42.8
+        ],
+        [
+         63.7,
+         47.2
+        ],
+        [
+         62.7,
+         50.3
+        ],
+        [
+         60.0,
+         53.6
+        ],
+        [
+         57.5,
+         55.3
+        ],
+        [
+         49.4,
+         53.3
+        ],
+        [
+         47.5,
+         51.7
+        ],
+        [
+         46.6,
+         50.0
+        ],
+        [
+         45.9,
+         47.8
+        ],
+        [
+         45.9,
+         43.1
+        ],
+        [
+         46.2,
+         41.7
+        ],
+        [
+         47.7,
+         38.6
+        ],
+        [
+         48.8,
+         37.8
+        ],
+        [
+         58.0,
+         35.6
+        ],
+        [
+         60.3,
+         35.8
+        ],
+        [
+         61.7,
+         36.7
+        ],
+        [
+         63.0,
+         38.6
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [],
+    "subject": [
+     34.1,
+     19.2,
+     79.4,
+     64.2
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Sookha gamla",
+   "key": "Paani ki kami se patti ke is tarah dheela padkar latak jaane ko wilt hona kehte hain, yaani murjhaana.",
+   "covers": [
+    0
+   ],
+   "place": "Sookha gamla",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "Photoreal photograph of a hot summer afternoon on a sunlit stone window sill, seen from the front at sill height, 16:9, strong light falling from above. A brown clay pot of dry cracked brown soil stands in the middle at 45 % across and 60 % down, holding a green broad-leaved plant whose leaves droop, its stems at 45 % across and 38 % down. One broad green leaf is painted whole on its own stalk at 66 % across and 40 % down, drooping, with plain wall all round it and nothing in front of it. Bright sunlight pours from the top of the frame at 50 % across and 8 % down, plain. The grey stone sill runs across the width from 68 % down to the bottom. Plain wall on the left at 15 % across and 35 % down. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S8",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Paani ki kami se patti ke is tarah dheela padkar latak jaane ko wilt hona kehte hain, yaani murjhaana.",
+     "voice": "पानी की कमी से पत्ती के इस तरह ढीला पड़कर लटक जाने को विल्ट होना कहते हैं, यानी मुरझाना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37.0,
+      "y": 62.0,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WILT",
+       "do": "show",
+       "on": "wilt",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo30-2",
+       "kind": "text",
+       "points": [
+        [
+         37.0,
+         62.0
+        ]
+       ],
+       "text": "wilt = murjhaana",
+       "style": "ink",
+       "on": "murjhaana"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 72.5,
+       "y": 39.0,
+       "poly": [
+        [
+         66.6,
+         21.1
+        ],
+        [
+         67.5,
+         22.8
+        ],
+        [
+         67.7,
+         32.8
+        ],
+        [
+         68.9,
+         36.7
+        ],
+        [
+         68.6,
+         40.0
+        ],
+        [
+         68.9,
+         42.8
+        ],
+        [
+         70.2,
+         45.3
+        ],
+        [
+         70.8,
+         48.1
+        ],
+        [
+         72.2,
+         50.3
+        ],
+        [
+         74.1,
+         54.7
+        ],
+        [
+         74.4,
+         56.1
+        ],
+        [
+         74.1,
+         58.6
+        ],
+        [
+         74.4,
+         58.9
+        ],
+        [
+         75.8,
+         54.4
+        ],
+        [
+         75.8,
+         52.2
+        ],
+        [
+         77.0,
+         48.9
+        ],
+        [
+         76.9,
+         44.4
+        ],
+        [
+         77.2,
+         40.6
+        ],
+        [
+         76.4,
+         38.3
+        ],
+        [
+         75.5,
+         31.9
+        ],
+        [
+         74.2,
+         27.8
+        ],
+        [
+         72.7,
+         25.0
+        ],
+        [
+         70.5,
+         22.8
+        ]
+       ]
+      },
+      {
+       "on": "wilt",
+       "x": 37.0,
+       "y": 69.0
+      },
+      {
+       "on": "murjhaana",
+       "x": 37.0,
+       "y": 69.0
+      }
+     ]
+    },
+    {
+     "roman": "Water stress se pattiyan wilt hoti hain, aur isse pattiyon ka surface area ghat jaata hai.",
+     "voice": "वॉटर स्ट्रेस से पत्तियाँ विल्ट होती हैं, और इससे पत्तियों का सरफेस एरिया घट जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66.7,
+      "y": 42.0,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WILT",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo31-2",
+       "kind": "ring",
+       "points": [
+        [
+         66.0,
+         42.0
+        ],
+        [
+         70.0,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "surface"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo30-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "pattiyan",
+       "x": 43.0,
+       "y": 35.0,
+       "poly": [
+        [
+         42.3,
+         29.7
+        ],
+        [
+         42.0,
+         30.3
+        ],
+        [
+         42.2,
+         32.2
+        ],
+        [
+         42.5,
+         32.8
+        ],
+        [
+         42.2,
+         39.4
+        ],
+        [
+         43.0,
+         41.7
+        ],
+        [
+         43.8,
+         50.6
+        ],
+        [
+         45.9,
+         55.8
+        ],
+        [
+         47.0,
+         57.5
+        ],
+        [
+         47.0,
+         58.9
+        ],
+        [
+         48.3,
+         62.8
+        ],
+        [
+         48.6,
+         65.8
+        ],
+        [
+         49.8,
+         62.5
+        ],
+        [
+         49.8,
+         55.0
+        ],
+        [
+         49.1,
+         51.7
+        ],
+        [
+         47.7,
+         48.9
+        ],
+        [
+         47.7,
+         48.1
+        ],
+        [
+         46.9,
+         45.8
+        ],
+        [
+         46.4,
+         41.7
+        ],
+        [
+         45.6,
+         39.2
+        ],
+        [
+         45.6,
+         38.1
+        ],
+        [
+         44.4,
+         32.8
+        ],
+        [
+         43.3,
+         30.0
+        ]
+       ]
+      },
+      {
+       "on": "wilt",
+       "x": 37.0,
+       "y": 69.0
+      },
+      {
+       "on": "surface",
+       "x": 66.0,
+       "y": 42.0
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "surface area",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "",
+       "ms": 400
+      },
+      {
+       "thing": "surface area",
+       "maan": {
+        "maan": 0.4
+       },
+       "on": "surface",
+       "ms": 2400,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Surface area yaani patti ki sateh kitni jagah gherti hai.",
+     "voice": "सरफेस एरिया यानी पत्ती की सतह कितनी जगह घेरती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 55.3,
+      "y": 44.7,
+      "scale": 1.12
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo32-1",
+       "kind": "area",
+       "points": [
+        [
+         66.6,
+         21.1
+        ],
+        [
+         67.5,
+         22.8
+        ],
+        [
+         67.7,
+         32.8
+        ],
+        [
+         68.9,
+         36.7
+        ],
+        [
+         68.6,
+         40.0
+        ],
+        [
+         68.9,
+         42.8
+        ],
+        [
+         70.2,
+         45.3
+        ],
+        [
+         70.8,
+         48.1
+        ],
+        [
+         72.2,
+         50.3
+        ],
+        [
+         74.1,
+         54.7
+        ],
+        [
+         74.4,
+         56.1
+        ],
+        [
+         74.1,
+         58.6
+        ],
+        [
+         74.4,
+         58.9
+        ],
+        [
+         75.8,
+         54.4
+        ],
+        [
+         75.8,
+         52.2
+        ],
+        [
+         77.0,
+         48.9
+        ],
+        [
+         76.9,
+         44.4
+        ],
+        [
+         77.2,
+         40.6
+        ],
+        [
+         76.4,
+         38.3
+        ],
+        [
+         75.5,
+         31.9
+        ],
+        [
+         74.2,
+         27.8
+        ],
+        [
+         72.7,
+         25.0
+        ],
+        [
+         70.5,
+         22.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kitni",
+       "khane": 1
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo31-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 72.5,
+       "y": 39.0,
+       "poly": [
+        [
+         66.6,
+         21.1
+        ],
+        [
+         67.5,
+         22.8
+        ],
+        [
+         67.7,
+         32.8
+        ],
+        [
+         68.9,
+         36.7
+        ],
+        [
+         68.6,
+         40.0
+        ],
+        [
+         68.9,
+         42.8
+        ],
+        [
+         70.2,
+         45.3
+        ],
+        [
+         70.8,
+         48.1
+        ],
+        [
+         72.2,
+         50.3
+        ],
+        [
+         74.1,
+         54.7
+        ],
+        [
+         74.4,
+         56.1
+        ],
+        [
+         74.1,
+         58.6
+        ],
+        [
+         74.4,
+         58.9
+        ],
+        [
+         75.8,
+         54.4
+        ],
+        [
+         75.8,
+         52.2
+        ],
+        [
+         77.0,
+         48.9
+        ],
+        [
+         76.9,
+         44.4
+        ],
+        [
+         77.2,
+         40.6
+        ],
+        [
+         76.4,
+         38.3
+        ],
+        [
+         75.5,
+         31.9
+        ],
+        [
+         74.2,
+         27.8
+        ],
+        [
+         72.7,
+         25.0
+        ],
+        [
+         70.5,
+         22.8
+        ]
+       ]
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "surface area",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "",
+       "ms": 400
+      }
+     ]
+    },
+    {
+     "roman": "Latki ya lipti patti ki kam sateh dhoop ki taraf khuli rehti hai, isliye woh roshni bhi kam pakadti hai.",
+     "voice": "लटकी या लिपटी पत्ती की कम सतह धूप की तरफ़ खुली रहती है, इसलिए वो रोशनी भी कम पकड़ती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50.0,
+      "y": 50.0,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "karo33-1",
+       "kind": "ring",
+       "points": [
+        [
+         66.0,
+         42.0
+        ],
+        [
+         70.0,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kam"
+      },
+      {
+       "id": "karo33-2~0",
+       "kind": "arrow",
+       "points": [
+        [
+         48.2,
+         2.7
+        ],
+        [
+         91.9,
+         71.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      },
+      {
+       "id": "karo33-2~1",
+       "kind": "arrow",
+       "points": [
+        [
+         47.4,
+         4.2
+        ],
+        [
+         90.1,
+         74.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      },
+      {
+       "id": "karo33-2~2",
+       "kind": "arrow",
+       "points": [
+        [
+         46.6,
+         5.8
+        ],
+        [
+         88.3,
+         77.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      },
+      {
+       "id": "karo33-2~3",
+       "kind": "arrow",
+       "points": [
+        [
+         45.8,
+         7.3
+        ],
+        [
+         86.5,
+         81.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      },
+      {
+       "id": "karo33-3~0",
+       "kind": "arrow",
+       "points": [
+        [
+         47.4,
+         4.3
+        ],
+        [
+         67.0,
+         40.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      },
+      {
+       "id": "karo33-3~1",
+       "kind": "arrow",
+       "points": [
+        [
+         46.6,
+         5.7
+        ],
+        [
+         65.0,
+         43.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "roshni",
+       "mota": 1
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "karo32-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "names": [
+      {
+       "on": "patti",
+       "x": 66.0,
+       "y": 42.0,
+       "poly": [
+        [
+         48.6,
+         34.7
+        ],
+        [
+         49.2,
+         35.3
+        ],
+        [
+         54.1,
+         28.6
+        ],
+        [
+         59.2,
+         23.9
+        ],
+        [
+         61.9,
+         22.8
+        ],
+        [
+         64.4,
+         23.6
+        ],
+        [
+         65.3,
+         25.8
+        ],
+        [
+         65.2,
+         46.1
+        ],
+        [
+         66.2,
+         59.7
+        ],
+        [
+         66.7,
+         49.7
+        ],
+        [
+         66.2,
+         28.3
+        ],
+        [
+         65.8,
+         25.3
+        ],
+        [
+         64.7,
+         22.8
+        ],
+        [
+         61.3,
+         21.9
+        ],
+        [
+         58.0,
+         23.6
+        ],
+        [
+         53.3,
+         28.1
+        ]
+       ]
+      },
+      {
+       "on": "dhoop",
+       "x": 47.0,
+       "y": 5.0,
+       "poly": [
+        [
+         55.2,
+         0.0
+        ],
+        [
+         53.9,
+         6.9
+        ],
+        [
+         52.8,
+         8.3
+        ],
+        [
+         48.1,
+         10.6
+        ],
+        [
+         43.0,
+         9.7
+        ],
+        [
+         38.0,
+         0.3
+        ]
+       ]
+      },
+      {
+       "on": "roshni",
+       "x": 89.2,
+       "y": 76.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      26.6,
+      56.4,
+      47.2,
+      82.8
+     ],
+     [
+      66.6,
+      21.1,
+      77.2,
+      58.9
+     ],
+     [
+      40.2,
+      24.2,
+      49.1,
+      59.4
+     ],
+     [
+      67.0,
+      21.5,
+      77.5,
+      60.0
+     ]
+    ],
+    "subject": [
+     26.6,
+     21.1,
+     77.2,
+     82.8
+    ]
+   },
+   "kona": [
+    {
+     "naam": "surface area",
+     "card": "naap.meter",
+     "x": 11.5,
+     "y": 16.5,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "maan": 0.9,
+      "se": 0,
+      "tak": 1,
+      "kadam": 0.25,
+      "ikai": "",
+      "naam": "surface area",
+      "rang": "red",
+      "roshan": 0,
+      "ank": 0,
+      "kam": "kam",
+      "zyada": "zyada"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "Patti ke andar",
+   "key": "Patti ke cells ke andar ek saath anginat chemical reactions chalti rehti hain.",
+   "covers": [
+    0
+   ],
+   "place": "Patti ke andar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "Photoreal structural-biology cutaway inside a green leaf, close view of a few plant cells side by side, 16:9, matte natural surfaces, soft light. The leaf's green outer skin runs along the top at 50 % across and 10 % down, with two green bean-shaped guard cells around a small opening at 30 % across and 12 % down. Below, large cells with wet green cell walls fill the middle; inside the central cell the clear pale watery cell solution fills the space at 50 % across and 50 % down. Three light-orange round globular proteins in their true structural shape float in the solution at 40 %, 52 % and 62 % across, 48 % down, each whole, apart, with plain solution all round. The top-right corner at 85 % across and 20 % down is plain pale cell wall. Plain green tissue below 70 % down. No text, letters, numbers, labels, arrows or logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Patti ke cells ke andar ek saath anginat chemical reactions chalti rehti hain.",
+     "voice": "पत्ती के सेल्स के अंदर एक साथ अनगिनत केमिकल रिएक्शंस चलती रहती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49.5,
+      "y": 49.3,
+      "scale": 1.01
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "ghuli cheezein|cell ke andar ka ghol",
+       "what": "dot",
+       "colour": "gold",
+       "spots": [
+        [
+         47.4,
+         34.1
+        ],
+        [
+         51.9,
+         34.1
+        ],
+        [
+         50.8,
+         42.3
+        ],
+        [
+         46.2,
+         42.3
+        ],
+        [
+         50.8,
+         25.8
+        ],
+        [
+         42.9,
+         34.1
+        ],
+        [
+         46.2,
+         25.8
+        ],
+        [
+         55.2,
+         42.3
+        ],
+        [
+         56.4,
+         34.1
+        ],
+        [
+         41.8,
+         42.3
+        ],
+        [
+         47.4,
+         50.6
+        ],
+        [
+         55.2,
+         25.8
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 12,
+       "size": 1.3,
+       "chaal": [
+        2.4,
+        2.4
+       ],
+       "on": "anginat",
+       "chamak": 1
+      }
+     ],
+     "names": [
+      {
+       "on": "Patti",
+       "x": 50.0,
+       "y": 8.0
+      },
+      {
+       "on": "anginat",
+       "x": 49.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Un sabke chalne ko metabolic activity kehte hain.",
+     "voice": "उन सबके चलने को मेटाबॉलिक एक्टिविटी कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48.5,
+      "y": 61.4,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "METABOLIC ACTIVITY",
+       "do": "show",
+       "on": "metabolic",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "karo35-1",
+       "kind": "area",
+       "points": [
+        [
+         49.1,
+         55.6
+        ],
+        [
+         48.4,
+         56.1
+        ],
+        [
+         48.0,
+         55.8
+        ],
+        [
+         47.3,
+         56.7
+        ],
+        [
+         47.3,
+         57.5
+        ],
+        [
+         46.7,
+         58.3
+        ],
+        [
+         45.6,
+         56.9
+        ],
+        [
+         45.0,
+         58.1
+        ],
+        [
+         43.8,
+         59.2
+        ],
+        [
+         43.9,
+         60.0
+        ],
+        [
+         45.2,
+         61.7
+        ],
+        [
+         45.2,
+         63.3
+        ],
+        [
+         45.8,
+         65.3
+        ],
+        [
+         46.1,
+         65.6
+        ],
+        [
+         46.9,
+         65.0
+        ],
+        [
+         48.1,
+         67.2
+        ],
+        [
+         48.8,
+         66.7
+        ],
+        [
+         49.5,
+         66.7
+        ],
+        [
+         50.8,
+         64.4
+        ],
+        [
+         51.7,
+         64.4
+        ],
+        [
+         53.1,
+         61.9
+        ],
+        [
+         52.8,
+         61.4
+        ],
+        [
+         52.5,
+         61.7
+        ],
+        [
+         51.9,
+         60.8
+        ],
+        [
+         51.9,
+         59.7
+        ],
+        [
+         51.6,
+         58.6
+        ],
+        [
+         51.7,
+         57.5
+        ],
+        [
+         51.6,
+         57.2
+        ],
+        [
+         51.1,
+         57.8
+        ],
+        [
+         50.5,
+         57.2
+        ],
+        [
+         49.7,
+         57.8
+        ],
+        [
+         49.1,
+         56.9
+        ],
+        [
+         49.2,
+         56.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "metabolic"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "ghuli cheezein|cell ke andar ka ghol",
+       "what": "dot",
+       "colour": "gold",
+       "spots": [
+        [
+         47.4,
+         34.1
+        ],
+        [
+         51.9,
+         34.1
+        ],
+        [
+         50.8,
+         42.3
+        ],
+        [
+         46.2,
+         42.3
+        ],
+        [
+         50.8,
+         25.8
+        ],
+        [
+         42.9,
+         34.1
+        ],
+        [
+         46.2,
+         25.8
+        ],
+        [
+         55.2,
+         42.3
+        ],
+        [
+         56.4,
+         34.1
+        ],
+        [
+         41.8,
+         42.3
+        ],
+        [
+         47.4,
+         50.6
+        ],
+        [
+         55.2,
+         25.8
+        ]
+       ],
+       "pehle": 12,
+       "kitne": 12,
+       "size": 1.3,
+       "chaal": [
+        2.4,
+        2.4
+       ],
+       "on": "",
+       "chamak": 1
+      }
+     ],
+     "names": [
+      {
+       "on": "metabolic",
+       "x": 49.7,
+       "y": 52.2
+      },
+      {
+       "on": "metabolic",
+       "x": 49.7,
+       "y": 52.2
+      }
+     ]
+    },
+    {
+     "roman": "Wilt hone par pattiyon ki metabolic activity bhi ghat jaati hai.",
+     "voice": "विल्ट होने पर पत्तियों की मेटाबॉलिक एक्टिविटी भी घट जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49.1,
+      "y": 38.2,
+      "scale": 1.49
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "METABOLIC ACTIVITY",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "karo35-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "ghuli cheezein|cell ke andar ka ghol",
+       "what": "dot",
+       "colour": "gold",
+       "spots": [
+        [
+         47.4,
+         34.1
+        ],
+        [
+         51.9,
+         34.1
+        ],
+        [
+         50.8,
+         42.3
+        ],
+        [
+         46.2,
+         42.3
+        ],
+        [
+         50.8,
+         25.8
+        ],
+        [
+         42.9,
+         34.1
+        ],
+        [
+         46.2,
+         25.8
+        ],
+        [
+         55.2,
+         42.3
+        ],
+        [
+         56.4,
+         34.1
+        ],
+        [
+         41.8,
+         42.3
+        ],
+        [
+         47.4,
+         50.6
+        ],
+        [
+         55.2,
+         25.8
+        ]
+       ],
+       "pehle": 12,
+       "kitne": 12,
+       "size": 1.3,
+       "chaal": [
+        2.4,
+        0.6
+       ],
+       "on": "ghat",
+       "chamak": 1
+      }
+     ],
+     "names": [
+      {
+       "on": "ghat",
+       "x": 49.7,
+       "y": 52.2
+      },
+      {
+       "on": "ghat",
+       "x": 49.0,
+       "y": 36.0
+      },
+      {
+       "on": "ghat",
+       "x": 49.0,
+       "y": 58.0
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "dikhe": 1
+       },
+       "on": "",
+       "ms": 400
+      },
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "maan": 0.2
+       },
+       "on": "ghat",
+       "ms": 2168,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Wajah yeh hai ki cell ki zyadatar reactions paani wale maahaul mein, paani mein ghuli cheezon ke beech chalti hain.",
+     "voice": "वजह यह है कि सेल की ज़्यादातर रिएक्शंस पानी वाले माहौल में, पानी में घुली चीज़ों के बीच चलती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48.8,
+      "y": 42.2,
+      "scale": 1.5
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "Ghuli cheezein",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "ghuli",
+       "jaldi": 1,
+       "points": [
+        [
+         46.8,
+         36.0
+        ],
+        [
+         49.7,
+         52.2
+        ]
+       ],
+       "count": 1,
+       "ms": 3790,
+       "stay": true,
+       "der": 0.0,
+       "till": 0,
+       "ride": true
+      },
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "ghuli",
+       "jaldi": 1,
+       "points": [
+        [
+         49.0,
+         36.0
+        ],
+        [
+         54.6,
+         52.2
+        ]
+       ],
+       "count": 1,
+       "ms": 3790,
+       "stay": true,
+       "der": 0.28,
+       "till": 0
+      },
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "on": "ghuli",
+       "jaldi": 1,
+       "points": [
+        [
+         51.2,
+         36.0
+        ],
+        [
+         44.8,
+         52.2
+        ]
+       ],
+       "count": 1,
+       "ms": 3790,
+       "stay": true,
+       "der": 0.56,
+       "till": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|cell ke andar ka ghol",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         48.8,
+         39.2
+        ],
+        [
+         50.0,
+         32.2
+        ],
+        [
+         45.1,
+         32.2
+        ],
+        [
+         53.7,
+         39.2
+        ],
+        [
+         43.9,
+         39.2
+        ]
+       ],
+       "pehle": 0,
+       "kitne": 5,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "paani"
+      }
+     ],
+     "names": [
+      {
+       "on": "paani",
+       "x": 50.0,
+       "y": 8.0
+      },
+      {
+       "on": "paani",
+       "x": 49.0,
+       "y": 36.0
+      },
+      {
+       "on": "ghuli",
+       "x": 49.7,
+       "y": 52.2
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "",
+       "ms": 400
+      }
+     ]
+    },
+    {
+     "roman": "Paani ghate, toh enzymes aur molecules ka kaam dheema padta hai.",
+     "voice": "पानी घटे, तो एंज़ाइम्स और मॉलिक्यूल्स का काम धीमा पड़ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48.8,
+      "y": 35.7,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "dher": [
+      {
+       "id": "paani|cell ke andar ka ghol",
+       "what": "H2O",
+       "colour": "blue",
+       "spots": [
+        [
+         48.8,
+         39.2
+        ],
+        [
+         50.0,
+         32.2
+        ],
+        [
+         45.1,
+         32.2
+        ],
+        [
+         53.7,
+         39.2
+        ],
+        [
+         43.9,
+         39.2
+        ]
+       ],
+       "pehle": 5,
+       "kitne": 2,
+       "size": 1.6,
+       "chaal": [
+        0.6,
+        0.6
+       ],
+       "on": "Paani"
+      }
+     ],
+     "names": [
+      {
+       "on": "enzymes",
+       "x": 49.0,
+       "y": 58.0,
+       "poly": [
+        [
+         49.1,
+         55.6
+        ],
+        [
+         48.4,
+         56.1
+        ],
+        [
+         48.0,
+         55.8
+        ],
+        [
+         47.3,
+         56.7
+        ],
+        [
+         47.3,
+         57.5
+        ],
+        [
+         46.7,
+         58.3
+        ],
+        [
+         45.6,
+         56.9
+        ],
+        [
+         45.0,
+         58.1
+        ],
+        [
+         43.8,
+         59.2
+        ],
+        [
+         43.9,
+         60.0
+        ],
+        [
+         45.2,
+         61.7
+        ],
+        [
+         45.2,
+         63.3
+        ],
+        [
+         45.8,
+         65.3
+        ],
+        [
+         46.1,
+         65.6
+        ],
+        [
+         46.9,
+         65.0
+        ],
+        [
+         48.1,
+         67.2
+        ],
+        [
+         48.8,
+         66.7
+        ],
+        [
+         49.5,
+         66.7
+        ],
+        [
+         50.8,
+         64.4
+        ],
+        [
+         51.7,
+         64.4
+        ],
+        [
+         53.1,
+         61.9
+        ],
+        [
+         52.8,
+         61.4
+        ],
+        [
+         52.5,
+         61.7
+        ],
+        [
+         51.9,
+         60.8
+        ],
+        [
+         51.9,
+         59.7
+        ],
+        [
+         51.6,
+         58.6
+        ],
+        [
+         51.7,
+         57.5
+        ],
+        [
+         51.6,
+         57.2
+        ],
+        [
+         51.1,
+         57.8
+        ],
+        [
+         50.5,
+         57.2
+        ],
+        [
+         49.7,
+         57.8
+        ],
+        [
+         49.1,
+         56.9
+        ],
+        [
+         49.2,
+         56.1
+        ]
+       ]
+      },
+      {
+       "on": "Paani",
+       "x": 49.0,
+       "y": 36.0
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "dikhe": 1,
+        "maan": 0.85
+       },
+       "on": "",
+       "ms": 400
+      },
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "maan": 0.2
+       },
+       "on": "dheema",
+       "ms": 2168,
+       "dheere": true
+      }
+     ]
+    },
+    {
+     "roman": "Photosynthesis ki apni reactions bhi dheemi ho jaati hain.",
+     "voice": "फ़ोटोसिंथेसिस की अपनी रिएक्शंस भी धीमी हो जाती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 25,
+      "y": 58,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "likhi": true,
+     "raftaar": [
+      {
+       "id": "karo39-1",
+       "what": "glucose",
+       "colour": "gold",
+       "points": [
+        [
+         49.7,
+         52.2
+        ],
+        [
+         74.0,
+         22.0
+        ]
+       ],
+       "pehle": 3,
+       "kitne": 1,
+       "size": 1.5,
+       "chaudi": 11.7,
+       "on": "apni"
+      }
+     ],
+     "names": [
+      {
+       "on": "apni",
+       "x": 50.0,
+       "y": 8.0
+      },
+      {
+       "on": "apni",
+       "x": 74.0,
+       "y": 22.0
+      }
+     ],
+     "badlo": [
+      {
+       "thing": "Enzymes ka kaam",
+       "maan": {
+        "dikhe": 0
+       },
+       "on": "",
+       "ms": 400
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      43.9,
+      55.6,
+      53.1,
+      67.2
+     ],
+     [
+      16.2,
+      5.3,
+      25.3,
+      26.7
+     ],
+     [
+      25.4,
+      35.4,
+      74.0,
+      69.0
+     ]
+    ],
+    "subject": [
+     16.2,
+     5.3,
+     83.3,
+     78.6
+    ]
+   },
+   "kona": [
+    {
+     "naam": "Enzymes ka kaam",
+     "card": "naap.meter",
+     "x": 88.5,
+     "y": 16.5,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "maan": 0.85,
+      "se": 0,
+      "tak": 1,
+      "kadam": 0.25,
+      "ikai": "",
+      "naam": "Enzymes ka kaam",
+      "rang": "red",
+      "roshan": 0,
+      "ank": 0,
+      "kam": "kam",
+      "zyada": "zyada"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "title": "Do shaakhon ka chitra",
+   "key": "Toh samjho, water stress do raaston se rokta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Do shaakhon ka chitra",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "A photoreal cutaway, cut open so its inside shows: Do shaakhon ka chitra. Upar water stress, do shaakhein baayein-daayein, dono neeche photosynthesis kam par milen. Water stress dabba: dabba 'Water stress', narangi; Band stomata dabba: dabba 'Band stomata', neeche 'CO₂ kam', dhoosar-kaala; Wilt dabba: dabba 'Wilt', neeche 'sateh aur metabolic activity kam', bhoora; Photosynthesis kam dabba: dabba 'Photosynthesis kam', hara. 16:9; the whole subject inside the picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans in without cutting it), no text, no labels.",
+    "svg": "",
+    "library": "",
+    "same_as": "S7",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh samjho, water stress do raaston se rokta hai.",
+     "voice": "तो समझो, वॉटर स्ट्रेस दो रास्तों से रोकता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "do",
+       "ms": 1891
+      },
+      {
+       "thing": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "do",
+       "ms": 1891
+      }
+     ],
+     "ungli": [
+      {
+       "thing": "Water stress dabba",
+       "bola": "Water stress",
+       "on": "Water stress"
+      }
+     ]
+    },
+    {
+     "roman": "Band stomata se CO₂ kam, aur murjhaayi patti se sateh aur andar ka kaam kam.",
+     "voice": "बंद स्टोमेटा से CO₂ कम, और मुरझाई पत्ती से सतह और अंदर का काम कम।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "badlo": [
+      {
+       "thing": "Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "Band",
+       "ms": 2600
+      },
+      {
+       "thing": "Photosynthesis kam dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "kam",
+       "ms": 2600
+      },
+      {
+       "thing": "Wilt dabba",
+       "maan": {
+        "naam": "Wilt",
+        "neeche": "sateh aur metabolic activity kam",
+        "neeche2": "",
+        "roshan": 1
+       },
+       "on": "murjhaayi",
+       "ms": 2600
+      },
+      {
+       "thing": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "Band",
+       "ms": 2600
+      },
+      {
+       "thing": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "murjhaayi",
+       "ms": 2600
+      },
+      {
+       "thing": "Band stomata dabba → Photosynthesis kam dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "on": "kam",
+       "ms": 2600
+      },
+      {
+       "thing": "Wilt dabba → Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "on": "kam",
+       "ms": 2600,
+       "dheere": true
+      }
+     ]
+    }
+   ],
+   "vastu": [
+    {
+     "naam": "Water stress dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 50.0,
+     "y": 10.524375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Water stress",
+      "neeche": "paani zaroorat se kam",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:water-stress"
+     }
+    },
+    {
+     "naam": "Band stomata dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 26.5,
+     "y": 25.3125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Band stomata",
+      "neeche": "CO₂ kam",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:band-stomata"
+     }
+    },
+    {
+     "naam": "Wilt dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 73.5,
+     "y": 25.3125,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "?",
+      "neeche": "",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": "dabba:wilt"
+     }
+    },
+    {
+     "naam": "Photosynthesis kam dabba",
+     "card": "naap.dabba",
+     "par": "",
+     "x": 50.0,
+     "y": 40.10062500000001,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "naam": "Photosynthesis kam",
+      "neeche": "",
+      "neeche2": "",
+      "chaudai": 34.0,
+      "unchai": 9.8,
+      "roshan": 0,
+      "rang": "cyan",
+      "naam_w": 0,
+      "chitra": ""
+     }
+    },
+    {
+     "naam": "Water stress dabba → Band stomata dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 40.78,
+     "y": 16.32375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Water stress dabba",
+      "tak": "Band stomata dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -147.82,
+      "bana": 1,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Band stomata dabba → Photosynthesis kam dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 35.72,
+     "y": 31.111875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Band stomata dabba",
+      "tak": "Photosynthesis kam dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -32.18,
+      "bana": 1,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Water stress dabba → Wilt dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 59.22,
+     "y": 16.32375,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 1,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Water stress dabba",
+      "tak": "Wilt dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -32.18,
+      "bana": 1,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    },
+    {
+     "naam": "Wilt dabba → Photosynthesis kam dabba",
+     "card": "naap.kadi",
+     "par": "",
+     "x": 64.28,
+     "y": 31.111875,
+     "dx": 0.0,
+     "dy": 0.0,
+     "maan": {
+      "dikhe": 0,
+      "size": 1,
+      "hat_x": 0,
+      "hat_y": 0,
+      "se": "Wilt dabba",
+      "tak": "Photosynthesis kam dabba",
+      "naam": "",
+      "lamba": 5.99,
+      "disha": -147.82,
+      "bana": 0,
+      "roshan": 0,
+      "mota": 0.7,
+      "rang": "gold"
+     }
+    }
+   ],
+   "whole": true,
+   "abstract": true
+  }
+ ],
+ "said": {
+  "glucose": [
+   "Sugar",
+   "carbohydrate",
+   "shakkar",
+   "cheeni"
+  ],
+  "H2O": [
+   "Paani",
+   "H₂O",
+   "Bhaap"
+  ],
+  "CO2": [
+   "CO₂"
+  ]
+ },
+ "cheezein": {
+  "anu.water": {
+   "names": [
+    "Paani",
+    "Bhaap"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    11,
+    12,
+    21,
+    37,
+    38
+   ]
+  },
+  "kan.electron": {
+   "names": [
+    "Electron"
+   ],
+   "lines": [
+    2
+   ]
+  },
+  "anu.oxygen": {
+   "names": [
+    "O₂"
+   ],
+   "lines": [
+    2,
+    3
+   ]
+  },
+  "abstract.purani-soch": {
+   "names": [
+    "Purani soch"
+   ],
+   "lines": [
+    5
+   ]
+  },
+  "sharir.paudha": {
+   "names": [
+    "Paudha"
+   ],
+   "lines": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "anu.sugar": {
+   "names": [
+    "Sugar"
+   ],
+   "lines": [
+    8,
+    13,
+    39
+   ]
+  },
+  "roz.mitti": {
+   "names": [
+    "Mitti"
+   ],
+   "lines": [
+    9,
+    10
+   ]
+  },
+  "abstract.tanaav-ka-chehra": {
+   "names": [
+    "Tanaav ka chehra"
+   ],
+   "lines": [
+    10
+   ]
+  },
+  "koshika.guard-cells": {
+   "names": [
+    "Guard cells"
+   ],
+   "lines": [
+    13,
+    14,
+    15,
+    17,
+    23
+   ]
+  },
+  "koshika.stomatal-pore": {
+   "names": [
+    "Stomatal pore"
+   ],
+   "lines": [
+    14,
+    18
+   ]
+  },
+  "koshika.stomata": {
+   "names": [
+    "Stomata"
+   ],
+   "lines": [
+    15,
+    16,
+    19
+   ]
+  },
+  "anu.carbon-dioxide": {
+   "names": [
+    "CO₂"
+   ],
+   "lines": [
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  "abstract.co2-ka-meter": {
+   "names": [
+    "CO₂ ka meter"
+   ],
+   "lines": [
+    23
+   ]
+  },
+  "abstract.band-stomata-dabba": {
+   "names": [
+    "Band stomata dabba"
+   ],
+   "lines": [
+    24,
+    41
+   ]
+  },
+  "abstract.photosynthesis-kam-dabba": {
+   "names": [
+    "Photosynthesis kam dabba"
+   ],
+   "lines": [
+    24,
+    41
+   ]
+  },
+  "abstract.water-stress-dabba": {
+   "names": [
+    "Water stress dabba"
+   ],
+   "lines": [
+    24,
+    40
+   ]
+  },
+  "abstract.wilt-dabba": {
+   "names": [
+    "Wilt dabba"
+   ],
+   "lines": [
+    25,
+    41
+   ]
+  },
+  "roz.gamle-ka-paudha": {
+   "names": [
+    "Gamle ka paudha"
+   ],
+   "lines": [
+    26,
+    29,
+    30,
+    31
+   ]
+  },
+  "koshika.patti-ka-cell": {
+   "names": [
+    "Patti ka cell"
+   ],
+   "lines": [
+    27,
+    29
+   ]
+  },
+  "roz.cycle-ki-tyre": {
+   "names": [
+    "Cycle ki tyre"
+   ],
+   "lines": [
+    28
+   ]
+  },
+  "sharir.patti": {
+   "names": [
+    "Patti"
+   ],
+   "lines": [
+    31,
+    32,
+    33
+   ]
+  },
+  "roz.roshni": {
+   "names": [
+    "Roshni"
+   ],
+   "lines": [
+    33
+   ]
+  },
+  "anu.ghuli-cheezein": {
+   "names": [
+    "Ghuli cheezein"
+   ],
+   "lines": [
+    34,
+    37
+   ]
+  },
+  "anu.enzyme": {
+   "names": [
+    "Enzymes"
+   ],
+   "lines": [
+    34,
+    35,
+    36,
+    38
+   ]
+  }
+ }
+}

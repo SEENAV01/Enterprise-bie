@@ -1,0 +1,78 @@
+{
+  "schema": "bie.sudhaar/1",
+  "jagah": {
+    "PS II paas se": {
+      "PS II ke neeche paani": {"at": [40, 82], "ghera": [5, 4]}
+    },
+    "Water stress wala paudha": {
+      "geeli mitti": {"at": [88, 76], "ghera": [9, 4]},
+      "seedhi patti": {"at": [28, 28], "ghera": [9, 5]}
+    },
+    "Patti ki sateh": {
+      "bada stoma": {"at": [50, 45], "ghera": [12, 10]}
+    },
+    "Sookha gamla": {
+      "simti patti": {"at": [66, 41], "ghera": [2, 18]}
+    }
+  },
+  "lines": {
+    "2": [
+      {"chale": "Paani", "se": "lumen (neeche)", "tak": "PS II", "kitne": 2, "phir": "rahe", "shabd": "Paani"},
+      {"badle": ["Paani", "Paani"], "ban": ["O₂", "H⁺", "H⁺", "H⁺", "H⁺", "Electron", "Electron", "Electron", "Electron"], "par": "PS II", "shabd": "kharch"}
+    ],
+    "3": [
+      {"chale": "Paani", "se": "lumen (neeche)", "tak": "PS II ke neeche paani", "kitne": 2, "phir": "rahe", "shabd": "cheezein"},
+      {"likho": "raw material", "par": "PS II ke neeche paani", "shabd": "kachche"},
+      {"badle": ["Paani", "Paani"], "ban": ["O₂", "H⁺", "H⁺", "H⁺", "H⁺", "Electron", "Electron", "Electron", "Electron"], "par": "PS II", "shabd": "badal"},
+      {"chale": "Paani", "se": "lumen (neeche)", "tak": "PS II ke neeche paani", "kitne": 1, "phir": "rahe", "rahe": 1, "shabd": "unhe"},
+      {"likho": "reactant", "par": "PS II ke neeche paani", "rahe": 1, "shabd": "reactants"}
+    ],
+    "4": [
+      {"chale": "Roshni", "se": "patti ke bahar", "tak": "PS II", "kitne": 3, "phir": "ghul", "shabd": "Light"},
+      {"likho": "light reaction", "par": "PS II", "shabd": "reaction"},
+      {"chamke": "PS II ke neeche paani", "shabd": "paani"}
+    ],
+    "6": [
+      {"likho": "water", "par": "geeli mitti", "shabd": "paani"},
+      {"teer": ["geeli mitti", "Paudha"], "mota": 3, "likho": "more effect", "shabd": "paudhe"},
+      {"chamke": "Paudha", "shabd": "uske"},
+      {"teer": ["geeli mitti", "seedhi patti"], "mota": 1, "likho": "less effect", "shabd": "seedhe"},
+      {"likho": "photosynthesis", "par": "seedhi patti", "shabd": "photosynthesis"}
+    ],
+    "8": [
+      {"likho": "wilted plant", "par": "Paudha", "shabd": "badla"},
+      {"chamke": "Paudha", "shabd": "haal"},
+      {"likho": "sugar making", "par": "Patti", "shabd": "sugar"},
+      {"raftaar": "Sugar", "se": "Patti", "tak": "Paudha", "pehle": 3, "kitne": 0, "shabd": "rokta"}
+    ],
+    "17": [
+      {"haalat": "ghar-patti-ki-sateh-1", "shabd": "Paani"},
+      {"ginti": "Paani", "par": "Guard cells", "pehle": 6, "kitne": 1, "jaaye": "patti ke andar", "shabd": "kam"},
+      {"chamke": "Guard cells", "shabd": "guard"},
+      {"haalat": "ghar-patti-ki-sateh-2", "shabd": "pichak"},
+      {"likho": "limp", "par": "Guard cells", "shabd": "jaate"}
+    ],
+    "19": [
+      {"chamke": "bada stoma", "shabd": "stomata"},
+      {"likho": "closed", "par": "bada stoma", "shabd": "band"},
+      {"chale": "CO₂", "se": "bahar ki hawa", "tak": "Stomatal pore", "kitne": 3, "phir": "laute", "shabd": "CO₂"},
+      {"likho": "CO₂ availability", "par": "patti ke andar", "shabd": "availability"},
+      {"ginti": "CO₂", "par": "patti ke andar", "pehle": 6, "kitne": 2, "shabd": "ghat"}
+    ],
+    "20": [
+      {"ginti": "CO₂", "par": "cell ke andar ka ghol", "pehle": 3, "kitne": 3, "shabd": "kitni"},
+      {"likho": "available CO₂", "par": "cell ke andar ka ghol", "shabd": "taiyaar"}
+    ],
+    "32": [
+      {"camera": "simti patti", "shabd": "Surface"},
+      {"chamke": "simti patti", "shabd": "jagah"},
+      {"likho": "surface area", "par": "simti patti", "shabd": "gherti"}
+    ],
+    "36": [
+      {"likho": "wilted leaf", "par": "Patti", "shabd": "Wilt"},
+      {"likho": "metabolic activity", "par": "cell ke andar ka ghol", "shabd": "metabolic"},
+      {"ginti": "Ghuli cheezein", "par": "cell ke andar ka ghol", "pehle": 8, "kitne": 8, "chaal": ["tez", "dheema"], "chamak": 1, "shabd": "ghat"}
+    ]
+  },
+  "nahi": {}
+}

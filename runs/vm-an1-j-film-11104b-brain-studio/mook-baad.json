@@ -1,0 +1,458 @@
+{
+ "schema": "bie.mook/1",
+ "dekha": {
+  "1": {
+   "dekha": "A green protein block sits in a membrane; one H2O comes up from the water below and drifts right.",
+   "naam": {
+    "H2O": "the small red-white molecule below the membrane"
+   },
+   "sawaal": []
+  },
+  "2": {
+   "dekha": "Several H2O molecules go into the protein block and one breaks into O2, H+ and e- (4 x e-), which move out to the right.",
+   "naam": {
+    "H2O": "the molecules entering the block",
+    "O2": "the red pair from the split",
+    "H+": "the white ball",
+    "e-": "the blue ball",
+    "4 x e-": "the blue ball"
+   },
+   "sawaal": [
+    "6.5s-7.0s: how many H2O go in, and why does one split give 4 e- and O2?"
+   ]
+  },
+  "3": {
+   "dekha": "The split is shown again with the label raw material; O2, H+ and e- leave, new H2O come from below, and 'reactant' appears above 'raw material'.",
+   "naam": {
+    "raw material": "the H2O being split in the block",
+    "reactant": "the same H2O (label above raw material)",
+    "4 x H+": "white ball",
+    "4 x e-": "blue ball",
+    "O2": "red pair"
+   },
+   "sawaal": [
+    "15.5s: 'reactant' stands over the empty block after the H2O is gone; what does it point to now?"
+   ]
+  },
+  "4": {
+   "dekha": "Yellow light lines come in from the upper right and arrows point onto 'light reaction' and 'reactant' in the block; 'raw material' fades.",
+   "naam": {
+    "light reaction": "the protein block in the membrane",
+    "reactant": "a spot in the block, no molecule is there"
+   },
+   "sawaal": [
+    "16.5s: 'reactant' is lit but no water molecule is in the picture; which thing is the reactant?"
+   ]
+  },
+  "5": {
+   "dekha": "A thought cloud 'less water → less raw material → less photosynthesis' appears, is struck through in red and breaks apart.",
+   "naam": {
+    "less water → less raw material → less photosynthesis": "the thought cloud",
+    "reactant": "the empty block"
+   },
+   "sawaal": [
+    "26.0s: why is this chain crossed out and broken?"
+   ]
+  },
+  "6": {
+   "dekha": "A green plant stands in cracked dry soil; an arrow from 'water' goes to the stem and on to a leaf with 'photosynthesis'.",
+   "naam": {
+    "water": "the soil corner at bottom right",
+    "more effect": "the arrow from water to stem",
+    "less effect": "the thin arrow from stem to leaf",
+    "photosynthesis": "the upper left leaf"
+   },
+   "sawaal": [
+    "36.5s: which arrow is 'more effect' and which 'less effect', and effect of what on what?"
+   ]
+  },
+  "7": {
+   "dekha": "The upright green plant changes into a wilted drooping plant.",
+   "naam": {},
+   "sawaal": []
+  },
+  "8": {
+   "dekha": "A sugar molecule sits on a leaf of the wilted plant, moves to the stem and is replaced by a no sign.",
+   "naam": {
+    "wilted plant": "the drooping plant",
+    "sugar making": "the sugar molecule on the left leaf"
+   },
+   "sawaal": [
+    "45.5s: the sugar is stopped, but the picture shows no cause; is it the wilting?"
+   ]
+  },
+  "9": {
+   "dekha": "Labels fade and the wilted plant stands; 'WATER STRESS' appears.",
+   "naam": {
+    "WATER STRESS": "the wilted plant in dry soil"
+   },
+   "sawaal": []
+  },
+  "10": {
+   "dekha": "The wilted plant stands; 'stress = pressure of water shortage' appears and 'mental stress' is shown crossed out.",
+   "naam": {
+    "WATER STRESS": "the wilted plant",
+    "stress = pressure of water shortage": "the dry soil and plant",
+    "mental stress": "crossed-out word near the top"
+   },
+   "sawaal": []
+  },
+  "11": {
+   "dekha": "A leaf section with an open stoma; H2O molecules come up from inside and go out through the pore into the air.",
+   "naam": {
+    "H2O": "molecules leaving through the stoma"
+   },
+   "sawaal": []
+  },
+  "12": {
+   "dekha": "More H2O molecules rise from inside the leaf and stream out through the open stoma into the air.",
+   "naam": {
+    "H2O": "the molecules going out"
+   },
+   "sawaal": []
+  },
+  "13": {
+   "dekha": "A question box appears over the open stoma with a '?' on it; a Glucose molecule with '?' comes in at the right.",
+   "naam": {
+    "Glucose": "the molecule at upper right",
+    "?": "the stoma and the glucose"
+   },
+   "sawaal": []
+  },
+  "14": {
+   "dekha": "The glucose goes away and the stoma closes from open to shut; a yellow circle rings the shut slit.",
+   "naam": {},
+   "sawaal": []
+  },
+  "15": {
+   "dekha": "The closed stoma is circled, then outlined and opens again; 'STOMATA' appears.",
+   "naam": {
+    "STOMATA": "the large pore with two guard cells"
+   },
+   "sawaal": [
+    "88.0s-88.5s: why does it open again right after closing?"
+   ]
+  },
+  "16": {
+   "dekha": "The small side pores are named and circled.",
+   "naam": {
+    "STOMATA": "the large outlined pore",
+    "stoma": "the small pore on the left",
+    "stoma = mouth": "the two small circled pores"
+   },
+   "sawaal": []
+  },
+  "17": {
+   "dekha": "H2O leaves the guard cells and goes down; the left guard cell becomes limp and the pore starts to close.",
+   "naam": {
+    "H2O": "the molecule in the left guard cell",
+    "limp": "the left guard cell"
+   },
+   "sawaal": [
+    "97.0s: where does the water from the guard cell go?"
+   ]
+  },
+  "18": {
+   "dekha": "The limp guard cell and its partner close the pore fully.",
+   "naam": {
+    "limp": "the left guard cell"
+   },
+   "sawaal": []
+  },
+  "19": {
+   "dekha": "The stoma is closed; CO2 from the air cannot come in, and the CO2 inside the leaf become fewer.",
+   "naam": {
+    "closed": "the shut stoma",
+    "CO2": "the molecules inside and above",
+    "CO2 availability": "the row of CO2 under the stoma"
+   },
+   "sawaal": [
+    "112.5s-114.5s: where do the CO2 inside go as they become fewer?"
+   ]
+  },
+  "20": {
+   "dekha": "The view zooms into a cell with orange blobs; three CO2 float among them.",
+   "naam": {
+    "available CO2": "the three CO2 molecules",
+    "CO2": "the molecules"
+   },
+   "sawaal": [
+    "116.0s: what are the orange blobs?"
+   ]
+  },
+  "21": {
+   "dekha": "Back to the closed stoma; an H2O sits at the slit and CO2 molecules gather above it and press down.",
+   "naam": {
+    "CO2": "molecules above the stoma"
+   },
+   "sawaal": [
+    "122.0s-128.5s: why is one H2O shown at the closed slit?"
+   ]
+  },
+  "22": {
+   "dekha": "Many CO2 crowd above the closed stoma; only one CO2 is below, inside the leaf.",
+   "naam": {
+    "CO2": "the molecules above and the one inside"
+   },
+   "sawaal": []
+  },
+  "23": {
+   "dekha": "A CO2 meter in the cell falls from 'zyada' toward 'kam'; a guard cell is outlined.",
+   "naam": {
+    "CO2 meter": "the dial",
+    "kam": "low end of dial",
+    "zyada": "high end of dial"
+   },
+   "sawaal": [
+    "137.5s: which guard cell is lit and why here?"
+   ]
+  },
+  "24": {
+   "dekha": "A chart builds: 'Water stress' arrow to 'Closed stomata, less CO2' arrow to 'Less photosynthesis'.",
+   "naam": {
+    "Water stress": "top box with plant in dry soil",
+    "Closed stomata": "box with closed pore",
+    "Less photosynthesis": "bottom box"
+   },
+   "sawaal": []
+  },
+  "25": {
+   "dekha": "A second arrow from 'Water stress' goes to a new box '?'.",
+   "naam": {
+    "?": "empty box on the right"
+   },
+   "sawaal": []
+  },
+  "26": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "27": {
+   "dekha": "Beside a healthy potted plant a cell with a big blue vacuole is shown; red arrows push outward from the vacuole.",
+   "naam": {},
+   "sawaal": []
+  },
+  "28": {
+   "dekha": "A pump fills a bike tyre; the tube goes from flat to round.",
+   "naam": {},
+   "sawaal": []
+  },
+  "29": {
+   "dekha": "Beside a wilted plant the cell is shrunken and wavy with a small vacuole.",
+   "naam": {},
+   "sawaal": []
+  },
+  "30": {
+   "dekha": "The wilted potted plant; 'WILT' and 'wilt = droop' appear.",
+   "naam": {
+    "WILT": "the drooping plant",
+    "wilt = droop": "the plant"
+   },
+   "sawaal": []
+  },
+  "31": {
+   "dekha": "A surface area meter falls toward 'kam' as the leaves curl and shrink; one hanging leaf is circled.",
+   "naam": {
+    "surface area": "the dial",
+    "kam": "low end",
+    "zyada": "high end",
+    "WILT": "the plant"
+   },
+   "sawaal": []
+  },
+  "32": {
+   "dekha": "The hanging leaf is rolled thin and outlined.",
+   "naam": {
+    "surface area": "the thin hanging leaf"
+   },
+   "sawaal": []
+  },
+  "33": {
+   "dekha": "Sunlight lines fall on the thin hanging leaf and mostly pass it by.",
+   "naam": {
+    "surface area": "the outlined leaf"
+   },
+   "sawaal": []
+  },
+  "34": {
+   "dekha": "Inside the cell blue and gold balls meet and sparkle near orange blobs.",
+   "naam": {},
+   "sawaal": [
+    "209.5s: what are the blue and gold balls?"
+   ]
+  },
+  "35": {
+   "dekha": "The balls keep meeting with sparks; one orange blob is outlined and 'METABOLIC ACTIVITY' appears.",
+   "naam": {
+    "METABOLIC ACTIVITY": "the meeting balls and the lit orange blob"
+   },
+   "sawaal": []
+  },
+  "36": {
+   "dekha": "The ball meetings go on and fewer balls remain.",
+   "naam": {
+    "wilted leaf": "the cell",
+    "metabolic activity": "the balls meeting"
+   },
+   "sawaal": []
+  },
+  "37": {
+   "dekha": "H2O molecules come into the cell and gold dissolved substances go with them to an orange blob.",
+   "naam": {
+    "H2O": "the water molecules",
+    "Dissolved substances": "the gold balls"
+   },
+   "sawaal": []
+  },
+  "38": {
+   "dekha": "H2O become fewer and the Enzyme action meter falls from zyada to kam.",
+   "naam": {
+    "Enzyme action": "the dial",
+    "H2O": "the few molecules left"
+   },
+   "sawaal": [
+    "230.0s: which thing is the enzyme, the orange blobs?"
+   ]
+  },
+  "39": {
+   "dekha": "Sugar molecules float near the orange blobs and become fewer and smaller till one small one is left.",
+   "naam": {},
+   "sawaal": []
+  },
+  "40": {
+   "dekha": "The chart with the '?' box stands again.",
+   "naam": {
+    "?": "empty right box"
+   },
+   "sawaal": []
+  },
+  "41": {
+   "dekha": "The '?' box becomes 'Wilt, less surface and metabolic activity' and an arrow from it joins 'Less photosynthesis'.",
+   "naam": {
+    "Wilt": "box with drooping leaf",
+    "Closed stomata": "left box",
+    "Less photosynthesis": "bottom box",
+    "Water stress": "top box"
+   },
+   "sawaal": []
+  }
+ },
+ "lines": [
+  {
+   "n": 3,
+   "haal": "ulta",
+   "kab": 15.5,
+   "kyun": "'reactant' stayed over the empty block after the water had gone, so I could not tell it named the water.",
+   "dekha": "The split is shown again with the label raw material; O2, H+ and e- leave, new H2O come from below, and 'reactant' appears above 'raw material'."
+  },
+  {
+   "n": 4,
+   "haal": "ulta",
+   "kab": 16.5,
+   "kyun": "The line says water is a reactant, but 'reactant' was lit on a spot with no water in it, so I could not find the water.",
+   "dekha": "Yellow light lines come in from the upper right and arrows point onto 'light reaction' and 'reactant' in the block; 'raw material' fades."
+  },
+  {
+   "n": 6,
+   "haal": "ulta",
+   "kab": 36.5,
+   "kyun": "I took 'water' for the soil corner and could not tell what the 'more effect' and 'less effect' arrows joined; the line says water acts mostly through the plant and less straight on photosynthesis.",
+   "dekha": "A green plant stands in cracked dry soil; an arrow from 'water' goes to the stem and on to a leaf with 'photosynthesis'."
+  },
+  {
+   "n": 15,
+   "haal": "ulta",
+   "kab": 88.5,
+   "kyun": "The stoma opened again right after closing and the line does not speak of it, so I asked why.",
+   "dekha": "The closed stoma is circled, then outlined and opens again; 'STOMATA' appears."
+  },
+  {
+   "n": 20,
+   "haal": "ulta",
+   "kab": 116.0,
+   "kyun": "Orange blobs came with the CO2 and the line does not name them, so I asked what they were.",
+   "dekha": "The view zooms into a cell with orange blobs; three CO2 float among them."
+  },
+  {
+   "n": 21,
+   "haal": "ulta",
+   "kab": 122.0,
+   "kyun": "I saw one H2O at the closed slit and did not take it to show that water loss had almost stopped, as the line says.",
+   "dekha": "Back to the closed stoma; an H2O sits at the slit and CO2 molecules gather above it and press down."
+  },
+  {
+   "n": 23,
+   "haal": "ulta",
+   "kab": 137.5,
+   "kyun": "A guard cell was lit while the line speaks only of sugar-making material being blocked, so I asked why it was lit.",
+   "dekha": "A CO2 meter in the cell falls from 'zyada' toward 'kam'; a guard cell is outlined."
+  },
+  {
+   "n": 38,
+   "haal": "ulta",
+   "kab": 230.0,
+   "kyun": "The line names enzymes, but no thing in the picture was named as an enzyme, so I guessed at the orange blobs.",
+   "dekha": "H2O become fewer and the Enzyme action meter falls from zyada to kam."
+  }
+ ],
+ "sawaal": [
+  {
+   "n": 2,
+   "kya": "6.5s-7.0s: how many H2O go in, and why does one split give 4 e- and O2?"
+  },
+  {
+   "n": 3,
+   "kya": "15.5s: 'reactant' stands over the empty block after the H2O is gone; what does it point to now?"
+  },
+  {
+   "n": 4,
+   "kya": "16.5s: 'reactant' is lit but no water molecule is in the picture; which thing is the reactant?"
+  },
+  {
+   "n": 5,
+   "kya": "26.0s: why is this chain crossed out and broken?"
+  },
+  {
+   "n": 6,
+   "kya": "36.5s: which arrow is 'more effect' and which 'less effect', and effect of what on what?"
+  },
+  {
+   "n": 8,
+   "kya": "45.5s: the sugar is stopped, but the picture shows no cause; is it the wilting?"
+  },
+  {
+   "n": 15,
+   "kya": "88.0s-88.5s: why does it open again right after closing?"
+  },
+  {
+   "n": 17,
+   "kya": "97.0s: where does the water from the guard cell go?"
+  },
+  {
+   "n": 19,
+   "kya": "112.5s-114.5s: where do the CO2 inside go as they become fewer?"
+  },
+  {
+   "n": 20,
+   "kya": "116.0s: what are the orange blobs?"
+  },
+  {
+   "n": 21,
+   "kya": "122.0s-128.5s: why is one H2O shown at the closed slit?"
+  },
+  {
+   "n": 23,
+   "kya": "137.5s: which guard cell is lit and why here?"
+  },
+  {
+   "n": 34,
+   "kya": "209.5s: what are the blue and gold balls?"
+  },
+  {
+   "n": 38,
+   "kya": "230.0s: which thing is the enzyme, the orange blobs?"
+  }
+ ],
+ "bina": []
+}

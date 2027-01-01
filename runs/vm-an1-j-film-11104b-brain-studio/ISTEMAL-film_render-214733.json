@@ -1,0 +1,30 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "tools/film_render.py": [
+   "_chabi",
+   "_lambai",
+   "_lambai.<locals>.<genexpr>",
+   "_nishan",
+   "_two_halves",
+   "_two_halves.<locals>.<genexpr>",
+   "lautte",
+   "main",
+   "memory_free_gib",
+   "render",
+   "split_shot",
+   "split_shot.<locals>.<genexpr>"
+  ],
+  "tools/film_watch.py": [
+   "<module>",
+   "film_data"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "film_render.py"
+}
