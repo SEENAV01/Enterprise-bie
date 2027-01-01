@@ -26,7 +26,9 @@ ROWS = [{"kism": "card", "naam": "seedhi baat", "lines": [{"text": "Chakki peest
         {"kism": "kyun", "line": 4, "q": "Patthar ke neeche daana tootta kyun hai?", "lines": [{"text": "Patthar ka bojh us par aata hai.", "hisse": ["Patthar"]}],
          "aur": {"q": "Halka patthar kyun nahi chalta?", "lines": [{"text": "Uska bojh daane ki pakad se kam hai."}]}},
         {"kism": "galat", "line": 2, "lagta": "Girti cheez zor se lagti hai.", "lines": [{"text": "Anaj girne se hi pis jaata hai."}, {"text": "Girne se daana sirf uchhalta hai."}]},
-        {"kism": "kyun", "line": 5, "q": "", "lines": [{"text": "bina sawaal ka"}]}]
+        {"kism": "kyun", "line": 5, "q": "", "lines": [{"text": "bina sawaal ka"}]},
+        {"kism": "card", "naam": "doubt", "lines": [{"text": "Aata thaile tak khud kaise pahunchta hai?"}, {"text": "Ghoomta patthar use kinaare par dhakelta hai."}]},
+        {"kism": "card", "naam": "doubt", "lines": [{"text": "Bijli kahan se aati hai?"}, {"text": "Dooor ke bijlighar se."}]}]
 WHERE = {n: "Chakki" for n in range(1, 6)}
 
 
@@ -40,17 +42,18 @@ class WhatTheLayerKnows(unittest.TestCase):
         self.assertEqual(self.of["roz.patthar"]["lines"], [3, 4])                        # the form's line and the one that says its name
         self.assertEqual(self.of["roz.anaj"]["lines"], [2, 3, 4])                         # by its other name too
         q = {x["id"]: x for x in self.data["sawaal"]}
-        self.assertEqual([q[i]["n"] for i in self.of["roz.patthar"]["sawaal"]], [4])
+        self.assertEqual([(q[i]["kism"], q[i]["n"]) for i in self.of["roz.patthar"]["sawaal"]], [("kyun", 4), ("doubt", 5)])      # the doubt's line is found by its words
+        self.assertFalse([x for x in q.values() if x["q"].startswith("Bijli")])           # no line of this film speaks of that: it is not asked here
         self.assertEqual([q[i]["kism"] for i in self.of["roz.anaj"]["sawaal"]], ["kyun", "galat"])      # "daana" is the grain
         self.assertEqual(self.data["kahan"], {"Chakki": {"roz.patthar": [10, 30, 40, 80], "roz.anaj": [65, 13, 75, 27]}})
-        self.assertEqual(len(q), 2)                                                       # a reason without a question asks nothing
+        self.assertEqual(len(q), 3)                                                       # a reason without a question asks nothing
 
     def test_in_another_language_the_things_are_found_by_the_forms_words(self):
         rows = json.loads(json.dumps(ROWS))
         rows[1].update(q="Why does the grain break under the stone?", lines=[{"text": "The weight of the stone is on it.", "hisse": ["Patthar"]}])
         data = tutor.banao(film(), MAPS, WHERE, rows, asli=ROWS, kosh={"Patthar": "Stone"})
         stone = next(c for c in data["cheez"] if c["id"] == "roz.patthar")
-        self.assertEqual((stone["naam"], len(stone["sawaal"])), ("Stone", 1))
+        self.assertEqual((stone["naam"], len(stone["sawaal"])), ("Stone", 2))
         self.assertEqual(data["sawaal"][0]["q"], "Why does the grain break under the stone?")
 
     def test_the_film_under_it_stays_letter_for_letter(self):
@@ -62,7 +65,7 @@ class WhatTheLayerKnows(unittest.TestCase):
         self.assertEqual(tutor.padho(tutor.page_par(page, bad))["sawaal"][0]["q"], "</script><b>")
 
     def test_a_run_says_where_a_learner_finds_nothing(self):
-        self.assertEqual(tutor.kitna(self.data), {"cheez": 3, "poochhe": 2, "sawaal": 2, "lines": 5, "khaali_lines": [1, 5]})
+        self.assertEqual(tutor.kitna(self.data), {"cheez": 3, "poochhe": 3, "sawaal": 3, "lines": 5, "khaali_lines": [1]})
 
 
 class OnTheFilm(unittest.TestCase):
@@ -106,8 +109,8 @@ class OnTheFilm(unittest.TestCase):
             tab.get_by_text("Continue the film").click()
             tab.wait_for_timeout(150)
             self.assertEqual((tab.evaluate("playing"), tab.evaluate("lineOf(si,ki)"), state()["open"]), (True, 3, False))
-            tab.evaluate("()=>{stop();show(0,4);BIETutor.kholo();}")                       # on the last line: nothing of the sack is ready, and that is said
-            tab.locator(".tchip", has_text="Thaila").click()
+            tab.evaluate("()=>{stop();D0=BIETutor.data.cheez.find(c=>c.id==='roz.thaila');D0.sawaal.length=0;show(0,4);BIETutor.kholo();}")
+            tab.locator(".tchip", has_text="Thaila").click()                               # of this thing nothing is ready, and that is said
             self.assertIn("No question about Thaila is ready", tab.locator(".tutor").inner_text())
             browser.close()
         self.assertEqual(errors, [])
@@ -129,7 +132,7 @@ class InTheFilmsRun(unittest.TestCase):
             self.assertEqual((out / "film.html").read_text(encoding="utf-8"), "<body>film</body>")
             self.assertEqual(tutor.main([str(out / "film.html"), str(out / "tutor.json"), str(out / "with.html")]), 0)
             with_it = (out / "with.html").read_text(encoding="utf-8")
-            self.assertEqual((tutor.bina(with_it), len(tutor.padho(with_it)["sawaal"])), ("<body>film</body>", 2))
+            self.assertEqual((tutor.bina(with_it), len(tutor.padho(with_it)["sawaal"])), ("<body>film</body>", 3))
             (out / "panna.html").unlink()
             self.assertIn("nahi", vf.tutor_parat(work, out, notes(ROWS)))                  # what stands in its way is said, and stops nothing
 

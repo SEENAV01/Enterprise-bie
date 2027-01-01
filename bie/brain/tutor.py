@@ -25,9 +25,10 @@ def _shabd(text) -> str:
 
 
 def _bola(naam: str, text: str) -> bool:
-    """Whether a text speaks of a thing by its name: "guard cells", "guard cell ki deewar"."""
+    """Whether a text speaks of a thing by its name, in any of its forms: "guard cell ki deewar", "paudhe par", "pattiyon ka"."""
     n, t = _shabd(naam), f" {_shabd(text)} "
-    return bool(n) and (f" {n} " in t or n.endswith("s") and f" {n[:-1]} " in t or f" {n}s " in t)
+    forms = [n, n + "s", *([n[:-1]] if n.endswith("s") else []), *([n[:-1] + "e", n[:-1] + "on"] if n.endswith("a") else []), *([n + "yan", n + "yon", n + "yaan"] if n.endswith("i") else [])]
+    return bool(n) and any(f" {f} " in t for f in forms)
 
 
 def _chhua(names: list, lines: list, *texts) -> bool:
@@ -38,8 +39,18 @@ def _lines(row: dict) -> list:
     return [str(q["text"]).strip() for q in row.get("lines") or [] if str(q.get("text") or "").strip()]
 
 
-def sawaal(rows: list, asli: list | None = None) -> list:
-    """The questions of a page of notes: [{"id", "kism", "q", "a": [sentences], "n": its line, "aur"?: {"q", "a"}, "lagta"?}]. ``asli``: the same rows in the words of the form, by which a thing is found when the page is in another language."""
+def kis_line(said: str, texts: dict) -> int:
+    """The line of a film that a question and its answer belong to, by the words they share; a word of few lines counts for more. 0 when none fits."""
+    of = {n: set(_shabd(t).split()) for n, t in texts.items()}
+    words = {w for w in _shabd(said).split() if len(w) > 2 or not w.isascii()}
+    weigh = {w: 1 / k for w in words if 0 < (k := sum(w in ws for ws in of.values())) <= max(3, len(of) // 4)}
+    score = {n: sum(v for w, v in weigh.items() if w in ws) for n, ws in of.items()}
+    best = max(score, key=lambda n: (score[n], -n), default=0)
+    return best if best and score[best] >= 0.5 else 0
+
+
+def sawaal(rows: list, asli: list | None = None, texts: dict | None = None) -> list:
+    """The questions of a page of notes: [{"id", "kism", "q", "a": [sentences], "n": its line, "aur"?: {"q", "a"}, "lagta"?}]; "n" is 0 when its line is not known. ``asli``: the same rows in the words of the form, by which a thing is found when the page is in another language."""
     out = []
     for i, r in enumerate(rows):
         bare = (asli or rows)[i]
@@ -52,9 +63,11 @@ def sawaal(rows: list, asli: list | None = None) -> list:
         elif r["kism"] == "galat" and len(_lines(r)) > 1:
             one = {"kism": "galat", "q": _lines(r)[0], "a": _lines(r)[1:], **({"lagta": r["lagta"]} if r.get("lagta") else {})}
             said = _lines(bare)
+        elif r["kism"] == "card" and len(_lines(r)) > 1 and len(_lines(bare)) > 1 and _lines(bare)[0].endswith("?"):      # a doubt of the notes: "Cyclic mein O₂ kyun nahi? ..."
+            one, said = {"kism": "doubt", "q": _lines(r)[0], "a": _lines(r)[1:]}, _lines(bare)
         else:
             continue
-        out.append({"id": f"s{len(out) + 1}", **one, "n": int(r.get("line") or 0), "_said": said, "_lines": bare.get("lines") or []})
+        out.append({"id": f"s{len(out) + 1}", **one, "n": int(r.get("line") or 0) or kis_line(" ".join(said), texts or {}), "_said": said, "_lines": bare.get("lines") or []})
     return out
 
 
@@ -66,7 +79,7 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
         for s in shot.get("sentences") or []:
             n += 1
             texts[n] = str(s.get("roman") or s.get("text") or "")
-    asked = sawaal(rows, asli)
+    asked = [q for q in sawaal(rows, asli, texts) if q["n"]]
     things, kahan = [], {}
     for key, c in (film.get("cheezein") or {}).items():
         names = [x for x in c.get("names") or [] if str(x).strip()]
