@@ -105,7 +105,7 @@ class TheWritersList(unittest.TestCase):
     def test_a_writer_who_cannot_come_stops_no_film(self):
         out, shot, _ = self.film([], {"parda": {"Kuan": "Well"}})
         self.assertIn("IndexError", out["error"])
-        self.assertEqual((shot["place"], out["bina"]), ("Well", ["rassi </b>", "pehli baalti", "Charkhi"]))
+        self.assertEqual((shot["place"], out["bina"]), ("Well", ["pehli baalti", "Charkhi", "rassi </b>"]))
 
     def test_the_heading_is_asked_once_for_all_its_films(self):
         tags = {f: {"film": f, "duniya": [{"naam": "Gaon ka kuan", "scale": "roz", "jagahen": ["paani"]}], "vastu_kosh": [], "lines": [{"n": 1, "duniya": "Gaon ka kuan", "kriya": "chamakna", "cheezein": ["Rassi"], "shabd": "rassi", "dekhna": "rassi chamke", "kaam": ["samjhaana"]}]} for f in ("f1", "f2")}
