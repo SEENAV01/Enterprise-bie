@@ -2076,8 +2076,8 @@ class Writer:
                 s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
-                if e.get("hate") and now:                # these words go on a later word of the line, and stand where their thing is now
-                    where, going = tab(e.get("par"), e.get("shabd")) or where, on_word(text, e["hate"])
+                if e.get("hate"):                        # these words go on a later word of the line, and stand where their thing is now
+                    where, going = (tab(e.get("par"), e.get("shabd")) if now else []) or where, on_word(text, e["hate"])
                     if going:
                         s["unsketch"].append({"id": sid, "how": "fade", "on": going})
                 gone_by = lambda w: text.lower().find(str(w or "").lower()) <= text.lower().find(str(e.get("shabd") or "").lower())
@@ -7279,7 +7279,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     if w.molecules:                                # the chhaya's own molecules, drawn from their smiles (any chapter)
         film["molecules"] = w.molecules
     used = {str(x.get("what")) for shot in shots for s in shot.get("sentences") or []
-            for x in (s.get("moves") or []) + (s.get("dher") or []) + [y for r in s.get("reacts") or []
+            for x in (s.get("moves") or []) + (s.get("dher") or []) + (s.get("raftaar") or []) + [y for r in s.get("reacts") or []
                                                for y in (r.get("inputs") or []) + (r.get("outputs") or [])]}
     said = {k: v for k, v in w.said.items() if k in used}
     if said:                                       # the names the player's timing and the checks know a thing by

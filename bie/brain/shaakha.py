@@ -310,3 +310,16 @@ def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = (), chitra=()) ->
                 more.insert(0, {"badlo": k, "maan": {"roshan": 0}, "shabd": str((pals or [{}])[0].get("shabd") or "")})
         lines[str(n)] = clean + more
     return {(n, word) for n, qs in said.items() for _, _, word in qs}
+
+
+def shuru(lines: dict, things: list, texts: list) -> None:
+    """A board on which nothing stands as its line begins has its first box from the line's first word; what comes out of it comes on its own word. "Paani ne photosynthesis ko CO₂ ke raaste roka" was three seconds of an empty blue board till "CO₂" (11.10.4 b line 24)."""
+    shown = {x["naam"] for x in things if (x.get("maan") or {}).get("dikhe", 1)}
+    for n in sorted(lines, key=int):
+        comes = [e for e in lines[n] if "badlo" in e and "dikhe" in (e.get("maan") or {})]
+        new = [e for e in comes if e["maan"]["dikhe"] and e["badlo"] not in shown]
+        first = re.match(r"\W*([\w'-]+)", texts[int(n) - 1] if 0 < int(n) <= len(texts) else "")
+        if not shown and first and len({e["badlo"] for e in new if "→" not in e["badlo"]}) > 1 and "→" not in new[0]["badlo"] and any(e["badlo"].startswith(f"{new[0]['badlo']} → ") for e in new):
+            new[0]["shabd"] = first[1]
+        for e in comes:
+            (shown.add if e["maan"]["dikhe"] else shown.discard)(e["badlo"])

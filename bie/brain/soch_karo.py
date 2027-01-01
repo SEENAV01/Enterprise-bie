@@ -3829,6 +3829,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         for n, word in laid:                             # "2 teer are asked for and none stand there": they stand there now
             left = [w for w in got["baaki"].get(n) or [] if not (w.startswith(f"'{word}'") and "teer" in w)]
             got["baaki"].pop(n, None) if not left else got["baaki"].update({n: left})
+        shaakha.shuru(got["n"], got["vastu"]["cheezein"], texts)
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
         naya_raasta(got["n"], got["vastu"]["cheezein"])
         naam_naap_par(got["n"], got["vastu"]["cheezein"])

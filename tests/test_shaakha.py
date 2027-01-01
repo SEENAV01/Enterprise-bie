@@ -92,6 +92,14 @@ class OnTheLinesOfAFilm(unittest.TestCase):
         self.assertEqual((after[2][K]["maan"]["naam"], after[3][K]["maan"]["naam"]), ("?", "?"))      # the box that is not told yet asks itself, and no "?" stands beside it
         self.assertFalse([e for e in got["2"] if e.get("likho")])
 
+    def test_an_empty_board_has_its_first_box_from_the_first_word(self):
+        """11.10.4 b line 24: three seconds of an empty blue board."""
+        got, _, _ = film(ROWS, BOXES)
+        line = got["1"]
+        self.assertEqual(next(e["shabd"] for e in line if e.get("badlo") == B), "Baarish")
+        self.assertEqual(next(e["shabd"] for e in line if e.get("badlo") == S), "sadak ke raaste")      # what comes out of it comes on its own word
+        self.assertNotEqual(next((e["shabd"] for e in got["2"] if e.get("badlo") == K and e["maan"].get("dikhe")), ""), "Par")      # the board is not empty any more
+
     def test_an_arrow_ends_at_the_boxes_edge(self):
         _, _, after = film(ROWS, BOXES)
         world = after[4]

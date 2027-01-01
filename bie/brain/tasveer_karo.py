@@ -19,6 +19,8 @@ KRIYA = {
     "ginti": "so many of a thing stand in a place, and their number changes on the word: {\"ginti\": thing, \"par\": place, \"pehle\": how many stand there as the line begins, \"kitne\": how many at its end (0 to 12), \"aaye\": the place the new "
              "ones come from, \"jaaye\": the place to which those go that leave (both optional), \"chaal\": how lively they are, \"ruka\", \"dheema\" or \"tez\", or two of these [before the word, after it], \"chamak\": 1 when they react with each other "
              "(small sparks, more the livelier they are), \"phoote\": 1 when each parts into two and they double (a dividing cell)}. This is how more and less, much and little, rising and falling are shown",
+    "raftaar": "how fast a thing comes, goes or is made, and that it changes on the word: {\"raftaar\": thing, \"se\": where it comes from or is made, \"tak\": to where it goes, \"pehle\": how fast as the line begins, \"kitne\": how fast after the word "
+               "(both 0 to 3: 0 none at all, 1 one now and then, 3 a stream), \"phir\": \"laute\" when it is turned back there (optional)}. This is how a making or a flow slows, stops, starts or quickens",
     "badle": "things become other things there: {\"badle\": [what goes in], \"ban\": [what comes out], \"par\": place}; a thing twice in a list is two of it",
     "haalat": "the picture goes from the state it is in to another of its drawn states: {\"haalat\": the state's name}; it stays so for the next lines. Two of them on one line: as the first the line begins, and it goes to the second on its word",
     "dabaav": "something presses on its wall: {\"dabaav\": place, \"disha\": \"bahar\" (from inside) or \"andar\" (from outside), \"zor\": 1, 2 or 3}",
@@ -32,13 +34,15 @@ KRIYA = {
                "end (both 0 to 1)}. A gauge that is painted cannot move; this one does",
     "sau": "a hundred parts of a thing, in a corner of the screen, and some of them: {\"sau\": thing, \"kitne\": how many of the hundred are lit, \"gaye\": how many of them are gone (0 to 100)}. For percent, and for \"one part in a hundred\"",
 }
-SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam", "kitni"}      # what may stand beside them
+SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam", "kitni", "khane"}      # what may stand beside them
 PHIR = {"rahe": "", "laute": "rok", "atke": "atak", "ghul": "ghul"}             # what becomes of it there → the way the player has it go (studio_player ``manner``)
 CHAAL = {"ruka": 0.0, "dheema": 0.6, "tez": 2.4}
 SABSE = 12                                      # so many of one thing in a place, at the most: an eye still sees how many they are
 EK = 8                                          # so many go at once
+TEZI = 3                                        # how fast a thing comes at the most ("raftaar"); the player has each as so many a second
 KIRAN = 2.6                                     # so far from each other two rays of light run, in percent of the width
 TEER = 6                                        # so many arrows press on a wall
+JAGAH_BADI = re.compile(r"(?i)\b(andar|bahar|hawa|aasmaan|ghol|stroma|lumen|paani|mitti|zameen|deewar|kamra|khet|kheton?|samundar|nadi)\b")      # what is a wide place, and may well have things in it
 GHERE = 28                                      # points of an oval
 CHHOTI = ("anu", "kan")                         # sizes at which a thing is seen as a bead when BIE has no drawing of it
 DIKHTI = ("sharir", "roz", "lab", "bhoo")       # sizes at which one sees matter and no molecules: the water in a root is drops and a stream there (a heap of H₂O models lay by a bottle as large as the bottle, 11.10.4c)
@@ -119,6 +123,16 @@ def ghera_ka(world: dict, naam) -> list:
         return oval(mine["at"], mine["ghera"]) if mine.get("ghera") else []
     poly = chhaya_film.area_of(world, naam)
     at = kahan(world, naam)
+    box = (chhaya_film.part_of(world, naam) or {}).get("box") or []      # what is known to be cut out is as large as its cut: an outline that ran over the whole leaf is not that of its guard cells (11.10.4 b lines 14 and 15)
+    if len(poly) >= 3 and len(box) == 4:
+        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+        if max(xs) - min(xs) > 1.5 * (box[2] - box[0]) + 3 or max(ys) - min(ys) > 1.5 * (box[3] - box[1]) + 3:
+            return []
+    if len(poly) >= 3 and not JAGAH_BADI.search(str(naam)):              # an outline grown by its colour alone that holds three other named things has run over them: a shut pore was lit as the whole leaf
+        row = next((v for k, v in (world.get("areas") or {}).items() if chhaya_film.norm(k) == chhaya_film.norm(naam)), {})
+        others = [q for k, v in (world.get("at") or {}).items() if chhaya_film.norm(k) != chhaya_film.norm(naam) for q in [v[0] if v and isinstance(v[0], list) else v] if q and chhaya_film.in_poly(poly, q)]
+        if row.get("by") == "grow" and float(row.get("share") or 0) > 12 and len(others) >= 3:
+            return []
     return poly if len(poly) >= 3 and at and chhaya_film._solid(poly) >= chhaya_film.RAGGED_SOLID else []      # (a ragged scrap that ran into its neighbour is not the thing: 11.10.4's stoma with half a cell below it)
 
 
@@ -186,6 +200,15 @@ def galti(e: dict, verb: str, world: dict, states: list, text: str, kosh: dict) 
             out.append(f"pehle and kitne are whole numbers, 0 to {SABSE}")
         elif not e["kitne"] and not e.get("pehle"):
             out.append("none of it before and none after: nothing is seen")
+    if verb == "raftaar":
+        if not kind(e["raftaar"]):
+            out.append(f"{e['raftaar']!r} is nothing that BIE draws (a molecule, an ion, an electron, water, air); say it with haalat or paimana")
+        if not e.get("se") or not e.get("tak"):
+            out.append("raftaar needs se and tak (from where, to where)")
+        if not whole(e.get("kitne"), 0, TEZI) or not whole(e.get("pehle"), 0, TEZI) or e["kitne"] == e["pehle"]:
+            out.append(f"pehle and kitne are two different whole numbers, 0 to {TEZI}")
+        if e.get("phir") not in (None, "rahe", "laute"):
+            out.append("phir beside raftaar is rahe or laute")
     if verb == "badle":
         sides = [e.get("badle"), e.get("ban")]
         if any(not isinstance(x, list) or not 1 <= len(x) <= 10 for x in sides):
@@ -250,7 +273,8 @@ def raasta(a: str, b: str) -> list:
 
 
 def haalatein(film: dict, said: dict, flips: dict, base: dict, likhi=()) -> dict:
-    """flips.json with the states that the form asks for: on its line the picture goes there from the state in which it stands, on its word ("par"), and stays so to the shot's end. ``said``: {line: [[state, word], ...]}, of several the line begins as the first; ``base``: {shot id: the state its picture is}. ``likhi``: the lines that the form has written (as text): what the plan had changed on them before is theirs to say now."""
+    """flips.json with the states that the form asks for: on its line the picture goes there from the state in which it stands, on its word ("par"), and stays so to the shot's end. ``said``: {line: [[state, word], ...]}, of several the line begins as the first; ``base``: {shot id: the state its picture is}. ``likhi``: the lines that the form has written (as text): what the plan had changed on them before is theirs to say now.
+    A state with a third word is how the picture stands, and no change that the line tells: as a shot begins it is there from the first (the plant stood wilted as 11.10.4 b's line 6 began and grew firm at "paudhe par", in a line about the lack of water)."""
     likhi = {str(x) for x in likhi}
     lines, par, n = dict((flips or {}).get("lines") or {}), dict((flips or {}).get("par") or {}), 0
     for shot in film.get("shots") or []:
@@ -262,9 +286,9 @@ def haalatein(film: dict, said: dict, flips: dict, base: dict, likhi=()) -> dict
             want = said.get(n) or said.get(str(n))
             start = now or base.get(sid) or ""
             if want:
-                start = want[0][0] if len(want) > 1 else start or (was[0] if was else want[0][0])
+                start = want[0][0] if len(want) > 1 or not now and len(want[0]) > 2 else start or (was[0] if was else want[0][0])
                 way = [start]
-                for state, _ in want[1:] if len(want) > 1 else want:
+                for state, *_ in want[1:] if len(want) > 1 else want:
                     way += raasta(way[-1], state)[1:]
                 lines[key], now, mine = [f"{x}.png" for x in way], way[-1], True
                 par.pop(key, None)
@@ -304,7 +328,18 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         flows = e.get("se") and kya(e["chale"], w.vastu, world)[0] in BAHTE      # air and water go as air and water, and no cut piece of the painted ones slides over the picture
         if cf.part_of(world, e["chale"]) and not flows or not (e.get("se") or e.get("kitne") or e.get("phir") or e.get("chaal")):
             return False
-        return _chale(s, world, text, e, sid, on, w.vastu)
+        return _chale(s, world, text, e, sid, on, w.vastu, [x for x in row.get("karo") or [] if isinstance(x, dict) and x is not e and x.get("chale")])
+    if verb == "raftaar":
+        (what, rang), a, b = kya(e["raftaar"], w.vastu, world), kahan(world, e.get("se")), kahan(world, e.get("tak"))
+        if what and a and b:
+            what = "drop" if what == "water" else what
+            size = {"drop": 1.1, "hawa": 1.5, "bhaap": 1.4}.get(what) or round(cf.fit_size(what, 1.5), 2)
+            way = raah_tasveer(world, e["raftaar"], a, b) or [list(a), *(kahan(world, x) for x in e.get("raah") or [] if kahan(world, x)), list(b)]
+            s.setdefault("raftaar", []).append({"id": sid, "what": what, "colour": rang, "points": [[cf._clip(q[0], 2, 98), cf._clip(q[1], 2, cf.BAND_TOP)] for q in way], "pehle": int(e.get("pehle") or 0), "kitne": int(e.get("kitne") or 0), "size": size, "chaudi": round(_naap(what, size, 9)[0], 1), "on": on,
+                                                 **({"laute": 1} if e.get("phir") == "laute" else {})})
+            if what in ("dot", "hawa", "bhaap") and (what == "dot" or cf.spoken(text, str(e["raftaar"]))):
+                s["pins"].append({"label": str(e["raftaar"])[:24], "x": cf._clip(b[0]), "y": cf._clip(b[1], 4, cf.BAND_TOP), "card": False, "bubble": False, "passing": True})
+        return True
     if verb in ("hatao", "laao"):
         part = cf.part_of(world, e[verb])
         box = part.get("box") or []
@@ -349,7 +384,7 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
                 r["outputs"] = [dict(o, to=move(o["to"]), **({} if e.get("rahe") else {"till": 0})) for o in r["outputs"]]
         return True
     if verb == "haalat":
-        w.haalat.setdefault(int(row.get("n") or 0), []).append([naam_haalat(e["haalat"]), on])
+        w.haalat.setdefault(int(row.get("n") or 0), []).append([naam_haalat(e["haalat"]), on, *([1] if e.get("jhat") else [])])
         return True
     if verb == "dabaav":
         poly, zor = ghera_ka(world, e["dabaav"]), max(1, min(3, int(e.get("zor") or 2)))
@@ -400,18 +435,23 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         poly = ghera_ka(world, e["chamke"])
         if len(poly) < 3:
             return False
-        s["sketch"].append(cf.sk(sid, "area", poly, "gold", on))
+        s["sketch"].append({**cf.sk(sid, "area", poly, "gold", on), **({"khane": 1} if e.get("khane") else {})})      # "khane": its surface is laid out in little squares, one after the other: so much room it takes
         return True
     return False
 
 
-def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: dict) -> bool:
+def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: dict, aur=()) -> bool:
+    """``aur``: what else goes on this line."""
     from . import chhaya_film as cf
     (what, rang), n, phir = kya(e["chale"], kosh, world), max(1, min(EK, int(e.get("kitne") or 1))), e.get("phir") or "rahe"
     a, b = kahan(world, e.get("se")) or kahan(world, e["chale"]), kahan(world, e.get("tak"))
     if not a or not b or not what:
         return True
     clip = lambda p: [cf._clip(p[0], 2, 98), cf._clip(p[1], 2, cf.BAND_TOP)]
+    far_ = lambda p, q: math.hypot(p[0] - q[0], (p[1] - q[1]) * .5625) if p and q else 99.0
+    if what != "light" and phir == "rahe" and any(far_(kahan(world, x.get("tak")), b) < 6 and far_(kahan(world, x.get("se")), a) > 12 for x in aur) and far_(a, b) > 12:
+        k = 1 - 5.5 / far_(a, b)                                         # two come to one place from two sides: each stays on its own (vapour and CO₂ stood on each other in the shut pore, 11.10.4 b line 21)
+        b = [round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1)]
     if what == "light":                                                  # light goes as rays, side by side, from where it comes to what it falls on
         d = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625) or 1.0
         nx, ny = -(b[1] - a[1]) * .5625 / d, (b[0] - a[0]) / d
@@ -419,7 +459,7 @@ def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: di
             k = KIRAN * (i - (n - 1) / 2)
             s["sketch"].append({**cf.sk(f"{sid}~{i}", "arrow", [clip([a[0] + .45 * k * nx, a[1] + .45 * k * ny / .5625]), clip([b[0] + k * nx, b[1] + k * ny / .5625])], "gold", on), "mota": 1})
         return True
-    speed = e.get("chaal") if isinstance(e.get("chaal"), str) else ""
+    speed, had = e.get("chaal") if isinstance(e.get("chaal"), str) else "", len(s["moves"])
     way = raah_tasveer(world, e["chale"], a, b) or [list(a), *(kahan(world, x) for x in e.get("raah") or [] if kahan(world, x)), list(b)]
     if what in ("drop", "water") and len(way) > 3 and phir == "rahe" and n != 1:      # along the way that the picture has for it, water goes as a stream
         s["moves"].append({"what": "water", "colour": "blue", "label": "", "points": [clip(p) for p in way], "count": 7, "ms": round(max(1600.0, min(5000.0, .7 * cf.seconds(text) * 1000))), "loop": False, "to": "", "by": "", "size": 0, "on": on})
@@ -449,7 +489,10 @@ def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: di
         else:
             s["moves"].append({**one, "points": [clip(a), *(clip(p) for p in way[1:-1]), clip(b)], "count": n, "ms": ms, "how": PHIR[phir], **({"stay": True, "till": 0} if phir == "atke" else {})})
         ends = [b]
-    if what in ("dot", "hawa", "bhaap") and (what == "dot" or cf.spoken(text, str(e["chale"]))):                                 # a bead (and what has no shape of its own) says what it is once, where it has come, and only on this line
+    first = next((m for m in s["moves"][had:] if m["count"] == 1), None)
+    if what == "dot" and first:                                          # a bead says what it is as it goes, and the name goes with it (a name left behind had its ring on an empty spot of the cell, 11.10.4 b line 37)
+        first.update(label=str(e["chale"])[:24], ride=True)
+    elif what in ("dot", "hawa", "bhaap") and (what == "dot" or cf.spoken(text, str(e["chale"]))):      # what has no shape of its own says it once, where it has come, and only on this line
         s["pins"].append({"label": str(e["chale"])[:24], "x": cf._clip(ends[0][0]), "y": cf._clip(ends[0][1], 4, cf.BAND_TOP), "card": False, "bubble": False, "passing": True})
     return True
 

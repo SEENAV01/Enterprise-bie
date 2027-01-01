@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from . import chitra_haalat
+from . import chitra_haalat, tasveer_karo
 from .chhaya_film import APNI, Writer, actor, measuring, needs, norm
 
 SCHEMA = "bie.chitra-suchi/1"
@@ -26,6 +26,8 @@ HOW A PICTURE IS ORDERED
 - The lowest quarter of the picture lies under the film's subtitles: no named thing or place has its middle lower than 74 % down; there the picture has only more of its plain ground.
 - No text, letters, numbers, labels, arrows or logos in any picture. "holds" was made by code from the lines and may still name what a picture cannot hold: a count, a card, a cross, a word, a stage of a process that has no place of its
   own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke". So with every molecule, ion and electron that moves.
+- One place, at one size, in one view. No inset, no magnifying circle, no split or framed second picture: a thing far smaller than the place (an enzyme in a photograph of a plant) is not painted; name it in "bie_ke".
+- No gauge, dial, scale with a needle, or meter: a painted needle cannot move, and BIE draws its own, which does.
 - What "acts" is cut out of the picture and moved, and BIE has no drawing of it: it is always painted, whole, by itself, with plain ground all round it, at the place where it is before it moves; nothing stands in front of it.
 - What burns with a flame (a candle, a lamp, a burner, a splinter) is painted whole and NOT burning: a dark wick or tip, no flame, no glow, no smoke. BIE draws the flame: it is lit, grows small and goes out on the word.
 - A world of molecules, membranes, organelles, cells: a photoreal structural-biology cutaway, each part in its true shape and its own colour, matte natural surfaces, soft light; never a model, a toy, a museum piece, glossy or simple
@@ -50,6 +52,9 @@ PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, c
 NAHI_BANTI = ("kan", "anu", "abstract")           # the sizes of thing that no painter is asked for
 JAGAH_NAHI = re.compile(r"(?i)[\d=+→✕?%]|\b(khaali|bhara|bhari|aadh[aie]|poora|chhoti|saal|din|ghante|minute|second|baad|aage|screen|molecule|label|board|dabba|panna)\b")      # a level, a time or a mark, and no place
 INSAAN = re.compile(r"(?i)\b(man|woman|boy|girl|child|person|farmer|scientist|teacher|student|people|worker|aadmi|aurat|bachch\w*)\b")      # nobody is cut out and slid over a picture
+SUKSHM = ("koshika", "kan", "anu")                # what no one sees with his eyes
+YANTRA = re.compile(r"(?i)\b(?:ka|ki)\s+(?:\w+\s+)?(?:meter|paim[a]{1,2}n\w*|gauge|dial|thermometer)\b|^(?:meter|gauge|dial)\b")      # how much there is of a thing, on a needle: BIE's own, in the corner ("CO₂ ka meter", "Patti ka thermometer"); a thermometer by itself or a balance is a thing and is painted
+BAHAR_KI = re.compile(r"(?i)\b(insets?|magnif(?:ication|ied|ying)\s+(?:\w+\s+)?(?:disc|circle|view|bubble|window|panel)|split[- ]screen|picture[- ]in[- ]picture|call-?outs?|dial\s+meters?|gauges?|meter\s+with\s+(?:a|one)\s+(?:\w+\s+)?needle)\b")      # what an order must not ask for (a stopwatch and a detective's glass are things, and are painted)
 KOI_NAHI = ("kan", "anu", "koshika", "dharti", "antariksh", "abstract")      # the sizes of world in which nobody stands
 
 
@@ -99,7 +104,9 @@ def maang(films: dict, pal: dict | None = None) -> dict:
             row["people"] = row["people"] and str(here.get("scale")) not in KOI_NAHI
             row["_jagahen"] += [norm(x) for x in here.get("jagahen") or []]
             things = {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and str(t.get("scale")) not in NAHI_BANTI}
-            row["_jagahen"] += [norm(c) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for c in r.get("cheezein") or [] if norm(c) in things and norm(c) != norm(world) and not actor(c)]      # a thing that a line has in this place is painted here, though a closer look at it is a world of its own (the bell jars on Ingenhousz's table, 11.2: the order left them out, and two lines carried nothing)
+            chhoti = {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and str(t.get("scale")) in SUKSHM} if str(here.get("scale")) in tasveer_karo.DIKHTI else set()
+            row["_andekhi"] = row.get("_andekhi", set()) | (chhoti - {norm(x) for x in here.get("jagahen") or []})      # too small for this place: painted, it would need a second picture inside the first (enzymes in a round window over a flower pot, 11.10.4)
+            row["_jagahen"] += [norm(c) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for c in r.get("cheezein") or [] if norm(c) in things and norm(c) not in chhoti and norm(c) != norm(world) and not actor(c)]      # a thing that a line has in this place is painted here, though a closer look at it is a world of its own (the bell jars on Ingenhousz's table, 11.2: the order left them out, and two lines carried nothing)
             row["jagah"] = row["jagah"] or "; ".join(x for x in (", ".join(map(str, here.get("jagahen") or [])), str(here.get("cheezon_ki_jagah") or ""), str(here.get("misaal_ka_mel") or "")) if x)
             row["_pal"] = [*row.get("_pal", []), *(p for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for p in (pal or {}).get(film, {}).get(str(r.get("n"))) or [] if isinstance(p, dict))]
             row["_chhoti"] = row.get("_chhoti", set()) | {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and (str(t.get("scale")) in NAHI_BANTI or INSAAN.search(str(t.get("asli_shakal") or "")))}
@@ -108,8 +115,8 @@ def maang(films: dict, pal: dict | None = None) -> dict:
     for world, row in out.items():                                    # what code knows to be BIE's own: a molecule of its kit, a word, a sign, another world; a place the form itself names in this world is none of these
         pal_ke(row, row.pop("_pal", []), row.pop("_chhoti", set()))
         places, others = set(row.pop("_jagahen")), {norm(w) for w in out if w != world}
-        going = {norm(x) for x in row.pop("_khep")}
-        apna = lambda n: norm(n) in going or str(n).startswith(APNI) or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
+        going = {norm(x) for x in row.pop("_khep")} | row.pop("_andekhi", set())
+        apna = lambda n: norm(n) in going or bool(YANTRA.search(str(n))) or str(n).startswith(APNI) or norm(n) not in places and (bool(actor(n)) or bool(SHABD.search(str(n))) or norm(n) in others)
         row["apna"] = list(dict.fromkeys(n for n in [*row["names"], *row["parts"]] if apna(n)))
         row["names"], row["parts"] = [n for n in row["names"] if not apna(n)], [n for n in row["parts"] if not apna(n)]
     return out
@@ -199,6 +206,8 @@ def parkho(got, want: dict) -> tuple:
         if not 25 <= n <= 320:
             bad.append(f"{world}: the order has {n} words; 60 to 160 are asked for")
             continue
+        if m := next((m for m in BAHAR_KI.finditer(prompt) if not re.search(r"(?i)\b(no|without|never|not|nor|or)\s+(?:\w+,?\s+){0,6}$", prompt[max(0, m.start() - 60):m.start()])), None):
+            bad.append(f"{world}: the order asks for {m.group(0)!r}: one place in one view, with no picture inside the picture and no gauge (BIE draws its own): take it out and name what it showed in \"bie_ke\"")
         said = {norm(k): " ".join(str(v).split())[:160] for k, v in (row.get("kahan") if isinstance(row.get("kahan"), dict) else {}).items()}
         apne = {norm(x) for x in row.get("bie_ke") or [] if isinstance(x, str)}
         asked = list(dict.fromkeys([*want[world]["names"], *want[world]["parts"]]))
