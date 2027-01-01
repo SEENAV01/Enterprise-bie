@@ -111,7 +111,7 @@ SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "te
                 "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
 CHARACTERS = ("electron", "proton", "wall")       # a thing's own voice for its feeling (part 6, step 3)
 VOICE_WHO = ("man", "man2", "woman", "woman2") + CHARACTERS   # people's side voices: Kokoro's Hindi voices
-SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road", "syahi")   # road: a journey's route, drawn faintly; syahi: dark ink,
+SKETCH_STYLES = ("thought", "soch", "ink", "red", "gold", "chalk", "road", "syahi")   # road: a journey's route, drawn faintly; syahi: dark ink,
                                                                               # which BIE's code gives a word on a light ground
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")

@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_film, vastu, zameen
+from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -1303,7 +1303,7 @@ def naam_pehle(world: dict, pal: list, text: str) -> list:
             world[c]["poora_naam"] = {"naam": own, "ank": 1}
             p = dict(p, tak=dict(p["tak"] if isinstance(p.get("tak"), dict) else {}, naam=label, ank=0))
         elif later and (said or "=" in label):
-            p = dict(p, kriya="roop badalna", tak=world[c].pop("poora_naam"))
+            p = dict(p, kriya="chamakna", tak=world[c].pop("poora_naam"))
         out.append(p)
     return out
 
@@ -2381,7 +2381,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 tak = {"tod": round(when_, 9)} if when_ is not None else tak
             if card == "naap.teer":
                 name, more, wrong = teer_kaise(world, name, one, act, tak, model, whose)
-                asks = act != "mitna" and "?" in texts[n - 1] and re.search(r"(?i)\bkhaali\b", str(one.get("dikhe") or "")) and not tak
+                asks = act != "mitna" and "?" in texts[n - 1] and not re.search(r"(?i)\bky[ou]n\b", texts[n - 1]) and re.search(r"(?i)\bkhaali\b", str(one.get("dikhe") or "")) and not tak      # "v zero kyon?" has said how much it is
                 blank = str(world[name]["maan"]["naam"]).endswith(" = ?")
                 if asks and not blank:                   # "t = 2.0 s par velocity kya hai?" with an empty place for the arrow: "v = ?", never the zero it was listed with (2.2f line 6)
                     more = dict(more, ank=0, maan=0.0, naam=f"{world[name]['maan']['naam']} = ?")
@@ -2854,7 +2854,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 if k == "bada":
                     mine.append({"bada": w[:24], "shabd": p["shabd"]})
                 elif k == "kaato":
-                    mine.append({"kaato": p["cheez"] + place, "shabd": p["shabd"]})
+                    mine.append({"kaato": p["cheez"] + (place or (": kona" if after[p["cheez"]]["card"]["id"] == "naap.dabba" else "")), "shabd": p["shabd"]})      # over its middle the cross hid the very letter it was for ("t")
                 elif k == "likho" and place in (": upar", ": aage") and len(w) <= 6 and after[p["cheez"]]["card"]["id"] == "naap.tikona":      # "Δx ke saath 'm'": the side's own name carries its unit
                     side = place[2:] + "_naam"
                     named_ = f"{re.sub(r' *[(][^)]*[)]$', '', str(after[p['cheez']]['maan'][side]))} ({w})"
@@ -3641,6 +3641,20 @@ def _bheed(spec: dict, got: dict, ready: list) -> dict:
     return out
 
 
+def jhat(lines: dict, things: list, kiska: dict, model: dict | None) -> None:
+    """An arrow of an acceleration that never changes goes to another value at once: "Agar a bhi zero ho jaata" ran it down through −8.5 and −2.06 m/s², and back again on the next line, as if gravity had those values on its way (2.4 g lines 21 and 22)."""
+    from .saancha import gati
+    steady = set()
+    for x in things:
+        whose = str(kiska.get(x.get("naam")) or x.get("gati") or "")
+        if x.get("card") == "naap.teer" and re.search(r"s²|s⁻²|s\^2", str((x.get("maan") or {}).get("ikai") or "")) and whose in ((model or {}).get("gati") or {}) and len({round(row[3], 9) for row in gati.namune(model, whose)}) == 1:
+            steady.add(x["naam"])
+    for own in lines.values():
+        for e in own:
+            if e.get("badlo") in steady and "maan" in (e.get("maan") or {}) and "kshan" not in e:
+                e["jhat"] = 1
+
+
 def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, points: list = ()) -> dict:
     """The film's fixed form for its measuring worlds: {"karo": bie.karo/1, "bane": [lines code wrote whole], "baaki":
     {line: [what is left for a maker]}, "naapne": how many lines stand in such worlds}."""
@@ -3666,6 +3680,9 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
             baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
             continue
         karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
+        zameen.roshni(got["n"], rows, karo["duniya"][name])
+        jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
+        soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})
         baaki.update(got["baaki"])
         for r in rows:
             n = int(r["n"])

@@ -151,5 +151,38 @@ class WhoShowsTheLine(unittest.TestCase):
         self.assertEqual(manch.apni_jagah(self.PLAN, rows, every)["scenes"], [])
 
 
+class TheFirstPhysicsFilmOnTheScreen(unittest.TestCase):
+    """What the eye found in film 2.4 g when it was whole (1 January 2027; NIYAM TG-205 to TG-207)."""
+    GIRNA = {"naam": "Girne ka teer", "card": "naap.teer", "par": LINE["naam"], "maan": {"maan": -10, "naam": "a", "ikai": "m/s²", "disha": 90}}
+
+    def teer(self, line):
+        rows = [("Gend sabse upar pahunchi", pal("sabse upar", "Laal gend", "aana-jaana", "gend B tak jaaye", tak="B (upar)")), (line, pal(line.split()[0], "Gend ka teer", seen="ruki gend ke saath teer ki khaali jagah chamke"))]
+        return film(rows, [KHADI, UPAR, GEND, CHAAL])[2][2]["Gend ka teer"]["maan"]
+
+    def test_why_it_is_nought_does_not_hide_that_it_is_nought(self):
+        self.assertEqual(self.teer("v wahan kitna hai?")["naam"], "v = ?")
+        for why in ("v wahan zero kyon?", "v wahan zero kyun?"):
+            got = self.teer(why)
+            self.assertEqual((got["naam"], got["ank"], float(got.get("maan") or 0)), ("v", 1, 0), why)
+
+    def test_what_never_changes_has_no_values_on_its_way(self):
+        rows = [("Gend neeche khinchti hai", pal("khinchti", "Girne ka teer", seen="teer neeche")), ("Agar a zero ho jaata", pal("a zero", "Girne ka teer", "mitna", "soch mein teer mit jaaye")), ("Par a wahi rehta hai", pal("a wahi", "Girne ka teer", seen="teer phir neeche", tak="−10 m/s²"))]
+        got = film(rows, [KHADI, GEND, self.GIRNA], {"Laal gend": "ball", "Girne ka teer": "ball"})[0]
+        moved = [e for es in got.values() for e in es if e.get("badlo") == "Girne ka teer" and "maan" in e["maan"]]
+        self.assertTrue(moved and all(e.get("jhat") == 1 for e in moved), moved)
+        swing = {"gati": {"ball": [{"t": [0, 1], "x0": "0", "v0": "0", "a": "2"}, {"t": [1, 2], "a": "0"}]}}
+        lines = {"1": [{"badlo": "Girne ka teer", "maan": {"maan": 0.0}, "shabd": "a"}]}
+        soch_karo.jhat(lines, [self.GIRNA], {"Girne ka teer": "ball"}, swing)
+        self.assertNotIn("jhat", lines["1"][0])                                        # this one does change, and its change is seen
+
+    def test_a_cross_leaves_the_letter_to_be_read(self):
+        box = {"naam": "t ka khaana", "card": "naap.dabba", "maan": {"naam": "t", "neeche": "time"}}
+        got = film([("Time ka khaana hai", pal("khaana", "t ka khaana", seen="khaana dikhe")), ("Time poochha hi nahi gaya", pal("poochha", "t ka khaana", "bas dikhana", "t ke khaane par ✕"))], [box])[0]
+        self.assertEqual([e["kaato"] for e in got["2"] if "kaato" in e], ["t ka khaana: kona"])
+        world = vastu.things({"cheezein": [box], "tasveer": "neela"})
+        mid, corner = vastu.spot(world, "t ka khaana"), vastu.spot(world, "t ka khaana: kona")
+        self.assertTrue(corner[0] - mid[0] > 5 and corner[1] < mid[1], (mid, corner))      # clear of the letter in the middle
+
+
 if __name__ == "__main__":
     unittest.main()

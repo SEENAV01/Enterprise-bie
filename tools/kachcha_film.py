@@ -40,7 +40,7 @@ def when(text: str, word: str) -> float:
 
 def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
     """One film's measuring lines for the page: its worlds, and each line's changes and marks on their words."""
-    from bie.brain import vastu
+    from bie.brain import soch_badal, vastu
     worlds = {name: vastu.things(spec) for name, spec in got["karo"]["duniya"].items()}
     start = {name: vastu.for_player(spec) for name, spec in got["karo"]["duniya"].items()}
     why, out = {int(k): v for k, v in got["baaki"].items()}, []
@@ -65,6 +65,12 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
                 continue
             if e.get("bada"):
                 marks.append({"kind": "bada", "words": e["bada"], "x": 50, "y": 4.6 + 5 * sum(m.get("kind") == "bada" for m in marks), "at": at})      # a second one stands under the first
+                continue
+            if e.get("soch"):
+                box, mid = soch_badal.jagah(e["soch"], lambda w, h, tries: vastu.free_place(world, w, h, tries, [q[:4] for q in put if q[4] > at]))
+                marks.append({"kind": "soch", "words": e["soch"], "x": mid[0], "y": round(mid[1] * vastu.HIGH / 100 + 0.7, 2), "box": [box[0][0], round(box[0][1] * vastu.HIGH / 100, 2), box[1][0], round(box[1][1] * vastu.HIGH / 100, 2)], "at": at})
+                continue
+            if e.get("soch_toot"):
                 continue
             named = str(e.get("chamke") or e.get("kaato") or e.get("par") or "")
             naam, _ = vastu.named(world, named)
@@ -151,6 +157,7 @@ const film=()=>F.films[fi],line=()=>film().lines[li];
 function clearMarks(){if(marks)marks.remove();marks=sv('g',{class:'marks'},wsvg);}
 function mark(m){const g=sv('g',m.tak==null?{class:'mark',opacity:0}:{class:'mark',opacity:0,'data-tak':m.tak},marks);
   if(m.kind==='bada'||m.kind==='likho'){const t=sv('text',{x:m.x,y:m.y,'text-anchor':'middle','font-size':m.kind==='bada'?4:2.4,fill:m.kind==='bada'?'#f2c75c':'#ffe9a8',stroke:'rgba(6,14,24,.75)',class:'vtx'},g);t.textContent=m.words;}
+  else if(m.kind==='soch'){const [x0,y0,x1,y1]=m.box;sv('ellipse',{cx:(x0+x1)/2,cy:(y0+y1)/2,rx:(x1-x0)/2*1.1,ry:(y1-y0)/2*1.15,fill:'rgba(255,255,255,.1)',stroke:'#cfd8e6','stroke-width':.35,'stroke-dasharray':'1.4 1'},g);const t=sv('text',{x:m.x,y:m.y,'text-anchor':'middle','font-size':2.1,'font-style':'italic',fill:'#dfe6f2',class:'vtx'},g);t.textContent=m.words;}
   else if(m.kind==='kaato')sv('path',{d:`M${m.x-3} ${m.y-3}L${m.x+3} ${m.y+3}M${m.x+3} ${m.y-3}L${m.x-3} ${m.y+3}`,stroke:'#ff6a55','stroke-width':.9,'stroke-linecap':'round',fill:'none'},g);
   else{sv('circle',{cx:m.x,cy:m.y,r:3.6,fill:'#f2c75c','fill-opacity':.16},g);sv('circle',{cx:m.x,cy:m.y,r:2.2,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);}      // small enough to leave a point's name over it to be read
   requestAnimationFrame(()=>g.setAttribute('opacity',1));}
