@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
@@ -24,7 +25,7 @@ from test_vm_claude_film import chapter, parts  # noqa: E402
 class TheTool(unittest.TestCase):
     def test_the_page_runs_on_its_own_clock_with_the_voice_as_a_wait(self):
         source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
-        for hook in ("tab.clock.install()", "tab.clock.pause_at(", "tab.clock.fast_forward(STEP_MS)", "#cinema"):
+        for hook in ("tab.clock.install()", "khol(browser, page)", "tab.clock.fast_forward(STEP_MS)", "#cinema"):
             self.assertIn(hook, source)
         self.assertIn("BIEVoice.play = (a, o) =>", film_look.SILENT_JS)       # each clip waits its own length
         self.assertIn("o.done", film_look.SILENT_JS)
@@ -33,6 +34,73 @@ class TheTool(unittest.TestCase):
         for hook in ("window.BIEFilm={events,play:", "BIEVoice.play(t.audio,{done:", "audit:()=>"):
             self.assertIn(hook, player)                                        # what the tool relies on
         self.assertEqual(film_look.EVERY, 0.5)
+
+
+class ThePagesClock(unittest.TestCase):
+    """1 January 2027: the clock was told to stop at the page's milliseconds read as seconds, the year 58,900. On the slow studio machine the
+    running clock could come back from there without the timers that were waiting: four looks and an MP4 stood still with their words going on."""
+
+    LOOP = """<script>let nabz = performance.now(), rang = 0; function tick() { nabz = performance.now(); requestAnimationFrame(tick); } requestAnimationFrame(tick);
+setInterval(() => rang++, 100);</script>"""
+
+    def tab(self, html):
+        try:
+            from playwright.sync_api import sync_playwright
+            pw = sync_playwright().start()
+        except Exception:  # noqa: BLE001
+            self.skipTest("no browser here")
+        self.addCleanup(pw.stop)
+        try:
+            b = pw.chromium.launch()
+        except Exception:  # noqa: BLE001
+            self.skipTest("no browser here")
+        self.addCleanup(b.close)
+        tab = b.new_context().new_page()
+        tab.clock.install()
+        tab.set_content(html)
+        return tab
+
+    def test_it_stops_a_moment_ahead_and_what_was_waiting_rings_on(self):
+        tab = self.tab(self.LOOP)
+        before = tab.evaluate("() => Date.now()")
+        film_look.ghadi_rok(tab)
+        now = tab.evaluate("() => Date.now()")
+        self.assertTrue(0 < now - before < 60_000, now - before)               # not fifty thousand years
+        self.assertTrue(film_look.chal_raha(tab))
+        rang = tab.evaluate("() => rang")
+        tab.clock.run_for(1000)
+        self.assertEqual((tab.evaluate("() => Date.now()") - now, tab.evaluate("() => rang") - rang), (1200, 10))      # and it moves only when it is told to
+
+    def test_a_loop_that_lies_far_ahead_is_seen_not_to_beat(self):
+        tab = self.tab("<script>let nabz = performance.now(); setTimeout(() => { nabz = performance.now(); }, 1e9);</script>")
+        film_look.ghadi_rok(tab)
+        self.assertFalse(film_look.chal_raha(tab))
+
+    def test_a_page_from_before_the_beat_is_believed(self):
+        tab = mock.Mock()
+        tab.evaluate.return_value = None
+        self.assertTrue(film_look.chal_raha(tab))
+
+    def test_a_moment_already_past_is_asked_for_further_ahead(self):
+        tab = mock.Mock()
+        tab.evaluate.return_value = 5_000_000
+        tab.clock.pause_at.side_effect = [Exception("Cannot fast-forward to the past"), None]
+        film_look.ghadi_rok(tab)
+        self.assertEqual([c.args[0] for c in tab.clock.pause_at.call_args_list], [5002.0, 5006.0])      # seconds
+        tab.clock.pause_at.side_effect = Exception("Target closed")
+        with self.assertRaises(Exception):
+            film_look.ghadi_rok(tab)
+        self.assertEqual(tab.clock.pause_at.call_count, 3)                      # another fault is told at once
+
+    def test_a_page_whose_loop_does_not_beat_is_opened_afresh(self):
+        browser = mock.Mock()
+        browser.new_context.side_effect = lambda **k: mock.MagicMock()
+        beats = iter([False, True])
+        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "chal_raha", lambda tab: next(beats)):
+            film_look.khol(browser, Path("film.html"))
+        self.assertEqual(browser.new_context.call_count, 2)
+        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "chal_raha", lambda tab: False), self.assertRaises(RuntimeError):
+            film_look.khol(browser, Path("film.html"))
 
 
 class ARoadScene(unittest.TestCase):

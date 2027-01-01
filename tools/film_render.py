@@ -100,7 +100,7 @@ def _step_js() -> str:
     import film_look
     return ("() => { (" + film_look.ANIM_JS + ")(); const s = window.BIEFilm.state(), e = window.BIEFilm.events; "
             "let last = null; for (let j = e.length - 1; j >= 0; j--) if (e[j].kind === 'line') { last = e[j]; break; } "
-            "return {t: performance.now(), playing: s.playing, last: last && {shot: last.shot, k: last.k, t: last.t}}; }")
+            "return {t: performance.now(), nabz: typeof nabz === 'undefined' ? null : nabz, playing: s.playing, last: last && {shot: last.shot, k: last.k, t: last.t}}; }")
 
 
 # the pictures decoded again before a frame is taken: at every new shot and once a second. On the VM a page's pictures
@@ -286,7 +286,12 @@ def empty_stretches(video: Path, every: float = 0.5) -> list:
     return runs
 
 
+KHADA_MS = 4000             # film time without a beat of the player's drawing loop before its page is taken to stand still (its own watch starts the loop again after 1.5 s)
 RUKA_PEHLA, RUKA = 240.0, 60.0      # seconds without a picture before a browser is taken to stand still: up to the first one, and after it
+
+
+class Khada(RuntimeError):
+    """The film's page stood still while its clock went on: its words come and nothing of it is drawn."""
 
 
 class Pahra:
@@ -297,10 +302,11 @@ class Pahra:
     def __init__(self, pehla: float = RUKA_PEHLA, ruka: float = RUKA):
         import threading
         self.hadd, self.ruka, self.at, self.fired, self.band = pehla, ruka, time.monotonic(), False, threading.Event()
+        self.kaam, self.ginti = "the browser to start", 0      # what is waited for now, and how many pictures have come: said when it stood still
         self.dhaaga = threading.Thread(target=self._dekho, daemon=True)
 
     def tasveer(self) -> None:
-        self.at, self.hadd = time.monotonic(), self.ruka
+        self.at, self.hadd, self.ginti = time.monotonic(), self.ruka, self.ginti + 1
 
     def _dekho(self) -> None:
         while not self.band.wait(1.0):
@@ -449,15 +455,18 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
     ``target``; the events in ms from the first frame. The film's first line starts with play(); another with the player's own
     jump (``show``), or, ``from_start``, by running the clock from the film's start to it. A browser that stands still is
     ended (``Pahra``) and the part taken once more with screenshots; one that stands still then too is an error."""
+    kyun = ""
     for bina in (False, True):
         with Pahra() as pahra:
             try:
-                return dict(_render_part(page, target, fps, limit_s, start, stop, from_start, pahra, bina), **({"atka": "the browser's own frames stood still; taken again with screenshots"} if bina else {}))
+                got = _render_part(page, target, fps, limit_s, start, stop, from_start, pahra, bina)
+                return dict(got, atka=f"{kyun}; taken again with screenshots") if kyun else got
             except Exception as exc:
-                if not pahra.fired:
+                if not (pahra.fired or isinstance(exc, Khada)):
                     raise
+                kyun = str(exc) if isinstance(exc, Khada) else f"the browser stood still for {pahra.hadd:g} s after {pahra.ginti} pictures, waiting for {pahra.kaam}"
                 if bina:
-                    raise RuntimeError(f"no picture came for {pahra.ruka:g} s, with screenshots too") from exc
+                    raise RuntimeError(f"{kyun}, with screenshots too") from exc
 
 
 def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tuple, stop: tuple | None, from_start: bool, pahra: Pahra, bina: bool) -> dict:
@@ -472,15 +481,9 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
     with sync_playwright() as p:
         apna = not bina and apne_frame_chalte(p, film_look.VIEW)
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", *(APNE_FRAME if apna else [])])
-        ctx = browser.new_context(viewport=film_look.VIEW)
-        tab = ctx.new_page()
-        tab.clock.install()
-        tab.goto(page.resolve().as_uri() + "#cinema")
-        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
-        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
-        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
-        tab.evaluate(film_look.SILENT_JS)
-        tab.clock.run_for(500)
+        pahra.kaam = "the page to open"
+        ctx, tab = film_look.khol(browser, page)
+        pahra.kaam = "the film to come to this part"
         cdp = ctx.new_cdp_session(tab)
         if apna:
             cdp.send("HeadlessExperimental.enable")
@@ -519,8 +522,10 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
             while film_t < limit_s and not done:
                 this_shot = state["last"]["shot"] if state.get("last") else None
                 if this_shot != seen_shot or frames % DECODE_EVERY == 0:
+                    pahra.kaam = "the stage's pictures to be decoded"
                     tab.evaluate(DECODE_JS)           # every picture of the stage decoded before its frame is taken
                     seen_shot = this_shot
+                pahra.kaam = "the browser's picture"
                 shot = tasveer.lo()
                 enc.stdin.write(shot)
                 pahra.tasveer()
@@ -529,10 +534,13 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
                 frames += 1
                 # the clock moves exactly one frame: frame k shows the page at k/fps seconds after the play
                 goal = t0 + frames * step_ms
+                pahra.kaam = "the page's clock to move on by one picture"
                 if goal > now:
                     tab.clock.run_for(int(round(goal - now)) or 1)
                 state = tab.evaluate(STEP_JS)         # CSS animations to the new film time, and the player's state
                 now, film_t = state["t"], (state["t"] - t0) / 1000
+                if state.get("nabz") is not None and now - state["nabz"] > KHADA_MS:
+                    raise Khada(f"the page's drawing loop stood still at {film_t:.1f} s of the film")
                 done = not state["playing"] and film_t > 3
                 last = state["last"]
                 if stop is not None and last and (last["shot"], last["k"]) == tuple(stop) and last["t"] <= now:

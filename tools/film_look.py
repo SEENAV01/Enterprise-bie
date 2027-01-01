@@ -146,6 +146,52 @@ COVER_S = 0.8               # two words covering each other this long in a line 
                             # to 7.8 s; the golden's question card met a fading map word for 0.6 s (line 7)
 
 
+# The page's own clock, stopped. Playwright takes the moment to stop at in SECONDS. Until 1 January 2027 it was given the page's milliseconds,
+# so the clock was sent to the year 58,900 and every timer that was waiting went there with it. On a quick machine the page then lived on in
+# that year and nothing was seen of it; on the studio's slow one the page's running clock could write its own "now" back in the same moment,
+# and the timers that were waiting (the player's drawing loop, and the watch that starts it again) lay 56,000 years ahead and never rang: the
+# words went on and no thing was drawn. All four looks that stood still (bi9-d twice, bi10-f, ph35-a) began at 0.7 s, all fifty that moved
+# at 1.79e15 ms; the MP4s with an empty stage have the same cause.
+AAGE_S = 2.0                # the stop is set this far ahead, so that the running clock is not past it when the word arrives
+
+
+def ghadi_rok(tab, aage: float = AAGE_S) -> None:
+    """The page's clock stopped a moment ahead of now; from here it moves only when a tool moves it."""
+    for aur in (1, 3, 10):                            # a page that is busy for longer than that has gone past the moment
+        try:
+            return tab.clock.pause_at(tab.evaluate("() => Date.now()") / 1000 + aage * aur)
+        except Exception as exc:  # noqa: BLE001
+            if "past" not in str(exc) or aur == 10:
+                raise
+
+
+def chal_raha(tab, ms: int = 200) -> bool:
+    """Whether the player's drawing loop goes with the clock (``nabz``, its last beat). A page from before it had one is believed."""
+    beat = "() => typeof nabz === 'undefined' ? null : nabz"
+    pehle = tab.evaluate(beat)
+    tab.clock.run_for(ms)
+    return pehle is None or tab.evaluate(beat) > pehle
+
+
+def khol(browser, page: Path, tries: int = 3):
+    """(its context, the film's page) open and ready to play, silent, on a clock that only the tool moves, with its drawing loop seen to go
+    with that clock; a page whose loop does not is closed and opened afresh, and after ``tries`` of them it is an error."""
+    for _ in range(tries):
+        ctx = browser.new_context(viewport=VIEW)
+        tab = ctx.new_page()
+        tab.clock.install()
+        tab.goto(Path(page).resolve().as_uri() + "#cinema")
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
+        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
+        ghadi_rok(tab)
+        tab.evaluate(SILENT_JS)
+        tab.clock.run_for(300)
+        if chal_raha(tab):
+            return ctx, tab
+        ctx.close()
+    raise RuntimeError(f"the film's page does not move on its clock, opened {tries} times")
+
+
 def drives(before, after) -> bool:
     """Something small moved between two frames of a road scene: at least one pixel in 2,500 changed clearly."""
     from PIL import ImageChops
@@ -169,16 +215,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     rows, kept = [], []
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        ctx = browser.new_context(viewport=VIEW)
-        tab = ctx.new_page()
-        tab.clock.install()
-        tab.goto(page.resolve().as_uri() + "#cinema")
-        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
-        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
-        # from here the page's time moves only when this tool moves it
-        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
-        tab.evaluate(SILENT_JS)
-        tab.clock.run_for(500)
+        ctx, tab = khol(browser, page)                # from here the page's time moves only when this tool moves it
         step_js = STEP_JS.replace("__UNDER__", film_watch.UNDER_JS)
         tab.evaluate("() => window.BIEFilm.play()")
         t0 = tab.evaluate("() => performance.now()")
