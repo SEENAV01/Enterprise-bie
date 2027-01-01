@@ -155,8 +155,9 @@ def pichhe(source: str) -> str:
     return _PICHHE[source]
 
 
-def read_bytes(source: str, name: str, limit: int = 40 * 1024 * 1024, door: int = 3) -> bytes:
-    """A file of a run; where the run does not hold it, of the run it goes on from (at most ``door`` back)."""
+def read_bytes(source: str, name: str, limit: int = 40 * 1024 * 1024, door: int = 12) -> bytes:
+    """A file of a run; where the run does not hold it, of the run it goes on from (at most ``door`` back: three were too few on 1 January 2027, when a
+    fourth run of the notes stood between a film and its world, and the film was made without it, job bi10-d)."""
     import urllib.error
     try:
         return _yahin(source, name, limit)
