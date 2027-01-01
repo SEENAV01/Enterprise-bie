@@ -1,0 +1,584 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "phool.naksha",
+ "naam": "Phool ka naksha (floral diagram)",
+ "kya": "a flower seen from above, drawn from the numbers of its floral formula: sepals, petals, stamens and carpels ring within ring, each ring standing between the parts of the ring outside it, joined parts on one circle; the rings come one by one (tab) as they are said, and one of them lights (roshan_w)",
+ "shabd": [
+  "floral diagram",
+  "floral formula",
+  "whorl",
+  "phool ka naksha"
+ ],
+ "maan": {
+  "k": {
+   "type": "number",
+   "default": 5,
+   "min": 2,
+   "max": 8,
+   "kya": "how many sepals (K), or the outer ones of a perianth"
+  },
+  "c": {
+   "type": "number",
+   "default": 5,
+   "min": 2,
+   "max": 8,
+   "kya": "how many petals (C), or the inner ones of a perianth"
+  },
+  "a": {
+   "type": "number",
+   "default": 5,
+   "min": 1,
+   "max": 12,
+   "kya": "how many stamens (A) in the outer ring"
+  },
+  "a2": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 8,
+   "kya": "how many stamens in an inner ring; 0 for none"
+  },
+  "g": {
+   "type": "number",
+   "default": 2,
+   "min": 1,
+   "max": 6,
+   "kya": "how many carpels (G)"
+  },
+  "k_jude": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the sepals are joined, K in brackets (1), or free (0)"
+  },
+  "c_jude": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the petals are joined (1) or free (0)"
+  },
+  "a_jude": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the stamens are joined (1) or free (0)"
+  },
+  "g_jude": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the carpels are joined into one ovary (1) or free (0)"
+  },
+  "tab": {
+   "type": "number",
+   "default": 4,
+   "min": 0,
+   "max": 4,
+   "kya": "how many rings are there so far, from the outside: 1 sepals, 2 petals, 3 stamens, 4 carpels",
+   "dheere": true
+  },
+  "roshan_w": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 4,
+   "kya": "the ring that is spoken of, lit while the others step back; 0 for none"
+  },
+  "k_rang": {
+   "type": "color",
+   "default": "green",
+   "kya": "the colour of the outer ring"
+  },
+  "c_rang": {
+   "type": "color",
+   "default": "#e58ab0",
+   "kya": "the colour of the petals"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "the floral formula, under it"
+  }
+ },
+ "banao": [
+  {
+   "circle": [
+    "0",
+    "-17.6",
+    "0.9"
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "curve": {
+    "i": "u",
+    "se": "58",
+    "tak": "122",
+    "n": 24,
+    "x": "17.4 * cos(u * pi / 180)",
+    "y": "17.4 * sin(u * pi / 180)"
+   },
+   "mota": 1,
+   "rang": "#8fae7a",
+   "op": 0.8
+  },
+  {
+   "kab": "(tab > 0 + 0.02) * (k_jude > 0.5)",
+   "circle": [
+    "0",
+    "0",
+    "14"
+   ],
+   "mota": 0.5,
+   "rang": "k_rang",
+   "op": "0.8 * clamp(tab - 0, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 1) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 0 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "k"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / k) * pi / 180",
+    "h": "0.8 * pi / k"
+   },
+   "curve": {
+    "i": "u",
+    "se": "b - h",
+    "tak": "b + h",
+    "n": 24,
+    "x": "14 * cos(u)",
+    "y": "14 * sin(u)"
+   },
+   "mota": 2.1,
+   "rang": "#1d4a22",
+   "op": "clamp(tab - 0, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 1) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 0 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "k"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / k) * pi / 180",
+    "h": "0.8 * pi / k"
+   },
+   "curve": {
+    "i": "u",
+    "se": "b - h * 0.97",
+    "tak": "b + h * 0.97",
+    "n": 24,
+    "x": "14 * cos(u)",
+    "y": "14 * sin(u)"
+   },
+   "mota": 1.5,
+   "rang": "k_rang",
+   "op": "clamp(tab - 0, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 1) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 0 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "k"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / k) * pi / 180"
+   },
+   "line": [
+    "14.75 * cos(b)",
+    "14.75 * sin(b)",
+    "15.5 * cos(b)",
+    "15.5 * sin(b)"
+   ],
+   "mota": 0.7,
+   "rang": "#1d4a22",
+   "op": "clamp(tab - 0, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 1) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 1 + 0.02) * (c_jude > 0.5)",
+   "circle": [
+    "0",
+    "0",
+    "10.6"
+   ],
+   "mota": 0.5,
+   "rang": "c_rang",
+   "op": "0.8 * clamp(tab - 1, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 2) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 1 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "c"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / c) * pi / 180",
+    "h": "0.84 * pi / c"
+   },
+   "curve": {
+    "i": "u",
+    "se": "b - h",
+    "tak": "b + h",
+    "n": 24,
+    "x": "10.6 * cos(u)",
+    "y": "10.6 * sin(u)"
+   },
+   "mota": 2.1,
+   "rang": "#6b2547",
+   "op": "clamp(tab - 1, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 2) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 1 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "c"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / c) * pi / 180",
+    "h": "0.84 * pi / c"
+   },
+   "curve": {
+    "i": "u",
+    "se": "b - h * 0.97",
+    "tak": "b + h * 0.97",
+    "n": 24,
+    "x": "10.6 * cos(u)",
+    "y": "10.6 * sin(u)"
+   },
+   "mota": 1.5,
+   "rang": "c_rang",
+   "op": "clamp(tab - 1, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 2) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "tab > 1 + 0.02",
+   "dohrao": {
+    "i": "i",
+    "n": "c"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / c) * pi / 180"
+   },
+   "line": [
+    "11.35 * cos(b)",
+    "11.35 * sin(b)",
+    "12.1 * cos(b)",
+    "12.1 * sin(b)"
+   ],
+   "mota": 0.7,
+   "rang": "#6b2547",
+   "op": "clamp(tab - 1, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 2) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "((tab > 2 + 0.02) * (a > 0.5)) * (a_jude > 0.5)",
+   "circle": [
+    "0",
+    "0",
+    "7.2"
+   ],
+   "mota": 0.4,
+   "rang": "gold",
+   "op": "0.8 * clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + agar(abs(a - c) < 0.5, 0, 0.25)) / max(a, 1)) * pi / 180"
+   },
+   "circle": [
+    "7.2 * cos(b) - -1 * 0.62 * sin(b)",
+    "7.2 * sin(b) + -1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + agar(abs(a - c) < 0.5, 0, 0.25)) / max(a, 1)) * pi / 180"
+   },
+   "circle": [
+    "7.2 * cos(b) - -1 * 0.62 * sin(b)",
+    "7.2 * sin(b) + -1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "mota": 0.16,
+   "rang": "#7a5a12",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + agar(abs(a - c) < 0.5, 0, 0.25)) / max(a, 1)) * pi / 180"
+   },
+   "circle": [
+    "7.2 * cos(b) - 1 * 0.62 * sin(b)",
+    "7.2 * sin(b) + 1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + agar(abs(a - c) < 0.5, 0, 0.25)) / max(a, 1)) * pi / 180"
+   },
+   "circle": [
+    "7.2 * cos(b) - 1 * 0.62 * sin(b)",
+    "7.2 * sin(b) + 1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "mota": 0.16,
+   "rang": "#7a5a12",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a2 > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a2"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / max(a2, 1)) * pi / 180"
+   },
+   "circle": [
+    "5.1 * cos(b) - -1 * 0.62 * sin(b)",
+    "5.1 * sin(b) + -1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a2 > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a2"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / max(a2, 1)) * pi / 180"
+   },
+   "circle": [
+    "5.1 * cos(b) - -1 * 0.62 * sin(b)",
+    "5.1 * sin(b) + -1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "mota": 0.16,
+   "rang": "#7a5a12",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a2 > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a2"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / max(a2, 1)) * pi / 180"
+   },
+   "circle": [
+    "5.1 * cos(b) - 1 * 0.62 * sin(b)",
+    "5.1 * sin(b) + 1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 2 + 0.02) * (a2 > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "a2"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / max(a2, 1)) * pi / 180"
+   },
+   "circle": [
+    "5.1 * cos(b) - 1 * 0.62 * sin(b)",
+    "5.1 * sin(b) + 1 * 0.62 * cos(b)",
+    "0.74"
+   ],
+   "mota": 0.16,
+   "rang": "#7a5a12",
+   "op": "clamp(tab - 2, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 3) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude > 0.5)",
+   "circle": [
+    "0",
+    "0",
+    "3.1"
+   ],
+   "bhara": 1,
+   "rang": "#2f6b3a",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude > 0.5)",
+   "circle": [
+    "0",
+    "0",
+    "3.1"
+   ],
+   "mota": 0.45,
+   "rang": "green",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude > 0.5) * (g > 1.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "g"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0.5) / g) * pi / 180"
+   },
+   "line": [
+    "0",
+    "0",
+    "3 * cos(b)",
+    "3 * sin(b)"
+   ],
+   "mota": 0.4,
+   "rang": "green",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude > 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "g * 2"
+   },
+   "mano": {
+    "b": "(-90 + 360 * floor(i / 2) / g) * pi / 180",
+    "s": "agar(mod(i, 2) < 0.5, -1, 1) * agar(g > 1.5, 0.5, 0.9)"
+   },
+   "circle": [
+    "agar(g > 1.5, 1.55, 0.6) * cos(b) - s * sin(b)",
+    "agar(g > 1.5, 1.55, 0.6) * sin(b) + s * cos(b)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "white",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude < 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "g"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / g) * pi / 180"
+   },
+   "circle": [
+    "2.1 * cos(b)",
+    "2.1 * sin(b)",
+    "1.15"
+   ],
+   "bhara": 1,
+   "rang": "#2f6b3a",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude < 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "g"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / g) * pi / 180"
+   },
+   "circle": [
+    "2.1 * cos(b)",
+    "2.1 * sin(b)",
+    "1.15"
+   ],
+   "mota": 0.35,
+   "rang": "green",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "kab": "(tab > 3 + 0.02) * (g_jude < 0.5)",
+   "dohrao": {
+    "i": "i",
+    "n": "g"
+   },
+   "mano": {
+    "b": "(-90 + 360 * (i + 0) / g) * pi / 180"
+   },
+   "circle": [
+    "2.1 * cos(b)",
+    "2.1 * sin(b)",
+    "0.4"
+   ],
+   "bhara": 1,
+   "rang": "white",
+   "op": "clamp(tab - 3, 0, 1) * agar(roshan_w < 0.5, 1, agar(abs(roshan_w - 4) < 0.5, 1, 0.28))"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "22"
+   ],
+   "size": 2.4,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-19"
+  ],
+  "k": [
+   "14",
+   "0"
+  ],
+  "c": [
+   "10.6",
+   "0"
+  ],
+  "a": [
+   "7.2",
+   "0"
+  ],
+  "g": [
+   "0",
+   "0"
+  ]
+ }
+}

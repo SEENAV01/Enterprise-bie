@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from . import patra, seedhi, soch, vastu
+from . import patra, phool, seedhi, soch, vastu
 
 MAIDAN, REKHA, GOLA = "naap.maidan", "naap.rekha", "naap.gola"
 KHADA = re.compile(r"(?i)\bkhad[iae]\b|\boo?nch|\bunch|\bheight|\bgeh?ra|\bdepth|\blambi\s+line|^\s*[yh]\b")      # a line that stands up, by its own name or its quantity's ("y (m)", "height (m)")
@@ -124,6 +124,8 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
             x["maan"]["ank"] = 0
         if x.get("card") == "naap.meter" and not str(x["maan"].get("ikai") or "").strip():      # a meter of no unit measures little and much: "Roshni" read "3 km/h" (11.10.1d, 29 December 2026)
             x["maan"].update(ikai="", ank=0)
+        if x.get("card") == "phool.naksha":                # the book's formula is what the flower is; its diagram's numbers follow it
+            x["maan"].update(phool.padho(x["maan"].get("naam")))
         out.append(takhta(x) if x.get("card") == "naap.board" else x)
     out, names = khadi_rekha(out, kiska, model)
     out += gaps(out, kiska, model)
