@@ -1,0 +1,133 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h2-4g,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.4",
+ "bina_gati": {
+  "lines": 81,
+  "chhoote": {
+   "2.4-k18 line 14": [
+    "6400 km"
+   ],
+   "2.4-k24 line 1": [
+    "34 m",
+    "50 m"
+   ],
+   "2.4-k24 line 5": [
+    "50 m"
+   ],
+   "2.4-k24 line 6": [
+    "6.3 m/s²"
+   ],
+   "2.4-k26 line 8": [
+    "0.043 s"
+   ],
+   "2.4-k26 line 11": [
+    "0.3 second"
+   ]
+  }
+ },
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph32-a-soch-24-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h2-4g": {
+   "lines": 46,
+   "ankahi": 27,
+   "pal": 99,
+   "maan": 9,
+   "chhupe": 5,
+   "kise": 7,
+   "kyun": 4,
+   "galat": 5,
+   "khel": 3,
+   "notes": 10
+  }
+ },
+ "karo": {
+  "h2-4g": {
+   "naapne": 46,
+   "bane": 44,
+   "baaki": {
+    "33": [
+     "nahi dikha: ball ka v (10) screen par kahin padha nahi jaata",
+     "'har second 10 m/s khoti': 1 s, 10 m/s is asked for and nothing stands there or is written: say it in tak"
+    ],
+    "36": [
+     "'do tareekon': 'ek B par toota do rangon mein, ek poora ek rang mein' is too long for a label (52 letters, at most 40): put it on a board, or give its short form",
+     "'do tareekon': 'ek B par toota do rangon mein, ek poora ek rang mein' is asked for and is written nowhere: say label: and the words"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 46,
+  "happening": 15,
+  "happening_percent": 32.6,
+  "still": 31,
+  "trips": 10,
+  "changes": 1,
+  "worlds": 3,
+  "worlds_flowing": 1,
+  "asks": 5,
+  "asks_by_action": 4,
+  "misaal": 0,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 18,
+   "chamakna": 12,
+   "aana-jaana": 10,
+   "ghoomna": 2,
+   "mitna": 2,
+   "bas dikhana": 1,
+   "tootna": 1
+  },
+  "naye": 1
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 46,
+ "films": [
+  "h2-4g"
+ ],
+ "gehra": {
+  "cards": 19,
+  "kyun": 4,
+  "kept": 0,
+  "calls": 9,
+  "gehre": 4,
+  "pehli_nazar": {
+   "sahi": 17,
+   "kachcha": 2,
+   "galat": 0
+  },
+  "badle": 2,
+  "vivaad": [],
+  "giraye": 0
+ },
+ "usage": {
+  "input_tokens": 996320,
+  "output_tokens": 15744
+ },
+ "minutes": 3.4,
+ "kachcha": {
+  "h2-4g": [
+   46,
+   44
+  ]
+ }
+}

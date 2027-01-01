@@ -1,0 +1,1710 @@
+{
+ "schema": "bie.soch-heading/1",
+ "heading": "2.4",
+ "motion": "gati-2.4",
+ "films": {
+  "h2-4g": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h2-4g",
+   "baatein": [
+    {
+     "point": "2.4-k13",
+     "shart": "Zameen ko zero aur upar ko plus chun kar; har sign isi chuni hui direction se tay hota hai, aur g sirf size hai.",
+     "kyun": [
+      {
+       "n": 20,
+       "baat": "Top par bhi gravity ka pull neeche hi hai; velocity zero hone se pull nahi hat-ta, isliye agle pal velocity minus mein chali jaati hai."
+      },
+      {
+       "n": 17,
+       "baat": "Top par velocity plus se minus mein jaati hai, aur beech ka pal zero hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 20,
+       "soch": "Top par ball ruki hai, toh acceleration bhi zero hoga.",
+       "sach": "Agar top par a zero hota aur zero rehta, ball B par hawa mein tangi reh jaati; asal mein woh agle hi pal neeche aane lagti hai."
+      },
+      {
+       "n": 15,
+       "soch": "Ball upar ja rahi hai, toh acceleration plus hoga.",
+       "sach": "Upar jaati ball har second 10 m/s dheemi hoti hai: velocity plus, acceleration minus."
+      }
+     ],
+     "khel": {
+      "chaal": "chhaanto",
+      "lakshya": "Chhat se upar phenki ball ki har cheez par sahi sign ka tag lagao.",
+      "badle": "v₀, a aur top wali v par +, − ya 0 ka tag ungli se lagata hai",
+      "sahi": "ball sach mein upar jaati hai, B par pal bhar rukti hai aur zameen tak aati hai",
+      "galtiyan": [
+       {
+        "kare": "a par + lagata hai",
+        "dikhe": "ball upar jaate hue tez hoti jaati hai aur aasmaan mein nikal jaati hai, kabhi lautti nahi",
+        "wajah": "gravity neeche hai aur upar plus chuna, toh a minus"
+       },
+       {
+        "kare": "top par a ko 0 kar deta hai",
+        "dikhe": "ball B par hawa mein tangi reh jaati hai",
+        "wajah": "top par sirf v zero hai, a nahi"
+       },
+       {
+        "kare": "v₀ par − lagata hai",
+        "dikhe": "ball haath se seedhe neeche girti hai, upar jaati hi nahi",
+        "wajah": "ball upar phenki gayi aur upar plus hai"
+       }
+      ],
+      "phir": "ab neeche ko plus chuno: kaunse tag palatenge aur kaunsa waisa hi rahega?",
+      "ganit": {
+       "lakshya": "v–t graph par ball ki line sahi jagah lagao",
+       "badle": "line ka shuru ka point aur uska slope",
+       "sahi": "line +20 se shuru hoti hai, t = 2 s par zero ko kaatti hai, aur slope poore safar −10 rehta hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Seedhi line par direction sign se. Upar plus: v₀ = +20 m/s, a = −g = −10 m/s²; top par v = 0, a phir bhi −10."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Building ka chitra: zameen y = 0, chhat A (25 m), sabse ooncha B, zameen par C; daayein neeche ko a ka ek hi teer."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Top par ball ruki hai, kya a zero hai? Nahi. Sirf v zero hai; a zero hota toh ball wahin latki rehti."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Neeche plus chuno toh bhi jawab wahi; bas poore sawaal mein ek hi chunav rakho, beech mein mat badlo."
+      }
+     ]
+    },
+    {
+     "point": "2.4-k14",
+     "shart": "Sirf constant acceleration par; y − y₀ launch ki jagah A se naapa jaata hai, upar plus.",
+     "kyun": [
+      {
+       "n": 27,
+       "baat": "Oonchai chahiye aur time na diya hai na poochha, isliye wahi equation chunte hain jisme t aata hi nahi."
+      }
+     ],
+     "galat": [
+      {
+       "n": 30,
+       "soch": "20 m hi zameen se ball ki oonchai hai.",
+       "sach": "20 m chhat A se naapa hai; zameen se B tak 25 + 20 = 45 m hai."
+      },
+      {
+       "n": 28,
+       "soch": "a ko 10 rakh do, sign ki zaroorat nahi.",
+       "sach": "a = +10 rakhne par 0 = 400 + 20(y − y₀) aata hai, aur oonchai minus nikalti hai: ball neeche chali gayi, jo galat hai."
+      }
+     ],
+     "khel": {
+      "chaal": "pehle socho",
+      "lakshya": "Chhat se phenki ball kahan tak chadhegi, pehle wahan jhanda lagao.",
+      "badle": "building ke bagal mein jhande ki oonchai ungli se",
+      "sahi": "ball theek jhande tak chadh kar pal bhar rukti hai aur laut-ti hai",
+      "galtiyan": [
+       {
+        "kare": "jhanda zameen se 20 m par lagata hai",
+        "dikhe": "jhanda chhat ke neeche reh jaata hai aur ball usse bahut upar nikal jaati hai",
+        "wajah": "20 m chhat se hai, zameen se nahi"
+       },
+       {
+        "kare": "20 m/s ko 2 s se guna kar ke jhanda lagata hai",
+        "dikhe": "ball jhande ke kaafi neeche hi ruk kar laut aati hai",
+        "wajah": "speed 20 par tiki nahi rehti; average 10 m/s hai"
+       }
+      ],
+      "phir": "ab ball 10 m/s se phenko: kahan tak jaayegi?",
+      "ganit": {
+       "lakshya": "v² = v₀² + 2a(y − y₀) mein sahi values rakh kar y − y₀ nikalo",
+       "badle": "v, v₀ aur a ke khaanon mein number aur sign",
+       "sahi": "y − y₀ = 20 m aata hai aur chitra par A se B ka teer utna hi lamba ho jaata hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "Top par v = 0. t ke bina wali equation: 0 = 400 − 20(y − y₀), isliye y − y₀ = 20 m; zameen se 45 m."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Sawaal mein 'kitni oonchi' ho toh chhat se ya zameen se? Sawaal ki bhasha padho; dono jawab alag hain."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: 20 m likh kar ruk jaana jab zameen se oonchai poochhi ho. Jaanch: average 10 m/s × 2 s = 20 m."
+      }
+     ]
+    },
+    {
+     "point": "2.4-k15",
+     "shart": "Constant acceleration; har hisse ki shuru ki jagah, velocity aur time us hisse ke apne shuru se lete hain.",
+     "kyun": [
+      {
+       "n": 40,
+       "baat": "B sabse ooncha point hai, wahan ball ek pal ruki hai, isliye wahan v = 0."
+      }
+     ],
+     "galat": [
+      {
+       "n": 44,
+       "soch": "B se C ke liye bhi y₀ = 25 m aur v₀ = 20 m/s rakh do.",
+       "sach": "Doosre hisse ki shuruaat B hai: ball 45 m par hai aur ruki hai, toh y₀ = 45 m, v₀ = 0."
+      }
+     ],
+     "khel": {
+      "chaal": "jodo",
+      "lakshya": "Ball ke safar ke do tukde jod kar zameen par takraane ka pal pakdo.",
+      "badle": "do ghadiyon par upar ke tukde ka aur neeche ke tukde ka time",
+      "sahi": "dono ghadiyan judte hi bell bajti hai theek jab ball zameen chhooti hai",
+      "galtiyan": [
+       {
+        "kare": "neeche ke tukde ko 25 m girna maan kar time lagata hai",
+        "dikhe": "bell pehle baj jaati hai, ball abhi hawa mein hai",
+        "wajah": "B se zameen 45 m neeche hai, 25 m nahi"
+       },
+       {
+        "kare": "sirf upar ka tukda 2 s lagata hai",
+        "dikhe": "bell bajti hai jab ball abhi top par ruki hai",
+        "wajah": "neeche aane ka time t₂ bhi jodna hai"
+       }
+      ],
+      "phir": "ab building ki jagah ball zameen se hi phenko: dono tukde kitne-kitne honge?",
+      "ganit": {
+       "lakshya": "y–t curve par sabse oonchi jagah aur zameen wale point lagao",
+       "badle": "curve par do point",
+       "sahi": "2 s par curve sabse upar 45 m par, 5 s par zero par"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "Upar ka hissa: 0 = 20 − 10t₁, t₁ = 2 s. Neeche ka: 0 = 45 − 5t₂², t₂ = 3 s. Kul 5 s."
+      },
+      {
+       "khaana": "table",
+       "kya": "Do hisse: A–B (y₀ = 25, v₀ = 20, v = 0) aur B–C (y₀ = 45, v₀ = 0, y = 0), dono mein a = −10."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: doosre hisse mein purane y₀ aur v₀ le lena. Har hisse ka shuru naya hai."
+      }
+     ]
+    }
+   ],
+   "kiska": {
+    "Chitra ki ball": "ball",
+    "Ball ka raasta": "ball",
+    "Ball ka velocity teer": "ball",
+    "Acceleration teer": "ball",
+    "y − y₀ teer": "ball",
+    "Ball ki ghadi": "ball",
+    "Board": "ball",
+    "Time ka board": "ball",
+    "Signs ka card": "ball",
+    "B (sabse ooncha)": "ball",
+    "C (zameen)": "ball",
+    "Jaate hue ka point": "ball",
+    "Aate hue ka point": "ball",
+    "A (chhat)": "ball",
+    "y ki lambi line": "",
+    "Building ka maidan": "",
+    "Chhat ka nishaan": "",
+    "x ka khaana": "",
+    "t ka khaana": ""
+   },
+   "saamaan": {
+    "Fig 2.6 ka chitra": [
+     {
+      "naam": "Building ka maidan",
+      "card": "naap.maidan",
+      "maan": {
+       "x_se": -10,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 50,
+       "zameen": 0,
+       "kadam": 5,
+       "ikai": "m"
+      }
+     },
+     {
+      "naam": "y ki lambi line",
+      "card": "naap.rekha",
+      "maan": {
+       "se": 0,
+       "tak": 50,
+       "kadam": 5,
+       "naam": "y (m)"
+      }
+     },
+     {
+      "naam": "Chhat ka nishaan",
+      "card": "naap.patti",
+      "par": "y ki lambi line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 25,
+       "naam": "25 m",
+       "ikai": "m"
+      }
+     },
+     {
+      "naam": "A (chhat)",
+      "card": "naap.nishan",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 25,
+       "naam": "A"
+      }
+     },
+     {
+      "naam": "B (sabse ooncha)",
+      "card": "naap.nishan",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 45,
+       "naam": "B"
+      }
+     },
+     {
+      "naam": "C (zameen)",
+      "card": "naap.nishan",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 0,
+       "naam": "C"
+      }
+     },
+     {
+      "naam": "Jaate hue ka point",
+      "card": "naap.nishan",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 25,
+       "naam": "jaate hue"
+      }
+     },
+     {
+      "naam": "Aate hue ka point",
+      "card": "naap.nishan",
+      "par": "y ki lambi line",
+      "maan": {
+       "maan": 25,
+       "naam": "aate hue"
+      }
+     },
+     {
+      "naam": "Chitra ki ball",
+      "card": "naap.gola",
+      "maan": {
+       "y": 25,
+       "r": 0.6,
+       "roop": "gend"
+      }
+     },
+     {
+      "naam": "Ball ka raasta",
+      "card": "naap.raasta",
+      "maan": {
+       "se": 0,
+       "tak": 5,
+       "rekha": "dashed",
+       "naam": ""
+      }
+     },
+     {
+      "naam": "y − y₀ teer",
+      "card": "naap.teer",
+      "maan": {
+       "maan": 20,
+       "disha": 90,
+       "naam": "y − y₀",
+       "ikai": "m"
+      }
+     },
+     {
+      "naam": "Acceleration teer",
+      "card": "naap.teer",
+      "maan": {
+       "maan": -10,
+       "disha": 90,
+       "naam": "a",
+       "ikai": "m/s²"
+      }
+     },
+     {
+      "naam": "Ball ka velocity teer",
+      "card": "naap.teer",
+      "maan": {
+       "disha": 90,
+       "naam": "v",
+       "ikai": "m/s",
+       "sire_par": "Chitra ki ball"
+      }
+     },
+     {
+      "naam": "Signs ka card",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Signs",
+       "p1": "v₀ = +20 m/s",
+       "p2": "a = −g = −10 m/s²",
+       "p3": "sabse upar v = 0",
+       "p4": "v₀ = −20 m/s, a = +10 m/s²"
+      }
+     },
+     {
+      "naam": "Ball ki ghadi",
+      "card": "naap.ghadi",
+      "maan": {
+       "pal": 0,
+       "naam": "t"
+      }
+     }
+    ],
+    "Hisaab ka board": [
+     {
+      "naam": "Board",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Kitni oonchi?",
+       "p1": "v² = v₀² + 2a(y − y₀)",
+       "p2": "0 = (20)² + 2 × (−10) × (y − y₀)",
+       "p3": "0 = 400 − 20(y − y₀)",
+       "p4": "(20 + 0)/2 = 10 m/s",
+       "p5": "10 m/s × 2 s = 20 m"
+      }
+     },
+     {
+      "naam": "Time ka board",
+      "card": "naap.board",
+      "maan": {
+       "naam": "Kitni der?",
+       "p1": "v = v₀ + at",
+       "p2": "0 = 20 − 10t₁",
+       "p3": "t₁ = 2 s",
+       "p4": "y = y₀ + v₀t + ½at²",
+       "p5": "0 = 45 − 5t₂²",
+       "p6": "t₂² = 9",
+       "p7": "t₂ = 3 s"
+      }
+     }
+    ],
+    "Paanch cheezon ka board": [
+     {
+      "naam": "x ka khaana",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "y − y₀",
+       "neeche": "oonchai"
+      }
+     },
+     {
+      "naam": "t ka khaana",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "t",
+       "neeche": "time"
+      }
+     }
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Har hissa tabhi aaye jab line uska naam le; is line par sirf khaali maidan, koi point ya teer nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "figure",
+       "cheez": "Building ka maidan",
+       "kriya": "dikhna",
+       "dikhe": "khaali maidan aata hai, sirf neeche zameen ki halki lakeer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Sabse neeche zameen",
+       "cheez": "Building ka maidan",
+       "kriya": "chamakna",
+       "dikhe": "neeche zameen ki lakeer gehri ho kar chamke, label: zameen"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Zero chhat par nahi, zameen par rakha hai; yeh hamara chunav hai, kitaab ka niyam nahi."
+     ],
+     "kise": {
+      "yahi": "zameen"
+     },
+     "pal": [
+      {
+       "shabd": "origin",
+       "cheez": "y ki lambi line",
+       "kriya": "dikhna",
+       "dikhe": "zameen par 0 ka nishaan, label: origin"
+      },
+      {
+       "shabd": "zero rakha",
+       "cheez": "y ki lambi line",
+       "kriya": "dikhna",
+       "dikhe": "zameen se upar y ki halki line nikle, neeche 0"
+      },
+      {
+       "shabd": "upar ki direction plus",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "line ki upar wali nok par + chamke, label: + upar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "25 m zameen se chhat tak hai; ball abhi nahi aayi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "25 m ka nishaan",
+       "cheez": "Chhat ka nishaan",
+       "kriya": "dikhna",
+       "dikhe": "baayein zameen se upar patti khinche, label: 25 m",
+       "tak": "25 m",
+       "se": "0 m"
+      },
+      {
+       "shabd": "chhat ki height",
+       "cheez": "Chhat ka nishaan",
+       "kriya": "chamakna",
+       "dikhe": "patti ka upar wala sira chamke, label: chhat"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Chhat par A",
+       "cheez": "A (chhat)",
+       "kriya": "dikhna",
+       "dikhe": "25 m ki oonchai par label: A"
+      },
+      {
+       "shabd": "ball chalti",
+       "cheez": "Chitra ki ball",
+       "kriya": "dikhna",
+       "dikhe": "A par ball aakar tike, abhi hile nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "B ki oonchai aur wahan tak ka time abhi likha na jaaye: woh pehle sawaal ka jawab hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dashed raasta",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball A se seedhi upar chale, peeche dashed raasta khinchta jaaye",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      },
+      {
+       "shabd": "B",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "dikhna",
+       "dikhe": "raaste ke upar wale sire par label: B"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "B ki zameen se oonchai",
+       "puch": {
+        "ucchtam": "ball"
+       },
+       "likho": "45 m",
+       "screen": false
+      },
+      {
+       "kya": "B tak pahunchne ka pal",
+       "puch": {
+        "kab": "ball",
+        "x": 45
+       },
+       "likho": "2 s",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "ankahi": [
+      "B par ball ek pal ruki dikhe, phir mude; mudne ke liye koi deewaar ya dhakka na dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sabse ooncha point",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "chamakna",
+       "dikhe": "B chamke, ball wahan"
+      },
+      {
+       "shabd": "neeche aane",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B par pal bhar ruke, phir neeche mud kar thoda utre",
+       "tak": "t = 2.5 s wali jagah",
+       "se": "B (sabse ooncha)",
+       "chuna": "mudna dikh jaaye par C abhi na aaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [
+      "Yeh oonchai A se naapi jaati hai, zameen se nahi; teer A se shuru ho.",
+      "Teer ki lambai ka number abhi na likha jaaye: woh pehle sawaal ka jawab hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "(y−y₀)",
+       "cheez": "y − y₀ teer",
+       "kriya": "dikhna",
+       "dikhe": "A se B tak khada hara teer khinche, label: y − y₀",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      },
+      {
+       "shabd": "launch ki jagah",
+       "cheez": "A (chhat)",
+       "kriya": "chamakna",
+       "dikhe": "A chamke: naap yahin se shuru"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "A se B ki oonchai",
+       "puch": {
+        "visthapan": "ball",
+        "t": [
+         0,
+         2
+        ]
+       },
+       "likho": "20 m",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "ankahi": [
+      "Raasta bagal mein sirf alag dikhane ke liye khincha hai; ball asal mein usi khadi line par laut-ti hai, tirchhi nahi jaati.",
+      "Lautne aur zameen tak pahunchne ka time abhi na likho: agle sawaal unhe poochhenge."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Doosra dashed raasta",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B se neeche aaye, pehle raaste ke bagal mein doosra dashed raasta khinche",
+       "tak": "A ki oonchai",
+       "se": "B (sabse ooncha)"
+      },
+      {
+       "shabd": "A ki height ke paas",
+       "cheez": "Aate hue ka point",
+       "kriya": "chamakna",
+       "dikhe": "A ki oonchai par ball guzarte pal chamak"
+      },
+      {
+       "shabd": "C",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball zameen tak aaye, wahan label: C",
+       "tak": "C (zameen)",
+       "se": "A ki oonchai"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "A ki oonchai par lautne ka pal",
+       "hisaab": "2 s + 2 s",
+       "likho": "4 s",
+       "screen": false
+      },
+      {
+       "kya": "zameen tak pahunchne ka pal",
+       "puch": {
+        "kab": "ball",
+        "x": 0
+       },
+       "likho": "5 s",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {
+      "dono": "upar jaata raasta (A se B) aur neeche aata raasta (B se C)"
+     },
+     "pal": [
+      {
+       "shabd": "dono raaston",
+       "cheez": "Ball ka raasta",
+       "kriya": "chamakna",
+       "dikhe": "upar jaata aur neeche aata, dono dashed raaste ek saath chamkein"
+      },
+      {
+       "shabd": "ek-ek point",
+       "cheez": "Jaate hue ka point",
+       "kriya": "dikhna",
+       "dikhe": "upar jaate raaste par A ki oonchai par point"
+      },
+      {
+       "shabd": "ek-ek point",
+       "cheez": "Aate hue ka point",
+       "kriya": "dikhna",
+       "dikhe": "neeche aate raaste par usi oonchai par doosra point, beech mein leti dashed lakeer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [
+      "Oonchai ek, pal alag: jaate hue ball shuru mein wahan hai, aate hue baad mein; baad wala pal abhi na batao."
+     ],
+     "kise": {
+      "usi": "A ki height, 25 m"
+     },
+     "pal": [
+      {
+       "shabd": "jaate hue",
+       "cheez": "Jaate hue ka point",
+       "kriya": "chamakna",
+       "dikhe": "upar jaate raaste ka point chamke, ball wahan se upar nikle"
+      },
+      {
+       "shabd": "aate hue",
+       "cheez": "Aate hue ka point",
+       "kriya": "chamakna",
+       "dikhe": "neeche aate raaste ka point chamke, ball wahan se neeche nikle"
+      },
+      {
+       "shabd": "usi height",
+       "cheez": "Ball ka raasta",
+       "kriya": "bas dikhana",
+       "dikhe": "dono point ek hi leti lakeer par, label: usi height, 25 m"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [
+      "y zameen se naapa jaata hai, A se nahi; ise y − y₀ se alag rang mein rakho."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Lambi vertical line y",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "zameen se upar poori lambi khadi line chamke, label: y (m)"
+      },
+      {
+       "shabd": "zameen se upar naapi",
+       "cheez": "y ki lambi line",
+       "kriya": "naapna",
+       "dikhe": "zameen se A par khadi ball tak naap ki lakeer, label: y",
+       "tak": "25 m",
+       "se": "0 m"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "Teer ball ke saath nahi, daayi taraf alag khada hai; uski lambai velocity nahi, acceleration hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Daayi taraf neeche",
+       "cheez": "Acceleration teer",
+       "kriya": "dikhna",
+       "dikhe": "daayein neeche ko mota baingani teer, label: a = −10 m/s²",
+       "tak": "−10 m/s²"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [
+      "Ball upar jaa rahi hai, phir bhi teer neeche hai: yahi uljhan sawaal ke peeche hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "minus kyon",
+       "cheez": "Acceleration teer",
+       "kriya": "ghoomna",
+       "dikhe": "teer upar ki taraf mudne ki koshish kare aur wapas neeche aa jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "gravity hamesha neeche",
+       "cheez": "Acceleration teer",
+       "kriya": "chamakna",
+       "dikhe": "neeche ka teer chamke, ball upar ho ya neeche, teer neeche hi rahe"
+      },
+      {
+       "shabd": "upar ko plus",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "y line ki nok par + chamke; teer usse ulta, isliye label: −"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "signs pakke",
+       "cheez": "Signs ka card",
+       "kriya": "dikhna",
+       "dikhe": "signs ka card khule, pehli line: v₀ = +20 m/s"
+      },
+      {
+       "shabd": "ball upar gayi",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "dikhna",
+       "dikhe": "A par ball ke saath upar ka neela teer, label: +20 m/s",
+       "tak": "20 m/s"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [
+      "g sirf size hai, bina sign; sign a mein aata hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "a = −g",
+       "cheez": "Signs ka card",
+       "kriya": "dikhna",
+       "dikhe": "card ki doosri line: a = −g = −10 m/s²"
+      },
+      {
+       "shabd": "size",
+       "cheez": "Acceleration teer",
+       "kriya": "dikhna",
+       "dikhe": "teer ke paas label: g = 10 m/s² (size)"
+      },
+      {
+       "shabd": "sabse upar",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball A se B tak chadhe, velocity teer chhota hote-hote gayab",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      },
+      {
+       "shabd": "v = 0",
+       "cheez": "Signs ka card",
+       "kriya": "dikhna",
+       "dikhe": "card ki teesri line: sabse upar v = 0"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "turning point",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "chamakna",
+       "dikhe": "B par label: turning point"
+      },
+      {
+       "shabd": "v zero kyon",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "dikhna",
+       "dikhe": "B par ruki ball ke saath teer ki khaali jagah chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [
+      "Velocity ek jhatke se nahi palat-ti; teer dheere chhota hota hai, zero se guzarta hai, phir neeche badhta hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "plus se minus",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B ke paas se guzre, teer upar se chhota hota, phir neeche ki taraf badhe",
+       "tak": "t = 2.5 s wali jagah",
+       "se": "t = 1.5 s wali jagah",
+       "chuna": "B ke dono taraf barabar, palatna saaf dikhe"
+      },
+      {
+       "shabd": "zero se guzarti",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "chamakna",
+       "dikhe": "B par ek pal teer gayab, label: v = 0"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [
+      "Velocity teer gayab hai, acceleration teer nahi: dono alag rang mein saath dikhein."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "us pal",
+       "cheez": "Chitra ki ball",
+       "kriya": "bas dikhana",
+       "dikhe": "ball B par ek pal ruki, velocity teer nahi"
+      },
+      {
+       "shabd": "a zero nahi",
+       "cheez": "Acceleration teer",
+       "kriya": "chamakna",
+       "dikhe": "ball ke saath neeche ka teer poori lambai mein bana rahe, label: −10 m/s²"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [
+      "Yeh sirf \"agar\" ki tasveer hai, halke soch style mein; asli ball aisa kabhi nahi karti."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "a bhi zero",
+       "cheez": "Acceleration teer",
+       "kriya": "mitna",
+       "dikhe": "soch ke badal mein teer mit jaaye"
+      },
+      {
+       "shabd": "ruki reh jaati",
+       "cheez": "Chitra ki ball",
+       "kriya": "bas dikhana",
+       "dikhe": "soch mein ball B par hawa mein tangi rahe, aage kuch na ho"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "direction sirf sign",
+       "cheez": "Signs ka card",
+       "kriya": "chamakna",
+       "dikhe": "card par + aur − chamkein"
+      },
+      {
+       "shabd": "axis hum khud chunte",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "y line ki + wali nok chamke, label: chuna hua plus"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [
+      "Ball, raasta aur oonchaiyan bilkul nahi badalte; sirf likhe hue sign palat-te hain. Top par v = 0 ka koi sign nahi."
+     ],
+     "kise": {
+      "wahi": "upar ko plus chunne par aaya jawab (oonchai aur time)"
+     },
+     "pal": [
+      {
+       "shabd": "Neeche ko plus",
+       "cheez": "y ki lambi line",
+       "kriya": "ghoomna",
+       "dikhe": "y line ulti ghoome, + ab neeche"
+      },
+      {
+       "shabd": "signs palat",
+       "cheez": "Signs ka card",
+       "kriya": "roop badalna",
+       "dikhe": "card ki lines palat-ti: v₀ = −20 m/s, a = +10 m/s²; v = 0 waise hi",
+       "tak": "v₀ = −20 m/s, a = +10 m/s²"
+      },
+      {
+       "shabd": "jawab wahi",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball wahi raasta chale, A se B, B se C, kuch na badle",
+       "tak": "C (zameen)",
+       "se": "A (chhat)"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni oonchi",
+       "cheez": "y − y₀ teer",
+       "kriya": "dikhna",
+       "dikhe": "A se B ka raasta chamke, teer ki lambai ki jagah '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [
+      "Oonchai yahan x ki jagah y − y₀ hai; baaki khaane abhi na aayein."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni oonchi",
+       "cheez": "x ka khaana",
+       "kriya": "chamakna",
+       "dikhe": "x ke khaane mein y − y₀ aur '?'"
+      },
+      {
+       "shabd": "time ki zaroorat nahi",
+       "cheez": "t ka khaana",
+       "kriya": "mitna",
+       "dikhe": "t ka khaana halka ho kar khaali"
+      },
+      {
+       "shabd": "na poochha gaya",
+       "cheez": "t ka khaana",
+       "kriya": "bas dikhana",
+       "dikhe": "t ke khaane par ✕: na diya, na poochha"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {
+      "wahi": "upar plus aur zero zameen par, jo line 3 mein chuna tha"
+     },
+     "pal": [
+      {
+       "shabd": "upar plus",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "y line ki upar wali nok par + chamke"
+      },
+      {
+       "shabd": "zero zameen par",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "zameen par 0 chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "t na ho",
+       "cheez": "Board",
+       "kriya": "dikhna",
+       "dikhe": "board par pehli line likhi jaaye",
+       "tak": "v² = v₀² + 2a(y − y₀)"
+      },
+      {
+       "shabd": "t na ho",
+       "cheez": "Board",
+       "kriya": "chamakna",
+       "dikhe": "line ke har akshar par nazar, t kahin nahi: label: t nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [
+      "v top par 0 hai; −10 bracket mein, sign ke saath jaata hai; 2 × (−10) se −20 banta hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "rakhte hain",
+       "cheez": "Board",
+       "kriya": "dikhna",
+       "dikhe": "v ki jagah 0, v₀ ki jagah 20, a ki jagah −10",
+       "tak": "0 = (20)² + 2 × (−10) × (y − y₀)"
+      },
+      {
+       "shabd": "400 − 20",
+       "cheez": "Board",
+       "kriya": "dikhna",
+       "dikhe": "agli line likhi jaaye",
+       "tak": "0 = 400 − 20(y − y₀)"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "y − y₀ = 20 m",
+       "cheez": "y − y₀ teer",
+       "kriya": "dikhna",
+       "dikhe": "A se B ke teer par label: 20 m",
+       "tak": "20 m"
+      },
+      {
+       "shabd": "launch ki jagah se",
+       "cheez": "A (chhat)",
+       "kriya": "chamakna",
+       "dikhe": "teer ka neeche wala sira, A, chamke"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "A se B ki oonchai",
+       "puch": {
+        "visthapan": "ball",
+        "t": [
+         0,
+         2
+        ]
+       },
+       "likho": "20 m",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "ankahi": [
+      "20 m A se naapa hai; zameen se B tak usme chhat ki oonchai aur judti hai (agli line)."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "zameen se height nahi",
+       "cheez": "y ki lambi line",
+       "kriya": "chamakna",
+       "dikhe": "zameen se B tak ki line par label: ✕ 20 m nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "25",
+       "cheez": "Chhat ka nishaan",
+       "kriya": "chamakna",
+       "dikhe": "zameen se A tak 25 m ki patti chamke"
+      },
+      {
+       "shabd": "20",
+       "cheez": "y − y₀ teer",
+       "kriya": "chamakna",
+       "dikhe": "A se B ka 20 m teer chamke"
+      },
+      {
+       "shabd": "45 m",
+       "cheez": "y ki lambi line",
+       "kriya": "naapna",
+       "dikhe": "zameen se B tak naap ki lakeer, label: 45 m",
+       "tak": "45 m",
+       "se": "0 m"
+      },
+      {
+       "shabd": "kaunsi height",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "dikhna",
+       "dikhe": "B ke paas do label: 20 m (A se), 45 m (zameen se)"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "zameen se B tak",
+       "puch": {
+        "ucchtam": "ball"
+       },
+       "likho": "45 m",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "theek lagta",
+       "cheez": "y − y₀ teer",
+       "kriya": "chamakna",
+       "dikhe": "20 m ka label halka hile, saath mein '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "20 m/s se uthi",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "dikhna",
+       "dikhe": "A par upar ka teer, label: 20 m/s",
+       "tak": "20 m/s"
+      },
+      {
+       "shabd": "har second 10 m/s khoti",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball chadhe; 1 s par teer 10 m/s, 2 s par 0",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      },
+      {
+       "shabd": "2 second chadhti",
+       "cheez": "Ball ki ghadi",
+       "kriya": "dikhna",
+       "dikhe": "ghadi B par 2 s par ruke",
+       "tak": "2 s"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "1 s par velocity",
+       "puch": {
+        "v": "ball",
+        "t": 1
+       },
+       "likho": "10 m/s",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "ankahi": [
+      "Average 10 m/s sirf isliye, kyunki velocity seedhi 20 se 0 tak ghati."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Average 10 m/s",
+       "cheez": "Board",
+       "kriya": "dikhna",
+       "dikhe": "average likha jaaye",
+       "tak": "(20 + 0)/2 = 10 m/s"
+      },
+      {
+       "shabd": "20 m",
+       "cheez": "Board",
+       "kriya": "dikhna",
+       "dikhe": "guna likha jaaye, 20 m chamke",
+       "tak": "10 m/s × 2 s = 20 m"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "zameen tak",
+       "cheez": "C (zameen)",
+       "kriya": "chamakna",
+       "dikhe": "zameen par C halka chamke"
+      },
+      {
+       "shabd": "kitni der",
+       "cheez": "Ball ki ghadi",
+       "kriya": "dikhna",
+       "dikhe": "ghadi ki sui chal kar ruk jaaye, dial par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [
+      "Fark abhi batao mat; sirf do tarah ke raaste dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do tareekon",
+       "cheez": "Ball ka raasta",
+       "kriya": "dikhna",
+       "dikhe": "raasta do roop mein: ek B par toota do rangon mein, ek poora ek rang mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {
+      "dono": "pehla tareeka (raasta do hisson mein) aur doosra tareeka (poora raasta ek saath)"
+     },
+     "pal": [
+      {
+       "shabd": "fark",
+       "cheez": "Ball ka raasta",
+       "kriya": "chamakna",
+       "dikhe": "toote raaste ka B wala jod chamke, poore raaste par aisa koi jod nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "first method",
+       "cheez": "Ball ka raasta",
+       "kriya": "dikhna",
+       "dikhe": "label: first method"
+      },
+      {
+       "shabd": "do hisson mein todo",
+       "cheez": "Ball ka raasta",
+       "kriya": "tootna",
+       "dikhe": "raasta B par toot kar do rang: A se B halka narangi, B se C gehra"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [],
+     "kise": {
+      "dono": "A se B ka time t₁ aur B se C ka time t₂"
+     },
+     "pal": [
+      {
+       "shabd": "A se B",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball A se B chale, us hisse par label: t₁",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      },
+      {
+       "shabd": "B se C",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B se C chale, us hisse par label: t₂",
+       "tak": "C (zameen)",
+       "se": "B (sabse ooncha)"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [
+      "Is hisse mein v = 0 B par hai; v₀ = 20 m/s aur a = −10 m/s² wahi purane."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "v = v₀ + at",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "v = v₀ + at",
+       "tak": "v = v₀ + at"
+      },
+      {
+       "shabd": "0 = 20 − 10t₁",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "v ki jagah 0, v₀ ki jagah 20, a ki jagah −10",
+       "tak": "0 = 20 − 10t₁"
+      },
+      {
+       "shabd": "t₁ = 2 s",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "t₁ = 2 s",
+       "tak": "t₁ = 2 s"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "A se B tak",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball A se B tak chale, ghadi saath chal kar 2 s par ruke",
+       "tak": "B (sabse ooncha)",
+       "se": "A (chhat)"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 42,
+     "ankahi": [
+      "B par ball ruki hai, isliye yahan se girna aaram se chhodi cheez jaisa hai; koi haath dhakka nahi deta."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sabse oonche point",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "chamakna",
+       "dikhe": "B chamke, ball wahan ruki"
+      },
+      {
+       "shabd": "gravity",
+       "cheez": "Acceleration teer",
+       "kriya": "chamakna",
+       "dikhe": "neeche ka a teer chamke"
+      },
+      {
+       "shabd": "khud girti",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B se bina dhakke neeche gire",
+       "tak": "C (zameen)",
+       "se": "B (sabse ooncha)"
+      },
+      {
+       "shabd": "negative y",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "dikhna",
+       "dikhe": "ball ke saath neeche ka teer, label: − y"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 43,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "y = y₀ + v₀t + ½at²",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "y = y₀ + v₀t + ½at²",
+       "tak": "y = y₀ + v₀t + ½at²"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 44,
+     "ankahi": [
+      "Is hisse ki shuruaat B hai: y₀ yahan 25 m nahi, 45 m hai; v₀ bhi 20 nahi, 0 hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "y₀ = 45 m",
+       "cheez": "B (sabse ooncha)",
+       "kriya": "dikhna",
+       "dikhe": "B par label: y₀ = 45 m"
+      },
+      {
+       "shabd": "y = 0",
+       "cheez": "C (zameen)",
+       "kriya": "dikhna",
+       "dikhe": "C par label: y = 0"
+      },
+      {
+       "shabd": "v₀ = 0",
+       "cheez": "Ball ka velocity teer",
+       "kriya": "bas dikhana",
+       "dikhe": "B par ball ke saath koi teer nahi, label: v₀ = 0"
+      },
+      {
+       "shabd": "a = −g",
+       "cheez": "Acceleration teer",
+       "kriya": "chamakna",
+       "dikhe": "teer par label: a = −10 m/s²"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 45,
+     "ankahi": [
+      "½ × (−10) = −5; t₂ ka minus wala hal nahi liya jaata, kyunki time B se aage ginte hain."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "solving",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "y ki jagah 0, y₀ ki jagah 45, v₀t mit jaaye",
+       "tak": "0 = 45 − 5t₂²"
+      },
+      {
+       "shabd": "t₂² = 9",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "t₂² = 9",
+       "tak": "t₂² = 9"
+      },
+      {
+       "shabd": "t₂ = 3 s",
+       "cheez": "Time ka board",
+       "kriya": "dikhna",
+       "dikhe": "t₂ = 3 s",
+       "tak": "t₂ = 3 s"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 46,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "t₁ + t₂",
+       "cheez": "Ball ki ghadi",
+       "kriya": "dikhna",
+       "dikhe": "ghadi par 2 s halke rang mein, phir 3 s judte",
+       "tak": "5 s"
+      },
+      {
+       "shabd": "5 s",
+       "cheez": "Chitra ki ball",
+       "kriya": "aana-jaana",
+       "dikhe": "ball B se C tak gire, ghadi 5 s par",
+       "tak": "C (zameen)",
+       "se": "B (sabse ooncha)"
+      },
+      {
+       "shabd": "takrati",
+       "cheez": "C (zameen)",
+       "kriya": "chamakna",
+       "dikhe": "zameen par takkar ki chamak"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "zameen par takraane ka pal",
+       "puch": {
+        "kab": "ball",
+        "x": 0
+       },
+       "likho": "5 s",
+       "screen": true
+      }
+     ]
+    }
+   ],
+   "gehra": {
+    "h2-4g.k13.k1": {
+     "pehle": "Top par bhi gravity ka pull neeche hi hai; velocity zero hone se pull nahi hat-ta, isliye agle pal velocity minus mein chali jaati hai.",
+     "q": "Sabse upar jab ball ki velocity zero hai, tab bhi uska acceleration −10 m/s² kyun rehta hai?",
+     "baat": "Top par bhi gravity ka pull neeche hi lagta hai; velocity zero hone se yeh pull nahi hat-ta, isliye a = −10 m/s² rehta hai aur agle pal velocity minus mein chali jaati hai.",
+     "aur": {
+      "q": "Velocity zero ho jaane par bhi gravity ka force kyun nahi hat-ta?",
+      "a": "Gravity ka force ball aur Earth ke mass aur doori se aata hai (Newton ka gravitation), speed se nahi. Top par mass aur doori wahi hain, toh force mg wahi, aur F = ma se a bhi wahi. Velocity a se badalti hai, ulta nahi.",
+      "tal": "force speed par nahi tika"
+     },
+     "srot": "NCERT Physics class 11, Gravitation aur Laws of Motion",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.k2": {
+     "pehle": "Top par velocity plus se minus mein jaati hai, aur beech ka pal zero hai.",
+     "q": "Sabse oonche point par ball ki velocity zero kyun maani jaati hai?",
+     "baat": "Upar jaate waqt velocity plus hai, neeche aate waqt minus; velocity bina kude lagataar badalti hai, toh beech mein ek pal woh zero hoti hai, aur wahi pal sabse ooncha point hai.",
+     "aur": {
+      "q": "Plus se minus mein jaate hue velocity ko zero se guzarna hi kyun padta hai?",
+      "a": "Constant a par v = v₀ + at, yaani velocity time ke saath seedhi line mein badalti hai, koi chhalaang nahi. 20 m/s se shuru hokar har second 10 ghatti hai: 2 s par 0, phir minus. Us pal ball na upar ja rahi, na neeche.",
+      "tal": "velocity ka lagataar badalna"
+     },
+     "srot": "NCERT Physics class 11, Chapter 2 Motion in a Straight Line (kinematic equations; constant a par v–t graph seedhi line)",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.g1": {
+     "pehle": "Agar top par a zero hota aur zero rehta, ball B par hawa mein tangi reh jaati; asal mein woh agle hi pal neeche aane lagti hai.",
+     "lagta": "Top par ball sach mein ek pal na upar ja rahi hai na neeche; aur roz dikhta hai ki ruki cheez par kuch badalta nahi.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.g2": {
+     "pehle": "Upar jaati ball har second 10 m/s dheemi hoti hai: velocity plus, acceleration minus.",
+     "lagta": "Ball sach mein upar ja rahi hai aur uski velocity plus hai; roz ki bhasha mein 'accelerate' ka matlab usi taraf badhna samjha jaata hai.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.n1": {
+     "pehle": "Seedhi line par direction sign se. Upar plus: v₀ = +20 m/s, a = −g = −10 m/s²; top par v = 0, a phir bhi −10.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.n2": {
+     "pehle": "Building ka chitra: zameen y = 0, chhat A (25 m), sabse ooncha B, zameen par C; daayein neeche ko a ka ek hi teer.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.n3": {
+     "pehle": "Top par ball ruki hai, kya a zero hai? Nahi. Sirf v zero hai; a zero hota toh ball wahin latki rehti.",
+     "kya": "Top par ball ruki hai, kya a zero hai? Nahi. Sirf v ek pal zero hai; a zero ho kar zero hi rehta, tabhi ball wahin latki rehti.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k13.n4": {
+     "pehle": "Neeche plus chuno toh bhi jawab wahi; bas poore sawaal mein ek hi chunav rakho, beech mein mat badlo.",
+     "kya": "Neeche ko plus chuno (origin zameen par) toh size aur time wahi rehte hain; v, v₀, a, displacement aur y, y₀ ke sign ulat jaate hain. Poore sawaal mein ek hi chunav rakho.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.k1": {
+     "pehle": "Oonchai chahiye aur time na diya hai na poochha, isliye wahi equation chunte hain jisme t aata hi nahi.",
+     "q": "Ball ki oonchai nikalne ke liye v² = v₀² + 2a(y − y₀) hi kyun chunte hain?",
+     "baat": "Oonchai chahiye aur time na diya hai na poochha; v, v₀ aur a pata hain, isliye wahi equation chunte hain jisme t aata hi nahi.",
+     "aur": {
+      "q": "Is equation mein t aata hi kaise nahi?",
+      "a": "Yeh v = v₀ + at aur y − y₀ = v₀t + ½at² ko jod kar banti hai: pehli se t = (v − v₀)/a nikal kar doosri mein rakhne par t kat jaata hai. Bachte hain sirf v, v₀, a aur displacement.",
+      "tal": "equation kahan se bani"
+     },
+     "srot": "kitaab, Kinematic equations for uniformly accelerated motion",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.g1": {
+     "pehle": "20 m chhat A se naapa hai; zameen se B tak 25 + 20 = 45 m hai.",
+     "lagta": "Hisaab se 20 m hi nikla hai, aur kitaab likhti hai 'ball rises to height y', toh oonchai wala number yahi lagta hai.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.g2": {
+     "pehle": "a = +10 rakhne par 0 = 400 + 20(y − y₀) aata hai, aur oonchai minus nikalti hai: ball neeche chali gayi, jo galat hai.",
+     "lagta": "g sach mein 10 m/s² ka ek size hai, aur roz ki ginti mein hum sirf number likhte hain, direction nahi.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.n1": {
+     "pehle": "Top par v = 0. t ke bina wali equation: 0 = 400 − 20(y − y₀), isliye y − y₀ = 20 m; zameen se 45 m.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.n2": {
+     "pehle": "Sawaal mein 'kitni oonchi' ho toh chhat se ya zameen se? Sawaal ki bhasha padho; dono jawab alag hain.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k14.n3": {
+     "pehle": "Jaal: 20 m likh kar ruk jaana jab zameen se oonchai poochhi ho. Jaanch: average 10 m/s × 2 s = 20 m.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k15.k1": {
+     "pehle": "B sabse ooncha point hai, wahan ball ek pal ruki hai, isliye wahan v = 0.",
+     "q": "A se B ka time nikalte waqt B par ball ki velocity zero kyun rakhte hain?",
+     "baat": "B sabse ooncha point hai; wahan velocity plus se minus mein badalti hai aur ek pal ke liye zero hoti hai, isliye B par v = 0.",
+     "aur": {
+      "q": "Ball B par sirf ek pal hi kyun rukti hai, thodi der kyun nahi?",
+      "a": "B par bhi gravity a = −10 m/s² deti hai, toh velocity wahan zero hote hi agle pal minus ho jaati hai; koi samay nahi jisme v zero tike. Tike rehne ke liye a zero chahiye, yaani koi aur force gravity ko barabar kaate.",
+      "tal": "a zero na hone ka asar"
+     },
+     "srot": "H.C. Verma, Concepts of Physics Vol. 1, Chapter 3 (Rest and Motion: Kinematics)",
+     "faisla": "sahi"
+    },
+    "h2-4g.k15.g1": {
+     "pehle": "Doosre hisse ki shuruaat B hai: ball 45 m par hai aur ruki hai, toh y₀ = 45 m, v₀ = 0.",
+     "lagta": "Ball ka safar sach mein 25 m ki chhat se 20 m/s par shuru hua tha; poore safar ke liye initial values wahi hain.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k15.n1": {
+     "pehle": "Upar ka hissa: 0 = 20 − 10t₁, t₁ = 2 s. Neeche ka: 0 = 45 − 5t₂², t₂ = 3 s. Kul 5 s.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k15.n2": {
+     "pehle": "Do hisse: A–B (y₀ = 25, v₀ = 20, v = 0) aur B–C (y₀ = 45, v₀ = 0, y = 0), dono mein a = −10.",
+     "faisla": "sahi"
+    },
+    "h2-4g.k15.n3": {
+     "pehle": "Jaal: doosre hisse mein purane y₀ aur v₀ le lena. Har hisse ka shuru naya hai.",
+     "faisla": "sahi"
+    }
+   }
+  }
+ }
+}

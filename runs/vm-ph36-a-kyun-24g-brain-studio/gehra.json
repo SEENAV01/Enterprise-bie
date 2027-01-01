@@ -1,0 +1,151 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "KINEMATIC EQUATIONS FOR UNIFORMLY ACCELERATED MOTION",
+ "films": {
+  "h2-4g": {
+   "h2-4g.k13.k1": {
+    "pehle": "Top par bhi gravity ka pull neeche hi hai; velocity zero hone se pull nahi hat-ta, isliye agle pal velocity minus mein chali jaati hai.",
+    "q": "Sabse upar jab ball ki velocity zero hai, tab bhi uska acceleration −10 m/s² kyun rehta hai?",
+    "baat": "Top par bhi gravity ka pull neeche hi lagta hai; velocity zero hone se yeh pull nahi hat-ta, isliye a = −10 m/s² rehta hai aur agle pal velocity minus mein chali jaati hai.",
+    "aur": {
+     "q": "Velocity zero ho jaane par bhi gravity ka force kyun nahi hat-ta?",
+     "a": "Gravity ka force ball aur Earth ke mass aur doori se aata hai (Newton ka gravitation), speed se nahi. Top par mass aur doori wahi hain, toh force mg wahi, aur F = ma se a bhi wahi. Velocity a se badalti hai, ulta nahi.",
+     "tal": "force speed par nahi tika"
+    },
+    "srot": "NCERT Physics class 11, Gravitation aur Laws of Motion",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.k2": {
+    "pehle": "Top par velocity plus se minus mein jaati hai, aur beech ka pal zero hai.",
+    "q": "Sabse oonche point par ball ki velocity zero kyun maani jaati hai?",
+    "baat": "Upar jaate waqt velocity plus hai, neeche aate waqt minus; velocity bina kude lagataar badalti hai, toh beech mein ek pal woh zero hoti hai, aur wahi pal sabse ooncha point hai.",
+    "aur": {
+     "q": "Plus se minus mein jaate hue velocity ko zero se guzarna hi kyun padta hai?",
+     "a": "Constant a par v = v₀ + at, yaani velocity time ke saath seedhi line mein badalti hai, koi chhalaang nahi. 20 m/s se shuru hokar har second 10 ghatti hai: 2 s par 0, phir minus. Us pal ball na upar ja rahi, na neeche.",
+     "tal": "velocity ka lagataar badalna"
+    },
+    "srot": "NCERT Physics class 11, Chapter 2 Motion in a Straight Line (kinematic equations; constant a par v–t graph seedhi line)",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.g1": {
+    "pehle": "Agar top par a zero hota aur zero rehta, ball B par hawa mein tangi reh jaati; asal mein woh agle hi pal neeche aane lagti hai.",
+    "lagta": "Top par ball sach mein ek pal na upar ja rahi hai na neeche; aur roz dikhta hai ki ruki cheez par kuch badalta nahi.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.g2": {
+    "pehle": "Upar jaati ball har second 10 m/s dheemi hoti hai: velocity plus, acceleration minus.",
+    "lagta": "Ball sach mein upar ja rahi hai aur uski velocity plus hai; roz ki bhasha mein 'accelerate' ka matlab usi taraf badhna samjha jaata hai.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.n1": {
+    "pehle": "Seedhi line par direction sign se. Upar plus: v₀ = +20 m/s, a = −g = −10 m/s²; top par v = 0, a phir bhi −10.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.n2": {
+    "pehle": "Building ka chitra: zameen y = 0, chhat A (25 m), sabse ooncha B, zameen par C; daayein neeche ko a ka ek hi teer.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.n3": {
+    "pehle": "Top par ball ruki hai, kya a zero hai? Nahi. Sirf v zero hai; a zero hota toh ball wahin latki rehti.",
+    "kya": "Top par ball ruki hai, kya a zero hai? Nahi. Sirf v ek pal zero hai; a zero ho kar zero hi rehta, tabhi ball wahin latki rehti.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k13.n4": {
+    "pehle": "Neeche plus chuno toh bhi jawab wahi; bas poore sawaal mein ek hi chunav rakho, beech mein mat badlo.",
+    "kya": "Neeche ko plus chuno (origin zameen par) toh size aur time wahi rehte hain; v, v₀, a, displacement aur y, y₀ ke sign ulat jaate hain. Poore sawaal mein ek hi chunav rakho.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.k1": {
+    "pehle": "Oonchai chahiye aur time na diya hai na poochha, isliye wahi equation chunte hain jisme t aata hi nahi.",
+    "q": "Ball ki oonchai nikalne ke liye v² = v₀² + 2a(y − y₀) hi kyun chunte hain?",
+    "baat": "Oonchai chahiye aur time na diya hai na poochha; v, v₀ aur a pata hain, isliye wahi equation chunte hain jisme t aata hi nahi.",
+    "aur": {
+     "q": "Is equation mein t aata hi kaise nahi?",
+     "a": "Yeh v = v₀ + at aur y − y₀ = v₀t + ½at² ko jod kar banti hai: pehli se t = (v − v₀)/a nikal kar doosri mein rakhne par t kat jaata hai. Bachte hain sirf v, v₀, a aur displacement.",
+     "tal": "equation kahan se bani"
+    },
+    "srot": "kitaab, Kinematic equations for uniformly accelerated motion",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.g1": {
+    "pehle": "20 m chhat A se naapa hai; zameen se B tak 25 + 20 = 45 m hai.",
+    "lagta": "Hisaab se 20 m hi nikla hai, aur kitaab likhti hai 'ball rises to height y', toh oonchai wala number yahi lagta hai.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.g2": {
+    "pehle": "a = +10 rakhne par 0 = 400 + 20(y − y₀) aata hai, aur oonchai minus nikalti hai: ball neeche chali gayi, jo galat hai.",
+    "lagta": "g sach mein 10 m/s² ka ek size hai, aur roz ki ginti mein hum sirf number likhte hain, direction nahi.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.n1": {
+    "pehle": "Top par v = 0. t ke bina wali equation: 0 = 400 − 20(y − y₀), isliye y − y₀ = 20 m; zameen se 45 m.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.n2": {
+    "pehle": "Sawaal mein 'kitni oonchi' ho toh chhat se ya zameen se? Sawaal ki bhasha padho; dono jawab alag hain.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k14.n3": {
+    "pehle": "Jaal: 20 m likh kar ruk jaana jab zameen se oonchai poochhi ho. Jaanch: average 10 m/s × 2 s = 20 m.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k15.k1": {
+    "pehle": "B sabse ooncha point hai, wahan ball ek pal ruki hai, isliye wahan v = 0.",
+    "q": "A se B ka time nikalte waqt B par ball ki velocity zero kyun rakhte hain?",
+    "baat": "B sabse ooncha point hai; wahan velocity plus se minus mein badalti hai aur ek pal ke liye zero hoti hai, isliye B par v = 0.",
+    "aur": {
+     "q": "Ball B par sirf ek pal hi kyun rukti hai, thodi der kyun nahi?",
+     "a": "B par bhi gravity a = −10 m/s² deti hai, toh velocity wahan zero hote hi agle pal minus ho jaati hai; koi samay nahi jisme v zero tike. Tike rehne ke liye a zero chahiye, yaani koi aur force gravity ko barabar kaate.",
+     "tal": "a zero na hone ka asar"
+    },
+    "srot": "H.C. Verma, Concepts of Physics Vol. 1, Chapter 3 (Rest and Motion: Kinematics)",
+    "faisla": "sahi"
+   },
+   "h2-4g.k15.g1": {
+    "pehle": "Doosre hisse ki shuruaat B hai: ball 45 m par hai aur ruki hai, toh y₀ = 45 m, v₀ = 0.",
+    "lagta": "Ball ka safar sach mein 25 m ki chhat se 20 m/s par shuru hua tha; poore safar ke liye initial values wahi hain.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k15.n1": {
+    "pehle": "Upar ka hissa: 0 = 20 − 10t₁, t₁ = 2 s. Neeche ka: 0 = 45 − 5t₂², t₂ = 3 s. Kul 5 s.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k15.n2": {
+    "pehle": "Do hisse: A–B (y₀ = 25, v₀ = 20, v = 0) aur B–C (y₀ = 45, v₀ = 0, y = 0), dono mein a = −10.",
+    "faisla": "sahi"
+   },
+   "h2-4g.k15.n3": {
+    "pehle": "Jaal: doosre hisse mein purane y₀ aur v₀ le lena. Har hisse ka shuru naya hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h2-4g.k13.n3": {
+   "faisla": "kachcha",
+   "kya": "'a zero hota' agar sirf us ek pal ke liye ho, toh ball latki nahi rehti; latki rehne ke liye a ka zero bane rehna zaroori hai.",
+   "theek": "Nahi. Sirf v zero hai; a zero rehta toh ball wahin latki rehti."
+  },
+  "h2-4g.k13.n4": {
+   "faisla": "kachcha",
+   "kya": "Neeche ko plus chunne par size wahi aata hai, par v, a aur displacement ke sign ulat jaate hain, isliye 'jawab wahi' zaroorat se zyada kehta hai. Isi entry ki 'holds when' upar ko plus maanti hai, aur yeh baat wahan nahi kahi gayi.",
+   "theek": "Neeche plus chuno toh bhi size wahi, sirf sign ulte; bas poore sawaal mein ek hi chunav rakho."
+  }
+ },
+ "rakha": {},
+ "ginti": {
+  "cards": 19,
+  "kyun": 4,
+  "kept": 0,
+  "calls": 9,
+  "gehre": 4,
+  "pehli_nazar": {
+   "sahi": 17,
+   "kachcha": 2,
+   "galat": 0
+  },
+  "badle": 2,
+  "vivaad": [],
+  "giraye": 0
+ }
+}
