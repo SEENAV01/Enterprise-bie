@@ -1,0 +1,396 @@
+{
+ "schema": "bie.mook/1",
+ "dekha": {
+  "1": {
+   "dekha": "The dark screen brightens to a sky with a building on the left and a y (m) scale from 0 to 50.",
+   "naam": {
+    "y (m)": "the upright scale"
+   },
+   "sawaal": []
+  },
+  "2": {
+   "dekha": "The word 'ground' comes and a yellow line is lit along the bottom.",
+   "naam": {
+    "ground": "the yellow line at the bottom, at 0"
+   },
+   "sawaal": []
+  },
+  "3": {
+   "dekha": "'ground' changes to 'origin', then the scale is lit and '+ upward' appears at its top.",
+   "naam": {
+    "origin": "the 0 of the scale on the ground",
+    "+ upward": "the lit scale, going up"
+   },
+   "sawaal": []
+  },
+  "4": {
+   "dekha": "A green bar grows up the building from the ground to its top, marked 25 m, and 'roof' appears.",
+   "naam": {
+    "roof": "the top of the building",
+    "25 m": "the green bar, the height of the building"
+   },
+   "sawaal": []
+  },
+  "5": {
+   "dekha": "A yellow mark A 25 comes on the scale at 25, and the green bar changes into a red ball on the roof.",
+   "naam": {
+    "A": "the mark at 25 on the scale, level with the roof"
+   },
+   "sawaal": []
+  },
+  "6": {
+   "dekha": "The ball rises from the roof up to 45, where a mark B comes on the scale.",
+   "naam": {
+    "B": "the mark at 45, the highest place of the ball"
+   },
+   "sawaal": [
+    "6 · 21.0s: What sends the ball up from the roof?"
+   ]
+  },
+  "7": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "8": {
+   "dekha": "The ball is back on the roof, then at B again, and a blue arrow y − y₀ comes from A up to B.",
+   "naam": {
+    "y − y₀": "the blue arrow from A (25) to B (45)"
+   },
+   "sawaal": [
+    "8 · 32.0s: Why is the ball back on the roof before it is at B again?"
+   ]
+  },
+  "9": {
+   "dekha": "The ball comes down past A, where a ring 'coming' is left, and falls to the ground, where a mark C comes.",
+   "naam": {
+    "coming": "the ring where the ball passes 25 on its way down",
+    "C": "the mark at 0 on the ground"
+   },
+   "sawaal": []
+  },
+  "10": {
+   "dekha": "The whole path is lit, and a second ring 'going' comes on the roof beside 'coming'.",
+   "naam": {
+    "going": "the ring where the ball leaves the roof going up",
+    "coming": "the ring at 25 on the way down"
+   },
+   "sawaal": []
+  },
+  "11": {
+   "dekha": "The lit path fades, and 'same height' comes above the two rings.",
+   "naam": {
+    "same height": "the two rings going and coming, both at 25"
+   },
+   "sawaal": []
+  },
+  "12": {
+   "dekha": "The ball is on the roof again, the scale is lit, and a green bar 25 m grows from the ground to A with the word y beside it.",
+   "naam": {
+    "y": "the green bar from the ground to A, 25 m"
+   },
+   "sawaal": [
+    "12 · 60.5s: Is y the 25 m green bar, or the blue y − y₀ arrow beside it?"
+   ]
+  },
+  "13": {
+   "dekha": "The arrows go, and a blue arrow down from the ball comes, marked a = −10 m/s².",
+   "naam": {
+    "a = −10 m/s²": "the blue arrow down from the ball"
+   },
+   "sawaal": []
+  },
+  "14": {
+   "dekha": "A question 'Why is a minus?' appears above.",
+   "naam": {
+    "Why is a minus?": "the minus in a = −10 m/s²"
+   },
+   "sawaal": []
+  },
+  "15": {
+   "dekha": "The question goes and the scale is lit again.",
+   "naam": {},
+   "sawaal": []
+  },
+  "16": {
+   "dekha": "A box 'Signs' comes with v₀ = +20 m/s, and the down arrow changes into an up arrow v = 20 m/s on the ball.",
+   "naam": {
+    "Signs": "the box on the right",
+    "v₀ = +20 m/s": "the blue arrow up from the ball"
+   },
+   "sawaal": []
+  },
+  "17": {
+   "dekha": "The lines a = −g = −10 m/s² and 'at the top v = 0' are added to the box, 'g = 10 m/s² (size)' comes above, and the ball rises to B with its down arrow.",
+   "naam": {
+    "g = 10 m/s² (size)": "the size of the down arrow",
+    "at the top v = 0": "the ball at B"
+   },
+   "sawaal": []
+  },
+  "18": {
+   "dekha": "A question about why v is zero at the turning point comes, and the ball at B shows v = 0 m/s with 'turning point'.",
+   "naam": {
+    "turning point": "the ball at B",
+    "v = 0 m/s": "the ball at B"
+   },
+   "sawaal": []
+  },
+  "19": {
+   "dekha": "The ball's v changes from 5 m/s through 0.92 and −0.22 to −5 m/s as it passes over B.",
+   "naam": {
+    "v": "the ball's speed shown beside it"
+   },
+   "sawaal": []
+  },
+  "20": {
+   "dekha": "The v label goes and the down arrow a = −10 m/s² comes back on the ball at B.",
+   "naam": {},
+   "sawaal": []
+  },
+  "21": {
+   "dekha": "A thought cloud 'If a were also zero' comes and the ball's a shrinks from −6.65 to 0 m/s².",
+   "naam": {
+    "If a were also zero": "the ball at B with no arrow"
+   },
+   "sawaal": []
+  },
+  "22": {
+   "dekha": "The cloud goes, a grows back to −10 m/s², and 'chosen plus' comes above the lit scale while the pluses and minuses in the box are lit.",
+   "naam": {
+    "chosen plus": "the upward way on the scale"
+   },
+   "sawaal": []
+  },
+  "23": {
+   "dekha": "A '+ ↓' comes on top, the numbers of the scale turn negative, A becomes −25, and a line v₀ = −20 m/s, a = +10 m/s² is added.",
+   "naam": {
+    "+ ↓": "the down way as plus",
+    "v₀ = −20 m/s, a = +10 m/s²": "the new last line in the box"
+   },
+   "sawaal": [
+    "23 · 136.5s: The scale shows −50 at the top and '+' points down; which way do the numbers grow?"
+   ]
+  },
+  "24": {
+   "dekha": "The scale and A go back to plus, the box fades out, the question 'How high will the ball go?' comes, and the ball is at B with the y − y₀ arrow and a '?'.",
+   "naam": {
+    "How high will the ball go?": "the y − y₀ arrow from A to B"
+   },
+   "sawaal": []
+  },
+  "25": {
+   "dekha": "A dark screen with a card 'y − y₀ height' lit, and a card 't time' that comes and gets a red cross.",
+   "naam": {
+    "y − y₀ height": "the lit card",
+    "t time": "the card with the cross"
+   },
+   "sawaal": []
+  },
+  "26": {
+   "dekha": "The sky with the ball at B comes back and the scale is lit.",
+   "naam": {},
+   "sawaal": []
+  },
+  "27": {
+   "dekha": "A box 'How high?' comes with v² = v₀² + 2a(y − y₀), and 'not t' above.",
+   "naam": {
+    "not t": "the equation with no t in it"
+   },
+   "sawaal": []
+  },
+  "28": {
+   "dekha": "Numbers are put in: 0 = (20)² + 2 × (−10) × (y − y₀), then 0 = 400 − 20(y − y₀), each part lit in turn.",
+   "naam": {
+    "400": "(20)²",
+    "20": "2 × (−10)"
+   },
+   "sawaal": []
+  },
+  "29": {
+   "dekha": "The blue arrow grows from A as its value changes from 8.9 m to 11.62 m to 20 m, while the ball is near B.",
+   "naam": {
+    "y − y₀ = 20 m": "the blue arrow from A to B"
+   },
+   "sawaal": []
+  },
+  "30": {
+   "dekha": "The scale is lit and '✕ not 20 m' comes.",
+   "naam": {
+    "✕ not 20 m": "the ball's height above the ground"
+   },
+   "sawaal": []
+  },
+  "31": {
+   "dekha": "The arrow shrinks to 0 m and grows again as a green bar 25 m and a bar 45 m come, and '20 m (from A)' appears with B.",
+   "naam": {
+    "25 m": "the green bar ground to A",
+    "45 m": "the tall green bar ground to B",
+    "20 m (from A)": "the blue arrow A to B"
+   },
+   "sawaal": []
+  },
+  "32": {
+   "dekha": "The question changes to 'Does the answer of 20 m seem right?' and a '?' comes by B.",
+   "naam": {},
+   "sawaal": []
+  },
+  "33": {
+   "dekha": "A stopwatch comes at t = 0 s with the ball on the roof at v = 20 m/s, and the ball rises to B as t goes to 2 s and v to 0.",
+   "naam": {
+    "t": "the stopwatch",
+    "v = 20 m/s": "the arrow up on the ball at the roof"
+   },
+   "sawaal": []
+  },
+  "34": {
+   "dekha": "A box 'How high?' shows (20 + 0)/2 = 10 m/s and then 10 m/s × 2 s = 20 m.",
+   "naam": {
+    "10 m/s": "the middle speed of going up"
+   },
+   "sawaal": []
+  },
+  "35": {
+   "dekha": "The question changes to 'How long will the ball take to reach the ground?', the ball is at B, the stopwatch at 2 s comes with '?', and C is lit.",
+   "naam": {
+    "C": "the ground"
+   },
+   "sawaal": []
+  },
+  "36": {
+   "dekha": "The stopwatch goes and the ball falls from B along its path toward the ground.",
+   "naam": {},
+   "sawaal": []
+  },
+  "37": {
+   "dekha": "The ball is at the ground and the whole path roof-B-ground is lit.",
+   "naam": {},
+   "sawaal": []
+  },
+  "38": {
+   "dekha": "The path turns to the upward part in blue and the down part in orange, and 'first method' comes.",
+   "naam": {
+    "first method": "the path split in two parts"
+   },
+   "sawaal": []
+  },
+  "39": {
+   "dekha": "A blue bar t₁ and an orange bar t₂ come, and the ball goes along the path and falls to the ground.",
+   "naam": {
+    "t₁": "the short blue bar, the going up",
+    "t₂": "the long orange bar, the fall from B to C"
+   },
+   "sawaal": [
+    "39 · 243.5s: The t₁ bar stands from 25 to 45 and t₂ from 0 to 45; are these heights or times?"
+   ]
+  },
+  "40": {
+   "dekha": "A box 'How long?' shows v = v₀ + at, then 0 = 20 − 10t₁, then t₁ = 2 s.",
+   "naam": {
+    "0": "v at the top",
+    "t₁": "the time of going up"
+   },
+   "sawaal": []
+  },
+  "41": {
+   "dekha": "The stopwatch runs from 1.3 s to 2 s while the ball is at B.",
+   "naam": {},
+   "sawaal": []
+  },
+  "42": {
+   "dekha": "The ball falls from B to the ground, its v growing to −30 m/s with a = −10 m/s², as the stopwatch goes from 2.23 s to 5 s.",
+   "naam": {
+    "v = −30 m/s": "the ball's speed on reaching the ground"
+   },
+   "sawaal": []
+  },
+  "43": {
+   "dekha": "A box 'How long?' comes with y = y₀ + v₀t + ½at².",
+   "naam": {},
+   "sawaal": []
+  },
+  "44": {
+   "dekha": "The ball at B shows v = 0 m/s and a = −10 m/s², and y₀ = 45 m, v₀ = 0 and y = 0 by C come.",
+   "naam": {
+    "y₀ = 45 m": "B",
+    "v₀ = 0": "the ball at B",
+    "y = 0": "C on the ground"
+   },
+   "sawaal": []
+  },
+  "45": {
+   "dekha": "The box shows 0 = 45 − 5t₂², then t₂² = 9, then t₂ = 3 s.",
+   "naam": {
+    "t₂": "the time to fall from B to the ground"
+   },
+   "sawaal": []
+  },
+  "46": {
+   "dekha": "t₁ + t₂ = 2 s + 3 s = 5 s comes, and the stopwatch runs from 2 s to 5 s as the ball falls from B to the ground.",
+   "naam": {
+    "t₁ + t₂": "the stopwatch time from roof to ground"
+   },
+   "sawaal": []
+  }
+ },
+ "lines": [
+  {
+   "n": 6,
+   "haal": "ulta",
+   "kab": 21.0,
+   "kyun": "I took it as the ball being sent up from the roof by something unseen, because the ball itself moved up rather than a path being drawn.",
+   "dekha": "The ball rises from the roof up to 45, where a mark B comes on the scale."
+  },
+  {
+   "n": 8,
+   "haal": "ulta",
+   "kab": 32.0,
+   "kyun": "The ball jumped back to the roof and then to B again, which the line does not speak of, and it made me ask why.",
+   "dekha": "The ball is back on the roof, then at B again, and a blue arrow y − y₀ comes from A up to B."
+  },
+  {
+   "n": 12,
+   "haal": "ulta",
+   "kab": 60.5,
+   "kyun": "I took y to name the green 25 m bar from the ground to A, because the word y stood beside that bar, not beside the long scale line.",
+   "dekha": "The ball is on the roof again, the scale is lit, and a green bar 25 m grows from the ground to A with the word y beside it."
+  },
+  {
+   "n": 23,
+   "haal": "ulta",
+   "kab": 136.5,
+   "kyun": "The scale showed −50 at the top with '+ ↓', and I could not tell which way the numbers grow; the line only says the signs flip and the answer stays.",
+   "dekha": "A '+ ↓' comes on top, the numbers of the scale turn negative, A becomes −25, and a line v₀ = −20 m/s, a = +10 m/s² is added."
+  },
+  {
+   "n": 39,
+   "haal": "ulta",
+   "kab": 243.5,
+   "kyun": "I took t₁ and t₂ to be bars standing over heights (25 to 45 and 0 to 45), so I could not tell if they were times or heights.",
+   "dekha": "A blue bar t₁ and an orange bar t₂ come, and the ball goes along the path and falls to the ground."
+  }
+ ],
+ "sawaal": [
+  {
+   "n": 6,
+   "kya": "6 · 21.0s: What sends the ball up from the roof?"
+  },
+  {
+   "n": 8,
+   "kya": "8 · 32.0s: Why is the ball back on the roof before it is at B again?"
+  },
+  {
+   "n": 12,
+   "kya": "12 · 60.5s: Is y the 25 m green bar, or the blue y − y₀ arrow beside it?"
+  },
+  {
+   "n": 23,
+   "kya": "23 · 136.5s: The scale shows −50 at the top and '+' points down; which way do the numbers grow?"
+  },
+  {
+   "n": 39,
+   "kya": "39 · 243.5s: The t₁ bar stands from 25 to 45 and t₂ from 0 to 45; are these heights or times?"
+  }
+ ],
+ "bina": []
+}
