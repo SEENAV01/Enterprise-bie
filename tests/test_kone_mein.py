@@ -170,6 +170,59 @@ class WhereItIsMet(unittest.TestCase):
         self.assertEqual((gyaan.taraf("O₂", "PS II"), gyaan.taraf("Paani", "Tanki")), ("lumen", ""))
 
 
+class WhatBurns(unittest.TestCase):
+    """The flame is BIE's own: it is lit, grows small, goes out on its word and stays so; a painted one cannot go out (1 January 2027, on a heading never met)."""
+    WORLD = {"picture": "mez-1", "at": {"Diya": [40, 50], "Khidki": [80, 30]}, "parts": [{"id": "diya", "name": "Diya", "looks": "A small clay lamp with a dark wick, no flame", "box": [36, 44, 44, 56]}]}
+
+    def likho(self, *rows, world=None):
+        form = {"lines": [{"n": n, "pal": [p]} for n, (_, p) in enumerate(rows, 1)]}
+        tags = {"duniya": [{"naam": "Mez", "scale": "roz"}], "lines": [{"n": n, "duniya": "Mez", "kriya": p["kriya"], "shabd": p["shabd"]} for n, (_, p) in enumerate(rows, 1)]}
+        got = pal_karo.likho(form, tags, [r[0] for r in rows], {"worlds": {"Mez": json.loads(json.dumps(world or self.WORLD))}}, [{"naam": "Diya", "scale": "roz"}], {}, [{"id": "S1", "lines": [1]}], {})
+        return [[{k: v for k, v in e.items() if k != "shabd"} for e in got["lines"].get(str(n)) or []] for n in range(1, len(rows) + 1)]
+
+    def test_it_burns_goes_out_and_is_lit_again(self):
+        got = self.likho(("Mez par ek jalta diya hai", pal("jalta diya", "Diya", "dikhna", "diya ki lau seedhi jalti rahe")), ("Hawa aate hi woh bujh gaya", pal("bujh", "Diya", "mitna", "lau chhoti hokar bujhe, dhuan uthe")),
+                         ("Bujha diya ab kya karega", pal("bujha diya", "Diya", "dikhna", "bujha diya mez par")), ("Maachis se woh phir jal uthta hai", pal("jal uthta", "Diya", "chamakna", "lau dobara jal uthe")))
+        self.assertEqual([[(e["pehle"], e["kitni"]) for e in es if "lau" in e] for es in got], [[(1.0, 1.0)], [(1.0, 0.0)], [(0.0, 0.0)], [(0.0, 1.0)]])
+        self.assertEqual(self.likho(("Diya dheema padta hai", pal("dheema", "Diya", "roop badalna", "lau chhoti ho jaaye")))[0][0]["kitni"], .4)
+
+    def test_a_painted_flame_is_left_to_its_states(self):
+        lit = json.loads(json.dumps(self.WORLD))
+        lit["parts"][0]["looks"] = "A small clay lamp with a bright yellow flame"
+        self.assertTrue(tasveer_karo.lau_chitra_mein(lit, "Diya"))
+        self.assertFalse(tasveer_karo.lau_chitra_mein(self.WORLD, "Diya"))
+        self.assertFalse(any("lau" in e for e in self.likho(("Woh bujh gaya", pal("bujh", "Diya", "mitna", "lau bujhe")), world=lit)[0]))
+        self.assertIn("painted", tasveer_karo.galti({"lau": "Diya", "kitni": 0}, "lau", lit, [], "", {})[0])
+
+    def test_it_stands_on_the_lines_between_as_the_last_one_left_it(self):
+        norm = chhaya_film.norm
+
+        class W:
+            worlds, lau_khadi, dher_khade = {norm("Mez"): self.WORLD}, {}, {}
+            rows = [{"n": 1, "duniya": "Mez"}, {"n": 2, "duniya": "Mez", "karo": [{"lau": "Diya", "pehle": 1, "kitni": 0}]}, {"n": 3, "duniya": "Mez"}, {"n": 4, "duniya": "Bazaar"}]
+        levels = []
+        for row in W.rows:
+            s = {}
+            if row["n"] == 2:
+                tasveer_karo.dikhao(type("V", (W,), {"duniya": {}, "vastu": {}}), s, row, self.WORLD, "bujh gaya", row["karo"][0], "lau", "karo2-0", "bujh")
+            tasveer_karo.khade(W, s, row)
+            levels.append([(d["pehle"], d["kitni"]) for d in s.get("lau") or []])
+        self.assertEqual(levels, [[(1.0, 1.0)], [(1.0, 0.0)], [], []])        # it burns before the line that puts it out, and not after
+        self.assertEqual(tasveer_karo.lau_kahan(self.WORLD, "Diya")["jagah"], [40.0, 44.6])      # on the upper end of what burns
+
+
+class WordsOnThings(unittest.TestCase):
+    def test_what_is_written_on_a_page_is_written_there_and_what_is_wrong_is_struck_out(self):
+        at = {"Copy": [30, 50], "Ghada": [70, 50]}
+        one = lambda text, p: [{k: v for k, v in e.items() if k != "shabd"} for e in pal_karo.likho({"lines": [{"n": 1, "pal": [p]}]}, {"duniya": [{"naam": "Mez", "scale": "roz"}], "lines": [{"n": 1, "duniya": "Mez", "kriya": p["kriya"], "shabd": p["shabd"]}]}, [text],
+                                                                                                     {"worlds": {"Mez": {"picture": "m", "at": at}}}, [{"naam": n, "scale": "roz"} for n in at], {}, [{"id": "S1", "lines": [1]}], {})["lines"].get("1") or []]
+        self.assertIn({"likho": "paani bacha", "par": "Copy"}, one("Copy mein likh lo", pal("likh lo", "Copy", "dikhna", "copy ke panne par likha: paani bacha")))
+        self.assertEqual(one("Yeh ghada nahi chalega", pal("nahi", "Ghada", "mitna", "ghade par laal ✕")), [{"kaato": "Ghada"}])
+        whole = pal_karo.likho({"lines": [{"n": 1, "pal": [pal("copy", "Mez", "dikhna", "purani mez saamne aaye")]}]}, {"duniya": [{"naam": "Mez", "scale": "roz"}], "lines": [{"n": 1, "duniya": "Mez", "kriya": "dikhna", "shabd": "mez"}]}, ["Yeh mez dekho"],
+                               {"worlds": {"Mez": {"picture": "m", "at": at}}}, [{"naam": "Mez", "scale": "roz"}], {}, [{"id": "S1", "lines": [1]}], {})["lines"]["1"]
+        self.assertEqual([e.get("camera") for e in whole], ["poora"])       # the whole picture is this very thing
+
+
 class WhatLivesAndMoves(unittest.TestCase):
     def one(self, text, p, at):
         got = pal_karo.likho({"lines": [{"n": 1, "pal": [p]}]}, {"duniya": [{"naam": "Saans ki nali", "scale": "koshika"}], "lines": [{"n": 1, "duniya": "Saans ki nali", "kriya": p["kriya"], "shabd": p["shabd"]}]}, [text], {"worlds": {"Saans ki nali": {"picture": "p", "at": at}}}, [{"naam": "Cilia", "scale": "koshika"}, {"naam": "Amoeba", "scale": "koshika"}])

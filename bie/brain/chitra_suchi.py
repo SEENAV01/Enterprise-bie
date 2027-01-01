@@ -27,6 +27,7 @@ HOW A PICTURE IS ORDERED
 - No text, letters, numbers, labels, arrows or logos in any picture. "holds" was made by code from the lines and may still name what a picture cannot hold: a count, a card, a cross, a word, a stage of a process that has no place of its
   own, a thing of another world that is only compared with this one. These are BIE's own: leave plain room for them where they belong and do not have them painted; name them in "bie_ke". So with every molecule, ion and electron that moves.
 - What "acts" is cut out of the picture and moved, and BIE has no drawing of it: it is always painted, whole, by itself, with plain ground all round it, at the place where it is before it moves; nothing stands in front of it.
+- What burns with a flame (a candle, a lamp, a burner, a splinter) is painted whole and NOT burning: a dark wick or tip, no flame, no glow, no smoke. BIE draws the flame: it is lit, grows small and goes out on the word.
 - A world of molecules, membranes, organelles, cells: a photoreal structural-biology cutaway, each part in its true shape and its own colour, matte natural surfaces, soft light; never a model, a toy, a museum piece, glossy or simple
   shapes. A closer look into another world shows that one thing of it, large.
 - An everyday place, a story, an analogy: the real thing at its real size in a real place, as a photograph ("photoreal photograph of ..."); what goes on inside a thing in an analogy may be cut open like a clean museum cutaway. People

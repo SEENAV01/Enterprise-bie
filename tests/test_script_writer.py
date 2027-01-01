@@ -743,15 +743,8 @@ class VmClaude(WriterBase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
-    def test_the_lean_way_gives_the_heading_card_and_the_form_and_asks_for_few_turns(self):
-        # Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina quality se samjhota kiye"
-        summary = self.vm_claude.script(self.args(fresh=True, lean=True), binary=str(self.fake))
-        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
-        self.assertTrue(summary["lean"])
-        task = self.call()["args"][self.call()["args"].index("-p") + 1]
-        self.assertIn("How to work in few turns", task)
-        self.assertIn("/book/11.6.md", task)
-        self.assertIn("FORMAT.json", task)
+    def test_the_lean_way_is_only_for_a_new_session(self):
+        # Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina quality se samjhota kiye"; its two sittings: tests/test_do_baithak.py
         (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
         self.assertEqual(self.vm_claude.script(self.args(lean=True), binary=str(self.fake))["error"],
                          "lean: only with fresh (a test of the new-session writer's way of working)")
