@@ -1,0 +1,6 @@
+- 11.8: Kisi jamaav (concentration) ka kaaran ginti (kai cells, kai ghar) se mat samjhao; aane ki rate aur nikalne ki rate se samjhao, aur uska kharcha (yahan ATP) batao: chhote chhed wali baalti aur khula nal yahi dikhate hain.
+- 11.8: Kisi raaste ka ATP gin-te waqt dekho ki ATP ADP banta hai ya AMP; AMP do ATP ke barabar hai, aur learner ko yeh kadam na mile toh 3 se 5 ka jod toot jaata hai.
+- 11.8: Ek lamba figure walk tab jud-ta hai jab ek nishaan wale atom ke peeche chala jaaye aur beech mein do baar learner se agla kadam poochha jaaye; kisi paudhe ki khoobi (zyada biomass) uski shart (garmi, tez roshni) ke bina kabhi mat kaho.
+- 11.8: Naya point beech mein jodna ho toh use 'k12a' jaisi id mat do; baad ke points ka content ek-ek khaana aage khiskao aur aakhri point 'naye' mein do, taaki ids kram mein rahein.
+- 11.8: Ek line mein do ya teen sawaal ho toh har sawaal ka apna jawab chahiye jo uske shabdon se khule; book ke kai sawaal ho toh unhe 'pehla sawaal', 'doosra sawaal' karke alag poochho.
+- 11.8: Jis jawab mein sirf sawaal ulta karke 'nahi' joda ho, woh dohrana gina jaata hai; usi line mein agla naya tathya jod do, alag line mat rakho.
