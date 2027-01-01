@@ -2029,7 +2029,7 @@ def teaching_problems(film: dict, question: dict) -> list:
                     inside = False
                 if not inside:
                     out.append(f"{where}: the count's x, y are in 3..97")
-            elif COUNT_SAID.search(sentence.get("roman") or ""):
+            elif COUNT_SAID.search(sentence.get("roman") or "") and not shot.get("vastu"):      # on a measuring picture the sum stands on its board, in its units: beads are for atoms and things
                 before = (shot.get("sentences") or [])[k - 2] if k > 1 else {}
                 if not ((before.get("count") or {}).get("groups")):
                     out.append(f"{where}: the sentence counts ({COUNT_SAID.search(sentence.get('roman') or '').group(0)}); "
@@ -4137,7 +4137,7 @@ def dream_problems(film: dict) -> list:
                     out.append(f"{where}: a speech bubble says a few words (1 to 7) in its text")
                 if len(points) < need or any(len(q) != 2 or not all(inside(v) for v in q) for q in points):
                     out.append(f"{where}: sketch {item.get('id')!r} ({kind}) needs {need}+ points inside the picture")
-                if kind == "text" and not str(item.get("text") or "").strip():
+                if kind == "text" and not str(item.get("text") or "").strip() and not item.get("khole"):      # ``khole``: it opens the next piece of a sum that stands there (TG-187)
                     out.append(f"{where}: sketch {item.get('id')!r} is text without its text")
                 drawn.add(str(item.get("id") or ""))
             for item in sentence.get("unsketch") or []:

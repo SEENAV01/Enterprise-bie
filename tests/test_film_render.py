@@ -15,6 +15,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")]
 
+import film_look  # noqa: E402
 import film_render  # noqa: E402
 import vm_claude_film  # noqa: E402
 from test_vm_claude_film import chapter, parts  # noqa: E402
@@ -23,7 +24,7 @@ from test_vm_claude_film import chapter, parts  # noqa: E402
 class TheRenderer(unittest.TestCase):
     def test_every_frame_is_the_page_at_its_own_moment(self):
         source = (ROOT / "tools" / "film_render.py").read_text(encoding="utf-8")
-        for hook in ("tab.clock.install()", "tab.clock.pause_at(", "tab.clock.run_for(", "Page.captureScreenshot",
+        for hook in ("film_look.khol(browser, page, ", "tab.clock.run_for(", "Page.captureScreenshot",
                      "image2pipe", "t0 + frames * step_ms", "film_watch.mp4("):
             self.assertIn(hook, source)
         self.assertEqual(film_render.FPS, 25)
@@ -290,8 +291,8 @@ class PicturesAreDecodedBeforeAFrame(unittest.TestCase):
 
     def test_the_decode_covers_html_and_svg_pictures_and_never_throws(self):
         import film_render
-        self.assertIn("img, image", film_render.DECODE_JS)
-        self.assertIn(".catch(() => 0)", film_render.DECODE_JS)
+        self.assertEqual(film_render.DECODE, "img, image")
+        self.assertIn(".catch(() => 0)", film_look.KHOLO_JS)
         self.assertEqual(film_render.DECODE_EVERY, film_render.FPS)
 
 
@@ -320,6 +321,24 @@ class ABrowserThatStandsStill(unittest.TestCase):
             got = film_render.render_part(Path("film.html"), Path("a.mp4"))
         self.assertEqual((tries, got["frames"]), ([False, True], 3))
         self.assertIn("screenshots", got["atka"])
+        self.assertIn("after 1 pictures, waiting for the browser to start", got["atka"])      # how far it had come and what it waited for, for the next one who looks (1 January 2027)
+
+    def test_a_page_whose_drawing_loop_stands_still_is_opened_afresh_and_the_report_says_so(self):
+        """Job ph35-b, 1 January 2027: three whole renders, 38 minutes, of a page that no longer drew its things."""
+        tries = []
+
+        def part(*a):
+            tries.append(a[-1])
+            if not a[-1]:
+                raise film_render.Khada("the page's drawing loop stood still at 31.2 s of the film")
+            return {"frames": 3}
+        with mock.patch.object(film_render, "_render_part", part):
+            got = film_render.render_part(Path("film.html"), Path("a.mp4"))
+            self.assertEqual((tries, got["frames"]), ([False, True], 3))
+            self.assertIn("stood still at 31.2 s of the film; taken again", got["atka"])
+        with mock.patch.object(film_render, "_render_part", lambda *a: part(*a[:-1], False)), self.assertRaises(RuntimeError) as got:
+            film_render.render_part(Path("film.html"), Path("a.mp4"))
+        self.assertIn("with screenshots too", str(got.exception))
 
     def test_any_other_fault_is_told_as_it_is_and_nothing_is_tried_twice(self):
         tries = []
@@ -358,7 +377,7 @@ let t0 = performance.now(); requestAnimationFrame(tick);</script>"""
         tab = self.browser().new_context(viewport={"width": 320, "height": 180}).new_page()
         tab.clock.install()
         tab.set_content(self.PAGE)
-        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
+        film_look.ghadi_rok(tab)
         t0 = tab.evaluate("() => { t0 = performance.now(); return t0; }")
         tab.evaluate(film_render.FRAME_JS, [t0, 40])
         tab.clock.run_for(80)                              # what was asked for before is done with
@@ -400,8 +419,12 @@ let t0 = performance.now(); requestAnimationFrame(tick);</script>"""
         new = Cdp([b"one", None, b"two"])
         t = film_render.Tasveer(new, True)
         self.assertEqual([t.lo(), t.lo(), t.lo()], [b"one", b"one", b"two"])       # nothing changed: the last picture stands
-        first = Cdp([None, b"seen"])                       # no picture at all yet: the screen is taken
-        self.assertEqual(film_render.Tasveer(first, True).lo(), b"seen")
+        from unittest import mock
+        first, never = Cdp([None, None, b"seen"]), Cdp([None] * 20 + [b"screen"])
+        with mock.patch.object(film_render.time, "sleep"):
+            self.assertEqual(film_render.Tasveer(first, True).lo(), b"seen")       # a page's first frames hand over nothing: asked again
+            self.assertNotIn("Page.captureScreenshot", first.asked)                # a screenshot would wait there for a frame that nobody makes
+            self.assertEqual(film_render.Tasveer(never, True).lo(), b"screen")
 
     def test_what_glides_goes_by_the_time_that_has_passed(self):
         """The light and the eye on a travelling part moved a share of the way at each picture: twice as fast on a tablet
