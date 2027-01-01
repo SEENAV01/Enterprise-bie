@@ -1,0 +1,422 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.sadish",
+ "naam": "Sadish (vector)",
+ "kya": "an arrow with a length and a direction on a plane: it slides without turning, grows, shrinks, turns, points back, stands at the tip of another, and shows its two parts along x and y",
+ "shabd": [
+  "vector",
+  "sadish",
+  "displacement",
+  "resultant",
+  "component",
+  "hisse"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "x0": {
+   "type": "number",
+   "default": 0,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "where its tail stands, across",
+   "dheere": true
+  },
+  "y0": {
+   "type": "number",
+   "default": 0,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "where its tail stands, up",
+   "dheere": true
+  },
+  "lambai": {
+   "type": "number",
+   "default": 5,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "how long it is, in the plane's units; below zero it points the other way",
+   "dheere": true
+  },
+  "kon": {
+   "type": "number",
+   "default": 37,
+   "min": -720,
+   "max": 720,
+   "kya": "its angle from x, anticlockwise, in degrees",
+   "dheere": true
+  },
+  "naam": {
+   "type": "text",
+   "default": "A",
+   "max": 16,
+   "kya": "its name"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 10,
+   "kya": "its unit"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its length is written (1)"
+  },
+  "hisse": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its parts along x and y are drawn (1)",
+   "dheere": true
+  },
+  "hisse_ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "and their numbers written (1)"
+  },
+  "chhaya": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its shadow on both axes (1), as light from above and from the side would throw it",
+   "dheere": true
+  },
+  "kon_dikhe": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its angle is marked (1)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1)"
+  }
+ },
+ "hisaab": {
+  "lx": "lambai * cos(kon * pi / 180)",
+  "ly": "lambai * sin(kon * pi / 180)",
+  "xa": "X(x0)",
+  "ya": "Y(y0)",
+  "xb": "X(x0 + lx)",
+  "yb": "Y(y0 + ly)",
+  "l": "sqrt((xb - xa) * (xb - xa) + (yb - ya) * (yb - ya))",
+  "c": "agar(l > 0.01, (xb - xa) / max(l, 0.01), 1)",
+  "d": "agar(l > 0.01, (yb - ya) / max(l, 0.01), 0)",
+  "h": "min(l, 2.3)",
+  "w": "0.95 * min(1, l / 2.3)",
+  "nx": "(xa + xb) / 2 + d * 1.7",
+  "ny": "(ya + yb) / 2 - c * 1.7 + 0.75",
+  "tir": "agar(d > 0.3, 1, agar(d < -0.3, -1, 0))",
+  "ek_x": "agar(lx >= 0, 1, -1)",
+  "ek_y": "agar(ly >= 0, -1, 1)"
+ },
+ "banao": [
+  {
+   "kab": "roshan * (l > 0.05)",
+   "op": 0.3,
+   "line": [
+    "xa",
+    "ya",
+    "xb",
+    "yb"
+   ],
+   "mota": 2.4,
+   "rang": "rang"
+  },
+  {
+   "kab": "chhaya > 0.01",
+   "op": "0.25 * chhaya",
+   "line": [
+    "xb",
+    "yb",
+    "xb",
+    "Y(0)"
+   ],
+   "mota": 0.18,
+   "rang": "white",
+   "tapka": [
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "kab": "chhaya > 0.01",
+   "op": "0.25 * chhaya",
+   "line": [
+    "xb",
+    "yb",
+    "X(0)",
+    "yb"
+   ],
+   "mota": 0.18,
+   "rang": "white",
+   "tapka": [
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "kab": "chhaya > 0.01",
+   "op": "0.9 * chhaya",
+   "line": [
+    "xa",
+    "Y(0)",
+    "xb",
+    "Y(0)"
+   ],
+   "mota": 0.95,
+   "rang": "blue"
+  },
+  {
+   "kab": "chhaya > 0.01",
+   "op": "0.9 * chhaya",
+   "line": [
+    "X(0)",
+    "ya",
+    "X(0)",
+    "yb"
+   ],
+   "mota": 0.95,
+   "rang": "red"
+  },
+  {
+   "kab": "hisse > 0.01",
+   "line": [
+    "xa",
+    "ya",
+    "xa + (xb - xa) * hisse - 1.5 * ek_x * (abs(xb - xa) > 2)",
+    "ya"
+   ],
+   "mota": 0.5,
+   "rang": "blue"
+  },
+  {
+   "kab": "(hisse > 0.01) * (abs(xb - xa) > 0.6)",
+   "poly": [
+    [
+     "xa + (xb - xa) * hisse",
+     "ya"
+    ],
+    [
+     "xa + (xb - xa) * hisse - 1.7 * ek_x",
+     "ya - 0.75"
+    ],
+    [
+     "xa + (xb - xa) * hisse - 1.7 * ek_x",
+     "ya + 0.75"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "blue"
+  },
+  {
+   "kab": "hisse > 0.01",
+   "line": [
+    "xb",
+    "ya",
+    "xb",
+    "ya + (yb - ya) * hisse - 1.5 * ek_y * (abs(yb - ya) > 2)"
+   ],
+   "mota": 0.5,
+   "rang": "red"
+  },
+  {
+   "kab": "(hisse > 0.01) * (abs(yb - ya) > 0.6)",
+   "poly": [
+    [
+     "xb",
+     "ya + (yb - ya) * hisse"
+    ],
+    [
+     "xb - 0.75",
+     "ya + (yb - ya) * hisse - 1.7 * ek_y"
+    ],
+    [
+     "xb + 0.75",
+     "ya + (yb - ya) * hisse - 1.7 * ek_y"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "red"
+  },
+  {
+   "kab": "(hisse > 0.6) * hisse_ank",
+   "text": "x: {lx|~2}",
+   "at": [
+    "(xa + xb) / 2",
+    "ya + agar(ly >= 0, 2.9, -1.1)"
+   ],
+   "size": 2,
+   "rang": "blue"
+  },
+  {
+   "kab": "(hisse > 0.6) * hisse_ank",
+   "text": "y: {ly|~2}",
+   "at": [
+    "xb + agar(lx >= 0, 1.2, -1.2)",
+    "(ya + yb) / 2 + 0.7"
+   ],
+   "size": 2,
+   "rang": "red",
+   "anchor": "start"
+  },
+  {
+   "kab": "(kon_dikhe > 0.5) * (l > 6)",
+   "curve": {
+    "i": "u",
+    "se": "0",
+    "tak": "1",
+    "n": 24,
+    "x": "xa + 4.6 * cos(u * kon * pi / 180)",
+    "y": "ya - 4.6 * sin(u * kon * pi / 180)"
+   },
+   "mota": 0.28,
+   "rang": "white"
+  },
+  {
+   "kab": "(kon_dikhe > 0.5) * (l > 6)",
+   "text": "{kon|~1}°",
+   "at": [
+    "xa + 7.1 * cos(kon * pi / 360)",
+    "ya - 7.1 * sin(kon * pi / 360) + 0.6"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "l > 0.05",
+   "line": [
+    "xa",
+    "ya",
+    "xb - h * 0.8 * c",
+    "yb - h * 0.8 * d"
+   ],
+   "mota": 0.72,
+   "rang": "rang",
+   "chamak": 0.8
+  },
+  {
+   "kab": "l > 0.05",
+   "poly": [
+    [
+     "xb",
+     "yb"
+    ],
+    [
+     "xb - h * (c) - w * (d)",
+     "yb - h * (d) + w * (c)"
+    ],
+    [
+     "xb - h * (c) + w * (d)",
+     "yb - h * (d) - w * (c)"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": 0.8
+  },
+  {
+   "kab": "l < 0.06",
+   "circle": [
+    "xa",
+    "ya",
+    "0.8"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - ank) * (tir == 0)",
+   "text": "{naam}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.5,
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - ank) * (tir == 1)",
+   "text": "{naam}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.5,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(1 - ank) * (tir == -1)",
+   "text": "{naam}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.5,
+   "rang": "rang",
+   "anchor": "end"
+  },
+  {
+   "kab": "(ank) * (tir == 0)",
+   "text": "{naam} = {lambai|~2} {ikai}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "(ank) * (tir == 1)",
+   "text": "{naam} = {lambai|~2} {ikai}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.2,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "(ank) * (tir == -1)",
+   "text": "{naam} = {lambai|~2} {ikai}",
+   "at": [
+    "nx",
+    "ny"
+   ],
+   "size": 2.2,
+   "rang": "rang",
+   "anchor": "end"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "(xa + xb) / 2",
+   "(ya + yb) / 2"
+  ],
+  "shuru": [
+   "xa",
+   "ya"
+  ],
+  "sira": [
+   "xb",
+   "yb"
+  ]
+ }
+}

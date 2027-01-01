@@ -1,0 +1,299 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "anu.star",
+ "naam": "Energy ke star (hydrogen)",
+ "kya": "the energies an electron of hydrogen (or of one electron round a charge Z) may have, E = -13.6 Z² / n² eV, drawn to scale: wide apart below, crowding to zero above; the electron climbs or falls between them and the light of that step has its own wavelength",
+ "shabd": [
+  "energy level",
+  "bohr",
+  "lyman",
+  "balmer",
+  "paschen",
+  "transition",
+  "hydrogen spectrum"
+ ],
+ "maan": {
+  "kitne": {
+   "type": "number",
+   "default": 6,
+   "min": 1,
+   "max": 8,
+   "kya": "how many levels are drawn from below"
+  },
+  "z": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 10,
+   "kya": "the charge of the nucleus",
+   "dheere": true
+  },
+  "z_naap": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 10,
+   "kya": "the charge for which the height of the drawing stands: with z 1 and z_naap 2 hydrogen and He⁺ stand to one scale"
+  },
+  "kahan": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 40,
+   "kya": "the level on which the electron stands",
+   "dheere": true
+  },
+  "electron": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the electron is seen (1)"
+  },
+  "se": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 40,
+   "kya": "the step's upper or first level"
+  },
+  "tak": {
+   "type": "number",
+   "default": 2,
+   "min": 1,
+   "max": 40,
+   "kya": "its last level"
+  },
+  "teer": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the arrow of that step: 0 not there, 1 whole",
+   "dheere": true
+  },
+  "teer_rang": {
+   "type": "color",
+   "default": "red",
+   "kya": "the arrow's colour: the colour of its light"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the energies are written (1)"
+  },
+  "lambda": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the wavelength of the step is written by its arrow (1)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, under it"
+  }
+ },
+ "hisaab": {
+  "k": "34 * z * z / (z_naap * z_naap)",
+  "ye": "-17 + k / (kahan * kahan)",
+  "ya": "-17 + k / (se * se)",
+  "yb": "-17 + k / (tak * tak)",
+  "yt": "ya + (yb - ya) * teer",
+  "s": "agar(yb > ya, 1, -1)",
+  "nm": "agar(abs(se - tak) > 0.001, 91.176 / (z * z * max(0.000001, abs(1 / (se * se) - 1 / (tak * tak)))), 0)"
+ },
+ "banao": [
+  {
+   "line": [
+    "-13",
+    "-17",
+    "9",
+    "-17"
+   ],
+   "mota": 0.16,
+   "rang": "white",
+   "op": 0.6,
+   "tapka": [
+    0.9,
+    0.7
+   ]
+  },
+  {
+   "text": "n = ∞",
+   "at": [
+    "-14",
+    "-17.3"
+   ],
+   "size": 1.8,
+   "anchor": "end",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "kab": "ank",
+   "text": "0 eV",
+   "at": [
+    "10",
+    "-17.3"
+   ],
+   "size": 1.8,
+   "anchor": "start",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "kitne"
+   },
+   "mano": {
+    "n": "i + 1",
+    "y": "-17 + k / (n * n)"
+   },
+   "kab": "y < 24",
+   "line": [
+    "-13",
+    "y",
+    "9",
+    "y"
+   ],
+   "mota": 0.34,
+   "rang": "cyan"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "min(3, kitne)"
+   },
+   "mano": {
+    "n": "i + 1",
+    "y": "-17 + k / (n * n)"
+   },
+   "kab": "(y < 24) * (y > -15.3) * ((i < 0.5) + (k / max(0.25, i * i) - k / (n * n) > 2.1) > 0.5)",
+   "text": "n = {n|~0}",
+   "at": [
+    "-14",
+    "y + 0.65"
+   ],
+   "size": 1.9,
+   "anchor": "end",
+   "rang": "cyan"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "min(3, kitne)"
+   },
+   "mano": {
+    "n": "i + 1",
+    "y": "-17 + k / (n * n)",
+    "e": "-13.6 * z * z / (n * n)"
+   },
+   "kab": "ank * (y < 24) * (y > -15.3) * ((i < 0.5) + (k / max(0.25, i * i) - k / (n * n) > 2.1) > 0.5)",
+   "text": "{e|~2} eV",
+   "at": [
+    "10",
+    "y + 0.65"
+   ],
+   "size": 1.9,
+   "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "teer > 0.02",
+   "line": [
+    "3.4",
+    "ya",
+    "3.4",
+    "yt - s * 1.2 * (teer > 0.1)"
+   ],
+   "mota": 0.55,
+   "rang": "teer_rang",
+   "chamak": 1
+  },
+  {
+   "kab": "(teer > 0.1) * (abs(yb - ya) > 0.9)",
+   "poly": [
+    [
+     "3.4",
+     "yt"
+    ],
+    [
+     "2.55",
+     "yt - s * 1.7"
+    ],
+    [
+     "4.25",
+     "yt - s * 1.7"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "teer_rang",
+   "chamak": 1
+  },
+  {
+   "kab": "lambda * (teer > 0.9)",
+   "text": "{nm|~0} nm",
+   "at": [
+    "5",
+    "(ya + yb) / 2 + 0.7"
+   ],
+   "size": 2,
+   "anchor": "start",
+   "rang": "teer_rang"
+  },
+  {
+   "kab": "electron",
+   "circle": [
+    "-4",
+    "ye",
+    "1.05"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "chamak": 1
+  },
+  {
+   "kab": "electron",
+   "text": "e⁻",
+   "at": [
+    "-4",
+    "ye - 1.7"
+   ],
+   "size": 1.8,
+   "rang": "gold"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "-2",
+    "21.4"
+   ],
+   "size": 2.4,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "electron": [
+   "-4",
+   "ye"
+  ],
+  "upar": [
+   "0",
+   "-18"
+  ],
+  "teer": [
+   "3.4",
+   "(ya + yb) / 2"
+  ]
+ }
+}

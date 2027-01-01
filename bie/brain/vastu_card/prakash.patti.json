@@ -1,0 +1,389 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "prakash.patti",
+ "naam": "Spectrum ki patti",
+ "kya": "a strip of visible light from violet (380 nm) to red (750 nm), each place in its own colour: whole (a rainbow), only its bright lines (emission), or whole with dark lines (absorption); the lines come one by one",
+ "shabd": [
+  "spectrum",
+  "emission spectrum",
+  "absorption spectrum",
+  "spectral lines",
+  "balmer series",
+  "rainbow"
+ ],
+ "maan": {
+  "khula": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "1: the whole band of colours; 0: only its lines are bright",
+   "dheere": true
+  },
+  "sokh": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "1: its lines are dark in the whole band"
+  },
+  "kitni": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 6,
+   "kya": "how many lines are there so far, from the left",
+   "dheere": true
+  },
+  "l1": {
+   "type": "number",
+   "default": 410.2,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 1 in nm; the lines go from short to long"
+  },
+  "l2": {
+   "type": "number",
+   "default": 434.0,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 2 in nm; the lines go from short to long"
+  },
+  "l3": {
+   "type": "number",
+   "default": 486.1,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 3 in nm; the lines go from short to long"
+  },
+  "l4": {
+   "type": "number",
+   "default": 656.3,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 4 in nm; the lines go from short to long"
+  },
+  "l5": {
+   "type": "number",
+   "default": 700,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 5 in nm; the lines go from short to long"
+  },
+  "l6": {
+   "type": "number",
+   "default": 720,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 6 in nm; the lines go from short to long"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the lines' wavelengths are written (1)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 32,
+   "kya": "its name, over it"
+  }
+ },
+ "banao": [
+  {
+   "rect": [
+    "-36.5",
+    "-4",
+    "73",
+    "8"
+   ],
+   "gol": 0.7,
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "tasveer": "prakash-patti",
+   "box": [
+    "-36",
+    "-3.5",
+    "72",
+    "7"
+   ]
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 1, -36 + 72 * (l1 - 380) / 370 - 0.28, 36) > -36)",
+   "op": "1 - khula",
+   "rect": [
+    "-36",
+    "-3.5",
+    "max(0, (agar(kitni >= 1, -36 + 72 * (l1 - 380) / 370 - 0.28, 36)) - (-36))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 2, -36 + 72 * (l2 - 380) / 370 - 0.28, 36) > agar(kitni >= 1, -36 + 72 * (l1 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 1, -36 + 72 * (l1 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (agar(kitni >= 2, -36 + 72 * (l2 - 380) / 370 - 0.28, 36)) - (agar(kitni >= 1, -36 + 72 * (l1 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 3, -36 + 72 * (l3 - 380) / 370 - 0.28, 36) > agar(kitni >= 2, -36 + 72 * (l2 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 2, -36 + 72 * (l2 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (agar(kitni >= 3, -36 + 72 * (l3 - 380) / 370 - 0.28, 36)) - (agar(kitni >= 2, -36 + 72 * (l2 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 4, -36 + 72 * (l4 - 380) / 370 - 0.28, 36) > agar(kitni >= 3, -36 + 72 * (l3 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 3, -36 + 72 * (l3 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (agar(kitni >= 4, -36 + 72 * (l4 - 380) / 370 - 0.28, 36)) - (agar(kitni >= 3, -36 + 72 * (l3 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 5, -36 + 72 * (l5 - 380) / 370 - 0.28, 36) > agar(kitni >= 4, -36 + 72 * (l4 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 4, -36 + 72 * (l4 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (agar(kitni >= 5, -36 + 72 * (l5 - 380) / 370 - 0.28, 36)) - (agar(kitni >= 4, -36 + 72 * (l4 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (agar(kitni >= 6, -36 + 72 * (l6 - 380) / 370 - 0.28, 36) > agar(kitni >= 5, -36 + 72 * (l5 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 5, -36 + 72 * (l5 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (agar(kitni >= 6, -36 + 72 * (l6 - 380) / 370 - 0.28, 36)) - (agar(kitni >= 5, -36 + 72 * (l5 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (36 > agar(kitni >= 6, -36 + 72 * (l6 - 380) / 370 + 0.28, 36))",
+   "op": "1 - khula",
+   "rect": [
+    "agar(kitni >= 6, -36 + 72 * (l6 - 380) / 370 + 0.28, 36)",
+    "-3.5",
+    "max(0, (36) - (agar(kitni >= 6, -36 + 72 * (l6 - 380) / 370 + 0.28, 36)))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 1)",
+   "rect": [
+    "-36 + 72 * (l1 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 2)",
+   "rect": [
+    "-36 + 72 * (l2 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 3)",
+   "rect": [
+    "-36 + 72 * (l3 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 4)",
+   "rect": [
+    "-36 + 72 * (l4 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 5)",
+   "rect": [
+    "-36 + 72 * (l5 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * (kitni >= 6)",
+   "rect": [
+    "-36 + 72 * (l6 - 380) / 370 - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "rect": [
+    "-36.5",
+    "-4",
+    "73",
+    "8"
+   ],
+   "gol": 0.7,
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.5
+  },
+  {
+   "kab": "ank * (kitni >= 1)",
+   "text": "{l1|~0}",
+   "at": [
+    "-36 + 72 * (l1 - 380) / 370",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kitni >= 2)",
+   "text": "{l2|~0}",
+   "at": [
+    "-36 + 72 * (l2 - 380) / 370",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kitni >= 3)",
+   "text": "{l3|~0}",
+   "at": [
+    "-36 + 72 * (l3 - 380) / 370",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kitni >= 4)",
+   "text": "{l4|~0}",
+   "at": [
+    "-36 + 72 * (l4 - 380) / 370",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kitni >= 5)",
+   "text": "{l5|~0}",
+   "at": [
+    "-36 + 72 * (l5 - 380) / 370",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * (kitni >= 6)",
+   "text": "{l6|~0}",
+   "at": [
+    "-36 + 72 * (l6 - 380) / 370",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "1 - ank",
+   "text": "380 nm",
+   "at": [
+    "-36",
+    "6.2"
+   ],
+   "size": 1.6,
+   "anchor": "start",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "kab": "1 - ank",
+   "text": "750 nm",
+   "at": [
+    "36",
+    "6.2"
+   ],
+   "size": 1.6,
+   "anchor": "end",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "-5.6"
+   ],
+   "size": 2.2,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-4"
+  ],
+  "shuru": [
+   "-36",
+   "0"
+  ],
+  "sira": [
+   "36",
+   "0"
+  ]
+ }
+}

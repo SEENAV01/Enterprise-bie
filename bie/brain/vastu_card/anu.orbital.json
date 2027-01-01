@@ -1,0 +1,441 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "anu.orbital",
+ "naam": "Orbital (badal)",
+ "kya": "where an electron of a hydrogen atom is met, as a cloud worked out from |ψ|²: dense where it is met often, dark at a node, with no edge; warm where ψ is above zero, cool where it is below",
+ "shabd": [
+  "orbital",
+  "electron cloud",
+  "probability density",
+  "1s",
+  "2s",
+  "2p",
+  "3d",
+  "node"
+ ],
+ "maan": {
+  "roop": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 12,
+   "kya": "which one: 1 1s, 2 2s, 3 3s, 4 2px, 5 2py, 6 2pz, 7 3px, 8 3dxy, 9 3dyz, 10 3dxz, 11 3dx2y2, 12 3dz2"
+  },
+  "roop2": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 12,
+   "kya": "another laid over it (0: none): the three 2p of one atom, or what it turns into"
+  },
+  "mile": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how much of that other is seen, and, with jagah_le 1, how much of the first is gone",
+   "dheere": true
+  },
+  "jagah_le": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "1: the other takes the first one's place; 0: both are seen"
+  },
+  "aksh": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its x, y and z axes are seen",
+   "dheere": true
+  },
+  "kendra": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the nucleus is marked"
+  },
+  "bada": {
+   "type": "number",
+   "default": 1,
+   "min": 0.2,
+   "max": 2,
+   "kya": "how large it is drawn",
+   "dheere": true
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, under it"
+  }
+ },
+ "banao": [
+  {
+   "kab": "round(roop) == 1",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-1s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 2",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-2s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 3",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 4",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-2px",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 5",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-2py",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 6",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-2pz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 7",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3px",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 8",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3dxy",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 9",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3dyz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 10",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3dxz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 11",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3dx2y2",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "round(roop) == 12",
+   "op": "1 - mile * jagah_le",
+   "tasveer": "orbital-3dz2",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 1) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-1s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 2) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-2s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 3) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3s",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 4) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-2px",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 5) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-2py",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 6) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-2pz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 7) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3px",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 8) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3dxy",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 9) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3dyz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 10) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3dxz",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 11) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3dx2y2",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "(round(roop2) == 12) * (mile > 0.01)",
+   "op": "mile",
+   "tasveer": "orbital-3dz2",
+   "box": [
+    "-15 * bada",
+    "-15 * bada",
+    "30 * bada",
+    "30 * bada"
+   ]
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "0.55 * aksh",
+   "line": [
+    "7.50",
+    "-5.90",
+    "-7.50",
+    "5.90"
+   ],
+   "mota": 0.16,
+   "rang": "white"
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "aksh",
+   "text": "x",
+   "at": [
+    "-8.30",
+    "7.13"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "0.55 * aksh",
+   "line": [
+    "-12.99",
+    "-3.41",
+    "12.99",
+    "3.41"
+   ],
+   "mota": 0.16,
+   "rang": "white"
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "aksh",
+   "text": "y",
+   "at": [
+    "14.38",
+    "4.37"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "0.55 * aksh",
+   "line": [
+    "-0.00",
+    "13.37",
+    "0.00",
+    "-13.37"
+   ],
+   "mota": 0.16,
+   "rang": "white"
+  },
+  {
+   "kab": "aksh > 0.01",
+   "op": "aksh",
+   "text": "z",
+   "at": [
+    "0.00",
+    "-14.19"
+   ],
+   "size": 1.9,
+   "rang": "white"
+  },
+  {
+   "kab": "kendra",
+   "circle": [
+    "0",
+    "0",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "white",
+   "chamak": 1
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "18.6"
+   ],
+   "size": 2.6,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-15"
+  ]
+ }
+}
