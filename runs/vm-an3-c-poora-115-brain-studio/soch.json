@@ -1,0 +1,5826 @@
+{
+ "schema": "bie.soch-heading/1",
+ "heading": "11.5",
+ "motion": "",
+ "films": {
+  "h11-5a": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5a",
+   "saamaan": {},
+   "baatein": [
+    {
+     "point": "11.5-k1",
+     "shart": "Light reactions sirf roshni rehte hue chalti hain; chaar kaam thylakoid membrane par hote hain, sugar stroma mein banti hai.",
+     "kyun": [
+      {
+       "n": 20,
+       "baat": "Oxygen paani ke molecule tootne se nikalti hai, isliye paani toota tabhi oxygen release."
+      },
+      {
+       "n": 26,
+       "baat": "Sugar banane wale enzymes chemical bonds se chalte hain; light unhe seedha energy nahi de sakti."
+      },
+      {
+       "n": 27,
+       "baat": "Light ek pal mein khatam ho jaati hai; use store karne ke liye koi chemical roop chahiye."
+      }
+     ],
+     "galat": [
+      {
+       "n": 20,
+       "soch": "Photosynthesis ki oxygen CO2 se aati hai.",
+       "sach": "Paani tootne ka khaana khulte hi oxygen ke bulbule nikalte hain; CO2 stroma mein sugar mein jaata hai."
+      },
+      {
+       "n": 25,
+       "soch": "Light seedhe sugar banati hai.",
+       "sach": "Stroma ka enzyme light mein bhi ruka rehta hai; ATP aur NADPH milte hi chalta hai."
+      }
+     ],
+     "khel": {
+      "chaal": "jodo",
+      "lakshya": "Rasoi ki factory chalao: bijli ko dabbon mein bhar kar machine tak pahunchao.",
+      "badle": "kaunsa dabba kis kaam ke baad bharna hai, yeh kram",
+      "sahi": "dabbe bharte hain, machine tak jaate hain aur machine roti banane lagti hai",
+      "galtiyan": [
+       {
+        "kare": "bijli ka taar seedhe machine se jodta hai bina dabbe ke",
+        "dikhe": "machine ki batti jalti hai par pahiya nahi ghoomta",
+        "wajah": "machine ko dabbe wali energy chahiye, seedhi bijli nahi"
+       },
+       {
+        "kare": "dabbe bhar kar wahi rakh deta hai",
+        "dikhe": "dabbe bhare pade rehte hain, machine khaali ruki",
+        "wajah": "bhari energy ko machine tak le jaana bhi ek kadam hai"
+       }
+      ],
+      "phir": "ab bijli ki jagah roshni, dabbon ki jagah ATP aur NADPH, machine ki jagah stroma ka enzyme: chaar kaam kram mein lagao",
+      "ganit": {
+       "nahi": "is baat ka koi graph ya formula nahi; yeh kaamon ka kram hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Photochemical phase mein chaar kaam: light absorption, water splitting, oxygen release, aur ATP va NADPH ka banna."
+      },
+      {
+       "khaana": "kadam",
+       "kya": "Pigment roshni lete hain → paani toot-ta hai → oxygen bahar → energy ATP va NADPH mein → ye stroma jaakar sugar banwate hain."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Light ko seedha sugar mein kyun nahi lagate? Kyunki enzymes chemical energy se chalte hain aur light store nahi hoti."
+      },
+      {
+       "khaana": "exam",
+       "kya": "ATP aur NADPH ko high-energy chemical intermediates likhna; oxygen ka source paani, CO2 nahi."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "hare rang",
+       "cheez": "Chromatogram",
+       "kriya": "dikhna",
+       "dikhe": "kaagaz ki patti ke neeche hari boond ubhre"
+      },
+      {
+       "shabd": "tod kar",
+       "cheez": "Chromatogram",
+       "kriya": "roop badalna",
+       "dikhe": "hari boond upar chadh kar alag rangon ki lakeeron mein bant jaaye",
+       "tak": "chaar lakeerein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll a",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "neela-hari lakeer chamke, label: chlorophyll a"
+      },
+      {
+       "shabd": "chlorophyll b",
+       "cheez": "Chlorophyll b",
+       "kriya": "chamakna",
+       "dikhe": "peela-hari lakeer chamke, label: chlorophyll b"
+      },
+      {
+       "shabd": "xanthophylls",
+       "cheez": "Xanthophyll",
+       "kriya": "chamakna",
+       "dikhe": "peeli lakeer chamke, label: xanthophylls"
+      },
+      {
+       "shabd": "carotenoids",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "sabse upar naarangi lakeer chamke, label: carotenoids"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Hari roshni sokhi nahi jaati, laut jaati hai; sirf neeli aur laal andar samaayein."
+     ],
+     "kise": {
+      "usi": "chlorophyll a"
+     },
+     "pal": [
+      {
+       "shabd": "neeli aur laal",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "neeli aur laal kiranein chlorophyll a par girkar samaa jaayein",
+       "tak": "Chlorophyll a"
+      },
+      {
+       "shabd": "saunp dete",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "teeno sahayak pigmenton se chamak chlorophyll a tak jaaye",
+       "se": "Chlorophyll b, Xanthophyll, Carotenoid",
+       "tak": "Chlorophyll a"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "\"Zyadatar\": kuch energy raaste mein garmi ban kar chali jaati hai, sab nahi pahunchti."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pakdi jaati",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop saare pigmenton par gire",
+       "tak": "chaaron pigment"
+      },
+      {
+       "shabd": "chlorophyll a tak",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "zyadatar chamak chlorophyll a par jama ho, ek-aadh bahar chhitke",
+       "tak": "Chlorophyll a"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [
+      "Dono jawab abhi nahi dene; sirf sawaal ki jagah khaali dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "membrane mein",
+       "cheez": "Membrane",
+       "kriya": "dikhna",
+       "dikhe": "thylakoid membrane par pigmenton ka dher, upar khaali sawaal-nishaan"
+      },
+      {
+       "shabd": "karti kya",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "ek chlorophyll a chamke, aage khaali teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {
+      "yahi": "pigments kaise jame, aur chlorophyll a par energy kya karti"
+     },
+     "pal": [
+      {
+       "shabd": "do baatein",
+       "cheez": "Membrane",
+       "kriya": "chamakna",
+       "dikhe": "dono khaali sawaal-nishaan saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ajeeb baat",
+       "cheez": "Chlorophyll a",
+       "kriya": "dikhna",
+       "dikhe": "khaali jagah mein ek akela pigment molecule ubhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tez dhoop",
+       "cheez": "Roshni",
+       "kriya": "failna",
+       "dikhe": "akele molecule par tez dhoop barse"
+      },
+      {
+       "shabd": "ek second",
+       "cheez": "Ghadi",
+       "kriya": "ghoomna",
+       "dikhe": "kone ki ghadi ki sui ek second chale"
+      },
+      {
+       "shabd": "das-ek baar",
+       "cheez": "Chlorophyll a",
+       "kriya": "ginna",
+       "dikhe": "har pakad par ek chamak, counter badhe",
+       "tak": "10 chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [
+      "\"Dheema\" molecule ki apni raftaar ke hisaab se; insaan ke liye das baar tez lagta hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "molecule ki duniya",
+       "cheez": "Chlorophyll a",
+       "kriya": "dikhna",
+       "dikhe": "molecule ke atom tez-tez kaanpte dikhein"
+      },
+      {
+       "shabd": "bahut dheema",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "chamakon ke beech lambe khaali gap"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [
+      "Kaunse kaam, line nahi bolti; koi naya kaam naam se na dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "laakhvein hisse",
+       "cheez": "Ghadi",
+       "kriya": "dikhna",
+       "dikhe": "ghadi ka ek second laakh tukdon mein bant jaaye, ek tukda chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "itni kam roshni",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "ek akeli chamak, phir lamba andhera"
+      },
+      {
+       "shabd": "kaam chalta kaise",
+       "cheez": "Patti",
+       "kriya": "bas dikhana",
+       "dikhe": "kone ki hari patti dhoop mein khadi, pigment se uski or khaali teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {
+      "yahi": "thodi-si pakad se patti ka kaam kaise chalta hai"
+     },
+     "pal": [
+      {
+       "shabd": "aaj ka sawaal",
+       "cheez": "Patti",
+       "kriya": "bas dikhana",
+       "dikhe": "patti aur akela pigment aamne-saamne; sawaal khula"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {
+      "dono": "pigments kaise jame, aur chlorophyll a par energy kya karti"
+     },
+     "pal": [
+      {
+       "shabd": "dono khuli baatein",
+       "cheez": "Membrane",
+       "kriya": "chamakna",
+       "dikhe": "dono khaali sawaal-nishaan phir se chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [
+      "Ginti abhi na dikhe: khaane dhake rahein, agli lines kholengi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kul kitne kaam",
+       "cheez": "Membrane",
+       "kriya": "dikhna",
+       "dikhe": "membrane ke upar dhake hue khaane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni se seedhe",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni thylakoid membrane par gire",
+       "tak": "thylakoid membrane"
+      },
+      {
+       "shabd": "light reactions",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LIGHT REACTIONS"
+      },
+      {
+       "shabd": "photochemical reactions",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTOCHEMICAL REACTIONS"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {
+      "isi": "light reactions wala roshni ka hissa"
+     },
+     "pal": [
+      {
+       "shabd": "Photochemical phase",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTOCHEMICAL PHASE"
+      },
+      {
+       "shabd": "ek daur",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "\"PHASE\" ude aur dhake khaanon par baithe, label: daur"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chaar kaam",
+       "cheez": "Membrane",
+       "kriya": "ginna",
+       "dikhe": "dhake khaane ek-ek kar gine jaayein",
+       "tak": "4 khaane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light absorption",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "pehla khaana khule, roshni pigment par gire",
+       "tak": "chlorophyll a"
+      },
+      {
+       "shabd": "roshni sokhna",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "pigment roshni pee kar chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "water splitting",
+       "cheez": "Paani",
+       "kriya": "dikhna",
+       "dikhe": "doosra khaana khule, paani ke molecule dikhein"
+      },
+      {
+       "shabd": "tootna",
+       "cheez": "Paani",
+       "kriya": "tootna",
+       "dikhe": "paani ke molecule toot kar O aur H alag hon"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [
+      "Oxygen isi tootne se aata hai, CO2 se nahi."
+     ],
+     "kise": {
+      "usi": "paani ke molecule ka tootna"
+     },
+     "pal": [
+      {
+       "shabd": "oxygen release",
+       "cheez": "Oxygen",
+       "kriya": "dikhna",
+       "dikhe": "teesra khaana khule, O jud kar O₂ dikhe"
+      },
+      {
+       "shabd": "bahar nikalna",
+       "cheez": "Oxygen",
+       "kriya": "aana-jaana",
+       "dikhe": "oxygen ke bulbule thylakoid se bahar nikal jaayein",
+       "tak": "chloroplast ke bahar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ATP",
+       "cheez": "ADP",
+       "kriya": "judna",
+       "dikhe": "chautha khaana khule, ADP mein teesra phosphate jud kar ATP bane"
+      },
+      {
+       "shabd": "NADPH",
+       "cheez": "NADP⁺",
+       "kriya": "judna",
+       "dikhe": "NADP⁺ mein electron aur hydrogen jud kar NADPH bane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "energy lekar",
+       "cheez": "ATP",
+       "kriya": "le jaana",
+       "dikhe": "ATP apne saath energy ki chamak le chale",
+       "tak": "stroma"
+      },
+      {
+       "shabd": "electron aur hydrogen",
+       "cheez": "NADPH",
+       "kriya": "le jaana",
+       "dikhe": "NADPH electron aur hydrogen le chale",
+       "tak": "stroma"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {
+      "dono": "ATP aur NADPH"
+     },
+     "pal": [
+      {
+       "shabd": "high-energy chemical",
+       "cheez": "ATP",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: HIGH-ENERGY CHEMICAL"
+      },
+      {
+       "shabd": "intermediates",
+       "cheez": "NADPH",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: INTERMEDIATES"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "High-energy",
+       "cheez": "ATP",
+       "kriya": "chamakna",
+       "dikhe": "\"HIGH-ENERGY\" ude ATP ki chamak par"
+      },
+      {
+       "shabd": "chemical",
+       "cheez": "ATP",
+       "kriya": "dikhna",
+       "dikhe": "\"CHEMICAL\" ude molecule par, label: rasayanik"
+      },
+      {
+       "shabd": "beech ki kadi",
+       "cheez": "NADPH",
+       "kriya": "dikhna",
+       "dikhe": "\"INTERMEDIATES\" ude roshni aur stroma ke beech, label: beech ki kadi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "seedhe sugar",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni seedhe enzyme tak aaye aur wapas laut jaaye",
+       "tak": "Enzyme, phir wapas"
+      },
+      {
+       "shabd": "yeh kadi kyun",
+       "cheez": "ATP",
+       "kriya": "bas dikhana",
+       "dikhe": "beech mein ATP aur NADPH ruke, sawaal khula"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni se nahi chalte",
+       "cheez": "Enzyme",
+       "kriya": "bas dikhana",
+       "dikhe": "enzyme par roshni padti rahe, enzyme na hile; ✕"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chemical roop",
+       "cheez": "Enzyme",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "enzyme ATP aur NADPH pakde aur chal pade"
+      },
+      {
+       "shabd": "jama karke",
+       "cheez": "Dabba",
+       "kriya": "khulna-band",
+       "dikhe": "roshni ko dabbe mein band karein, dhakkan khulte hi dabba andhera; ✕"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {
+      "yahi": "ATP aur NADPH",
+      "dono": "ATP aur NADPH"
+     },
+     "pal": [
+      {
+       "shabd": "bhar di jaati",
+       "cheez": "ATP",
+       "kriya": "bharna-khaali",
+       "dikhe": "roshni ki energy ATP aur NADPH mein bhare",
+       "tak": "dono chamak se poore"
+      },
+      {
+       "shabd": "stroma tak",
+       "cheez": "NADPH",
+       "kriya": "le jaana",
+       "dikhe": "ATP aur NADPH membrane se enzyme tak jaayein",
+       "tak": "Enzyme"
+      },
+      {
+       "shabd": "sugar banwate",
+       "cheez": "Sugar",
+       "kriya": "judna",
+       "dikhe": "enzyme ke paas CO2 jud kar sugar bane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aage hum dekhenge",
+       "cheez": "Paani",
+       "kriya": "dikhna",
+       "dikhe": "paani tootne aur ATP-NADPH ke khaanon par aage ka teer, khaane dhundhle"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakadne",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni membrane ke pigmenton par gire",
+       "tak": "pigmenton ka dher"
+      },
+      {
+       "shabd": "intezaam",
+       "cheez": "Membrane",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier pigmenton ke dher par aakar ruke"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5a.k1.k1": {
+     "pehle": "Oxygen paani ke molecule tootne se nikalti hai, isliye paani toota tabhi oxygen release.",
+     "q": "Light reaction mein jo oxygen release hoti hai, woh kis molecule se aati hai?",
+     "baat": "Oxygen paani ke molecules tootne se nikalti hai: do paani ke molecule tootne par oxygen ka ek molecule (O2) banta hai.",
+     "aur": {
+      "q": "Paani ko todne ki energy kahan se aati hai?",
+      "a": "PS II ka P680 light se excite hokar apna electron primary acceptor ko de deta hai aur khud positive charge wala ho jaata hai. Yeh kami bharne ko woh manganese wale water-splitting complex se paani ke electron kheenchta hai; paani toot kar H+, electron aur O2 deta hai.",
+      "tal": "P680 ka positive charge"
+     },
+     "srot": "kitaab, 11.7 (water splitting); Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.k2": {
+     "pehle": "Sugar banane wale enzymes chemical bonds se chalte hain; light unhe seedha energy nahi de sakti.",
+     "q": "Roshni ki energy seedhe sugar banane mein kyun nahi lagti?",
+     "baat": "Sugar banane wale enzymes (Calvin cycle) roshni nahi sokhte; woh ATP ki energy aur NADPH ke electron se chalte hain, isliye roshni pehle inme badalni padti hai.",
+     "aur": {
+      "q": "Enzyme ATP se energy kaise leta hai?",
+      "a": "ATP ka aakhri phosphate alag hone par energy nikalti hai. Enzyme yeh phosphate apne substrate, jaise 3-PGA, par chadha deta hai; substrate ki energy badh jaati hai, aur phir NADPH ke electron se woh reduce hokar sugar ki taraf badhta hai.",
+      "tal": "phosphate ka transfer"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 8 (Calvin–Benson cycle); NCERT Biology XI ch 11, 11.8",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.k3": {
+     "pehle": "Light ek pal mein khatam ho jaati hai; use store karne ke liye koi chemical roop chahiye.",
+     "q": "Pakdi hui roshni ki energy ko baad ke kaam ke liye kis roop mein rakha jaata hai?",
+     "baat": "Sokha gaya photon usi pal khatam ho jaata hai; uski energy ATP (jiski free energy ADP + phosphate se oonchi hai) aur NADPH ke electron ke chemical roop mein rakhi jaati hai.",
+     "aur": {
+      "q": "ATP mein energy chemical roop mein kaise jama rehti hai?",
+      "a": "ATP mein teen phosphate group paas-paas hain, har ek par negative charge. Yeh charges ek doosre ko dhakelte hain. Aakhri phosphate alag hone par dhakel ghatti hai, aur ADP va phosphate resonance (electrons ka phailna) aur paani se zyada stable bante hain; isliye energy nikalti hai.",
+      "tal": "charge, resonance aur paani"
+     },
+     "srot": "Lehninger, Principles of Biochemistry, ch 13",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.g1": {
+     "pehle": "Paani tootne ka khaana khulte hi oxygen ke bulbule nikalte hain; CO2 stroma mein sugar mein jaata hai.",
+     "lagta": "CO2 mein do oxygen atom hain, aur photosynthesis ke equation mein CO2 andar jaata aur O2 bahar aata dikhta hai; dono ko jodna swabhavik hai.",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.g2": {
+     "pehle": "Stroma ka enzyme light mein bhi ruka rehta hai; ATP aur NADPH milte hi chalta hai.",
+     "lagta": "Roshni na ho to sugar banna ruk jaata hai, aur book ke equation mein light teer ke upar likhi hai, sugar teer ke sire par.",
+     "sach": "Stroma ke enzyme roshni nahi sokhte; woh light reaction ke ATP aur NADPH se sugar banate hain.",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.n1": {
+     "pehle": "Photochemical phase mein chaar kaam: light absorption, water splitting, oxygen release, aur ATP va NADPH ka banna.",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.n2": {
+     "pehle": "Pigment roshni lete hain → paani toot-ta hai → oxygen bahar → energy ATP va NADPH mein → ye stroma jaakar sugar banwate hain.",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.n3": {
+     "pehle": "Light ko seedha sugar mein kyun nahi lagate? Kyunki enzymes chemical energy se chalte hain aur light store nahi hoti.",
+     "faisla": "sahi"
+    },
+    "h11-5a.k1.n4": {
+     "pehle": "ATP aur NADPH ko high-energy chemical intermediates likhna; oxygen ka source paani, CO2 nahi.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "945067088ea9b495",
+    "sawaal": [
+     {
+      "n": 1,
+      "cheez": "Chromatogram",
+      "kism": "kya",
+      "q": "Chromatogram kya hota hai?",
+      "a": "Chromatogram kaagaz par pigments ki alag-alag pattiyan hain. Pigments ka ghol solvent ke saath kaagaz par chadhta hai, aur har pigment alag doori tak jaata hai.",
+      "q_en": "What is a chromatogram?",
+      "a_en": "A chromatogram is separate bands of pigments on paper. The pigment mixture climbs the paper with a solvent, and each pigment travels a different distance.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 2,
+      "cheez": "Chlorophyll a",
+      "kism": "kya",
+      "q": "Chlorophyll a ka rang kaisa hota hai?",
+      "a": "Chlorophyll a neela-hara, yaani blue-green, hota hai. Chromatogram par yeh chlorophyll b ki peeli-hari patti se alag dikhta hai.",
+      "q_en": "What colour is chlorophyll a?",
+      "a_en": "Chlorophyll a is blue-green. On the chromatogram it shows apart from the yellow-green band of chlorophyll b.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 2,
+      "cheez": "Xanthophyll",
+      "kism": "kya",
+      "q": "Xanthophyll ka rang kaisa hota hai?",
+      "a": "Xanthophyll peela hota hai. Chromatogram par yeh ek peeli patti ke roop mein dikhta hai.",
+      "q_en": "What colour is xanthophyll?",
+      "a_en": "Xanthophyll is yellow. On the chromatogram it shows as a yellow band.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 3,
+      "cheez": "Chlorophyll b",
+      "kism": "kya",
+      "q": "Chlorophyll b kaunsi roshni sokhta hai?",
+      "a": "Chlorophyll b bhi zyadatar neeli aur laal roshni sokhta hai, par chlorophyll a se thodi alag wavelengths par.",
+      "q_en": "Which light does chlorophyll b absorb?",
+      "a_en": "Chlorophyll b also absorbs mostly blue and red light, but at slightly different wavelengths from chlorophyll a.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 3,
+      "cheez": "Carotenoid",
+      "kism": "shabd",
+      "q": "Carotenoid ko sahayak pigment kyun kehte hain?",
+      "a": "Kyunki woh roshni pakad kar energy chlorophyll a ko deta hai. Isse zyada rang ki roshni pakdi jaati hai, aur woh chlorophyll a ko tez roshni ke nuksaan se bhi bachata hai.",
+      "q_en": "Why is a carotenoid called an accessory pigment?",
+      "a_en": "Because it captures light and passes the energy to chlorophyll a. This captures more colours of light, and it also protects chlorophyll a from damage by strong light.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 4,
+      "cheez": "Patti",
+      "kism": "kyun",
+      "q": "Patti hari kyun dikhti hai?",
+      "a": "Kyunki chlorophyll hari roshni bahut kam sokhta hai. Hari roshni patti se lautti ya paar jaati hai, aur wahi hamari aankh tak aati hai.",
+      "q_en": "Why does a leaf look green?",
+      "a_en": "Because chlorophyll absorbs very little green light. Green light is reflected from or passes through the leaf, and that reaches our eyes.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 5,
+      "cheez": "Membrane",
+      "kism": "kya",
+      "q": "Pigments kis membrane mein baithe hain?",
+      "a": "Chloroplast ke andar thylakoid ki membrane mein. Pigments isi membrane mein proteins ke saath baithe hote hain.",
+      "q_en": "Which membrane are the pigments in?",
+      "a_en": "In the thylakoid membrane inside the chloroplast. The pigments sit in this membrane along with proteins.",
+      "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+     },
+     {
+      "n": 8,
+      "cheez": "Ghadi",
+      "kism": "number",
+      "q": "Ek second mein das baar, yeh ginti kiski hai?",
+      "a": "Yeh ek akele pigment ki ginti hai, poori patti ki nahi. Tez dhoop mein ek pigment har second lagbhag das photon pakadta hai.",
+      "q_en": "Ten times a second: whose count is this?",
+      "a_en": "It is the count for one single pigment, not the whole leaf. In bright sunlight one pigment catches about ten photons every second.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 10,
+      "cheez": "Ghadi",
+      "kism": "number",
+      "q": "Second ka laakhvaan hissa kitna chhota hota hai?",
+      "a": "Ek second ko ek laakh baraabar hisson mein baanto; ek hissa laakhvaan hissa hai. Molecule ke kai kaam isse bhi jaldi ho jaate hain.",
+      "q_en": "How small is a hundred-thousandth of a second?",
+      "a_en": "Divide one second into one hundred thousand equal parts; one part is a hundred-thousandth. Many molecular events happen even faster.",
+      "srot": "NCERT Physics Class 11, Chapter 1 (Units and Measurement)"
+     },
+     {
+      "n": 16,
+      "cheez": "Patti",
+      "kism": "shabd",
+      "q": "Patti ke is daur ko photochemical kyun kehte hain?",
+      "a": "Kyunki isme roshni se rasayanik kaam hota hai: photo yaani roshni, chemical yaani rasayanik.",
+      "q_en": "Why is this phase in the leaf called photochemical?",
+      "a_en": "Because in it light drives chemical work: photo means light, chemical means chemical.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 19,
+      "cheez": "Paani",
+      "kism": "kahan_gaya",
+      "q": "Paani tootne ke baad uska kya banta hai?",
+      "a": "Paani tootkar oxygen, hydrogen ion aur electron deta hai. Oxygen bahar nikalti hai, baaki dono light reaction mein aage kaam aate hain.",
+      "q_en": "What does water become after it splits?",
+      "a_en": "Water splits into oxygen, hydrogen ions and electrons. Oxygen goes out; the other two are used further in the light reaction.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 19,
+      "cheez": "Paani",
+      "kism": "kahan_se",
+      "q": "Paani todne ki energy kahan se aati hai?",
+      "a": "Roshni se, PS II ke zariye. PS II electron dekar jo kami banata hai, woh paani se electron lekar bharta hai, aur paani toot jaata hai.",
+      "q_en": "Where does the energy to split water come from?",
+      "a_en": "From light, through PS II. PS II fills the gap left by the electron it gave away by taking electrons from water, and water splits.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 20,
+      "cheez": "Oxygen",
+      "kism": "kahan_gaya",
+      "q": "Bahar nikli oxygen kahan jaati hai?",
+      "a": "Oxygen stomata se hawa mein chali jaati hai. Uska kuchh hissa patti ki apni respiration mein bhi lag jaata hai.",
+      "q_en": "Where does the released oxygen go?",
+      "a_en": "Oxygen goes out into the air through the stomata. Some of it is also used in the leaf's own respiration.",
+      "srot": "NCERT Science Class 10, Chapter 5 (Life Processes)"
+     },
+     {
+      "n": 21,
+      "cheez": "ADP",
+      "kism": "kahan_se",
+      "q": "ATP kis molecule se banta hai?",
+      "a": "ATP, ADP mein ek phosphate judne se banta hai. Is jodne mein energy lagti hai, jo ATP tootne par wapas milti hai.",
+      "q_en": "Which molecule is ATP made from?",
+      "a_en": "ATP is made by adding one phosphate to ADP. This takes energy, which is given back when ATP breaks.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 21,
+      "cheez": "NADP⁺",
+      "kism": "kahan_se",
+      "q": "NADPH kis molecule se banta hai?",
+      "a": "NADPH, NADP⁺ se banta hai. NADP⁺ do electron aur ek hydrogen ion lekar NADPH ban jaata hai.",
+      "q_en": "Which molecule is NADPH made from?",
+      "a_en": "NADPH is made from NADP⁺. NADP⁺ takes two electrons and one hydrogen ion and becomes NADPH.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 22,
+      "cheez": "ATP",
+      "kism": "kahan_gaya",
+      "q": "Energy dene ke baad ATP ka kya hota hai?",
+      "a": "ATP phir ADP aur phosphate ban jaata hai. Yeh ADP light reaction mein lautkar dobara ATP banta hai.",
+      "q_en": "What becomes of ATP after it gives its energy?",
+      "a_en": "ATP becomes ADP and phosphate again. This ADP returns to the light reaction and is made into ATP again.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 22,
+      "cheez": "NADPH",
+      "kism": "kahan_gaya",
+      "q": "NADPH apne electron kisko deta hai?",
+      "a": "Calvin cycle mein CO2 se bane molecule ko; isi se sugar banti hai. Electron dekar NADPH phir NADP⁺ ban jaata hai.",
+      "q_en": "Whom does NADPH give its electrons to?",
+      "a_en": "To the molecule made from CO2 in the Calvin cycle; this is how sugar is made. After giving them, NADPH becomes NADP⁺ again.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+     },
+     {
+      "n": 26,
+      "cheez": "Enzyme",
+      "kism": "kya",
+      "q": "Enzyme kya hota hai?",
+      "a": "Enzyme woh molecule hai jo kisi reaction ko tez karta hai aur khud kharch nahi hota. Zyadatar enzyme protein hote hain.",
+      "q_en": "What is an enzyme?",
+      "a_en": "An enzyme is a molecule that speeds up a reaction without being used up. Most enzymes are proteins.",
+      "srot": "NCERT Biology Class 11, Chapter 9 (Biomolecules)"
+     },
+     {
+      "n": 26,
+      "cheez": "Enzyme",
+      "kism": "kya",
+      "q": "Sugar banane wala mukhya enzyme kaunsa hai?",
+      "a": "RuBisCO. Yeh CO2 ko RuBP se jodta hai, jo Calvin cycle ka pehla kadam hai.",
+      "q_en": "Which is the main enzyme for making sugar?",
+      "a_en": "RuBisCO. It joins CO2 to RuBP, the first step of the Calvin cycle.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+     },
+     {
+      "n": 28,
+      "cheez": "Sugar",
+      "kism": "kahan_se",
+      "q": "Sugar ka carbon kahan se aata hai?",
+      "a": "Hawa ki CO2 se. ATP aur NADPH ki madad se stroma mein CO2 sugar mein badalti hai.",
+      "q_en": "Where does the carbon of sugar come from?",
+      "a_en": "From CO2 in the air. With the help of ATP and NADPH, CO2 is turned into sugar in the stroma.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+     },
+     {
+      "n": 28,
+      "cheez": "Sugar",
+      "kism": "agar_na",
+      "q": "ATP aur NADPH na banein to sugar ka kya hoga?",
+      "a": "Tab sugar nahi banegi. Calvin cycle ko energy ATP deta hai aur electron NADPH deta hai.",
+      "q_en": "If ATP and NADPH are not made, what happens to sugar?",
+      "a_en": "Then sugar will not be made. ATP gives the Calvin cycle its energy and NADPH gives its electrons.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+     }
+    ]
+   }
+  },
+  "h11-5b": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5b",
+   "saamaan": {},
+   "baatein": [
+    {
+     "point": "11.5-k2",
+     "shart": "PS I aur PS II ke number khoj ke kram se hain; kaam mein electron pehle PS II se chalta hai.",
+     "kyun": [
+      {
+       "n": 3,
+       "baat": "Protein ka dhaancha har pigment ko ek tay jagah par pakadta hai, isliye tarteeb bani rehti hai."
+      },
+      {
+       "n": 28,
+       "baat": "Jo system pehle pehchaana gaya use pehla number mila; baad mein pata chala kaam ka kram ulta hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 26,
+       "soch": "PS I pehle kaam karta hai kyunki 1 pehle aata hai.",
+       "sach": "Electron ka raasta dekho: woh PS II se nikal kar PS I tak jaata hai."
+      },
+      {
+       "n": 2,
+       "soch": "Pigments membrane mein bikhre hue tairte hain.",
+       "sach": "Paas se dekho: har pigment protein par apni jagah kasa hua hai."
+      }
+     ],
+     "khel": {
+      "chaal": "chhaanto",
+      "lakshya": "Class mein bachchon ko do list mein lagao: admission wali aur line wali.",
+      "badle": "har bachche ka card kis list mein kis jagah jaaye",
+      "sahi": "register roll number se bharta hai aur line apne alag kram mein khadi hoti hai",
+      "galtiyan": [
+       {
+        "kare": "roll number 1 ko line mein sabse aage rakhta hai",
+        "dikhe": "line aage badhti hai aur galat bachcha phaatak se takraata hai",
+        "wajah": "roll number admission batata hai, line ka kram nahi"
+       },
+       {
+        "kare": "dono list ek jaisi bana deta hai",
+        "dikhe": "register ke naam taarikh se mel nahi khaate, panna laal ho jaata hai",
+        "wajah": "do alag kram hain"
+       }
+      ],
+      "phir": "ab PS I aur PS II: khoj ki patti aur kaam ki patti mein lagao",
+      "ganit": {
+       "nahi": "yeh naam aur kram ki baat hai, koi graph ya formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Pigments proteins se jud kar do alag LHC banate hain, jo PS I aur PS II ke andar hain."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "Khoj ka kram: PS I, phir PS II. Kaam ka kram: PS II, phir PS I."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Thylakoid membrane mein do ghere, har ghere mein LHC, proteins aur beech mein ek khaas chlorophyll a."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: PS I ko pehle kaam karne wala likh dena. Naam discovery ke sequence se hain."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Jawab agli line deti hai; abhi dono roop barabar dikhein, koi sahi na lage."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "jame kaise",
+       "cheez": "Membrane",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier membrane par ghoome"
+      },
+      {
+       "shabd": "bikhre hue ya kisi tarteeb",
+       "cheez": "Chlorophyll a",
+       "kriya": "dikhna",
+       "dikhe": "magnifier ke neeche do khaali khayal: bikhre pigment, line mein pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bikhre hue nahi",
+       "cheez": "Purani soch",
+       "kriya": "mitna",
+       "dikhe": "bikhre pigmenton wala khayal ✕ se mite"
+      },
+      {
+       "shabd": "pakki tarteeb",
+       "cheez": "Chlorophyll a",
+       "kriya": "dikhna",
+       "dikhe": "pigment membrane mein apni-apni jagah jame dikhein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "proteins pakad kar",
+       "cheez": "Protein",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "protein ke dhaanche har pigment ko pakad kar thaame rakhein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "daal aur doodh",
+       "cheez": "Daal",
+       "kriya": "dikhna",
+       "dikhe": "thaali mein daal ki katori aur doodh ka gilas, label: protein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [
+      "Yahi protein khaane se bhi aata hai; cell mein woh kaam karne wali machine hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bade molecule",
+       "cheez": "Protein",
+       "kriya": "dikhna",
+       "dikhe": "cell ke andar protein molecule mudte aur kaam karte dikhein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "judkar",
+       "cheez": "Protein",
+       "kriya": "aana-jaana",
+       "dikhe": "kai protein paas aakar ek doosre se jud jaayein",
+       "tak": "ek jhund"
+      },
+      {
+       "shabd": "ek hi kaam",
+       "cheez": "Protein complex",
+       "kriya": "chamakna",
+       "dikhe": "poora jhund ek saath chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "protein complex",
+       "cheez": "Protein complex",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PROTEIN COMPLEX"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kai hisson",
+       "cheez": "Protein complex",
+       "kriya": "chamakna",
+       "dikhe": "jhund ka har protein baari-baari chamke"
+      },
+      {
+       "shabd": "kai purzon",
+       "cheez": "Purzon wali machine",
+       "kriya": "ghoomna",
+       "dikhe": "kone mein machine ke purze saath ghoomein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "akela molecule",
+       "cheez": "Protein",
+       "kriya": "mitna",
+       "dikhe": "membrane par ek akela molecule ubhre aur ✕ se mite"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "several",
+       "cheez": "Protein complex",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: SEVERAL"
+      },
+      {
+       "shabd": "kai",
+       "cheez": "Protein complex",
+       "kriya": "ginna",
+       "dikhe": "membrane mein complexes ek line mein gine jaayein",
+       "tak": "membrane ke saare complex"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {
+      "wahi": "thylakoid, chloroplast ki chapti thailiyan"
+     },
+     "pal": [
+      {
+       "shabd": "chloroplast",
+       "cheez": "Chloroplast",
+       "kriya": "dikhna",
+       "dikhe": "aadha kata chloroplast"
+      },
+      {
+       "shabd": "chapti thailiyan",
+       "cheez": "Thylakoid",
+       "kriya": "chamakna",
+       "dikhe": "andar thylakoid ke dher chamkein, camera unki membrane par"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pigments",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "membrane ke pigment chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "proteins se jud kar",
+       "cheez": "Chlorophyll a",
+       "kriya": "aana-jaana",
+       "dikhe": "pigment proteins par aakar jud jaayein",
+       "tak": "do jhund"
+      },
+      {
+       "shabd": "do alag jhund",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "do alag jhund ubhrein"
+      },
+      {
+       "shabd": "batorte",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni dono jhundon ki or simte",
+       "tak": "dono LHC"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghoom-ghoom kar",
+       "cheez": "Kisan",
+       "kriya": "aana-jaana",
+       "dikhe": "kisan khet mein ghoom kar baaliyaan kaate",
+       "tak": "khet ka kona"
+      },
+      {
+       "shabd": "fasal batorta",
+       "cheez": "Fasal",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "kati baaliyaan gatthe mein ek jagah jama hon"
+      },
+      {
+       "shabd": "aane wali roshni",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kone ki khidki mein roshni LHC ki or simte",
+       "tak": "LHC"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light harvesting complexes",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LIGHT HARVESTING"
+      },
+      {
+       "shabd": "LHC",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: LHC"
+      },
+      {
+       "shabd": "harvest",
+       "cheez": "Fasal",
+       "kriya": "dikhna",
+       "dikhe": "\"HARVEST\" ude kone ke fasal ke gatthe par, label: fasal batorna"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bilkul alag",
+       "cheez": "LHC",
+       "kriya": "aana-jaana",
+       "dikhe": "dono jhund door khisken, beech mein khaali jagah",
+       "tak": "PS II aur PS I ki jagah"
+      },
+      {
+       "shabd": "discrete",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: DISCRETE"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I ka LHC aur PS II ka LHC"
+     },
+     "pal": [
+      {
+       "shabd": "photochemical",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTOCHEMICAL"
+      },
+      {
+       "shabd": "roshni se rasayanik",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni dono jhundon par gire, andar chamak uthe",
+       "tak": "dono LHC"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "apne proteins",
+       "cheez": "Protein",
+       "kriya": "chamakna",
+       "dikhe": "har jhund ke proteins chamkein"
+      },
+      {
+       "shabd": "khaas chlorophyll a",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "har jhund ke beech ek alag chamakta chlorophyll a"
+      },
+      {
+       "shabd": "poora intezaam",
+       "cheez": "PS II",
+       "kriya": "dikhna",
+       "dikhe": "jhund, proteins aur khaas chlorophyll a ke chaaron taraf ek ghera"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakad kar",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni ghere par gire",
+       "tak": "PS II"
+      },
+      {
+       "shabd": "shuru karta",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech ka khaas chlorophyll a chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Photosystem",
+       "cheez": "PS II",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTOSYSTEM"
+      },
+      {
+       "shabd": "photo",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "\"PHOTO\" ude girti roshni par, label: roshni"
+      },
+      {
+       "shabd": "system",
+       "cheez": "PS II",
+       "kriya": "chamakna",
+       "dikhe": "\"SYSTEM\" ude ghere par; proteins aur pigment saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Photosystem I",
+       "cheez": "PS I",
+       "kriya": "dikhna",
+       "dikhe": "daayein ghera, label: PS I"
+      },
+      {
+       "shabd": "Photosystem II",
+       "cheez": "PS II",
+       "kriya": "dikhna",
+       "dikhe": "baayein ghera, label: PS II"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I ka LHC aur PS II ka LHC"
+     },
+     "pal": [
+      {
+       "shabd": "inhi ke andar",
+       "cheez": "LHC",
+       "kriya": "aana-jaana",
+       "dikhe": "har LHC apne ghere ke andar aakar baithe",
+       "tak": "PS I aur PS II"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "PS I pehle",
+       "cheez": "PS I",
+       "kriya": "aana-jaana",
+       "dikhe": "PS I aage aane ki koshish kare aur laut jaaye",
+       "tak": "PS II ki jagah, phir wapas"
+      },
+      {
+       "shabd": "ya PS II",
+       "cheez": "PS II",
+       "kriya": "bas dikhana",
+       "dikhe": "PS II apni jagah, dono ke beech khaali nishaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "naam se nahi",
+       "cheez": "PS I",
+       "kriya": "mitna",
+       "dikhe": "label \"I\" aur \"II\" dhundhle ho jaayein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kaam ke kram",
+       "cheez": "PS II",
+       "kriya": "mitna",
+       "dikhe": "naam ko kaam ke teer se jodne wali lakeer ✕ se mite"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "PS I pehle",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein PS I aage, PS II peeche"
+      },
+      {
+       "shabd": "ek pehle aata hai do se",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "badal mein 1 ke baad 2 ka teer"
+      },
+      {
+       "shabd": "aisa nahi",
+       "cheez": "Purani soch",
+       "kriya": "tootna",
+       "dikhe": "badal toot kar bikhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "khoj ke kram",
+       "cheez": "Khoj ki patti",
+       "kriya": "dikhna",
+       "dikhe": "deewaar par khoj ki patti, vaigyanik mez par"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle khoja",
+       "cheez": "Khoj ki patti",
+       "kriya": "dikhna",
+       "dikhe": "patti par pehla nishaan, label: I"
+      },
+      {
+       "shabd": "baad wale",
+       "cheez": "Khoj ki patti",
+       "kriya": "dikhna",
+       "dikhe": "baad mein doosra nishaan, label: II"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle PS II",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron PS II se nikal kar PS I ki or chale",
+       "se": "PS II",
+       "tak": "PS I"
+      },
+      {
+       "shabd": "aage hum electron",
+       "cheez": "PS I",
+       "kriya": "bas dikhana",
+       "dikhe": "PS I ke aage khaali raasta"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "PS I ko pehle",
+       "cheez": "Vaigyanik",
+       "kriya": "dikhna",
+       "dikhe": "vaigyanik patti ke pehle nishaan par \"I\" likhe"
+      },
+      {
+       "shabd": "asli kram baad mein",
+       "cheez": "Vaigyanik",
+       "kriya": "dikhna",
+       "dikhe": "baad ke nishaan par doosra vaigyanik \"pehle II, phir I\" ka teer banaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roll number",
+       "cheez": "Register",
+       "kriya": "dikhna",
+       "dikhe": "khule register mein naam aur roll number"
+      },
+      {
+       "shabd": "admission ke kram",
+       "cheez": "Register",
+       "kriya": "chamakna",
+       "dikhe": "naamon ke saath admission ki taarikhein kram se chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Roll number ek",
+       "cheez": "Bachche",
+       "kriya": "dikhna",
+       "dikhe": "\"1\" wala bachcha line ke beech mein khada"
+      },
+      {
+       "shabd": "sabse aage",
+       "cheez": "Bachche",
+       "kriya": "bas dikhana",
+       "dikhe": "sabse aage koi aur bachcha"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "exam mein",
+       "cheez": "PS I",
+       "kriya": "dikhna",
+       "dikhe": "PS I aur PS II ke paas chhota exam-nishaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khoj ka kram",
+       "cheez": "PS I",
+       "kriya": "dikhna",
+       "dikhe": "upar patti: khoj: I, phir II"
+      },
+      {
+       "shabd": "kaam ka nahi",
+       "cheez": "PS II",
+       "kriya": "dikhna",
+       "dikhe": "neeche patti: kaam: II, phir I"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5b.k2.k1": {
+     "pehle": "Protein ka dhaancha har pigment ko ek tay jagah par pakadta hai, isliye tarteeb bani rehti hai.",
+     "q": "Antenna ke pigments membrane mein ek tay tarteeb mein kaise bane rehte hain?",
+     "baat": "Har pigment ek protein se bound hai aur protein use ek tay jagah aur disha mein pakde rakhta hai, isliye tarteeb bani rehti hai.",
+     "aur": {
+      "q": "Protein pigment ko kaise pakad kar rakhta hai?",
+      "a": "Protein ki chain ek tay shape mein mud kar pigment ke liye jeb banati hai. Chlorophyll ke beech ka magnesium atom protein ke ek amino acid (aksar histidine) se judta hai, aur uski lambi tail membrane ke tel jaise hisse mein tiki rehti hai.",
+      "tal": "magnesium aur amino acid"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.k2": {
+     "pehle": "Jo system pehle pehchaana gaya use pehla number mila; baad mein pata chala kaam ka kram ulta hai.",
+     "q": "Photosystem I aur II ke number kis aadhar par rakhe gaye hain?",
+     "baat": "Jo photosystem pehle khoja gaya use I mila, baad wale ko II; kaam mein electron pehle PS II se chalta hai, phir PS I par.",
+     "aur": {
+      "q": "Kaise pata chala ki kaam mein PS II pehle aata hai?",
+      "a": "Emerson ne dekha: sirf 680 nm se lambi laal light mein photosynthesis gir jaata hai, par saath mein chhoti wavelength dene par badhta hai: do photosystem milkar kaam karte hain. Hill–Bendall Z scheme ne dikhaya electron paani se PS II, phir PS I, phir NADP+ tak jaata hai.",
+      "tal": "Emerson effect, Z scheme"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.g1": {
+     "pehle": "Electron ka raasta dekho: woh PS II se nikal kar PS I tak jaata hai.",
+     "lagta": "Ginti mein 1 pehle aata hai, aur roz ki zyaadatar cheezon ke number unke kram ke hisab se hi rakhe jaate hain.",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.g2": {
+     "pehle": "Paas se dekho: har pigment protein par apni jagah kasa hua hai.",
+     "lagta": "Membrane tel jaisi tehh hai jisme kai cheezen sach mein hilti hain, aur figure mein pigment alag-alag ovals jaise dikhte hain.",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.n1": {
+     "pehle": "Pigments proteins se jud kar do alag LHC banate hain, jo PS I aur PS II ke andar hain.",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.n2": {
+     "pehle": "Khoj ka kram: PS I, phir PS II. Kaam ka kram: PS II, phir PS I.",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.n3": {
+     "pehle": "Thylakoid membrane mein do ghere, har ghere mein LHC, proteins aur beech mein ek khaas chlorophyll a.",
+     "faisla": "sahi"
+    },
+    "h11-5b.k2.n4": {
+     "pehle": "Jaal: PS I ko pehle kaam karne wala likh dena. Naam discovery ke sequence se hain.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "1a15b0c64fe29330",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "Membrane",
+      "kism": "kya",
+      "q": "Membrane kis cheez ki bani hoti hai?",
+      "a": "Membrane zyadatar lipid ki do parton aur unmein dhanse proteins se bani hai. Thylakoid membrane mein pigments bhi inhi ke saath hote hain.",
+      "q_en": "What is a membrane made of?",
+      "a_en": "A membrane is mostly two layers of lipid with proteins set in them. In the thylakoid membrane the pigments sit with these too.",
+      "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+     },
+     {
+      "n": 3,
+      "cheez": "Protein",
+      "kism": "kyun",
+      "q": "Protein pigments ko pakad kar kyun rakhte hain?",
+      "a": "Taaki pigments sahi doori aur disha mein rahein. Bikhre hon to energy ek pigment se doosre tak theek se nahi pahunchti.",
+      "q_en": "Why do proteins hold the pigments?",
+      "a_en": "So that the pigments stay at the right distance and direction. If scattered, energy would not pass well from one pigment to the next.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 4,
+      "cheez": "Daal",
+      "kism": "kahan_gaya",
+      "q": "Daal aur doodh ka protein shareer mein kahan jaata hai?",
+      "a": "Pachne par protein amino acids mein toot jaata hai. Shareer un amino acids se apne naye protein banata hai.",
+      "q_en": "Where does the protein of dal and milk go in the body?",
+      "a_en": "On digestion, protein breaks into amino acids. The body builds its own new proteins from those amino acids.",
+      "srot": "NCERT Science Class 10, Chapter 5 (Life Processes)"
+     },
+     {
+      "n": 4,
+      "cheez": "Doodh",
+      "kism": "farak",
+      "q": "Doodh ka protein aur patti ka protein ek hi hai kya?",
+      "a": "Nahi. Dono amino acids se bane hain, par unki tarteeb alag hai, isliye unka kaam bhi alag hai.",
+      "q_en": "Is the protein in milk the same as the protein in a leaf?",
+      "a_en": "No. Both are made of amino acids, but their order differs, so their work differs too.",
+      "srot": "NCERT Biology Class 11, Chapter 9 (Biomolecules)"
+     },
+     {
+      "n": 7,
+      "cheez": "Protein complex",
+      "kism": "farak",
+      "q": "Protein complex akele protein se kaise alag hai?",
+      "a": "Akela protein ek molecule hai; complex kai proteins ka juda jhund hai. Complex ke hisse milkar woh kaam karte hain jo ek akela nahi karta.",
+      "q_en": "How is a protein complex different from a single protein?",
+      "a_en": "A single protein is one molecule; a complex is a joined group of many proteins. Its parts together do work that one alone does not.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 8,
+      "cheez": "Purzon wali machine",
+      "kism": "agar_na",
+      "q": "Machine ka ek purza na ho to kya hoga?",
+      "a": "Machine theek se nahi chalegi. Protein complex mein bhi koi zaroori protein na ho, to uska kaam ruk sakta hai.",
+      "q_en": "What if one part of the machine is missing?",
+      "a_en": "The machine will not run properly. In a protein complex too, if a needed protein is missing, its work can stop.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 11,
+      "cheez": "Chloroplast",
+      "kism": "kahan_se",
+      "q": "Chloroplast patti mein kahan milte hain?",
+      "a": "Zyadatar patti ke mesophyll cells mein. Ek cell mein kai chloroplast ho sakte hain.",
+      "q_en": "Where in the leaf are chloroplasts found?",
+      "a_en": "Mostly in the mesophyll cells of the leaf. One cell can have many chloroplasts.",
+      "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+     },
+     {
+      "n": 11,
+      "cheez": "Thylakoid",
+      "kism": "kya",
+      "q": "Thylakoid ki thailiyan kaise lagi hoti hain?",
+      "a": "Sikkon ki tarah ek ke upar ek jami hoti hain; is dher ko granum kehte hain. Inke charon taraf ke dravya ko stroma kehte hain.",
+      "q_en": "How are the thylakoid sacs arranged?",
+      "a_en": "They are stacked one on another like coins; a stack is called a granum. The fluid around them is called the stroma.",
+      "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+     },
+     {
+      "n": 13,
+      "cheez": "LHC",
+      "kism": "number",
+      "q": "Ek LHC mein kitne pigment molecule hote hain?",
+      "a": "Sainkdon. LHC sainkdon pigment molecules ke proteins se judne se bante hain.",
+      "q_en": "How many pigment molecules are in one LHC?",
+      "a_en": "Hundreds. LHCs are made of hundreds of pigment molecules bound to proteins.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 14,
+      "cheez": "Kisan",
+      "kism": "kahan_gaya",
+      "q": "Kisan ki tarah LHC batori roshni kahan le jaata hai?",
+      "a": "Ek khaas chlorophyll a molecule tak, jise reaction centre kehte hain. Wahin se rasayanik kaam shuru hota hai.",
+      "q_en": "Like the farmer, where does the LHC take the light it gathers?",
+      "a_en": "To one special chlorophyll a molecule, called the reaction centre. Chemical work starts there.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 14,
+      "cheez": "Fasal",
+      "kism": "agar_na",
+      "q": "Roshni kam ho to LHC ki fasal ka kya hoga?",
+      "a": "Kam photon pakde jaayenge, isliye light reaction dheemi ho jaayegi. Kam roshni mein photosynthesis ka rate ghat jaata hai.",
+      "q_en": "If light is low, what happens to the LHC's harvest?",
+      "a_en": "Fewer photons will be caught, so the light reaction slows. In low light the rate of photosynthesis falls.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 9 (Photosynthesis: Physiological and Ecological Considerations)"
+     },
+     {
+      "n": 18,
+      "cheez": "Chlorophyll a",
+      "kism": "kyun",
+      "q": "LHC ke saath khaas chlorophyll a kyun chahiye?",
+      "a": "Kyunki wahi uchhla electron aage de sakta hai. LHC ke pigment sirf energy aage badhaate hain.",
+      "q_en": "Why does the LHC need a special chlorophyll a?",
+      "a_en": "Because only it can pass an excited electron on. The LHC's pigments only pass the energy along.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 20,
+      "cheez": "Reaction centre",
+      "kism": "shabd",
+      "q": "Photosystem ke us khaas chlorophyll a ko kya kehte hain?",
+      "a": "Reaction centre. Yahi ek chlorophyll a molecule electron chhodkar rasayanik kaam shuru karta hai.",
+      "q_en": "What is that special chlorophyll a of a photosystem called?",
+      "a_en": "The reaction centre. This one chlorophyll a molecule gives off an electron and starts the chemical work.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 21,
+      "cheez": "PS II",
+      "kism": "kahan_se",
+      "q": "PS II aur PS I thylakoid mein kahan baithe hain?",
+      "a": "Dono thylakoid membrane mein hain. PS II zyadatar granum ki judi parton mein, PS I stroma ki taraf khuli parton mein.",
+      "q_en": "Where in the thylakoid do PS II and PS I sit?",
+      "a_en": "Both are in the thylakoid membrane. PS II is mostly in the stacked layers of the granum, PS I in the layers open to the stroma.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 28,
+      "cheez": "Khoj ki patti",
+      "kism": "number",
+      "q": "Khoj ki patti par I aur II kya ginte hain?",
+      "a": "Yeh ki kaunsa photosystem pehle khoja gaya. Kaam mein pehle PS II aata hai, phir PS I.",
+      "q_en": "What do I and II count on the discovery strip?",
+      "a_en": "Which photosystem was discovered first. In the work, PS II comes first, then PS I.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 29,
+      "cheez": "PS I",
+      "kism": "kahan_se",
+      "q": "PS I ko electron kahan se milte hain?",
+      "a": "PS II se. PS II ke electron ek chain se hote hue PS I tak pahunchte hain.",
+      "q_en": "Where does PS I get its electrons from?",
+      "a_en": "From PS II. Electrons from PS II reach PS I through a chain.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 30,
+      "cheez": "Vaigyanik",
+      "kism": "kahan_se",
+      "q": "Vaigyanikon ko kaise pata chala ki photosystem do hain?",
+      "a": "Emerson ke prayog se. Lambi laal roshni ke saath chhoti wavelength ki roshni bhi dene par photosynthesis dono ke alag-alag jod se zyada hua.",
+      "q_en": "How did scientists learn there are two photosystems?",
+      "a_en": "From Emerson's experiment. Giving shorter-wavelength light along with far-red light gave more photosynthesis than the sum of the two given separately.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 31,
+      "cheez": "Register",
+      "kism": "farak",
+      "q": "Register ka roll number aur line ki jagah alag kyun?",
+      "a": "Kyunki roll number admission ke kram se tay hua, line ki jagah kaam se. Photosystem ke naam bhi khoj se hain, kaam se nahi.",
+      "q_en": "Why do the register's roll number and the line place differ?",
+      "a_en": "Because the roll number was set by admission order, the line place by the work. Photosystem names too come from discovery, not work.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 33,
+      "cheez": "Bachche",
+      "kism": "kya",
+      "q": "Bachche PS I aur PS II ka kram kaise yaad rakhein?",
+      "a": "Electron ke raaste se: paani se PS II, phir PS I, phir NADP⁺. Isliye kaam mein II pehle, I baad mein.",
+      "q_en": "How can students remember the order of PS I and PS II?",
+      "a_en": "By the electron's path: water to PS II, then PS I, then NADP⁺. So in the work II comes first, I after.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     }
+    ]
+   }
+  },
+  "h11-5c": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5c",
+   "saamaan": {},
+   "baatein": [
+    {
+     "point": "11.5-k3",
+     "shart": "Jab sainkdon pigment paas-paas, sahi disha mein bound hon, tab energy unse ek reaction centre tak pahunchti hai.",
+     "kyun": [
+      {
+       "n": 5,
+       "baat": "Energy transfer sirf bahut kam doori par hota hai, isliye protein pigmenton ko paas rakhta hai."
+      },
+      {
+       "n": 20,
+       "baat": "Alag pigment alag wavelengths lete hain, isliye ek saath zyada spectrum pakda jaata hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 24,
+       "soch": "Antenna mein har pigment tez roshni pakadne lagta hai.",
+       "sach": "Ek pigment ab bhi das hi baar pakadta hai; sirf reaction centre par sab ka jod aata hai."
+      },
+      {
+       "n": 9,
+       "soch": "Antenna ka har pigment electron deta hai.",
+       "sach": "Antenna sirf energy aage badhata hai; electron reaction centre deta hai."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "Gaon ki tanki bharo: kitne log baalti se paani daalein ki tanki kabhi khaali na ho.",
+      "badle": "tanki mein paani daalne wale logon ki ginti",
+      "sahi": "log badhne par tanki ka pump lagaataar chalta hai",
+      "galtiyan": [
+       {
+        "kare": "ek hi aadmi rakhta hai",
+        "dikhe": "pump ek baar chal kar der tak ruka rehta hai",
+        "wajah": "akele ki baalti kabhi-kabhi hi aati hai"
+       },
+       {
+        "kare": "log badhata hai par sabko alag-alag tankiyon par bhejta hai",
+        "dikhe": "har tanki aadhi khaali, koi pump nahi chalta",
+        "wajah": "energy ek hi jagah jama honi chahiye"
+       }
+      ],
+      "phir": "ab logon ki jagah pigment aur tanki ki jagah reaction centre: antenna mein pigment badhao",
+      "ganit": {
+       "nahi": "book koi number ya graph nahi deti; sirf akele aur toli ka fark"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Ek chlorophyll a ko chhod kar baaki saare pigment light harvesting system ya antennae banate hain."
+      },
+      {
+       "khaana": "andar jao",
+       "kya": "LHC ke andar: protein ke dhaanche par pigment kase hue, energy paas wale pigment par koodti hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Ek pigment itna dheema hai to kaam kaise chalta hai? Sainkdon pigment apni energy ek jagah bhejte hain, woh jagah vyast rehti hai."
+      }
+     ]
+    },
+    {
+     "point": "11.5-k4",
+     "shart": "Tab sach jab dhoop ek hi point par jama ho; kaagaz ki har jagah se naapo, jahan energy zyada jame wahin kaam pehle shuru.",
+     "kyun": [
+      {
+       "n": 32,
+       "baat": "Energy poore kaagaz par bant jaati hai, kisi ek jagah itni nahi jamti ki wahan badlaav shuru ho."
+      }
+     ],
+     "galat": [
+      {
+       "n": 31,
+       "soch": "Sheesha dhoop ko tez banata hai.",
+       "sach": "Sheeshe ke bina bhi utni hi dhoop aati hai; sheesha bas use ek point par la deta hai."
+      }
+     ],
+     "khel": {
+      "chaal": "pal chuno",
+      "lakshya": "Aatishi sheeshe ko aisi oonchai par rakho ki kaagaz sulag jaaye.",
+      "badle": "sheeshe ki kaagaz se oonchai",
+      "sahi": "roshni ek chhote point par milti hai aur kaagaz se dhuaan uthta hai",
+      "galtiyan": [
+       {
+        "kare": "sheesha kaagaz se chipka deta hai",
+        "dikhe": "bada halka dhabba banta hai, kaagaz safed rehta hai",
+        "wajah": "roshni ek point par nahi mili"
+       },
+       {
+        "kare": "sheesha bahut upar le jaata hai",
+        "dikhe": "point phir phail kar bada ho jaata hai, kuch nahi sulagta",
+        "wajah": "point ki sahi jagah guzar gayi"
+       }
+      ],
+      "phir": "ab sheeshe ki jagah antenna: reaction centre ko jhund ke beech rakho ya kinare par",
+      "ganit": {
+       "nahi": "misaal sirf energy ke ek jagah jamne ki hai, koi formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "tulna",
+       "kya": "Sheeshe ka chehra = antenna ke pigment; chamakta point = reaction centre chlorophyll a; kaagaz sulagna = rasayanik kaam ki shuruaat."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Suraj, sheesha, kaagaz par ek chamakta point aur patla dhuaan; bagal mein bina sheeshe wala safed kaagaz."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {
+      "isi": "pigments aur proteins ka intezaam (LHC aur photosystem)"
+     },
+     "pal": [
+      {
+       "shabd": "isi intezaam",
+       "cheez": "LHC",
+       "kriya": "dhoondhna",
+       "dikhe": "camera ek LHC ke paas jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [
+      "\"Sainkdon\" asli ginti nahi, andaza; koi pakka number screen par na likha jaaye."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek-do nahi",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "pehle do pigment"
+      },
+      {
+       "shabd": "sainkdon",
+       "cheez": "Pigment molecule",
+       "kriya": "ginna",
+       "dikhe": "phir jhund bharta jaaye",
+       "tak": "poora dhaancha pigmenton se bhara"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kas kar jude",
+       "cheez": "Protein",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "protein har pigment ko kas kar pakde"
+      },
+      {
+       "shabd": "bound",
+       "cheez": "Protein",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: BOUND"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sahi doori",
+       "cheez": "Pigment molecule",
+       "kriya": "naapna",
+       "dikhe": "do paas ke pigmenton ke beech chhoti naap ki lakeer"
+      },
+      {
+       "shabd": "sahi disha",
+       "cheez": "Pigment molecule",
+       "kriya": "bas dikhana",
+       "dikhe": "sab pigment ek hi disha mein mude, tike"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [
+      "Energy jaati hai, pigment nahi hilta."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "jhat se",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak ek pigment se paas wale par kude",
+       "tak": "paas wala pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "jhaanko",
+       "cheez": "PS II",
+       "kriya": "dhoondhna",
+       "dikhe": "camera photosystem ke ghere ke andar jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek chlorophyll a",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech ka ek chlorophyll a alag rang mein"
+      },
+      {
+       "shabd": "baaki saare",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "chaaron taraf baaki pigment ek saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakadte",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni kinare ke pigment par gire",
+       "tak": "kinare ka pigment"
+      },
+      {
+       "shabd": "aage badhaate",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak pigment se pigment beech ki or",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "light harvesting system",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: HARVESTING SYSTEM"
+      },
+      {
+       "shabd": "antennae",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: ANTENNAE"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "TV ka antenna",
+       "cheez": "TV antenna",
+       "kriya": "dikhna",
+       "dikhe": "ghar ki chhat par TV antenna"
+      },
+      {
+       "shabd": "mobile tower",
+       "cheez": "Mobile tower",
+       "kriya": "dikhna",
+       "dikhe": "door mobile tower"
+      },
+      {
+       "shabd": "tarangein pakadta",
+       "cheez": "Tarangein",
+       "kriya": "aana-jaana",
+       "dikhe": "hawa ki tarangein antenna tak aayein",
+       "tak": "TV antenna"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakadte",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni pigmenton par gire, kone mein antenna par tarangein",
+       "tak": "antenna ke pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahuvachan",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "\"ANTENNA\" ke aage \"E\" jud kar ANTENNAE"
+      },
+      {
+       "shabd": "sainkdon pigment",
+       "cheez": "Pigment molecule",
+       "kriya": "ginna",
+       "dikhe": "antenna ke pigment ek-ek kar chamak kar gine jaayein",
+       "tak": "poore antenna ke pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "Pigment abhi ek hi rang mein; unke naam agli line kholegi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kaun-kaun",
+       "cheez": "Pigment molecule",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier ek-rang antenna par ghoome"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kaagaz par alag",
+       "cheez": "Chromatogram",
+       "kriya": "dikhna",
+       "dikhe": "chromatogram ki chaar lakeerein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Chlorophyll b",
+       "cheez": "Chlorophyll b",
+       "kriya": "chamakna",
+       "dikhe": "antenna mein peela-hare pigment chamkein"
+      },
+      {
+       "shabd": "xanthophylls",
+       "cheez": "Xanthophyll",
+       "kriya": "chamakna",
+       "dikhe": "peele pigment chamkein"
+      },
+      {
+       "shabd": "carotenoids",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "naarangi pigment chamkein"
+      },
+      {
+       "shabd": "bahut saare chlorophyll a",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "sabse zyada neela-hare pigment chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "apni pasand ki wavelengths",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "alag rang ki kiranein apne-apne pigment par girein",
+       "tak": "apne pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Chlorophyll a aur b",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "neeli aur laal ke thode alag rang chl a aur chl b par"
+      },
+      {
+       "shabd": "carotenoids neeli",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "neeli kiran carotenoid par"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek saath",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "sab rangon ke pigment ek antenna mein"
+      },
+      {
+       "shabd": "zyada rang pakde",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kai rangon ki kiranein antenna mein samaa jaayein",
+       "tak": "antenna"
+      },
+      {
+       "shabd": "kam roshni bekaar",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "sirf thodi kiran paar nikle",
+       "tak": "antenna ke paar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "efficient",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: EFFICIENT"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {
+      "isi": "alag rangon ke pigmenton ka ek saath baithna"
+     },
+     "pal": [
+      {
+       "shabd": "zyada efficient",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "sab rangon ke pigmenton se chamak beech ki or",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "doosra fayda",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech ka reaction centre chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "das-ek baar",
+       "cheez": "Chlorophyll a",
+       "kriya": "ginna",
+       "dikhe": "akele pigment par ek second mein chamak gini jaayein",
+       "tak": "10 chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek hi jagah",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "sab pigmenton se chamak beech ki or chale, pahunchne se pehle ruke",
+       "tak": "reaction centre ke paas"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [
+      "Ek-ek pigment ab bhi das hi baar pakadta hai; tez sirf beech wali jagah hui."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "har second sainkdon",
+       "cheez": "Reaction centre",
+       "kriya": "ginna",
+       "dikhe": "reaction centre par chamak ka counter tez daude",
+       "tak": "sainkdon chamak ek second mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "vyast",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "reaction centre lagbhag lagaataar chamke"
+      },
+      {
+       "shabd": "lagaataar",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak ki dhaara beech tak bina ruke",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "akele nahi",
+       "cheez": "Chlorophyll a",
+       "kriya": "bas dikhana",
+       "dikhe": "baayein akela pigment, kabhi-kabhi chamak"
+      },
+      {
+       "shabd": "sainkdon ki toli",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "daayein poori toli, beech mein lagaataar chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek jagah kaun-si",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "beech ki jagah par khaali nishaan"
+      },
+      {
+       "shabd": "ek misaal",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "kone mein aatishi sheesha ubhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dhoop mein",
+       "cheez": "Suraj",
+       "kriya": "dikhna",
+       "dikhe": "upar tez suraj"
+      },
+      {
+       "shabd": "aatishi sheesha",
+       "cheez": "Aatishi sheesha",
+       "kriya": "dikhna",
+       "dikhe": "haath mein bada lens kaagaz ke upar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poore hisse par padi dhoop",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kiranein sheeshe ke poore chehre par girein",
+       "tak": "Aatishi sheesha"
+      },
+      {
+       "shabd": "chamakte bindu",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kiranein mud kar ek bindu par milein",
+       "tak": "kaagaz par bindu"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {
+      "usi": "sheeshe ka banaya chamakta bindu"
+     },
+     "pal": [
+      {
+       "shabd": "sulagne",
+       "cheez": "Kaagaz",
+       "kriya": "roop badalna",
+       "dikhe": "bindu par kaagaz bhoora phir kaala pade",
+       "tak": "kaala chhed"
+      },
+      {
+       "shabd": "dhuaan",
+       "cheez": "Dhuaan",
+       "kriya": "failna",
+       "dikhe": "bindu se patla dhuaan uthe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {
+      "wahi": "wahi suraj ki dhoop jo sheeshe par padti thi"
+     },
+     "pal": [
+      {
+       "shabd": "sheeshe ke bina",
+       "cheez": "Aatishi sheesha",
+       "kriya": "mitna",
+       "dikhe": "sheesha hat jaaye"
+      },
+      {
+       "shabd": "kyun nahi sulagta",
+       "cheez": "Roshni",
+       "kriya": "failna",
+       "dikhe": "dhoop poore kaagaz par padti rahe, kaagaz safed"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "thodi-thodi dhoop",
+       "cheez": "Roshni",
+       "kriya": "failna",
+       "dikhe": "poore kaagaz par barabar halki dhoop"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "itni energy nahi jamti",
+       "cheez": "Kaagaz",
+       "kriya": "bas dikhana",
+       "dikhe": "kaagaz safed hi rahe, koi chingari nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bada chehra",
+       "cheez": "Aatishi sheesha",
+       "kriya": "roop badalna",
+       "dikhe": "sheeshe ka chehra antenna ke pigmenton ke jhund mein badle",
+       "tak": "antenna"
+      },
+      {
+       "shabd": "batorte",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak jhund se beech ki or",
+       "tak": "beech"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chamakta bindu",
+       "cheez": "Reaction centre",
+       "kriya": "aana-jaana",
+       "dikhe": "bindu khisak kar khaas chlorophyll a par aa baithe",
+       "tak": "Reaction centre"
+      },
+      {
+       "shabd": "zyadatar energy",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak wahin milti jaaye",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kaagaz ka sulagna",
+       "cheez": "Kaagaz",
+       "kriya": "chamakna",
+       "dikhe": "kone mein kaagaz sulge, saath reaction centre par chamak"
+      },
+      {
+       "shabd": "rasayanik kaam",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "reaction centre tez chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "naam kya",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "bindu par khaali naam ka dabba"
+      },
+      {
+       "shabd": "figure mein",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "kone mein figure ki khidki khule"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5c.k3.k1": {
+     "pehle": "Energy transfer sirf bahut kam doori par hota hai, isliye protein pigmenton ko paas rakhta hai.",
+     "q": "Antenna mein pigmenton ka paas-paas hona energy pahunchane ke liye kyun zaroori hai?",
+     "baat": "Excitation energy ek pigment se doosre tak sirf bahut kam doori (kuch nanometre) par jaa sakti hai, isliye protein pigmenton ko paas-paas rakhta hai.",
+     "aur": {
+      "q": "Energy bina electron gaye doosre pigment tak kaise pahunchti hai?",
+      "a": "Excite hue pigment ke electrons ka hilta electric field paas wale pigment ke electrons ko bhi hila deta hai, jaise ek tuning ki do guitar strings. Yeh asar doori badhne par tezi se girta hai (doori ki chhathi power ke ulte), aur dono ki energy mel khaani chahiye.",
+      "tal": "resonance energy transfer"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.k2": {
+     "pehle": "Alag pigment alag wavelengths lete hain, isliye ek saath zyada spectrum pakda jaata hai.",
+     "q": "Antenna mein alag-alag pigment hone se photosynthesis zyada efficient kaise hota hai?",
+     "baat": "Alag pigment alag wavelengths sokhte hain, isliye milkar roshni ka zyada hissa pakda jaata hai aur uski energy reaction centre tak jaati hai.",
+     "aur": {
+      "q": "Ek pigment kuch hi wavelengths kyun sokhta hai?",
+      "a": "Photon tabhi sokha jaata hai jab uski energy pigment ke electron ki do energy levels ke antar ke barabar ho. Yeh antar molecule ki shape aur uski alternate double bonds ki lambai se tay hota hai; chlorophyll aur carotenoid ki banawat alag hai, isliye unki wavelengths alag.",
+      "tal": "energy levels ka antar"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.g1": {
+     "pehle": "Ek pigment ab bhi das hi baar pakadta hai; sirf reaction centre par sab ka jod aata hai.",
+     "lagta": "Antenna ke saath reaction centre tak kai guna zyada energy pahunchti hai, to lagta hai har pigment zyada roshni pakad raha hai.",
+     "sach": "Ek pigment ab bhi second mein lagbhag das hi photon pakadta hai; sirf reaction centre par sab ka jod aata hai.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.g2": {
+     "pehle": "Antenna sirf energy aage badhata hai; electron reaction centre deta hai.",
+     "lagta": "Antenna ke pigment bhi roshni sokhte hain aur unme chlorophyll a bhi hai, bilkul reaction centre jaisa; to kaam bhi ek jaisa lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.n1": {
+     "pehle": "Ek chlorophyll a ko chhod kar baaki saare pigment light harvesting system ya antennae banate hain.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.n2": {
+     "pehle": "LHC ke andar: protein ke dhaanche par pigment kase hue, energy paas wale pigment par koodti hai.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k3.n3": {
+     "pehle": "Ek pigment itna dheema hai to kaam kaise chalta hai? Sainkdon pigment apni energy ek jagah bhejte hain, woh jagah vyast rehti hai.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k4.k1": {
+     "pehle": "Energy poore kaagaz par bant jaati hai, kisi ek jagah itni nahi jamti ki wahan badlaav shuru ho.",
+     "q": "Sheeshe ke bina dhoop mein rakha kaagaz kyun nahi sulagta?",
+     "baat": "Tab dhoop poore kaagaz par bikhri padti hai; kisi ek jagah itni energy nahi jamti ki wahan ka taapmaan jalne layak ho jaaye.",
+     "aur": {
+      "q": "Ek jagah energy jamne se aag kaise lagti hai?",
+      "a": "Jagah ko mili energy uska taapmaan badhati hai, jabki garmi aas-paas nikalti rehti hai. Lens bade area ki dhoop ek chhote spot par laata hai, to wahan garmi aane ka rate jaane se zyada ho jaati hai, aur taapmaan kaagaz ke jalne ke taapmaan tak chadh jaata hai.",
+      "tal": "garmi aana banam jaana"
+     },
+     "srot": "NCERT Physics class 12, ch 9 (Ray Optics)",
+     "faisla": "sahi"
+    },
+    "h11-5c.k4.g1": {
+     "pehle": "Sheeshe ke bina bhi utni hi dhoop aati hai; sheesha bas use ek point par la deta hai.",
+     "lagta": "Sheeshe ke neeche ka spot bahut chamakta aur garam hota hai, bina sheeshe ki dhoop se kahin tez dikhta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k4.n1": {
+     "pehle": "Sheeshe ka chehra = antenna ke pigment; chamakta point = reaction centre chlorophyll a; kaagaz sulagna = rasayanik kaam ki shuruaat.",
+     "faisla": "sahi"
+    },
+    "h11-5c.k4.n2": {
+     "pehle": "Suraj, sheesha, kaagaz par ek chamakta point aur patla dhuaan; bagal mein bina sheeshe wala safed kaagaz.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "a9275ac2a707ca78",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "LHC",
+      "kism": "kyun",
+      "q": "Ek LHC mein itne sainkdon pigment kyun hote hain?",
+      "a": "Taaki kam roshni bhi bekaar na jaaye. Akela pigment bahut kam photon pakadta hai; sainkdon milkar ek jagah ko lagaataar energy dete hain.",
+      "q_en": "Why does one LHC have hundreds of pigments?",
+      "a_en": "So that even little light is not wasted. One pigment catches very few photons; hundreds together keep feeding one place with energy.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 4,
+      "cheez": "Protein",
+      "kism": "agar_na",
+      "q": "Protein na hon to pigments ka kya hoga?",
+      "a": "Pigments sahi doori aur disha mein nahi tikenge. Tab energy paas wale pigment tak theek se nahi pahunchegi aur zyada bekaar jaayegi.",
+      "q_en": "What would happen to the pigments without proteins?",
+      "a_en": "The pigments would not stay at the right distance and direction. Energy would not reach the next pigment well and more would be wasted.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 5,
+      "cheez": "Pigment molecule",
+      "kism": "number",
+      "q": "Energy ek pigment molecule se doosre tak kitni der mein koodti hai?",
+      "a": "Bahut jaldi: ek kood second ke arabvein hisse se bhi bahut kam samay leti hai.",
+      "q_en": "How long does energy take to jump from one pigment molecule to the next?",
+      "a_en": "Very fast: one jump takes much less than a billionth of a second.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 7,
+      "cheez": "PS II",
+      "kism": "kya",
+      "q": "PS II mein bhi aisa antenna hota hai?",
+      "a": "Haan. Har photosystem mein ek chlorophyll a ko chhodkar baaki saare pigment antenna banate hain.",
+      "q_en": "Does PS II also have such an antenna?",
+      "a_en": "Yes. In every photosystem all pigments except one chlorophyll a form the antenna.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 7,
+      "cheez": "Reaction centre",
+      "kism": "kya",
+      "q": "Chhoda hua woh ek chlorophyll a kya karta hai?",
+      "a": "Woh reaction centre banta hai. Antenna ki energy paakar wahi electron chhodta hai aur rasayanik kaam shuru karta hai.",
+      "q_en": "What does that one left-out chlorophyll a do?",
+      "a_en": "It forms the reaction centre. Receiving the antenna's energy, it gives off an electron and starts the chemical work.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 10,
+      "cheez": "TV antenna",
+      "kism": "farak",
+      "q": "TV antenna aur pigment antenna mein kya farak hai?",
+      "a": "TV antenna radio tarangein pakadkar bijli ka signal banata hai. Pigment antenna roshni pakadkar uski energy reaction centre tak bhejta hai.",
+      "q_en": "How is a TV antenna different from a pigment antenna?",
+      "a_en": "A TV antenna catches radio waves and makes an electric signal. A pigment antenna catches light and sends its energy to the reaction centre.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 10,
+      "cheez": "Mobile tower",
+      "kism": "farak",
+      "q": "Mobile tower ki tarangein roshni se kaise alag hain?",
+      "a": "Dono electromagnetic tarangein hain; farak wavelength ka hai. Mobile ki tarangein centimetre jitni lambi hain, dikhne wali roshni lagbhag 400 se 700 nm.",
+      "q_en": "How are mobile tower waves different from light?",
+      "a_en": "Both are electromagnetic waves; the difference is wavelength. Mobile waves are centimetres long, visible light about 400 to 700 nm.",
+      "srot": "NCERT Physics Class 12, Chapter 8 (Electromagnetic Waves)"
+     },
+     {
+      "n": 14,
+      "cheez": "Chromatogram",
+      "kism": "kya",
+      "q": "Chromatogram ke saare pigment antenna mein hi hote hain?",
+      "a": "Haan, chlorophyll b, xanthophylls, carotenoids aur zyadatar chlorophyll a antenna mein hote hain. Har photosystem mein sirf ek chlorophyll a reaction centre banta hai.",
+      "q_en": "Are all the chromatogram's pigments in the antenna?",
+      "a_en": "Yes, chlorophyll b, xanthophylls, carotenoids and most chlorophyll a are in the antenna. In each photosystem only one chlorophyll a forms the reaction centre.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 15,
+      "cheez": "Xanthophyll",
+      "kism": "kya",
+      "q": "Xanthophyll kaunsa rang sokhta hai?",
+      "a": "Zyadatar neeli roshni. Neeli sokh lene se woh khud peela dikhta hai.",
+      "q_en": "Which colour does xanthophyll absorb?",
+      "a_en": "Mostly blue light. Because it absorbs blue, it looks yellow itself.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 15,
+      "cheez": "Chlorophyll b",
+      "kism": "kahan_gaya",
+      "q": "Chlorophyll b apni pakdi energy kise deta hai?",
+      "a": "Paas ke chlorophyll a ko. Wahan se energy reaction centre tak pahunchti hai.",
+      "q_en": "To whom does chlorophyll b give the energy it catches?",
+      "a_en": "To a nearby chlorophyll a. From there the energy reaches the reaction centre.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Carotenoid",
+      "kism": "kyun_nahi",
+      "q": "Carotenoid laal roshni kyun nahi sokhta?",
+      "a": "Laal roshni ki energy uske electron ko uchhalne ke liye kam padti hai. Uski banawat neeli-hari roshni ki energy se mel khaati hai.",
+      "q_en": "Why does a carotenoid not absorb red light?",
+      "a_en": "Red light's energy is too little to lift its electrons. Its structure matches the energy of blue-green light.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Carotenoid",
+      "kism": "kya",
+      "q": "Carotenoid roshni pakadne ke alawa kya karta hai?",
+      "a": "Chlorophyll a ko tez roshni ke nuksaan se bachata hai. Is nuksaan ko photo-oxidation kehte hain.",
+      "q_en": "What does a carotenoid do besides catching light?",
+      "a_en": "It protects chlorophyll a from damage by strong light. This damage is called photo-oxidation.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Chlorophyll a",
+      "kism": "kyun_nahi",
+      "q": "Chlorophyll a hari roshni kyun nahi sokhta?",
+      "a": "Woh hari roshni bahut kam sokhta hai, bilkul na sokhe aisa nahi. Isliye hari roshni lautkar aankh tak aati hai aur patti hari dikhti hai.",
+      "q_en": "Why does chlorophyll a not absorb green light?",
+      "a_en": "It absorbs very little green light, not none. So green light comes back to the eye and the leaf looks green.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 25,
+      "cheez": "Reaction centre",
+      "kism": "agar_na",
+      "q": "Reaction centre par zaroorat se zyada energy aaye to?",
+      "a": "Tez roshni mein faltu energy garmi banakar nikaali jaati hai, carotenoids isme madad karte hain. Phir bhi bahut tez roshni nuksaan kar sakti hai.",
+      "q_en": "What if more energy than needed reaches the reaction centre?",
+      "a_en": "In strong light the extra energy is given off as heat, with carotenoids helping. Still, very strong light can cause damage.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 28,
+      "cheez": "Aatishi sheesha",
+      "kism": "kya",
+      "q": "Aatishi sheesha dhoop ko ek point par kaise laata hai?",
+      "a": "Yeh convex lens hai. Isse guzarti roshni ek point par aakar milti hai, jise focus kehte hain.",
+      "q_en": "How does a magnifying glass bring sunlight to one point?",
+      "a_en": "It is a convex lens. Light passing through it bends and meets at one point, called the focus.",
+      "srot": "NCERT Science Class 10, Chapter 10 (Light: Reflection and Refraction)"
+     },
+     {
+      "n": 28,
+      "cheez": "Suraj",
+      "kism": "kya",
+      "q": "Suraj ki dhoop mein kaun-kaun se rang hote hain?",
+      "a": "Bainganee se laal tak saare rang. Prism se guzarne par yeh rang alag-alag dikhte hain.",
+      "q_en": "Which colours are in sunlight?",
+      "a_en": "All colours from violet to red. Passed through a prism, these colours show separately.",
+      "srot": "NCERT Science Class 10, Chapter 11 (The Human Eye and the Colourful World)"
+     },
+     {
+      "n": 30,
+      "cheez": "Kaagaz",
+      "kism": "kyun",
+      "q": "Point par kaagaz kyun sulagta hai?",
+      "a": "Kyunki point par bahut si dhoop ki energy chhoti jagah mein jamti hai. Kaagaz itna garam hota hai ki uska jalne ka taapmaan paar ho jaata hai.",
+      "q_en": "Why does the paper catch fire at the point?",
+      "a_en": "Because much of the sunlight's energy gathers in a small spot. The paper gets hot enough to pass its ignition temperature.",
+      "srot": "NCERT Science Class 8, Chapter 6 (Combustion and Flame)"
+     }
+    ]
+   }
+  },
+  "h11-5d": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5d",
+   "saamaan": {},
+   "baatein": [
+    {
+     "point": "11.5-k5",
+     "shart": "Zigzag mein sirf energy chalti hai; chaude teer par reaction centre ka ek electron primary acceptor tak jaata hai.",
+     "kyun": [
+      {
+       "n": 10,
+       "baat": "Energy sirf paas wale pigment tak hi jaa sakti hai, isliye raasta pigment-pigment toot-ta zigzag banta hai."
+      },
+      {
+       "n": 23,
+       "baat": "Bahut energy par electron ko molecule baandh kar nahi rakh paata, isliye woh nikal jaata hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 29,
+       "soch": "Zigzag par electron ek pigment se doosre tak bhaagta hai.",
+       "sach": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf chamak koodti hai."
+      },
+      {
+       "n": 11,
+       "soch": "Energy ke saath pigment bhi beech ki or khisakte hain.",
+       "sach": "Pigment protein par kase hain; figure mein ovals apni jagah tike rehte hain."
+      }
+     ],
+     "khel": {
+      "chaal": "raasta chalao",
+      "lakshya": "Mele mein khabar aur thaila pahunchao: khabar log aapas mein bolein, thaila ek aadmi le jaaye.",
+      "badle": "kaun si cheez kis raaste bhejni hai: haath se haath ya seedhe chal kar",
+      "sahi": "khabar logon ke muh se aage badhti hai, thaila ek aadmi leke gate tak jaata hai",
+      "galtiyan": [
+       {
+        "kare": "thaila bhi haath se haath bhejta hai",
+        "dikhe": "thaila har haath mein rukta hai aur beech mein gir jaata hai",
+        "wajah": "thaila asli cheez hai, use koi ek hi le jaata hai"
+       },
+       {
+        "kare": "khabar ke liye ek aadmi ko daudaata hai",
+        "dikhe": "aadmi bheed mein atak jaata hai, khabar der se pahunchti hai",
+        "wajah": "khabar paas-paas se hi tez failti hai"
+       }
+      ],
+      "phir": "ab khabar ki jagah energy aur thaile ki jagah electron: figure mein zigzag aur chauda teer chuno",
+      "ganit": {
+       "nahi": "figure ka raasta hai, koi graph ya formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "chitra",
+       "kya": "Figure 11.4: photon kinare ke pigment par, zigzag beech tak, reaction centre se chauda teer upar primary acceptor tak."
+      },
+      {
+       "khaana": "kadam",
+       "kya": "Photon pada → energy pigment se pigment → reaction centre → electron excite → primary acceptor ne pakda."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Zigzag aur chauda teer alag kyun? Zigzag mein sirf energy, chaude teer mein ek electron sach mein jaata hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Primary acceptor = uchhla electron sabse pehle lene wala molecule; reaction centre = ek chlorophyll a."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {
+      "wahi": "roshni batorne wala jhund, LHC"
+     },
+     "pal": [
+      {
+       "shabd": "ek-ek hissa",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "poora figure ubhre, label: The light harvesting complex"
+      },
+      {
+       "shabd": "roshni batorne wala jhund",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "ovals ka jhund halka chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ovals ka ek jhund",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "beech ke ovals ek saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {
+      "yahi": "beech ke ovals"
+     },
+     "pal": [
+      {
+       "shabd": "Pigment molecules",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "label: pigment molecules"
+      },
+      {
+       "shabd": "har oval",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "ek oval akela chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {
+      "yahi": "figure ke pigment ovals"
+     },
+     "pal": [
+      {
+       "shabd": "antenna",
+       "cheez": "Pigment molecule",
+       "kriya": "dikhna",
+       "dikhe": "poore jhund par label: antenna"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sab ek jaise",
+       "cheez": "Pigment molecule",
+       "kriya": "bas dikhana",
+       "dikhe": "saare ovals ek hi hare rang mein"
+      },
+      {
+       "shabd": "kai tarah",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "ovals par halke alag rang: chl a, chl b, carotenoid"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahar se ek nishaan",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "laal nishaan bahar se kinare ke pigment par gire",
+       "tak": "kinare ka pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chhote-chhote packet",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni ki dhaara alag-alag packet mein aaye",
+       "tak": "kinare ka pigment"
+      },
+      {
+       "shabd": "photon",
+       "cheez": "Photon",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PHOTON"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni ka ek packet",
+       "cheez": "Photon",
+       "kriya": "chamakna",
+       "dikhe": "laal nishaan chamke, label: photon"
+      },
+      {
+       "shabd": "kinare wale pigment",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "kinare ka pigment chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "zigzag raasta",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak pigment se pigment zigzag chale",
+       "se": "kinare ka pigment",
+       "tak": "jhund ka beech"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kood-kood kar",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "har kood par agla pigment chamke",
+       "tak": "paas wala pigment"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "apni jagah se nahi hilta",
+       "cheez": "Pigment molecule",
+       "kriya": "bas dikhana",
+       "dikhe": "chamak koodti rahe, ovals jahan the wahin"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {
+      "yahi": "zigzag ke ant wala khaas chlorophyll a"
+     },
+     "pal": [
+      {
+       "shabd": "zigzag jahan khatam",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak zigzag ke ant tak",
+       "tak": "Reaction centre"
+      },
+      {
+       "shabd": "reaction centre",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "label: reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {
+      "yahi": "reaction centre"
+     },
+     "pal": [
+      {
+       "shabd": "chamakta bindu",
+       "cheez": "Aatishi sheesha",
+       "kriya": "dikhna",
+       "dikhe": "kone mein sheeshe ka chamakta bindu"
+      },
+      {
+       "shabd": "zyadatar energy",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "reaction centre tez chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Reaction",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "\"REACTION\" ude reaction centre par, label: rasayanik badlaav"
+      },
+      {
+       "shabd": "centre",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "\"CENTRE\" ude jhund ke beech, label: beech ki jagah"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "reaction centre kehte",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: REACTION CENTRE"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chauda, seedha teer",
+       "cheez": "Chauda teer",
+       "kriya": "dikhna",
+       "dikhe": "reaction centre se chauda teer upar ubhre"
+      },
+      {
+       "shabd": "alag oval",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "teer ke sire par peela oval"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "electron ka safar",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron chaude teer par chale",
+       "tak": "Primary acceptor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "clue",
+       "cheez": "Seedhi",
+       "kriya": "dikhna",
+       "dikhe": "kone mein seedhi ka chhota chitra"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "alag-alag oonchai",
+       "cheez": "Atom",
+       "kriya": "dikhna",
+       "dikhe": "atom ke paas energy ki kai haalatein"
+      },
+      {
+       "shabd": "seedhi ke paaydaan",
+       "cheez": "Seedhi",
+       "kriya": "dikhna",
+       "dikhe": "haalatein paaydaan ban jaayein, electron neeche wale par"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "energy milte hi",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak electron tak pahunche",
+       "tak": "Electron"
+      },
+      {
+       "shabd": "uchhal jaata",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron oonche paaydaan par uchhle",
+       "se": "neecha paaydaan",
+       "tak": "ooncha paaydaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "excite",
+       "cheez": "Electron",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: EXCITE"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "itni energy",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "badi chamak reaction centre tak",
+       "tak": "Reaction centre"
+      },
+      {
+       "shabd": "tik hi na paaye",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron sabse oonchi haalat tak uchhle aur kinare par thahar jaaye",
+       "tak": "molecule ka kinara"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "molecule chhod kar",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron molecule se bahar nikle",
+       "tak": "molecule ke bahar"
+      },
+      {
+       "shabd": "bilkul sahi",
+       "cheez": "Electron",
+       "kriya": "chamakna",
+       "dikhe": "electron par ✓"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "uchhalta hai",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron reaction centre se upar uchhle",
+       "tak": "Primary acceptor"
+      },
+      {
+       "shabd": "turant pakad leta",
+       "cheez": "Primary acceptor",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "peela oval electron ko pakad le"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "primary acceptor",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: PRIMARY ACCEPTOR"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Primary",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "\"PRIMARY\" ude pehli pakad par, label: pehla"
+      },
+      {
+       "shabd": "acceptor",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "\"ACCEPTOR\" ude oval par, label: lene wala"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sabse pehle leta",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron seedhe oval mein",
+       "tak": "Primary acceptor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "zigzag aur chauda teer",
+       "cheez": "Chauda teer",
+       "kriya": "chamakna",
+       "dikhe": "zigzag aur chauda teer alag rang mein saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sirf energy",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "zigzag par sirf chamak chale",
+       "tak": "Reaction centre"
+      },
+      {
+       "shabd": "koi electron nahi",
+       "cheez": "Electron",
+       "kriya": "bas dikhana",
+       "dikhe": "zigzag par electron nahi; ✕"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sach mein",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "chaude teer par electron chale",
+       "tak": "Primary acceptor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {
+      "yahi": "electron ka reaction centre se primary acceptor tak jaana"
+     },
+     "pal": [
+      {
+       "shabd": "rasayanik kaam",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "reaction centre chamke"
+      },
+      {
+       "shabd": "apni jagah chhod kar",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron oval ke paas jaaye, reaction centre par khaali jagah",
+       "tak": "Primary acceptor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khoya electron",
+       "cheez": "Reaction centre",
+       "kriya": "dikhna",
+       "dikhe": "reaction centre ki khaali jagah par chhota ?"
+      },
+      {
+       "shabd": "aage kahan deta",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "oval se aage shaakhon wala khaali teer"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5d.k5.k1": {
+     "pehle": "Energy sirf paas wale pigment tak hi jaa sakti hai, isliye raasta pigment-pigment toot-ta zigzag banta hai.",
+     "q": "Figure mein antenna se reaction centre tak energy ka raasta zigzag kyun dikhaya gaya hai?",
+     "baat": "Energy ek pigment se bas paas wale pigment tak jaati hai, isliye woh pigment-pigment kadamon mein chalti hai aur raasta zigzag banta hai.",
+     "aur": {
+      "q": "Energy ek hi kood mein seedhe reaction centre tak kyun nahi jaati?",
+      "a": "Transfer sirf kuch nanometre tak hota hai, jabki antenna sainkdon pigmenton jitna bada hai. Isliye energy beech ke pigmenton par ruk-ruk kar jaati hai; har kadam ki disha paas wale pigment ki jagah aur disha se tay hoti hai, isliye raasta seedhi line nahi banta.",
+      "tal": "transfer ki chhoti doori"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.k2": {
+     "pehle": "Bahut energy par electron ko molecule baandh kar nahi rakh paata, isliye woh nikal jaata hai.",
+     "q": "Bahut energy milne par reaction centre ka electron apna molecule chhod kar kahan jaata hai?",
+     "baat": "Excite hone par electron itni oonchi energy par hota hai ki paas ka primary acceptor use reaction centre se zyada kas kar pakad leta hai, isliye electron acceptor par chala jaata hai.",
+     "aur": {
+      "q": "Acceptor woh electron wapas reaction centre ko kyun nahi lauta deta?",
+      "a": "Acceptor par aate hi electron thodi energy kho deta hai, aur acceptor use jaldi agle carrier ko de deta hai. Wapas jaane ke liye use woh khoyi energy phir chahiye, isliye aage jaana wapas aane se kahin tez hota hai.",
+      "tal": "energy ki seedhi neeche"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.g1": {
+     "pehle": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf chamak koodti hai.",
+     "lagta": "Aage chal kar reaction centre se electron hi primary acceptor tak jaata hai, to lagta hai zigzag par bhi wahi chal raha hai.",
+     "sach": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf excitation energy koodti hai.",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.g2": {
+     "pehle": "Pigment protein par kase hain; figure mein ovals apni jagah tike rehte hain.",
+     "lagta": "Figure mein teer pigmenton ke beech se centre ki or badhta hai, aur energy ka jaana kisi cheez ke chalne jaisa lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.n1": {
+     "pehle": "Figure 11.4: photon kinare ke pigment par, zigzag beech tak, reaction centre se chauda teer upar primary acceptor tak.",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.n2": {
+     "pehle": "Photon pada → energy pigment se pigment → reaction centre → electron excite → primary acceptor ne pakda.",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.n3": {
+     "pehle": "Zigzag aur chauda teer alag kyun? Zigzag mein sirf energy, chaude teer mein ek electron sach mein jaata hai.",
+     "faisla": "sahi"
+    },
+    "h11-5d.k5.n4": {
+     "pehle": "Primary acceptor = uchhla electron sabse pehle lene wala molecule; reaction centre = ek chlorophyll a.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "3f315a5a992f5b61",
+    "sawaal": [
+     {
+      "n": 5,
+      "cheez": "Pigment molecule",
+      "kism": "kya",
+      "q": "Asal mein yeh pigment molecule kaun-kaun se hain?",
+      "a": "Chlorophyll a, chlorophyll b, xanthophylls aur carotenoids. Figure sabko ek jaisa hara dikhata hai, par inka rang aur sokhi roshni alag hai.",
+      "q_en": "Which pigment molecules are these really?",
+      "a_en": "Chlorophyll a, chlorophyll b, xanthophylls and carotenoids. The figure draws all alike green, but their colour and absorbed light differ.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 7,
+      "cheez": "Photon",
+      "kism": "number",
+      "q": "Ek photon mein kitni energy hoti hai?",
+      "a": "Yeh uski wavelength par nirbhar hai: wavelength jitni chhoti, energy utni zyada. Isliye neela photon laal se zyada energy rakhta hai.",
+      "q_en": "How much energy does one photon have?",
+      "a_en": "It depends on its wavelength: the shorter the wavelength, the more the energy. So a blue photon carries more energy than a red one.",
+      "srot": "NCERT Physics Class 12, Chapter 11 (Dual Nature of Radiation and Matter)"
+     },
+     {
+      "n": 8,
+      "cheez": "Photon",
+      "kism": "kahan_se",
+      "q": "Patti par yeh photon kahan se aata hai?",
+      "a": "Suraj se. Suraj apni garmi se har disha mein roshni ke photon chhodta hai.",
+      "q_en": "Where does this photon on the leaf come from?",
+      "a_en": "From the Sun. The Sun's heat makes it send out photons of light in every direction.",
+      "srot": "NCERT Physics Class 12, Chapter 11 (Dual Nature of Radiation and Matter)"
+     },
+     {
+      "n": 8,
+      "cheez": "Photon",
+      "kism": "kahan_gaya",
+      "q": "Pigment par padkar photon kahan gaya?",
+      "a": "Pigment ne use sokh liya; ab woh photon nahi raha. Uski energy pigment ke paas aa gayi.",
+      "q_en": "Where did the photon go after hitting the pigment?",
+      "a_en": "The pigment absorbed it; it is no longer a photon. Its energy is now with the pigment.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 12,
+      "cheez": "Reaction centre",
+      "kism": "farak",
+      "q": "Reaction centre ka chlorophyll a antenna wale se kaise alag hai?",
+      "a": "Yeh apne khaas proteins ke beech, primary acceptor ke paas baitha hai. Isliye uchhla electron yahin se aage jaata hai.",
+      "q_en": "How is the reaction centre's chlorophyll a different from the antenna's?",
+      "a_en": "It sits among its special proteins, next to the primary acceptor. So the excited electron moves on from here.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 16,
+      "cheez": "Primary acceptor",
+      "kism": "kya",
+      "q": "Primary acceptor kaunsa molecule hai?",
+      "a": "PS II mein yeh pheophytin hai, jo magnesium ke bina wala chlorophyll jaisa molecule hai. PS I mein yeh ek khaas chlorophyll a hai.",
+      "q_en": "Which molecule is the primary acceptor?",
+      "a_en": "In PS II it is pheophytin, a chlorophyll-like molecule without magnesium. In PS I it is a special chlorophyll a.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Electron",
+      "kism": "kahan_se",
+      "q": "Teer wala electron kahan se aaya?",
+      "a": "Reaction centre ke chlorophyll a ka apna electron hai. Energy milne par woh use chhod deta hai.",
+      "q_en": "Where did the arrow's electron come from?",
+      "a_en": "It is the reaction centre chlorophyll a's own electron. On getting energy, it gives it off.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 19,
+      "cheez": "Atom",
+      "kism": "kya",
+      "q": "Atom mein electron kahan rehte hain?",
+      "a": "Nucleus ke charon taraf tay energy levels mein. Har level ki apni ek khaas energy hoti hai.",
+      "q_en": "Where do electrons stay in an atom?",
+      "a_en": "In fixed energy levels around the nucleus. Each level has its own particular energy.",
+      "srot": "NCERT Chemistry Class 11, Chapter 2 (Structure of Atom)"
+     },
+     {
+      "n": 20,
+      "cheez": "Electron",
+      "kism": "agar_na",
+      "q": "Energy kam mile to electron ka kya hoga?",
+      "a": "Do paaydaanon ke farak se kam energy par electron upar nahi uchhalta. Isliye har pigment kuchh khaas wavelengths hi sokhta hai.",
+      "q_en": "What happens to the electron if it gets too little energy?",
+      "a_en": "With less energy than the gap between two steps, the electron does not jump up. So each pigment absorbs only certain wavelengths.",
+      "srot": "NCERT Chemistry Class 11, Chapter 2 (Structure of Atom)"
+     },
+     {
+      "n": 21,
+      "cheez": "Electron",
+      "kism": "kahan_gaya",
+      "q": "Excite hua electron kuchh der baad kahan jaata hai?",
+      "a": "Use koi na le to woh neeche ke paaydaan par laut aata hai. Tab uski energy paas ke pigment ko jaati hai, ya garmi ya halki roshni banti hai.",
+      "q_en": "Where does an excited electron go after a while?",
+      "a_en": "If nothing takes it, it drops back to the lower step. Its energy then goes to a nearby pigment, or becomes heat or faint light.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 25,
+      "cheez": "Primary acceptor",
+      "kism": "kahan_gaya",
+      "q": "Electron lekar primary acceptor ka kya hota hai?",
+      "a": "Woh reduce ho jaata hai, yaani uspar ek electron zyada ho jaata hai. Phir woh yeh electron agle molecule ko de deta hai.",
+      "q_en": "What becomes of the primary acceptor after taking the electron?",
+      "a_en": "It becomes reduced, meaning it has one extra electron. Then it passes this electron to the next molecule.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 27,
+      "cheez": "Primary acceptor",
+      "kism": "kyun_nahi",
+      "q": "Primary acceptor electron wapas reaction centre ko kyun nahi deta?",
+      "a": "Woh electron turant aage ke molecule ko de deta hai. Isliye wapas lautne ka mauka bahut kam rehta hai.",
+      "q_en": "Why does the primary acceptor not give the electron back to the reaction centre?",
+      "a_en": "It quickly passes the electron to the next molecule. So the chance to go back stays very small.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 31,
+      "cheez": "Reaction centre",
+      "kism": "kahan_gaya",
+      "q": "Electron dene ke baad reaction centre mein kya bachta hai?",
+      "a": "Ek electron ki kami, yaani positive charge. Yeh kami doosra electron milne par hi bharti hai.",
+      "q_en": "What is left in the reaction centre after it gives the electron?",
+      "a_en": "A missing electron, that is a positive charge. This gap is filled only when another electron arrives.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     }
+    ]
+   }
+  },
+  "h11-5e": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5e",
+   "saamaan": {
+    "Absorption spectrum": [
+     {
+      "naam": "Graph ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 600,
+       "x_tak": 750,
+       "x_kadam": 20,
+       "y_se": 0,
+       "y_tak": 1.2,
+       "x_naam": "wavelength (nm)",
+       "y_naam": "absorption",
+       "ank": 1
+      }
+     },
+     {
+      "naam": "Chlorophyll a ki curve",
+      "card": "naap.vakra",
+      "par": "Graph ke axes"
+     },
+     {
+      "naam": "P680 ki curve",
+      "card": "naap.vakra",
+      "par": "Graph ke axes"
+     },
+     {
+      "naam": "P700 ki curve",
+      "card": "naap.vakra",
+      "par": "Graph ke axes"
+     },
+     {
+      "naam": "Chlorophyll a ki choti",
+      "card": "naap.bindu",
+      "par": "Graph ke axes",
+      "kahan": 665,
+      "maan": {
+       "maan": 665,
+       "uncha": 1,
+       "naam": "choti"
+      }
+     },
+     {
+      "naam": "P680 ki choti",
+      "card": "naap.bindu",
+      "par": "Graph ke axes",
+      "kahan": 680,
+      "maan": {
+       "maan": 680,
+       "uncha": 1,
+       "naam": "P680"
+      }
+     },
+     {
+      "naam": "P700 ki choti",
+      "card": "naap.bindu",
+      "par": "Graph ke axes",
+      "kahan": 700,
+      "maan": {
+       "maan": 700,
+       "uncha": 1,
+       "naam": "P700"
+      }
+     }
+    ],
+    "Exam ki jodi": [
+     {
+      "naam": "Exam ki jodi",
+      "card": "naap.talika",
+      "maan": {
+       "khaane": 3,
+       "panktiyan": 2,
+       "naam": "Photosystem | Reaction centre | Choti",
+       "ikai": " |  | nm",
+       "p1": "PS I | P700 | 700",
+       "p2": "PS II | P680 | 680"
+      }
+     }
+    ]
+   },
+   "gati_aur": {
+    "chla": {
+     "naam": "akele chlorophyll a ki laal choti",
+     "kanoon": {
+      "kya": "ghanti",
+      "had": 1,
+      "beech": 665,
+      "baayein": 15,
+      "neev": 0,
+      "se": 600,
+      "tak": 750,
+      "gawah": [
+       [
+        665,
+        1
+       ]
+      ]
+     },
+     "srot": "kitab"
+    },
+    "p680": {
+     "naam": "P680 ki choti",
+     "kanoon": {
+      "kya": "ghanti",
+      "had": 1,
+      "beech": 680,
+      "baayein": 15,
+      "neev": 0,
+      "se": 600,
+      "tak": 750,
+      "gawah": [
+       [
+        680,
+        1
+       ]
+      ]
+     },
+     "srot": "kitab"
+    },
+    "p700": {
+     "naam": "P700 ki choti",
+     "kanoon": {
+      "kya": "ghanti",
+      "had": 1,
+      "beech": 700,
+      "baayein": 15,
+      "neev": 0,
+      "se": 600,
+      "tak": 750,
+      "gawah": [
+       [
+        700,
+        1
+       ]
+      ]
+     },
+     "srot": "kitab"
+    }
+   },
+   "kiska": {
+    "Chlorophyll a ki curve": "chla",
+    "Chlorophyll a ki choti": "chla",
+    "P680 ki curve": "p680",
+    "P680 ki choti": "p680",
+    "P700 ki curve": "p700",
+    "P700 ki choti": "p700"
+   },
+   "baatein": [
+    {
+     "point": "11.5-k6",
+     "shart": "Har photosystem ka reaction centre ek chlorophyll a hai; naam ka number uske absorption peak ka nm hai.",
+     "kyun": [
+      {
+       "n": 17,
+       "baat": "Aas-paas ke proteins chlorophyll a ke electrons ki energy thodi badal dete hain, isliye peak lambi wavelength par khisakta hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 13,
+       "soch": "P700 aur P680 do naye pigment hain.",
+       "sach": "Chromatogram par koi paanchvi lakeer nahi; dono chlorophyll a hain, protein ke beech."
+      },
+      {
+       "n": 18,
+       "soch": "Bada number, yaani PS II wala 680, PS I se aage.",
+       "sach": "680 nm, 700 nm se chhoti wavelength hai, graph par baayein."
+      }
+     ],
+     "khel": {
+      "chaal": "jagah dikhao",
+      "lakshya": "Radio ke do station sahi frequency par lagao taaki dono gaane saaf bajein.",
+      "badle": "har station ki sui dial par kahan rukti hai",
+      "sahi": "dono station apni jagah par saaf bajte hain",
+      "galtiyan": [
+       {
+        "kare": "dono ko ek hi jagah lagata hai",
+        "dikhe": "dono gaane milkar shor ban jaate hain",
+        "wajah": "do station alag number par hain"
+       },
+       {
+        "kare": "station ke naam ka number chhod kar andaaze se lagata hai",
+        "dikhe": "sirf sarsarahat aati hai",
+        "wajah": "naam ka number hi uski jagah batata hai"
+       }
+      ],
+      "phir": "ab radio ki jagah absorption graph: P680 aur P700 ki choti apni wavelength par lagao",
+      "ganit": {
+       "lakshya": "Graph par P680 aur P700 ki choti sahi wavelength par rakho.",
+       "badle": "har choti ka point axis par",
+       "sahi": "P680 ki choti 700 wali se baayein aur P700 ki daayein baithti hai"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "table",
+       "kya": "PS I: P700, 700 nm. PS II: P680, 680 nm. Dono chlorophyll a."
+      },
+      {
+       "khaana": "seedhi baat",
+       "kya": "Absorption peak ya maxima: woh wavelength jahan pigment sabse zyada light leta hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Akele chlorophyll a ka laal peak lagbhag 660-670 nm, to reaction centre ka 680 ya 700 kyun? Proteins ka maahaul peak khiskaata hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: P ko photon ya protein likhna. P = pigment, number = peak ka nm."
+      }
+     ]
+    },
+    {
+     "point": "11.5-k7",
+     "shart": "Jab photon antenna ke kisi bhi pigment par pade; energy ka safar us pigment se naapo, aage yaani reaction centre ki or.",
+     "kyun": [
+      {
+       "n": 27,
+       "baat": "Har kood par thodi energy heat ban jaati hai, isliye wapas oonchi energy wale pigment par jaana mushkil, aage jaana aasan."
+      }
+     ],
+     "galat": [
+      {
+       "n": 31,
+       "soch": "Jis pigment ne photon pakda wahi electron deta hai.",
+       "sach": "Carotenoid ne photon liya, par electron sirf P680 se primary acceptor tak gaya."
+      }
+     ],
+     "khel": {
+      "chaal": "raasta chalao",
+      "lakshya": "Sheher ki daak ko gaon se head office tak kam kharch mein pahunchao.",
+      "badle": "har chauraahe par daak kis daftar ko jaaye",
+      "sahi": "daak chhote daftaron se hoti hui head office pahunchti hai aur wahi gaadi bhejta hai",
+      "galtiyan": [
+       {
+        "kare": "daak ko waapas gaon ki or bhej deta hai",
+        "dikhe": "daak ghoom kar fir gaon aati hai aur phat jaati hai",
+        "wajah": "har kadam par kuch kharch hota hai, raasta ek taraf hi tikta hai"
+       },
+       {
+        "kare": "gaon ke daftar se hi gaadi bhejta hai",
+        "dikhe": "gaadi nahi chalti, gaon ke paas gaadi hai hi nahi",
+        "wajah": "gaadi bhejna sirf head office karta hai"
+       }
+      ],
+      "phir": "ab daak ki jagah energy: carotenoid se chlorophyll b, chlorophyll a, aur P680 tak raasta chuno",
+      "ganit": {
+       "nahi": "book yahan koi graph ya formula nahi deti"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "Neela photon carotenoid par → chlorophyll b → chlorophyll a se chlorophyll a → P680 → electron primary acceptor ko."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Kya photon pakadne wala carotenoid hi electron chhodta hai? Nahi, electron sirf P680 se nikalta hai; carotenoid bas energy aage deta hai."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitne molecule",
+       "cheez": "Reaction centre",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier photosystem ke beech aaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek akele",
+       "cheez": "Reaction centre",
+       "kriya": "ginna",
+       "dikhe": "beech mein ek hi chlorophyll a gina jaaye",
+       "tak": "1"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {
+      "isi": "reaction centre ka akela chlorophyll a"
+     },
+     "pal": [
+      {
+       "shabd": "isi ek ke liye",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "antenna se chamak beech ki or",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "dono photosystems",
+       "cheez": "P680",
+       "kriya": "chamakna",
+       "dikhe": "PS II ka reaction centre apne rang mein"
+      },
+      {
+       "shabd": "ek jaisa nahi",
+       "cheez": "P700",
+       "kriya": "chamakna",
+       "dikhe": "PS I ka reaction centre doosre rang mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "roshni ki pasand",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "do thode alag laal rang ki kiranein apne ghere par",
+       "tak": "P680 aur P700"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "absorption spectrum",
+       "cheez": "Chlorophyll a ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve baayein se daayein bane"
+      },
+      {
+       "shabd": "choti",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "chamakna",
+       "dikhe": "curve ki sabse oonchi jagah chamke"
+      },
+      {
+       "shabd": "peak",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "dikhna",
+       "dikhe": "label: choti = peak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "wavelength",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "chamakna",
+       "dikhe": "choti se neeche axis tak khadi lakeer"
+      },
+      {
+       "shabd": "absorption peak",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: ABSORPTION PEAK"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {
+      "isi": "absorption peak"
+     },
+     "pal": [
+      {
+       "shabd": "absorption maxima",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: ABSORPTION MAXIMA"
+      },
+      {
+       "shabd": "sabse zyada sokhne",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "chamakna",
+       "dikhe": "choti phir chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "absorption peak",
+       "cheez": "P700 ki curve",
+       "kriya": "dikhna",
+       "dikhe": "nayi curve bane"
+      },
+      {
+       "shabd": "700 nm",
+       "cheez": "P700 ki choti",
+       "kriya": "chamakna",
+       "dikhe": "700 nm ki choti chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P700",
+       "cheez": "P700 ki choti",
+       "kriya": "dikhna",
+       "dikhe": "label: P700"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "680 nm",
+       "cheez": "P680 ki curve",
+       "kriya": "dikhna",
+       "dikhe": "teesri curve bane, choti 680 nm par",
+       "tak": "750 nm"
+      },
+      {
+       "shabd": "P680",
+       "cheez": "P680 ki choti",
+       "kriya": "dikhna",
+       "dikhe": "label: P680"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P yaani pigment",
+       "cheez": "P700 ki choti",
+       "kriya": "dikhna",
+       "dikhe": "label: P = pigment"
+      },
+      {
+       "shabd": "number",
+       "cheez": "P680 ki choti",
+       "kriya": "chamakna",
+       "dikhe": "naam ka number choti ke nm se jude"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "naye pigment",
+       "cheez": "Chromatogram",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier chromatogram par paanchvi lakeer dhoonde"
+      },
+      {
+       "shabd": "alag dikhe hi nahi",
+       "cheez": "Chromatogram",
+       "kriya": "bas dikhana",
+       "dikhe": "chaar hi lakeerein, koi nayi nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {
+      "dono": "P700 aur P680"
+     },
+     "pal": [
+      {
+       "shabd": "koi naye pigment nahi",
+       "cheez": "P700",
+       "kriya": "dikhna",
+       "dikhe": "dono par label \"naya pigment?\", ✕"
+      },
+      {
+       "shabd": "chlorophyll a hi",
+       "cheez": "P680",
+       "kriya": "dikhna",
+       "dikhe": "dono par label: chlorophyll a"
+      },
+      {
+       "shabd": "khaas jagah",
+       "cheez": "P700",
+       "kriya": "chamakna",
+       "dikhe": "dono ke chaaron taraf proteins ka ghera chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "660 se 670 nm",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "chamakna",
+       "dikhe": "akele chlorophyll a ki laal choti 660 aur 670 nm ke beech"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "proteins ke beech",
+       "cheez": "P680",
+       "kriya": "bas dikhana",
+       "dikhe": "reaction centre ke chaaron taraf proteins"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {
+      "yahi": "proteins ke beech ka maahaul"
+     },
+     "pal": [
+      {
+       "shabd": "khiska deta",
+       "cheez": "Chlorophyll a ki choti",
+       "kriya": "aana-jaana",
+       "dikhe": "choti daayein khiske",
+       "se": "665 nm",
+       "tak": "680 nm se 700 nm ki or",
+       "chuna": "665 nm kitaab ke 660 se 670 nm ka beech"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "680, 700 se kam",
+       "cheez": "P680 ki choti",
+       "kriya": "chamakna",
+       "dikhe": "680 ki choti 700 se baayein chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chhoti wavelength",
+       "cheez": "P680 ki choti",
+       "kriya": "chamakna",
+       "dikhe": "baayein wali choti chamke, label: PS II"
+      },
+      {
+       "shabd": "thodi lambi",
+       "cheez": "P700 ki choti",
+       "kriya": "chamakna",
+       "dikhe": "daayein wali choti chamke, label: PS I"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "PS I ke saath P700 aur 700 nm",
+       "cheez": "Exam ki jodi",
+       "kriya": "dikhna",
+       "dikhe": "table ki pehli row bhare"
+      },
+      {
+       "shabd": "PS II ke saath P680 aur 680 nm",
+       "cheez": "Exam ki jodi",
+       "kriya": "dikhna",
+       "dikhe": "doosri row bhare"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "do alag reaction centre",
+       "cheez": "P700",
+       "kriya": "chamakna",
+       "dikhe": "P680 aur P700 dono chamkein"
+      },
+      {
+       "shabd": "electron ke raaste",
+       "cheez": "Electron",
+       "kriya": "dikhna",
+       "dikhe": "dono ke beech khaali teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek photon",
+       "cheez": "Photon",
+       "kriya": "dikhna",
+       "dikhe": "antenna ke bahar ek neela photon"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "450 nm",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "lagbhag 450 nm ka neela photon kinare ke carotenoid par gire",
+       "tak": "Carotenoid"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sokh leta",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "carotenoid chamke"
+      },
+      {
+       "shabd": "apne paas nahi",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak turant aage",
+       "tak": "Chlorophyll b"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll b tak",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak chlorophyll b par",
+       "se": "Carotenoid",
+       "tak": "Chlorophyll b"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll a tak koodti",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak ek chlorophyll a se doosre par kude",
+       "se": "Chlorophyll b",
+       "tak": "P680 ke paas wala chlorophyll a"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [
+      "Garmi ban kar thodi energy ghatti hai, isliye wapas peeche jaana mushkil."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "garmi",
+       "cheez": "Garmi ki lehar",
+       "kriya": "failna",
+       "dikhe": "har kood par halki garmi ki lehar"
+      },
+      {
+       "shabd": "reaction centre ki taraf",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak P680 ki or hi badhe",
+       "tak": "P680"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "arabvein hisse",
+       "cheez": "Ghadi",
+       "kriya": "dikhna",
+       "dikhe": "kone mein ghadi, label: second ka arabvaan hissa"
+      },
+      {
+       "shabd": "P680 tak",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak P680 par pahunche",
+       "tak": "P680"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "uchhalta",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "P680 ka electron upar uchhle",
+       "tak": "Primary acceptor"
+      },
+      {
+       "shabd": "pakad leta",
+       "cheez": "Primary acceptor",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "PS II ka primary acceptor electron pakde"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kinare par",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop sheeshe ke kinare par",
+       "tak": "sheeshe ka kinara"
+      },
+      {
+       "shabd": "beech ke bindu par sulga",
+       "cheez": "Kaagaz",
+       "kriya": "roop badalna",
+       "dikhe": "beech ke bindu par kaagaz kaala pade",
+       "tak": "kaala chhed"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "carotenoid ne ya P680 ne",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron carotenoid ki or jaane ki koshish kare aur laute",
+       "tak": "Carotenoid, phir wapas P680"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P680 ne diya",
+       "cheez": "P680",
+       "kriya": "chamakna",
+       "dikhe": "P680 par ✓"
+      },
+      {
+       "shabd": "sirf roshni pakad kar",
+       "cheez": "Carotenoid",
+       "kriya": "chamakna",
+       "dikhe": "carotenoid par sirf chamak, electron nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kisi ek ne pakda",
+       "cheez": "Photon",
+       "kriya": "aana-jaana",
+       "dikhe": "photon kisi ek kinare ke pigment par",
+       "tak": "kinare ka pigment"
+      },
+      {
+       "shabd": "ek hi jagah",
+       "cheez": "P680",
+       "kriya": "chamakna",
+       "dikhe": "sirf P680 par kaam ki chamak"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5e.k6.k1": {
+     "pehle": "Aas-paas ke proteins chlorophyll a ke electrons ki energy thodi badal dete hain, isliye peak lambi wavelength par khisakta hai.",
+     "q": "Dono reaction centre chlorophyll a hain, phir unka absorption peak alag kyun hai?",
+     "baat": "Har centre ka chlorophyll a alag proteins aur paas ke pigmenton ke beech hai; yeh maahaul uske energy levels badal deta hai, isliye peak lambi wavelength, 680 ya 700 nm, par khisakta hai.",
+     "aur": {
+      "q": "Aas-paas ka maahaul chlorophyll ke energy levels kaise badalta hai?",
+      "a": "Paas ke amino acids ke charges aur hydrogen bonds chlorophyll ke electrons par khinchav daalte hain. Reaction centre mein chlorophyll a ek jode mein bahut paas hote hain, to unke levels mil kar antar chhota karte hain; chhota antar matlab lambi wavelength.",
+      "tal": "charge aur chlorophyll jodi"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.g1": {
+     "pehle": "Chromatogram par koi paanchvi lakeer nahi; dono chlorophyll a hain, protein ke beech.",
+     "lagta": "Dono ke apne alag naam aur alag absorption peak hain, jaise alag-alag pigmenton ke hote hain.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.g2": {
+     "pehle": "680 nm, 700 nm se chhoti wavelength hai, graph par baayein.",
+     "lagta": "PS II ka number I se bada hai, aur ginti mein bada number aage aata hai; isliye uske 680 ko bhi aage maanna aasan lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.n1": {
+     "pehle": "PS I: P700, 700 nm. PS II: P680, 680 nm. Dono chlorophyll a.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.n2": {
+     "pehle": "Absorption peak ya maxima: woh wavelength jahan pigment sabse zyada light leta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.n3": {
+     "pehle": "Akele chlorophyll a ka laal peak lagbhag 660-670 nm, to reaction centre ka 680 ya 700 kyun? Proteins ka maahaul peak khiskaata hai.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k6.n4": {
+     "pehle": "Jaal: P ko photon ya protein likhna. P = pigment, number = peak ka nm.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k7.k1": {
+     "pehle": "Har kood par thodi energy heat ban jaati hai, isliye wapas oonchi energy wale pigment par jaana mushkil, aage jaana aasan.",
+     "q": "Antenna mein energy zyadatar reaction centre ki taraf hi kyun badhti hai?",
+     "baat": "Har kood par thodi energy heat ban jaati hai, aur andar ke pigment kam energy par sokhte hain; isliye aage jaana aasan hai, wapas oonchi energy wale pigment par jaana mushkil.",
+     "aur": {
+      "q": "Heat ban jaane se wapas jaana mushkil kaise hota hai?",
+      "a": "Wapas oonchi energy wale pigment par jaane ke liye khoyi hui energy phir chahiye, jo sirf aas-paas ki garmi se kabhi-kabhi milti hai. Aage wala pigment kam energy par sokhta hai, to wahan bina extra energy pahunch sakte hain; isliye aage jaane ki sambhavna zyada.",
+      "tal": "energy ki dhalaan"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5e.k7.g1": {
+     "pehle": "Carotenoid ne photon liya, par electron sirf P680 se primary acceptor tak gaya.",
+     "lagta": "Figure mein raasta usi pigment se shuru hota hai jis par photon pada, aur reaction centre mein sach mein light ki energy se electron nikalta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k7.n1": {
+     "pehle": "Neela photon carotenoid par → chlorophyll b → chlorophyll a se chlorophyll a → P680 → electron primary acceptor ko.",
+     "faisla": "sahi"
+    },
+    "h11-5e.k7.n2": {
+     "pehle": "Kya photon pakadne wala carotenoid hi electron chhodta hai? Nahi, electron sirf P680 se nikalta hai; carotenoid bas energy aage deta hai.",
+     "kya": "Kya photon pakadne wala carotenoid hi electron chhodta hai? Nahi, electron sirf reaction centre (PS II mein P680) se nikalta hai; carotenoid bas energy aage deta hai.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "0905be61d026a2e4",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "Reaction centre",
+      "kism": "kahan_se",
+      "q": "Reaction centre photosystem mein kahan baitha hota hai?",
+      "a": "Antenna ke pigmenton ke beech, proteins mein jada hua. Iske paas hi primary acceptor hota hai.",
+      "q_en": "Where does the reaction centre sit in the photosystem?",
+      "a_en": "Among the antenna pigments, set in proteins. The primary acceptor is right next to it.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 10,
+      "cheez": "P700",
+      "kism": "kahan_gaya",
+      "q": "P700 apna electron kisko deta hai?",
+      "a": "PS I ke primary acceptor ko. Wahan se electron aage NADP⁺ tak jaata hai, jo NADPH ban jaata hai.",
+      "q_en": "Whom does P700 give its electron to?",
+      "a_en": "To the primary acceptor of PS I. From there the electron goes on to NADP⁺, which becomes NADPH.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 11,
+      "cheez": "P680",
+      "kism": "kahan_se",
+      "q": "P680 apna khoya electron kahan se bharta hai?",
+      "a": "Paani ke tootne se. Paani ke electron P680 ki kami bharte hain, aur isi se oxygen nikalti hai.",
+      "q_en": "Where does P680 refill its lost electron from?",
+      "a_en": "From the splitting of water. Water's electrons fill P680's gap, and this releases oxygen.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 15,
+      "cheez": "Chromatogram",
+      "kism": "kahan_se",
+      "q": "Chromatogram ke chlorophyll a ki choti kaise naapi jaati hai?",
+      "a": "Alag kiye chlorophyll a ke ghol par har wavelength ki roshni daal kar sokhna naapa jaata hai. Jahan sabse zyada sokhe, wahi choti hai.",
+      "q_en": "How is the peak of the chromatogram's chlorophyll a measured?",
+      "a_en": "Light of each wavelength is shone on a solution of the separated chlorophyll a and absorption measured. Where it absorbs most is the peak.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 23,
+      "cheez": "Photon",
+      "kism": "number",
+      "q": "450 nm wala photon neela kyun kehlata hai?",
+      "a": "Kyunki 450 nm ki roshni hamari aankh ko neeli dikhti hai. Lagbhag 400 se 500 nm ki roshni bainganee-neeli hoti hai.",
+      "q_en": "Why is a 450 nm photon called blue?",
+      "a_en": "Because 450 nm light looks blue to our eye. Light of about 400 to 500 nm is violet-blue.",
+      "srot": "NCERT Science Class 10, Chapter 11 (The Human Eye and the Colourful World)"
+     },
+     {
+      "n": 24,
+      "cheez": "Carotenoid",
+      "kism": "kyun_nahi",
+      "q": "Carotenoid khud electron kyun nahi deta?",
+      "a": "Uske paas electron lene wala acceptor nahi hai. Isliye woh energy paas ke chlorophyll ko de deta hai, warna woh garmi ban jaati.",
+      "q_en": "Why does the carotenoid not give an electron itself?",
+      "a_en": "It has no acceptor next to it to take an electron. So it passes the energy to a nearby chlorophyll, otherwise it would become heat.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 28,
+      "cheez": "Ghadi",
+      "kism": "number",
+      "q": "Second ka arabvaan hissa kitna hota hai?",
+      "a": "Ek second ko sau crore baraabar hisson mein baanto; ek hissa arabvaan hissa hai. Ise nanosecond kehte hain.",
+      "q_en": "How much is a billionth of a second?",
+      "a_en": "Divide one second into a hundred crore equal parts; one part is a billionth. It is called a nanosecond.",
+      "srot": "NCERT Physics Class 11, Chapter 1 (Units and Measurement)"
+     },
+     {
+      "n": 29,
+      "cheez": "Primary acceptor",
+      "kism": "farak",
+      "q": "PS II aur PS I ke primary acceptor ek hi hain?",
+      "a": "Nahi. PS II ka primary acceptor pheophytin hai, PS I ka ek khaas chlorophyll a.",
+      "q_en": "Are the primary acceptors of PS II and PS I the same?",
+      "a_en": "No. The primary acceptor of PS II is pheophytin, that of PS I a special chlorophyll a.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 30,
+      "cheez": "Kaagaz",
+      "kism": "kya",
+      "q": "Kaagaz ka sulagna is safar mein kis pal jaisa hai?",
+      "a": "P680 ke electron ke uchhalkar primary acceptor tak jaane jaisa. Usi pal roshni ki energy rasayanik kaam banti hai.",
+      "q_en": "Which moment of this journey is like the paper burning?",
+      "a_en": "Like P680's electron jumping to the primary acceptor. At that moment light's energy becomes chemical work.",
+      "srot": "kitaab"
+     }
+    ]
+   }
+  },
+  "h11-5f": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-5f",
+   "saamaan": {},
+   "baatein": [
+    {
+     "point": "11.5-k8",
+     "shart": "Antenna mein sainkdon chlorophyll a hote hain; sirf ek khaas chlorophyll a reaction centre hai jo electron acceptor ko deta hai.",
+     "kyun": [
+      {
+       "n": 12,
+       "baat": "Electron lene wala koi na ho to excite hui energy ke paas jaane ki jagah nahi, woh heat aur halki laal light ban kar nikalti hai."
+      },
+      {
+       "n": 14,
+       "baat": "Reaction centre chlorophyll a hi ban sakta hai; chlorophyll b wala paudha use bana hi nahi sakta."
+      }
+     ],
+     "galat": [
+      {
+       "n": 5,
+       "soch": "Chlorophyll a sirf reaction centre mein hota hai.",
+       "sach": "Antenna ko chamkao: sainkdon neela-hare chlorophyll a roshni pakad rahe hain."
+      },
+      {
+       "n": 11,
+       "soch": "Antenna ke pigment ke electron uchhalte hi nahi.",
+       "sach": "Uchhalte hain, par wapas gir jaate hain; acceptor ko sirf reaction centre deta hai."
+      }
+     ],
+     "khel": {
+      "chaal": "rok kar dekho",
+      "lakshya": "Factory se ek aadmi hatao aur dekho kaunsa hatne par maal bahar nahi jaata.",
+      "badle": "kaunsa kaamgaar chhutti par bhejna hai",
+      "sahi": "gate wala hatte hi maal andar jama hota hai aur garam ho kar kharab hota hai",
+      "galtiyan": [
+       {
+        "kare": "ek packing wala hataata hai",
+        "dikhe": "maal thoda dheere par gate se bahar jaata rehta hai",
+        "wajah": "packing wale bahut hain, ek kam hona chal jaata hai"
+       },
+       {
+        "kare": "saare packing wale hata deta hai par gate wala rakhta hai",
+        "dikhe": "gate wala khaali khada, maal kam aata hai",
+        "wajah": "batorne wale bhi chahiye, par rukta maal gate ke bina"
+       }
+      ],
+      "phir": "ab factory ki jagah photosystem: reaction centre hatao, ya antenna ke kuch pigment",
+      "ganit": {
+       "nahi": "is baat ka koi graph ya formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "doubt",
+       "kya": "Antenna mein chlorophyll a nahi hota? Hota hai, sainkdon; sirf ek khaas molecule reaction centre hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: 'except one chlorophyll a' ko 'antenna mein chlorophyll a nahi' samajhna."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "Sirf chlorophyll b wala paudha: photosynthesis nahi. Chlorophyll a wala paudha: reaction centre hai, kaam chalta hai."
+      }
+     ]
+    },
+    {
+     "point": "11.5-k9",
+     "shart": "",
+     "kyun": [],
+     "galat": [],
+     "khel": {
+      "nahi": "yeh poori film ka dohraav hai; khel pehle ki films ke points mein hai"
+     },
+     "notes": [
+      {
+       "khaana": "samay patti",
+       "kya": "Chaar kaam → do LHC, PS I va PS II → antenna se energy beech tak → reaction centre se electron primary acceptor ko → P700 aur P680."
+      },
+      {
+       "khaana": "seedhi baat",
+       "kya": "Akela pigment dheema hai, par sainkdon pigment milkar ek reaction centre ko energy dete hain, isliye woh vyast rehta hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Electron primary acceptor ke baad kahan jaata hai aur dono photosystem kaise jude hain? Agla heading."
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dhyan se parkho",
+       "cheez": "Pigment molecule",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier antenna par aakar ruke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "molecule ko chhod kar",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech ka khaas chlorophyll a chamke"
+      },
+      {
+       "shabd": "baaki saare",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "chaaron taraf ka antenna chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chlorophyll a hota hi nahi",
+       "cheez": "Chlorophyll a",
+       "kriya": "aana-jaana",
+       "dikhe": "antenna ka ek chlorophyll a bahar nikalne ki koshish kare aur laut aaye",
+       "tak": "antenna ka kinara, phir wapas"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sainkdon molecule",
+       "cheez": "Chlorophyll a",
+       "kriya": "ginna",
+       "dikhe": "antenna ke neela-hare chlorophyll a chamak kar gine jaayein",
+       "tak": "poore antenna ke chlorophyll a"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sirf reaction centre",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein sirf beech mein chlorophyll a, antenna khaali"
+      },
+      {
+       "shabd": "aisa nahi",
+       "cheez": "Purani soch",
+       "kriya": "tootna",
+       "dikhe": "badal toot kar bikhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek khaas molecule",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "sirf beech wala alag rang mein chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakadte",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni antenna ke chlorophyll a par gire",
+       "tak": "antenna ke chlorophyll a"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {
+      "wahi": "woh ek khaas chlorophyll a"
+     },
+     "pal": [
+      {
+       "shabd": "reaction centre",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech wala chamke"
+      },
+      {
+       "shabd": "energy batorte",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "saare pigmenton se chamak beech ki or",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "reaction centre na ho",
+       "cheez": "Reaction centre",
+       "kriya": "mitna",
+       "dikhe": "beech ka reaction centre gayab, jagah khaali"
+      },
+      {
+       "shabd": "kya hoga",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak beech tak aaye aur ruk jaaye",
+       "tak": "khaali beech"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni pakadta rahega",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "roshni antenna par girti rahe",
+       "tak": "antenna"
+      },
+      {
+       "shabd": "koi electron acceptor tak nahi",
+       "cheez": "Primary acceptor",
+       "kriya": "bas dikhana",
+       "dikhe": "acceptor khaali rahe; ✕"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "uchhalte toh",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "antenna ke pigment ka electron upar uchhle aur wapas gire",
+       "tak": "ooncha paaydaan, phir wapas"
+      },
+      {
+       "shabd": "saunp dena",
+       "cheez": "Reaction centre",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "sirf reaction centre apna uchhla electron acceptor ko chhode"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "garmi",
+       "cheez": "Garmi ki lehar",
+       "kriya": "failna",
+       "dikhe": "beech se garmi ki lehar faile"
+      },
+      {
+       "shabd": "halki chamak",
+       "cheez": "Halki laal chamak",
+       "kriya": "failna",
+       "dikhe": "halki laal chamak bahar nikle"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {
+      "isi": "reaction centre ke bina koi electron acceptor tak na jaana"
+     },
+     "pal": [
+      {
+       "shabd": "chlorophyll b ho",
+       "cheez": "Chl b wala paudha",
+       "kriya": "dikhna",
+       "dikhe": "baayein gamle mein peela-sa paudha"
+      },
+      {
+       "shabd": "photosynthesis nahi",
+       "cheez": "Chl b wala paudha",
+       "kriya": "bas dikhana",
+       "dikhe": "us par ✕; daayein hara paudha bulbule de"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "reaction centre banane wala molecule",
+       "cheez": "Chl b wala paudha",
+       "kriya": "bas dikhana",
+       "dikhe": "baayein paudhe ki patti mein beech ki jagah khaali"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poora safar",
+       "cheez": "Chloroplast",
+       "kriya": "dikhna",
+       "dikhe": "aaj ke kadam baayein se daayein dhake hue"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Photochemical phase",
+       "cheez": "Roshni",
+       "kriya": "dikhna",
+       "dikhe": "pehla khaana, label: photochemical phase"
+      },
+      {
+       "shabd": "chaar kaam",
+       "cheez": "Roshni",
+       "kriya": "ginna",
+       "dikhe": "chaar khaane gine jaayein",
+       "tak": "4 khaane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "roshni sokhna",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "pigment roshni pee kar chamke"
+      },
+      {
+       "shabd": "paani ka tootna",
+       "cheez": "Paani",
+       "kriya": "tootna",
+       "dikhe": "paani ke molecule toot kar alag"
+      },
+      {
+       "shabd": "oxygen ka nikalna",
+       "cheez": "Oxygen",
+       "kriya": "aana-jaana",
+       "dikhe": "oxygen ke bulbule bahar",
+       "tak": "chloroplast ke bahar"
+      },
+      {
+       "shabd": "ATP aur NADPH",
+       "cheez": "ATP",
+       "kriya": "dikhna",
+       "dikhe": "ATP aur NADPH ke moti bane"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do alag LHC",
+       "cheez": "LHC",
+       "kriya": "dikhna",
+       "dikhe": "proteins par jame pigmenton ke do jhund"
+      },
+      {
+       "shabd": "PS I aur PS II",
+       "cheez": "PS II",
+       "kriya": "dikhna",
+       "dikhe": "dono jhund apne ghere mein, label: PS II, PS I"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khoj ke kram",
+       "cheez": "PS I",
+       "kriya": "dikhna",
+       "dikhe": "patti: khoj I, II; neeche kaam II, I"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "alag-alag rang",
+       "cheez": "Pigment molecule",
+       "kriya": "chamakna",
+       "dikhe": "antenna ke rang-birange pigment chamkein"
+      },
+      {
+       "shabd": "beech tak bhejte",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "chamak beech tak",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "reaction centre",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "beech ka chlorophyll a chamke"
+      },
+      {
+       "shabd": "primary acceptor",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron uchhal kar acceptor tak",
+       "tak": "Primary acceptor"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P700",
+       "cheez": "P700",
+       "kriya": "dikhna",
+       "dikhe": "card: P700 · 700 nm"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P680",
+       "cheez": "P680",
+       "kriya": "dikhna",
+       "dikhe": "card: P680 · 680 nm"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "akele pigment",
+       "cheez": "Chlorophyll a",
+       "kriya": "chamakna",
+       "dikhe": "akela pigment, kabhi-kabhi chamak"
+      },
+      {
+       "shabd": "lagaataar kaise",
+       "cheez": "Reaction centre",
+       "kriya": "bas dikhana",
+       "dikhe": "bagal mein reaction centre, sawaal khula"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sainkdon pigment milkar",
+       "cheez": "Energy ki chamak",
+       "kriya": "aana-jaana",
+       "dikhe": "poori toli se chamak beech ki or",
+       "tak": "Reaction centre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "vyast",
+       "cheez": "Reaction centre",
+       "kriya": "chamakna",
+       "dikhe": "reaction centre lagaataar chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek bindu par",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "poore chehre ki dhoop ek bindu par",
+       "tak": "kaagaz par bindu"
+      },
+      {
+       "shabd": "kaagaz sulga",
+       "cheez": "Kaagaz",
+       "kriya": "roop badalna",
+       "dikhe": "bindu par kaagaz sulge",
+       "tak": "kaala chhed"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "nayi baat",
+       "cheez": "Primary acceptor",
+       "kriya": "dikhna",
+       "dikhe": "acceptor ke aage khaali raasta ubhre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aage kahan",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron acceptor se aage badhne ki koshish kare aur ruk kar laute",
+       "tak": "khaali raaste ka aadha, phir wapas"
+      },
+      {
+       "shabd": "kaise jude",
+       "cheez": "PS I",
+       "kriya": "bas dikhana",
+       "dikhe": "PS II aur PS I ke beech sawaal-nishaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {
+      "dono": "PS I aur PS II"
+     },
+     "pal": [
+      {
+       "shabd": "aage hum dekhenge",
+       "cheez": "PS I",
+       "kriya": "dikhna",
+       "dikhe": "camera bahar, khaali raasta aur sawaal khule rahein"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "gehra": {
+    "h11-5f.k8.k1": {
+     "pehle": "Electron lene wala koi na ho to excite hui energy ke paas jaane ki jagah nahi, woh heat aur halki laal light ban kar nikalti hai.",
+     "q": "Reaction centre na ho to antenna ki pakdi hui energy ka kya hoga?",
+     "baat": "Electron lene wala koi na ho to excite hua pigment energy ko heat aur halki laal chamak (fluorescence) ke roop mein chhod deta hai.",
+     "aur": {
+      "q": "Excite hua electron heat ya light kaise deta hai?",
+      "a": "Excite electron oonchi level par bahut der nahi tikta. Neeche girte hue woh farq ki energy ya to molecule ke kampan ko deta hai, jo heat hai, ya ek photon chhodta hai; yeh photon thodi kam energy, yaani lambi laal wavelength, ka hota hai.",
+      "tal": "electron ka neeche girna"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.k2": {
+     "pehle": "Reaction centre chlorophyll a hi ban sakta hai; chlorophyll b wala paudha use bana hi nahi sakta.",
+     "q": "Jis paudhe mein chlorophyll a na ho, usme reaction centre kyun nahi ban sakta?",
+     "baat": "Reaction centre ka kaam ek khaas chlorophyll a karta hai; chlorophyll a na ho to woh molecule hi nahi jo electron primary acceptor ko de.",
+     "aur": {
+      "q": "Chlorophyll b reaction centre ka kaam kyun nahi kar sakta?",
+      "a": "Chlorophyll b mein methyl ki jagah aldehyde group hai; isse uska laal absorption peak chhoti wavelength par khisakta hai, yaani uski excite energy chlorophyll a se oonchi. Isliye woh energy chlorophyll a ko deta hai; reaction centre ke proteins chlorophyll a ke liye bane hain.",
+      "tal": "ek chemical group ka antar"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.g1": {
+     "pehle": "Antenna ko chamkao: sainkdon neela-hare chlorophyll a roshni pakad rahe hain.",
+     "lagta": "Book kehti hai antenna mein saare pigment hain 'except one molecule of chlorophyll a'; padhne mein lagta hai antenna mein chlorophyll a hai hi nahi.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.g2": {
+     "pehle": "Uchhalte hain, par wapas gir jaate hain; acceptor ko sirf reaction centre deta hai.",
+     "lagta": "Book mein electron sirf reaction centre se primary acceptor tak jaata dikhta hai, aur antenna ke liye sirf energy aage badhana likha hai.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.n1": {
+     "pehle": "Antenna mein chlorophyll a nahi hota? Hota hai, sainkdon; sirf ek khaas molecule reaction centre hai.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.n2": {
+     "pehle": "Jaal: 'except one chlorophyll a' ko 'antenna mein chlorophyll a nahi' samajhna.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k8.n3": {
+     "pehle": "Sirf chlorophyll b wala paudha: photosynthesis nahi. Chlorophyll a wala paudha: reaction centre hai, kaam chalta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k9.n1": {
+     "pehle": "Chaar kaam → do LHC, PS I va PS II → antenna se energy beech tak → reaction centre se electron primary acceptor ko → P700 aur P680.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k9.n2": {
+     "pehle": "Akela pigment dheema hai, par sainkdon pigment milkar ek reaction centre ko energy dete hain, isliye woh vyast rehta hai.",
+     "faisla": "sahi"
+    },
+    "h11-5f.k9.n3": {
+     "pehle": "Electron primary acceptor ke baad kahan jaata hai aur dono photosystem kaise jude hain? Agla heading.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "9d06db300a44e95a",
+    "sawaal": [
+     {
+      "n": 10,
+      "cheez": "Primary acceptor",
+      "kism": "agar_na",
+      "q": "Reaction centre na ho to primary acceptor ka kya hoga?",
+      "a": "Use koi electron nahi milega. Tab aage ki chain mein electron nahi chalenge aur NADPH nahi banega.",
+      "q_en": "Without a reaction centre, what happens to the primary acceptor?",
+      "a_en": "It will get no electron. Then no electrons will move down the chain and no NADPH will be made.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 11,
+      "cheez": "Electron",
+      "kism": "kahan_gaya",
+      "q": "Antenna pigment ka uchhla electron phir kahan jaata hai?",
+      "a": "Apne hi molecule mein neeche laut aata hai. Tab uski energy paas ke pigment ko jaati hai, ya garmi ya halki roshni banti hai.",
+      "q_en": "Where does an antenna pigment's excited electron go then?",
+      "a_en": "It drops back down in its own molecule. Its energy then goes to a nearby pigment, or becomes heat or faint light.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 12,
+      "cheez": "Pigment molecule",
+      "kism": "shabd",
+      "q": "Halki chamak ka matlab, pigment molecule chamakta hai kya?",
+      "a": "Haan, ise fluorescence kehte hain. Pigment sokhi energy ka kuchh hissa thodi lambi wavelength ki roshni ban kar chhod deta hai.",
+      "q_en": "Faint glow: does the pigment molecule really glow?",
+      "a_en": "Yes, it is called fluorescence. The pigment gives off part of the absorbed energy as light of a slightly longer wavelength.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 14,
+      "cheez": "Chl a wala paudha",
+      "kism": "agar_na",
+      "q": "Sirf chlorophyll a wala paudha photosynthesis kar sakta hai?",
+      "a": "Haan, kyunki usme reaction centre ban sakta hai. Par sahayak pigment na hone se woh kam rang ki roshni pakdega.",
+      "q_en": "Can a plant with only chlorophyll a do photosynthesis?",
+      "a_en": "Yes, because it can form a reaction centre. But without accessory pigments it will catch fewer colours of light.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 16,
+      "cheez": "Chloroplast",
+      "kism": "kahan_se",
+      "q": "Light reaction chloroplast mein kahan hoti hai?",
+      "a": "Thylakoid membrane par. Sugar banane wali reactions chloroplast ke stroma mein hoti hain.",
+      "q_en": "Where in the chloroplast does the light reaction happen?",
+      "a_en": "On the thylakoid membrane. The sugar-making reactions happen in the chloroplast's stroma.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Paani",
+      "kism": "number",
+      "q": "Ek oxygen molecule ke liye kitne paani molecule toot-te hain?",
+      "a": "Do. Do H2O se ek O2, chaar hydrogen ion aur chaar electron bante hain.",
+      "q_en": "How many water molecules split for one oxygen molecule?",
+      "a_en": "Two. Two H2O give one O2, four hydrogen ions and four electrons.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "Oxygen",
+      "kism": "farak",
+      "q": "Paani ki oxygen aur CO2 ki oxygen mein kya farak hai?",
+      "a": "Paani ki oxygen hawa mein O2 ban kar nikalti hai. CO2 ki oxygen sugar aur paani mein chali jaati hai.",
+      "q_en": "How does oxygen from water differ from oxygen from CO2?",
+      "a_en": "Oxygen from water goes out into the air as O2. Oxygen from CO2 goes into sugar and water.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 17,
+      "cheez": "ATP",
+      "kism": "kahan_se",
+      "q": "Light reaction mein ATP kaise banta hai?",
+      "a": "Electron ke chalne se thylakoid ke andar H⁺ jama hote hain. Woh ATP synthase se bahar aate hain, aur isi se ADP mein phosphate judkar ATP banta hai.",
+      "q_en": "How is ATP made in the light reaction?",
+      "a_en": "Moving electrons pile H⁺ inside the thylakoid. They flow out through ATP synthase, and this joins phosphate to ADP to make ATP.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 18,
+      "cheez": "LHC",
+      "kism": "kahan_se",
+      "q": "LHC photosystem mein kahan hota hai?",
+      "a": "Reaction centre ke charon taraf, antenna ke roop mein. Wahi roshni pakadkar energy beech ke reaction centre ko bhejta hai.",
+      "q_en": "Where is the LHC in the photosystem?",
+      "a_en": "Around the reaction centre, as the antenna. It catches light and sends the energy to the reaction centre in the middle.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 18,
+      "cheez": "PS II",
+      "kism": "farak",
+      "q": "PS II aur PS I ke kaam mein kya farak hai?",
+      "a": "PS II paani todkar electron leta hai, isi se oxygen nikalti hai. PS I electron ko NADP⁺ tak pahunchakar NADPH banwata hai.",
+      "q_en": "How does the work of PS II differ from PS I?",
+      "a_en": "PS II takes electrons by splitting water, which releases oxygen. PS I sends electrons to NADP⁺ and gets NADPH made.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 22,
+      "cheez": "P700",
+      "kism": "kahan_se",
+      "q": "P700 ka khoya electron kahan se bharta hai?",
+      "a": "PS II se aaye electron se. PS II ka electron chain se hota hua P700 ki kami bhar deta hai.",
+      "q_en": "Where does P700 refill its lost electron from?",
+      "a_en": "From an electron that came from PS II. PS II's electron travels down the chain and fills P700's gap.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 22,
+      "cheez": "PS I",
+      "kism": "kya",
+      "q": "PS I ka kaam kya hai?",
+      "a": "PS I electron ko dobara energy deta hai, taaki woh NADP⁺ tak pahunchkar NADPH bana sake.",
+      "q_en": "What is the work of PS I?",
+      "a_en": "PS I gives the electron energy again, so that it can reach NADP⁺ and make NADPH.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 23,
+      "cheez": "P680",
+      "kism": "kyun",
+      "q": "P680 paani se electron kaise kheench leta hai?",
+      "a": "Electron dekar P680 bahut taakatwar electron-lobhi ban jaata hai. Itna taakatwar ki paani se bhi electron kheench leta hai.",
+      "q_en": "How does P680 pull electrons from water?",
+      "a_en": "After giving its electron, P680 becomes very strongly electron-hungry. Strong enough to pull electrons even from water.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     },
+     {
+      "n": 26,
+      "cheez": "Reaction centre",
+      "kism": "number",
+      "q": "Ek reaction centre ke liye kitne pigment energy batorte hain?",
+      "a": "Lagbhag do sau se teen sau chlorophyll molecule ek reaction centre ke liye kaam karte hain.",
+      "q_en": "How many pigments gather energy for one reaction centre?",
+      "a_en": "About two hundred to three hundred chlorophyll molecules work for one reaction centre.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+     }
+    ]
+   }
+  }
+ }
+}

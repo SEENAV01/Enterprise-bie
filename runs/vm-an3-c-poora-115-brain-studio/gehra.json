@@ -1,0 +1,424 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "WHAT IS LIGHT REACTION?",
+ "films": {
+  "h11-5a": {
+   "h11-5a.k1.k1": {
+    "pehle": "Oxygen paani ke molecule tootne se nikalti hai, isliye paani toota tabhi oxygen release.",
+    "q": "Light reaction mein jo oxygen release hoti hai, woh kis molecule se aati hai?",
+    "baat": "Oxygen paani ke molecules tootne se nikalti hai: do paani ke molecule tootne par oxygen ka ek molecule (O2) banta hai.",
+    "aur": {
+     "q": "Paani ko todne ki energy kahan se aati hai?",
+     "a": "PS II ka P680 light se excite hokar apna electron primary acceptor ko de deta hai aur khud positive charge wala ho jaata hai. Yeh kami bharne ko woh manganese wale water-splitting complex se paani ke electron kheenchta hai; paani toot kar H+, electron aur O2 deta hai.",
+     "tal": "P680 ka positive charge"
+    },
+    "srot": "kitaab, 11.7 (water splitting); Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.k2": {
+    "pehle": "Sugar banane wale enzymes chemical bonds se chalte hain; light unhe seedha energy nahi de sakti.",
+    "q": "Roshni ki energy seedhe sugar banane mein kyun nahi lagti?",
+    "baat": "Sugar banane wale enzymes (Calvin cycle) roshni nahi sokhte; woh ATP ki energy aur NADPH ke electron se chalte hain, isliye roshni pehle inme badalni padti hai.",
+    "aur": {
+     "q": "Enzyme ATP se energy kaise leta hai?",
+     "a": "ATP ka aakhri phosphate alag hone par energy nikalti hai. Enzyme yeh phosphate apne substrate, jaise 3-PGA, par chadha deta hai; substrate ki energy badh jaati hai, aur phir NADPH ke electron se woh reduce hokar sugar ki taraf badhta hai.",
+     "tal": "phosphate ka transfer"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 8 (Calvin–Benson cycle); NCERT Biology XI ch 11, 11.8",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.k3": {
+    "pehle": "Light ek pal mein khatam ho jaati hai; use store karne ke liye koi chemical roop chahiye.",
+    "q": "Pakdi hui roshni ki energy ko baad ke kaam ke liye kis roop mein rakha jaata hai?",
+    "baat": "Sokha gaya photon usi pal khatam ho jaata hai; uski energy ATP (jiski free energy ADP + phosphate se oonchi hai) aur NADPH ke electron ke chemical roop mein rakhi jaati hai.",
+    "aur": {
+     "q": "ATP mein energy chemical roop mein kaise jama rehti hai?",
+     "a": "ATP mein teen phosphate group paas-paas hain, har ek par negative charge. Yeh charges ek doosre ko dhakelte hain. Aakhri phosphate alag hone par dhakel ghatti hai, aur ADP va phosphate resonance (electrons ka phailna) aur paani se zyada stable bante hain; isliye energy nikalti hai.",
+     "tal": "charge, resonance aur paani"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, ch 13",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.g1": {
+    "pehle": "Paani tootne ka khaana khulte hi oxygen ke bulbule nikalte hain; CO2 stroma mein sugar mein jaata hai.",
+    "lagta": "CO2 mein do oxygen atom hain, aur photosynthesis ke equation mein CO2 andar jaata aur O2 bahar aata dikhta hai; dono ko jodna swabhavik hai.",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.g2": {
+    "pehle": "Stroma ka enzyme light mein bhi ruka rehta hai; ATP aur NADPH milte hi chalta hai.",
+    "lagta": "Roshni na ho to sugar banna ruk jaata hai, aur book ke equation mein light teer ke upar likhi hai, sugar teer ke sire par.",
+    "sach": "Stroma ke enzyme roshni nahi sokhte; woh light reaction ke ATP aur NADPH se sugar banate hain.",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.n1": {
+    "pehle": "Photochemical phase mein chaar kaam: light absorption, water splitting, oxygen release, aur ATP va NADPH ka banna.",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.n2": {
+    "pehle": "Pigment roshni lete hain → paani toot-ta hai → oxygen bahar → energy ATP va NADPH mein → ye stroma jaakar sugar banwate hain.",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.n3": {
+    "pehle": "Light ko seedha sugar mein kyun nahi lagate? Kyunki enzymes chemical energy se chalte hain aur light store nahi hoti.",
+    "faisla": "sahi"
+   },
+   "h11-5a.k1.n4": {
+    "pehle": "ATP aur NADPH ko high-energy chemical intermediates likhna; oxygen ka source paani, CO2 nahi.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-5b": {
+   "h11-5b.k2.k1": {
+    "pehle": "Protein ka dhaancha har pigment ko ek tay jagah par pakadta hai, isliye tarteeb bani rehti hai.",
+    "q": "Antenna ke pigments membrane mein ek tay tarteeb mein kaise bane rehte hain?",
+    "baat": "Har pigment ek protein se bound hai aur protein use ek tay jagah aur disha mein pakde rakhta hai, isliye tarteeb bani rehti hai.",
+    "aur": {
+     "q": "Protein pigment ko kaise pakad kar rakhta hai?",
+     "a": "Protein ki chain ek tay shape mein mud kar pigment ke liye jeb banati hai. Chlorophyll ke beech ka magnesium atom protein ke ek amino acid (aksar histidine) se judta hai, aur uski lambi tail membrane ke tel jaise hisse mein tiki rehti hai.",
+     "tal": "magnesium aur amino acid"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.k2": {
+    "pehle": "Jo system pehle pehchaana gaya use pehla number mila; baad mein pata chala kaam ka kram ulta hai.",
+    "q": "Photosystem I aur II ke number kis aadhar par rakhe gaye hain?",
+    "baat": "Jo photosystem pehle khoja gaya use I mila, baad wale ko II; kaam mein electron pehle PS II se chalta hai, phir PS I par.",
+    "aur": {
+     "q": "Kaise pata chala ki kaam mein PS II pehle aata hai?",
+     "a": "Emerson ne dekha: sirf 680 nm se lambi laal light mein photosynthesis gir jaata hai, par saath mein chhoti wavelength dene par badhta hai: do photosystem milkar kaam karte hain. Hill–Bendall Z scheme ne dikhaya electron paani se PS II, phir PS I, phir NADP+ tak jaata hai.",
+     "tal": "Emerson effect, Z scheme"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.g1": {
+    "pehle": "Electron ka raasta dekho: woh PS II se nikal kar PS I tak jaata hai.",
+    "lagta": "Ginti mein 1 pehle aata hai, aur roz ki zyaadatar cheezon ke number unke kram ke hisab se hi rakhe jaate hain.",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.g2": {
+    "pehle": "Paas se dekho: har pigment protein par apni jagah kasa hua hai.",
+    "lagta": "Membrane tel jaisi tehh hai jisme kai cheezen sach mein hilti hain, aur figure mein pigment alag-alag ovals jaise dikhte hain.",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.n1": {
+    "pehle": "Pigments proteins se jud kar do alag LHC banate hain, jo PS I aur PS II ke andar hain.",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.n2": {
+    "pehle": "Khoj ka kram: PS I, phir PS II. Kaam ka kram: PS II, phir PS I.",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.n3": {
+    "pehle": "Thylakoid membrane mein do ghere, har ghere mein LHC, proteins aur beech mein ek khaas chlorophyll a.",
+    "faisla": "sahi"
+   },
+   "h11-5b.k2.n4": {
+    "pehle": "Jaal: PS I ko pehle kaam karne wala likh dena. Naam discovery ke sequence se hain.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-5c": {
+   "h11-5c.k3.k1": {
+    "pehle": "Energy transfer sirf bahut kam doori par hota hai, isliye protein pigmenton ko paas rakhta hai.",
+    "q": "Antenna mein pigmenton ka paas-paas hona energy pahunchane ke liye kyun zaroori hai?",
+    "baat": "Excitation energy ek pigment se doosre tak sirf bahut kam doori (kuch nanometre) par jaa sakti hai, isliye protein pigmenton ko paas-paas rakhta hai.",
+    "aur": {
+     "q": "Energy bina electron gaye doosre pigment tak kaise pahunchti hai?",
+     "a": "Excite hue pigment ke electrons ka hilta electric field paas wale pigment ke electrons ko bhi hila deta hai, jaise ek tuning ki do guitar strings. Yeh asar doori badhne par tezi se girta hai (doori ki chhathi power ke ulte), aur dono ki energy mel khaani chahiye.",
+     "tal": "resonance energy transfer"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.k2": {
+    "pehle": "Alag pigment alag wavelengths lete hain, isliye ek saath zyada spectrum pakda jaata hai.",
+    "q": "Antenna mein alag-alag pigment hone se photosynthesis zyada efficient kaise hota hai?",
+    "baat": "Alag pigment alag wavelengths sokhte hain, isliye milkar roshni ka zyada hissa pakda jaata hai aur uski energy reaction centre tak jaati hai.",
+    "aur": {
+     "q": "Ek pigment kuch hi wavelengths kyun sokhta hai?",
+     "a": "Photon tabhi sokha jaata hai jab uski energy pigment ke electron ki do energy levels ke antar ke barabar ho. Yeh antar molecule ki shape aur uski alternate double bonds ki lambai se tay hota hai; chlorophyll aur carotenoid ki banawat alag hai, isliye unki wavelengths alag.",
+     "tal": "energy levels ka antar"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.g1": {
+    "pehle": "Ek pigment ab bhi das hi baar pakadta hai; sirf reaction centre par sab ka jod aata hai.",
+    "lagta": "Antenna ke saath reaction centre tak kai guna zyada energy pahunchti hai, to lagta hai har pigment zyada roshni pakad raha hai.",
+    "sach": "Ek pigment ab bhi second mein lagbhag das hi photon pakadta hai; sirf reaction centre par sab ka jod aata hai.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.g2": {
+    "pehle": "Antenna sirf energy aage badhata hai; electron reaction centre deta hai.",
+    "lagta": "Antenna ke pigment bhi roshni sokhte hain aur unme chlorophyll a bhi hai, bilkul reaction centre jaisa; to kaam bhi ek jaisa lagta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.n1": {
+    "pehle": "Ek chlorophyll a ko chhod kar baaki saare pigment light harvesting system ya antennae banate hain.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.n2": {
+    "pehle": "LHC ke andar: protein ke dhaanche par pigment kase hue, energy paas wale pigment par koodti hai.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k3.n3": {
+    "pehle": "Ek pigment itna dheema hai to kaam kaise chalta hai? Sainkdon pigment apni energy ek jagah bhejte hain, woh jagah vyast rehti hai.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k4.k1": {
+    "pehle": "Energy poore kaagaz par bant jaati hai, kisi ek jagah itni nahi jamti ki wahan badlaav shuru ho.",
+    "q": "Sheeshe ke bina dhoop mein rakha kaagaz kyun nahi sulagta?",
+    "baat": "Tab dhoop poore kaagaz par bikhri padti hai; kisi ek jagah itni energy nahi jamti ki wahan ka taapmaan jalne layak ho jaaye.",
+    "aur": {
+     "q": "Ek jagah energy jamne se aag kaise lagti hai?",
+     "a": "Jagah ko mili energy uska taapmaan badhati hai, jabki garmi aas-paas nikalti rehti hai. Lens bade area ki dhoop ek chhote spot par laata hai, to wahan garmi aane ka rate jaane se zyada ho jaati hai, aur taapmaan kaagaz ke jalne ke taapmaan tak chadh jaata hai.",
+     "tal": "garmi aana banam jaana"
+    },
+    "srot": "NCERT Physics class 12, ch 9 (Ray Optics)",
+    "faisla": "sahi"
+   },
+   "h11-5c.k4.g1": {
+    "pehle": "Sheeshe ke bina bhi utni hi dhoop aati hai; sheesha bas use ek point par la deta hai.",
+    "lagta": "Sheeshe ke neeche ka spot bahut chamakta aur garam hota hai, bina sheeshe ki dhoop se kahin tez dikhta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k4.n1": {
+    "pehle": "Sheeshe ka chehra = antenna ke pigment; chamakta point = reaction centre chlorophyll a; kaagaz sulagna = rasayanik kaam ki shuruaat.",
+    "faisla": "sahi"
+   },
+   "h11-5c.k4.n2": {
+    "pehle": "Suraj, sheesha, kaagaz par ek chamakta point aur patla dhuaan; bagal mein bina sheeshe wala safed kaagaz.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-5d": {
+   "h11-5d.k5.k1": {
+    "pehle": "Energy sirf paas wale pigment tak hi jaa sakti hai, isliye raasta pigment-pigment toot-ta zigzag banta hai.",
+    "q": "Figure mein antenna se reaction centre tak energy ka raasta zigzag kyun dikhaya gaya hai?",
+    "baat": "Energy ek pigment se bas paas wale pigment tak jaati hai, isliye woh pigment-pigment kadamon mein chalti hai aur raasta zigzag banta hai.",
+    "aur": {
+     "q": "Energy ek hi kood mein seedhe reaction centre tak kyun nahi jaati?",
+     "a": "Transfer sirf kuch nanometre tak hota hai, jabki antenna sainkdon pigmenton jitna bada hai. Isliye energy beech ke pigmenton par ruk-ruk kar jaati hai; har kadam ki disha paas wale pigment ki jagah aur disha se tay hoti hai, isliye raasta seedhi line nahi banta.",
+     "tal": "transfer ki chhoti doori"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.k2": {
+    "pehle": "Bahut energy par electron ko molecule baandh kar nahi rakh paata, isliye woh nikal jaata hai.",
+    "q": "Bahut energy milne par reaction centre ka electron apna molecule chhod kar kahan jaata hai?",
+    "baat": "Excite hone par electron itni oonchi energy par hota hai ki paas ka primary acceptor use reaction centre se zyada kas kar pakad leta hai, isliye electron acceptor par chala jaata hai.",
+    "aur": {
+     "q": "Acceptor woh electron wapas reaction centre ko kyun nahi lauta deta?",
+     "a": "Acceptor par aate hi electron thodi energy kho deta hai, aur acceptor use jaldi agle carrier ko de deta hai. Wapas jaane ke liye use woh khoyi energy phir chahiye, isliye aage jaana wapas aane se kahin tez hota hai.",
+     "tal": "energy ki seedhi neeche"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.g1": {
+    "pehle": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf chamak koodti hai.",
+    "lagta": "Aage chal kar reaction centre se electron hi primary acceptor tak jaata hai, to lagta hai zigzag par bhi wahi chal raha hai.",
+    "sach": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf excitation energy koodti hai.",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.g2": {
+    "pehle": "Pigment protein par kase hain; figure mein ovals apni jagah tike rehte hain.",
+    "lagta": "Figure mein teer pigmenton ke beech se centre ki or badhta hai, aur energy ka jaana kisi cheez ke chalne jaisa lagta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.n1": {
+    "pehle": "Figure 11.4: photon kinare ke pigment par, zigzag beech tak, reaction centre se chauda teer upar primary acceptor tak.",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.n2": {
+    "pehle": "Photon pada → energy pigment se pigment → reaction centre → electron excite → primary acceptor ne pakda.",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.n3": {
+    "pehle": "Zigzag aur chauda teer alag kyun? Zigzag mein sirf energy, chaude teer mein ek electron sach mein jaata hai.",
+    "faisla": "sahi"
+   },
+   "h11-5d.k5.n4": {
+    "pehle": "Primary acceptor = uchhla electron sabse pehle lene wala molecule; reaction centre = ek chlorophyll a.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-5e": {
+   "h11-5e.k6.k1": {
+    "pehle": "Aas-paas ke proteins chlorophyll a ke electrons ki energy thodi badal dete hain, isliye peak lambi wavelength par khisakta hai.",
+    "q": "Dono reaction centre chlorophyll a hain, phir unka absorption peak alag kyun hai?",
+    "baat": "Har centre ka chlorophyll a alag proteins aur paas ke pigmenton ke beech hai; yeh maahaul uske energy levels badal deta hai, isliye peak lambi wavelength, 680 ya 700 nm, par khisakta hai.",
+    "aur": {
+     "q": "Aas-paas ka maahaul chlorophyll ke energy levels kaise badalta hai?",
+     "a": "Paas ke amino acids ke charges aur hydrogen bonds chlorophyll ke electrons par khinchav daalte hain. Reaction centre mein chlorophyll a ek jode mein bahut paas hote hain, to unke levels mil kar antar chhota karte hain; chhota antar matlab lambi wavelength.",
+     "tal": "charge aur chlorophyll jodi"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.g1": {
+    "pehle": "Chromatogram par koi paanchvi lakeer nahi; dono chlorophyll a hain, protein ke beech.",
+    "lagta": "Dono ke apne alag naam aur alag absorption peak hain, jaise alag-alag pigmenton ke hote hain.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.g2": {
+    "pehle": "680 nm, 700 nm se chhoti wavelength hai, graph par baayein.",
+    "lagta": "PS II ka number I se bada hai, aur ginti mein bada number aage aata hai; isliye uske 680 ko bhi aage maanna aasan lagta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.n1": {
+    "pehle": "PS I: P700, 700 nm. PS II: P680, 680 nm. Dono chlorophyll a.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.n2": {
+    "pehle": "Absorption peak ya maxima: woh wavelength jahan pigment sabse zyada light leta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.n3": {
+    "pehle": "Akele chlorophyll a ka laal peak lagbhag 660-670 nm, to reaction centre ka 680 ya 700 kyun? Proteins ka maahaul peak khiskaata hai.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k6.n4": {
+    "pehle": "Jaal: P ko photon ya protein likhna. P = pigment, number = peak ka nm.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k7.k1": {
+    "pehle": "Har kood par thodi energy heat ban jaati hai, isliye wapas oonchi energy wale pigment par jaana mushkil, aage jaana aasan.",
+    "q": "Antenna mein energy zyadatar reaction centre ki taraf hi kyun badhti hai?",
+    "baat": "Har kood par thodi energy heat ban jaati hai, aur andar ke pigment kam energy par sokhte hain; isliye aage jaana aasan hai, wapas oonchi energy wale pigment par jaana mushkil.",
+    "aur": {
+     "q": "Heat ban jaane se wapas jaana mushkil kaise hota hai?",
+     "a": "Wapas oonchi energy wale pigment par jaane ke liye khoyi hui energy phir chahiye, jo sirf aas-paas ki garmi se kabhi-kabhi milti hai. Aage wala pigment kam energy par sokhta hai, to wahan bina extra energy pahunch sakte hain; isliye aage jaane ki sambhavna zyada.",
+     "tal": "energy ki dhalaan"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5e.k7.g1": {
+    "pehle": "Carotenoid ne photon liya, par electron sirf P680 se primary acceptor tak gaya.",
+    "lagta": "Figure mein raasta usi pigment se shuru hota hai jis par photon pada, aur reaction centre mein sach mein light ki energy se electron nikalta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k7.n1": {
+    "pehle": "Neela photon carotenoid par → chlorophyll b → chlorophyll a se chlorophyll a → P680 → electron primary acceptor ko.",
+    "faisla": "sahi"
+   },
+   "h11-5e.k7.n2": {
+    "pehle": "Kya photon pakadne wala carotenoid hi electron chhodta hai? Nahi, electron sirf P680 se nikalta hai; carotenoid bas energy aage deta hai.",
+    "kya": "Kya photon pakadne wala carotenoid hi electron chhodta hai? Nahi, electron sirf reaction centre (PS II mein P680) se nikalta hai; carotenoid bas energy aage deta hai.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-5f": {
+   "h11-5f.k8.k1": {
+    "pehle": "Electron lene wala koi na ho to excite hui energy ke paas jaane ki jagah nahi, woh heat aur halki laal light ban kar nikalti hai.",
+    "q": "Reaction centre na ho to antenna ki pakdi hui energy ka kya hoga?",
+    "baat": "Electron lene wala koi na ho to excite hua pigment energy ko heat aur halki laal chamak (fluorescence) ke roop mein chhod deta hai.",
+    "aur": {
+     "q": "Excite hua electron heat ya light kaise deta hai?",
+     "a": "Excite electron oonchi level par bahut der nahi tikta. Neeche girte hue woh farq ki energy ya to molecule ke kampan ko deta hai, jo heat hai, ya ek photon chhodta hai; yeh photon thodi kam energy, yaani lambi laal wavelength, ka hota hai.",
+     "tal": "electron ka neeche girna"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.k2": {
+    "pehle": "Reaction centre chlorophyll a hi ban sakta hai; chlorophyll b wala paudha use bana hi nahi sakta.",
+    "q": "Jis paudhe mein chlorophyll a na ho, usme reaction centre kyun nahi ban sakta?",
+    "baat": "Reaction centre ka kaam ek khaas chlorophyll a karta hai; chlorophyll a na ho to woh molecule hi nahi jo electron primary acceptor ko de.",
+    "aur": {
+     "q": "Chlorophyll b reaction centre ka kaam kyun nahi kar sakta?",
+     "a": "Chlorophyll b mein methyl ki jagah aldehyde group hai; isse uska laal absorption peak chhoti wavelength par khisakta hai, yaani uski excite energy chlorophyll a se oonchi. Isliye woh energy chlorophyll a ko deta hai; reaction centre ke proteins chlorophyll a ke liye bane hain.",
+     "tal": "ek chemical group ka antar"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, ch 7",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.g1": {
+    "pehle": "Antenna ko chamkao: sainkdon neela-hare chlorophyll a roshni pakad rahe hain.",
+    "lagta": "Book kehti hai antenna mein saare pigment hain 'except one molecule of chlorophyll a'; padhne mein lagta hai antenna mein chlorophyll a hai hi nahi.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.g2": {
+    "pehle": "Uchhalte hain, par wapas gir jaate hain; acceptor ko sirf reaction centre deta hai.",
+    "lagta": "Book mein electron sirf reaction centre se primary acceptor tak jaata dikhta hai, aur antenna ke liye sirf energy aage badhana likha hai.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.n1": {
+    "pehle": "Antenna mein chlorophyll a nahi hota? Hota hai, sainkdon; sirf ek khaas molecule reaction centre hai.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.n2": {
+    "pehle": "Jaal: 'except one chlorophyll a' ko 'antenna mein chlorophyll a nahi' samajhna.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k8.n3": {
+    "pehle": "Sirf chlorophyll b wala paudha: photosynthesis nahi. Chlorophyll a wala paudha: reaction centre hai, kaam chalta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k9.n1": {
+    "pehle": "Chaar kaam → do LHC, PS I va PS II → antenna se energy beech tak → reaction centre se electron primary acceptor ko → P700 aur P680.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k9.n2": {
+    "pehle": "Akela pigment dheema hai, par sainkdon pigment milkar ek reaction centre ko energy dete hain, isliye woh vyast rehta hai.",
+    "faisla": "sahi"
+   },
+   "h11-5f.k9.n3": {
+    "pehle": "Electron primary acceptor ke baad kahan jaata hai aur dono photosystem kaise jude hain? Agla heading.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-5a.k1.k3": {
+   "faisla": "kachcha",
+   "kya": "'isliye' sirf charge ke dhakelne ko cause bata deta hai. Lehninger mein ADP aur Pi ki resonance aur hydration se stability bhi utni hi badi wajah hai.",
+   "theek": "Yeh charges ek doosre ko dhakelte hain, aur alag hone par ADP va phosphate resonance aur paani se zyada stable bante hain, isliye woh energy nikalti hai."
+  },
+  "h11-5a.k1.g2": {
+   "faisla": "galat",
+   "kya": "'light mein bhi ruka rehta hai' galat hai. Rubisco aur Calvin cycle ke doosre enzyme roshni mein active hote hain (Rubisco activase, thioredoxin) aur ATP/NADPH se chalte hain. Light seedhe sugar nahi banati, bas itna sach hai.",
+   "theek": "Stroma ka enzyme roshni nahi sokhta; woh light reaction ke ATP aur NADPH se sugar banata hai."
+  },
+  "h11-5c.k3.g1": {
+   "faisla": "kachcha",
+   "kya": "'das hi baar' mein samay nahi diya. Tez dhoop mein ek chlorophyll lagbhag 10 photon prati second sokhta hai.",
+   "theek": "Ek pigment ab bhi second mein lagbhag das hi photon pakadta hai; sirf reaction centre par sab ka jod aata hai."
+  },
+  "h11-5d.k5.g1": {
+   "faisla": "kachcha",
+   "kya": "'chamak koodti hai' se lagta hai ki roshni (photon) aage jaati hai. Asal mein excitation energy bina photon chhode (resonance se) jaati hai.",
+   "theek": "Zigzag par pigmenton ko dekho: koi electron kam nahi hota, sirf excitation energy koodti hai."
+  },
+  "h11-5e.k7.n2": {
+   "faisla": "kachcha",
+   "kya": "'electron sirf P680 se nikalta hai' zyada keh deta hai. PS I mein electron P700 se nikalta hai; P680 sirf PS II ka reaction centre hai.",
+   "theek": "Nahi, electron sirf reaction centre (PS II mein P680) se nikalta hai; carotenoid bas energy aage deta hai."
+  },
+  "h11-5f.k8.k2": {
+   "faisla": "kachcha",
+   "kya": "'absorption chhoti wavelength par khisakta hai' sirf laal peak ke liye sach hai (lagbhag 662 se 642 nm). Chlorophyll b ka neela peak lambi wavelength par jaata hai (lagbhag 430 se 453 nm).",
+   "theek": "isse uska laal absorption peak chhoti wavelength par khisakta hai,"
+  }
+ },
+ "rakha": {},
+ "ginti": {
+  "cards": 57,
+  "kyun": 14,
+  "kept": 0,
+  "calls": 9,
+  "gehre": 14,
+  "pehli_nazar": {
+   "sahi": 51,
+   "kachcha": 5,
+   "galat": 1
+  },
+  "badle": 6,
+  "vivaad": [],
+  "giraye": 0
+ }
+}

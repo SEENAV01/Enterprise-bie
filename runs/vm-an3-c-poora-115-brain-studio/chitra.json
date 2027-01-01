@@ -1,0 +1,997 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-pichhli-film-ki-yaad",
+   "world": "Pichhli film ki yaad",
+   "prompt": "Photoreal photograph, 16:9, of a school biology lab bench seen straight on at eye level, soft daylight from a window on the left, plain pale grey wall behind. One long strip of white chromatography paper hangs upright from a clip in the middle at 50 % across, its middle 40 % down, the strip reaching from 10 % to 70 % down; a small round dark green spot sits near its lower end at 50 % across, 66 % down. The rest of the strip above the spot is plain clean white paper, empty, with no bands or marks. Plain grey bench top fills the lowest quarter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5a",
+    "h11-5c",
+    "h11-5e"
+   ],
+   "bie_ke": [
+    "Carotenoid",
+    "Chlorophyll a",
+    "Chlorophyll b",
+    "Xanthophyll"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chromatogram"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chromatogram": "upright white paper strip, green spot, centre 50% 40%"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "boond"
+    },
+    {
+     "naam": "khula",
+     "hai": "The round dark green spot near the strip's lower end is almost gone: only a faint pale-green stain remains there, and a very faint green wash rises up the wet strip above it."
+    }
+   ],
+   "kab": {
+    "h11-5a": {
+     "1": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "548f5bdda18e"
+  },
+  {
+   "id": "ghar-pigmenton-ki-yaad",
+   "world": "Pigmenton ki yaad",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, looking into the watery inside of a chloroplast near a thylakoid membrane, soft diffuse golden light falling from the top. The upper half is clear, faintly green-tinted fluid with gentle depth; a soft pink double-layered lipid membrane runs as a blurred horizontal band far in the background at about 78 % down. The middle of the picture, from 25 % to 75 % across and 20 % to 65 % down, is plain open fluid with nothing in it, matte and calm, left empty for molecules to be placed later. No molecules painted. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5a"
+   ],
+   "bie_ke": [
+    "chlorophyll a",
+    "Chlorophyll b",
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf",
+    "Energy ki chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "sab pigments",
+     "sahayak pigments"
+    ],
+    "parts": [],
+    "kahan": {
+     "sab pigments": "open fluid where all four pigments go, 50% 42%",
+     "sahayak pigments": "open places round the centre, left, top, right"
+    }
+   }
+  },
+  {
+   "id": "ghar-thylakoid-membrane",
+   "world": "Thylakoid membrane",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a side view through a thylakoid membrane, soft golden light falling from the top. The upper part, 0 to 35 % down, is watery green-tinted stroma; a broad pink lipid bilayer membrane runs across the whole width between 38 % and 60 % down; below it, 60 % to 100 %, is darker lumen fluid. Set in the membrane on the left at 28 % across, 48 % down stands PS II, a large dark green protein complex of many folded grey-blue proteins with hundreds of green pigment molecules packed close on them; on the right at 70 % across, 48 % down stands PS I, a similar blue-green complex. Between them, around 50 % across, the membrane is bare with scattered small space. Each complex whole, clearly apart. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5a",
+    "h11-5b"
+   ],
+   "bie_ke": [
+    "Akela pigment",
+    "Chaar kaam",
+    "Chlorophyll a",
+    "Pigmenton ki yaad",
+    "Roshni",
+    "Chloroplast",
+    "Electron",
+    "Purani soch",
+    "Reaction centre",
+    "Fasal",
+    "girti roshni",
+    "I",
+    "II",
+    "kone ka fasal ka gatthe"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "upar se roshni girti rahe",
+    "dive_from": "",
+    "turn_after": "Class",
+    "names": [
+     "Membrane",
+     "pigmenton ka dher",
+     "upar se",
+     "dono LHC",
+     "LHC",
+     "membrane mein bikhri jagah",
+     "paas-paas",
+     "Protein",
+     "Protein complex",
+     "proteins par",
+     "PS I",
+     "PS I aur PS II ke ghere",
+     "PS I ki jagah",
+     "PS II",
+     "PS II ki jagah"
+    ],
+    "parts": [],
+    "kahan": {
+     "Membrane": "pink bilayer band across width, 38-60% down",
+     "pigmenton ka dher": "green pigments packed on both complexes",
+     "upar se": "stroma above membrane, top 0-35% down",
+     "dono LHC": "pigment clusters on PS II and PS I",
+     "LHC": "green pigment cluster on PS II, 28% 45%",
+     "membrane mein bikhri jagah": "bare membrane between complexes, 50% 50%",
+     "paas-paas": "pigments crowded close on PS II, 28% 44%",
+     "Protein": "one grey-blue folded protein in PS II, 24% 52%",
+     "Protein complex": "PS II complex whole, 28% 48%",
+     "proteins par": "pigments sitting on PS I proteins, 70% 44%",
+     "PS I": "blue-green complex on right, 70% 48%",
+     "PS I aur PS II ke ghere": "both complexes in membrane, 28% and 70%",
+     "PS I ki jagah": "right place in membrane, 70% 48%",
+     "PS II": "dark green complex on left, 28% 48%",
+     "PS II ki jagah": "left place in membrane, 28% 48%"
+    }
+   }
+  },
+  {
+   "id": "ghar-akela-pigment",
+   "world": "Akela pigment",
+   "prompt": "Photoreal image, 16:9, a calm dark-green watery space inside a chloroplast, soft warm sunlight streaming down from the top centre. The centre, 35 % to 65 % across and 25 % to 60 % down, is empty open fluid, left plain for a single molecule to be placed later. In the upper right corner at 86 % across, 22 % down stands a real metal stopwatch with a white dial and one hand, whole, with plain ground round it. In the upper left corner at 14 % across, 24 % down lies one fresh green leaf in sunlight, whole. Plain dark fluid fills the lowest quarter. No text, letters, numbers, labels, arrows or logos; the dial has no numerals.",
+   "films": [
+    "h11-5a",
+    "h11-5c"
+   ],
+   "bie_ke": [
+    "Chlorophyll a",
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "Thylakoid membrane",
+    "zyada",
+    "zyada wali taraf",
+    "Photosystem"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "dhoop lagaataar girti rahe, par chamak kabhi-kabhi hi ho",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Ghadi",
+     "Patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Ghadi": "metal stopwatch, white dial, upper right 86% 22%",
+     "Patti": "fresh green leaf, upper left 14% 24%"
+    }
+   }
+  },
+  {
+   "id": "ghar-chaar-kaam",
+   "world": "Chaar kaam",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, side view of a piece of thylakoid membrane, soft golden light from above. A pink double-layered lipid membrane runs across the full width between 52 % and 64 % down; above it, watery green-tinted stroma fills 0 to 52 % down, its upper part from 8 % to 38 % down left as plain open fluid across the whole width for four boxes to be placed later; below the membrane, darker lumen fluid from 64 % to 100 %. A few faint proteins sit in the membrane, nothing in the open band above. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5a"
+   ],
+   "bie_ke": [
+    "ADP",
+    "ATP",
+    "chlorophyll a",
+    "H2O",
+    "NADPH",
+    "NADP⁺",
+    "O2",
+    "Oxygen",
+    "Paani",
+    "Roshni",
+    "stroma",
+    "ATP ki chamak",
+    "aur dhake khaanon"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "lumen (neeche)",
+     "Membrane",
+     "roshni aur stroma ka beech",
+     "stroma (upar)",
+     "thylakoid",
+     "Thylakoid membrane",
+     "upar se"
+    ],
+    "parts": [],
+    "kahan": {
+     "lumen (neeche)": "dark lumen fluid below membrane, 50% 70%",
+     "Membrane": "pink bilayer across width, 58% down",
+     "roshni aur stroma ka beech": "stroma just above membrane, 50% 46%",
+     "stroma (upar)": "green-tinted fluid above membrane, 50% 30%",
+     "thylakoid": "the thylakoid membrane piece, centre 50% 58%",
+     "Thylakoid membrane": "pink bilayer band, 50% 58%",
+     "upar se": "open band where four boxes go, 50% 22%"
+    }
+   }
+  },
+  {
+   "id": "ghar-stroma",
+   "world": "Stroma",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, inside the stroma of a chloroplast, soft diffuse light. Along the bottom, from 66 % down, lies the curved pink edge of a thylakoid membrane. Above it, in watery pale-green stroma, floats one large sugar-making enzyme like RuBisCO, a big folded protein of many subunits, pale green-grey, matte, whole, at 45 % across, 38 % down, with plain fluid all round. To its right, from 62 % to 85 % across and 25 % to 50 % down, open fluid is left plain. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5a"
+   ],
+   "bie_ke": [
+    "ATP",
+    "Chaar kaam",
+    "CO2",
+    "NADPH",
+    "roshni",
+    "Sugar",
+    "thylakoid membrane",
+    "Dabba"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "enzyme",
+     "stroma ka enzyme"
+    ],
+    "parts": [],
+    "kahan": {
+     "enzyme": "large pale green-grey RuBisCO-like protein, 45% 38%",
+     "stroma ka enzyme": "same large enzyme in stroma, 45% 38%"
+    }
+   },
+   "ek_hi": "light, ATP, NADPH, CO2, sugar are BIE's own",
+   "haalat_hukm": "0e57f7345429"
+  },
+  {
+   "id": "ghar-rasoi",
+   "world": "Rasoi",
+   "prompt": "Photoreal photograph, 16:9, of a wooden kitchen table in an Indian home, seen from slightly above, warm morning light from a window on the left. A steel thali sits in the middle; in it, on the left at 40 % across, 50 % down, a steel katori full of cooked yellow dal; beside it on the right at 62 % across, 45 % down, a clear glass full of white milk. Both whole and clearly apart. Plain wooden tabletop fills the lowest quarter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Daal",
+     "Doodh"
+    ],
+    "parts": [],
+    "kahan": {
+     "Daal": "katori of yellow dal in thali, 40% 50%",
+     "Doodh": "glass of white milk, 62% 45%"
+    }
+   }
+  },
+  {
+   "id": "ghar-protein-complex-paas-se",
+   "world": "Protein complex paas se",
+   "prompt": "Photoreal structural-biology image, 16:9, inside a cell, soft diffuse light, calm watery ground. On the left at 18 % across, 40 % down floats one single folded protein, a pale grey-blue chain coiled into a ball, whole, with plain ground round it. Around 30 % to 35 % across, a few more loose proteins drift apart. In the centre at 50 % across, 42 % down stands a large protein complex, many grey-blue proteins each a slightly different shade joined into one cluster, whole, plain ground all round. In the right corner at 84 % across, 40 % down stands a brass clockwork machine with toothed gear wheels, whole, by itself. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "aas-paas",
+     "jhund",
+     "Protein",
+     "Protein complex",
+     "Purzon wali machine"
+    ],
+    "parts": [
+     "Protein complex",
+     "Purzon wali machine"
+    ],
+    "kahan": {
+     "aas-paas": "loose proteins drifting around, 32% 45%",
+     "jhund": "joined cluster of proteins, centre 50% 42%",
+     "Protein": "single grey-blue folded protein, 18% 40%",
+     "Protein complex": "large cluster of joined proteins, 50% 42%",
+     "Purzon wali machine": "brass gear machine, right corner 84% 40%"
+    }
+   }
+  },
+  {
+   "id": "ghar-chloroplast",
+   "world": "Chloroplast",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, one whole lens-shaped green chloroplast lying across the picture, cut open along its length so the inside shows, soft light from the upper left. Its smooth outer and inner envelope membranes wrap the edge; inside, watery pale-green stroma, with stacks of flat dark green coin-like thylakoid discs (grana) joined by thin sheets. The chloroplast spans 12 % to 88 % across and 15 % to 68 % down, centred at 50 % across, 42 % down; one clear granum stack stands at 50 % across, 42 % down. Plain dark background all round. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [
+    "Thylakoid membrane"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Thylakoid"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chloroplast": "whole cut-open lens-shaped organelle, centre 50% 42%",
+     "Thylakoid": "dark green stack of discs, 50% 42%"
+    }
+   }
+  },
+  {
+   "id": "ghar-khet",
+   "world": "Khet",
+   "prompt": "Photoreal photograph, 16:9, a wide wheat field in India seen from the front, bright midday sun, golden ripe ears filling the ground. A generic farmer in a white kurta and turban holding a sickle stands in the middle at 48 % across, 45 % down, whole from head to feet, with open golden field round him. In the right corner at 84 % across, 55 % down lies a tied bundle of cut golden wheat. The upper left, 5 % to 28 % across and 8 % to 30 % down, is plain open sky. Field fills the lowest quarter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [
+    "Roshni"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Fasal",
+     "gattha",
+     "Kisan",
+     "kisan ka batorna",
+     "poora khet"
+    ],
+    "parts": [
+     "Kisan"
+    ],
+    "kahan": {
+     "Fasal": "golden ripe wheat ears across field, 50% 60%",
+     "gattha": "tied wheat bundle, right corner 84% 55%",
+     "Kisan": "farmer, white kurta, turban, sickle, 48% 45%",
+     "kisan ka batorna": "where the farmer reaps, around 48% 50%",
+     "poora khet": "whole wheat field, 10-90% across"
+    }
+   }
+  },
+  {
+   "id": "ghar-khoj-ki-prayogshala",
+   "world": "Khoj ki prayogshala",
+   "prompt": "Photoreal photograph, 16:9, an old-style research laboratory of the mid twentieth century, warm lamp light. At a wooden bench in front, at 38 % across, 52 % down, sits a generic scientist in a white lab coat, face seen clearly turned toward us, mouth free and relaxed, glassware on the bench. On the plain wall behind, on the right from 55 % to 92 % across at 28 % down, runs a long plain grey horizontal strip with two small round yellow marks on it, at 66 % and 84 % across, nothing else on it. Plain floor below. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [
+    "I",
+    "pehle II, phir I"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Khoj ki patti",
+     "Vaigyanik"
+    ],
+    "parts": [],
+    "kahan": {
+     "Khoj ki patti": "grey wall strip with two yellow marks, 73% 28%",
+     "Vaigyanik": "scientist in white lab coat at bench, 38% 52%"
+    }
+   }
+  },
+  {
+   "id": "ghar-class",
+   "world": "Class",
+   "prompt": "Photoreal photograph, 16:9, an Indian school classroom, daylight from windows. On the left at 20 % across, 52 % down, a teacher's wooden desk with an open attendance register with a blue cover lying on it, its pages plain. On the right, from 45 % to 92 % across, a straight line of generic children in white and blue school uniform stand one behind another, seen from the side, their middle at 45 % down, each child whole and apart. Plain floor in the lowest quarter. No text, letters, numbers, labels, arrows or logos; the register pages show no writing.",
+   "films": [
+    "h11-5b"
+   ],
+   "bie_ke": [
+    "roll number"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bachche",
+     "line ka kram",
+     "Register"
+    ],
+    "parts": [],
+    "kahan": {
+     "Bachche": "children in white-blue uniform in a line, 68% 45%",
+     "line ka kram": "the children's line front to back, 45-92% across",
+     "Register": "open blue attendance register on desk, 20% 52%"
+    }
+   }
+  },
+  {
+   "id": "ghar-lhc-paas-se",
+   "world": "LHC paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, close view of one light-harvesting complex at a thylakoid membrane, soft golden light. Two fluid levels show: clear pale-green stroma above a pink membrane surface at 30 % down, darker lumen fluid below a second surface at 70 % down. In the membrane, centre-right at 58 % across, 50 % down, sits the light-harvesting complex: a grey-blue protein framework with hundreds of green pigment molecules packed close on it, its middle a small open space for the reaction centre. On the left at 16 % across, 48 % down floats one single grey-blue folded protein, whole, plain ground round it. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5c"
+   ],
+   "bie_ke": [
+    "Pigment molecule",
+    "Energy ki chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": true,
+    "air": false,
+    "flow": "energy ki chamak pigment se pigment beech ki or koodti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "ek pigment",
+     "LHC",
+     "paas wala pigment",
+     "Protein"
+    ],
+    "parts": [
+     "Protein"
+    ],
+    "kahan": {
+     "ek pigment": "one green pigment at complex's left edge, 40% 48%",
+     "LHC": "protein framework packed with pigments, 58% 50%",
+     "paas wala pigment": "neighbouring pigment next to it, 45% 48%",
+     "Protein": "single grey-blue protein floating left, 16% 48%"
+    }
+   }
+  },
+  {
+   "id": "ghar-photosystem-paas-se",
+   "world": "Photosystem paas se",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, one photosystem II seen face on, soft golden light falling from the top. A large dark green ring fills the centre, from 22 % to 78 % across and 12 % to 70 % down: outside, a ring of grey-blue folded proteins; inside it, the antenna, hundreds of green, yellow-green and orange pigment molecules packed close; the very middle at 50 % across, 42 % down is a small plain open space left for the reaction centre. Just above that space at 50 % across, 28 % down sits a small yellow primary acceptor molecule, whole, plain ground round it. Plain dark fluid outside the ring. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5c",
+    "h11-5e",
+    "h11-5f"
+   ],
+   "bie_ke": [
+    "Akela pigment",
+    "Carotenoid",
+    "Chlorophyll a",
+    "Chlorophyll b",
+    "kam",
+    "kam wali taraf",
+    "Pigment molecule",
+    "Reaction centre",
+    "Roshni",
+    "Xanthophyll",
+    "zyada",
+    "zyada wali taraf",
+    "Adhoora photosystem",
+    "Electron",
+    "Purani soch",
+    "Energy ki chamak",
+    "Ghadi",
+    "TV antenna",
+    "neecha paaydaan",
+    "ooncha paaydaan"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "roshni girti rahe aur chamak beech ki or chalti rahe",
+    "dive_from": "Adhoora photosystem",
+    "turn_after": "Chhat ka antenna",
+    "names": [
+     "antenna",
+     "antenna ke pigment",
+     "apne pigment",
+     "kinare ka pigment",
+     "LHC",
+     "paar",
+     "PS II",
+     "reaction centre ke paas",
+     "upar se",
+     "kinara",
+     "Primary acceptor"
+    ],
+    "parts": [
+     "Primary acceptor"
+    ],
+    "kahan": {
+     "antenna": "pigment packing all round the centre, 50% 42%",
+     "antenna ke pigment": "green, yellow, orange pigments in ring, 35% 40%",
+     "apne pigment": "the photosystem's own packed pigments, 62% 48%",
+     "kinare ka pigment": "a pigment at ring's left edge, 27% 42%",
+     "LHC": "the pigment-protein ring as a whole, 50% 42%",
+     "paar": "dark fluid beyond the ring, right, 88% 40%",
+     "PS II": "the whole dark green ring, centre 50% 42%",
+     "reaction centre ke paas": "open space at ring's middle, 50% 42%",
+     "upar se": "top of ring where light falls, 50% 14%",
+     "kinara": "outer protein edge of ring, 76% 42%",
+     "Primary acceptor": "small yellow molecule above centre, 50% 28%"
+    }
+   }
+  },
+  {
+   "id": "ghar-chhat-ka-antenna",
+   "world": "Chhat ka antenna",
+   "prompt": "Photoreal photograph, 16:9, the flat roof of an Indian house at evening, clear pale blue sky. On the left at 24 % across, 38 % down stands a silver metal TV antenna of rods on a short pole, whole, with plain sky round it. Far away on the right at 80 % across, 35 % down rises a tall red-and-white lattice mobile tower with antennas at its top, whole. In the open air between them, around 52 % across, 30 % down, faint light-blue circular waves spread outward, with plain sky round them. Roof parapet and plain roof floor in the lowest quarter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5c"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "hawa mein tarangein chalti rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "antenna",
+     "mobile tower",
+     "Tarangein",
+     "TV antenna"
+    ],
+    "parts": [
+     "Tarangein",
+     "TV antenna"
+    ],
+    "kahan": {
+     "antenna": "silver rod TV antenna on roof, 24% 38%",
+     "mobile tower": "red-white lattice tower far right, 80% 35%",
+     "Tarangein": "faint blue circular waves in air, 52% 30%",
+     "TV antenna": "silver rod antenna on roof, 24% 38%"
+    }
+   }
+  },
+  {
+   "id": "ghar-aatishi-sheesha",
+   "world": "Aatishi sheesha",
+   "prompt": "Photoreal photograph, 16:9, outdoors in bright sunshine over dry ground. A bright yellow-white sun in the clear sky at the top, 50 % across, 10 % down. A hand holds a large round magnifying glass with a black handle, lens face up toward the sun, whole, in the middle at 50 % across, 40 % down. Below, a sheet of plain white paper lies on the ground, its middle at 50 % across, 68 % down, with one tiny brilliant point of focused light on it at 50 % across, 66 % down and a thin wisp of pale grey smoke rising from it. Plain ground round the paper. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5c",
+    "h11-5e",
+    "h11-5f"
+   ],
+   "bie_ke": [
+    "Photosystem paas se",
+    "reaction centre",
+    "Roshni",
+    "Energy ki chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "dhoop lagaataar padti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Aatishi sheesha",
+     "bindu",
+     "chamakta bindu",
+     "Dhuaan",
+     "Kaagaz",
+     "kaagaz ka sulagna",
+     "sheeshe ka bindu",
+     "sheeshe ka chehra",
+     "Suraj",
+     "sheeshe ka kinara",
+     "kaagaz par bindu"
+    ],
+    "parts": [],
+    "kahan": {
+     "Aatishi sheesha": "large round lens with black handle, 50% 40%",
+     "bindu": "tiny bright point on paper, 50% 66%",
+     "chamakta bindu": "brilliant focused light point, 50% 66%",
+     "Dhuaan": "thin grey smoke wisp above point, 50% 58%",
+     "Kaagaz": "white paper sheet on ground, 50% 68%",
+     "kaagaz ka sulagna": "where paper begins to burn, 50% 66%",
+     "sheeshe ka bindu": "the lens's focus point on paper, 50% 66%",
+     "sheeshe ka chehra": "the lens's broad glass face, 50% 40%",
+     "Suraj": "bright sun at top, 50% 10%",
+     "sheeshe ka kinara": "rim of the lens, 62% 40%",
+     "kaagaz par bindu": "light point on the paper, 50% 66%"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "chamak"
+    },
+    {
+     "naam": "sulga",
+     "hai": "At the bright point on the paper, 50 % across, 66 % down, a clear round scorched patch the size of a coin: brown at its rim, charred black in its middle, with a thicker grey smoke wisp rising."
+    },
+    {
+     "naam": "bina sheesha",
+     "hai": "The hand and magnifying glass are gone; the sun shines evenly on the whole sheet of paper, which is plain clean white, with no bright point, no scorch and no smoke."
+    }
+   ],
+   "kab": {
+    "h11-5c": {
+     "30": [
+      1,
+      2
+     ],
+     "31": [
+      3
+     ],
+     "34": [
+      1
+     ],
+     "36": [
+      2
+     ]
+    },
+    "h11-5e": {
+     "30": [
+      1,
+      2
+     ]
+    },
+    "h11-5f": {
+     "27": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "2c0393cc5c9c"
+  },
+  {
+   "id": "ghar-figure-11-4",
+   "world": "Figure 11.4",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, a soft plain green-tinted membrane surface seen face on, gentle even light. The middle area, 28 % to 72 % across and 15 % to 56 % down, is plain open ground left for a cluster of pigment molecules. At the bottom of that area, 50 % across, 66 % down, sits one special bright white-green chlorophyll among grey-blue proteins, the reaction centre, whole. Just above it at 50 % across, 56 % down sits a small yellow oval molecule, the primary acceptor, whole. Outside on the far left at 10 % across, 30 % down floats a small red wave-packet of light, a photon, whole, plain ground round it. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5d"
+   ],
+   "bie_ke": [
+    "Aatishi sheesha",
+    "Atom ki seedhi",
+    "Chauda teer",
+    "Electron",
+    "Pigment molecule",
+    "Energy ki chamak",
+    "Seedhi",
+    "zigzag"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Atom ki seedhi",
+    "names": [
+     "ek pigment",
+     "jhund ka beech",
+     "kinare ka pigment",
+     "molecule ka kinara",
+     "molecule ke bahar",
+     "paas wala pigment",
+     "pehli pakad",
+     "Photon",
+     "Primary acceptor",
+     "reaction centre"
+    ],
+    "parts": [
+     "Photon"
+    ],
+    "kahan": {
+     "ek pigment": "a pigment place inside cluster area, 40% 35%",
+     "jhund ka beech": "middle of the cluster area, 50% 35%",
+     "kinare ka pigment": "pigment place at cluster's left edge, 30% 30%",
+     "molecule ka kinara": "edge of the cluster area, 30% 35%",
+     "molecule ke bahar": "open ground outside cluster, left 15% 45%",
+     "paas wala pigment": "pigment place next to edge one, 36% 32%",
+     "pehli pakad": "where photon is first caught, 30% 30%",
+     "Photon": "small red wave-packet far left, 10% 30%",
+     "Primary acceptor": "small yellow oval above centre, 50% 56%",
+     "reaction centre": "bright white-green chlorophyll, 50% 66%"
+    }
+   }
+  },
+  {
+   "id": "ghar-atom-ki-seedhi",
+   "world": "Atom ki seedhi",
+   "prompt": "Photoreal scientific image, 16:9, deep dark blue plain background, soft glow. On the left at 25 % across, 42 % down, one atom: a small red nucleus with faint translucent electron shells round it, whole, plain dark ground all round. On the right, from 55 % to 88 % across, a ladder of thin white horizontal lines, energy levels, stacked from 68 % down at the bottom to 18 % down at the top, spaced closer toward the top, nothing else on them. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5d"
+   ],
+   "bie_ke": [
+    "Electron",
+    "Figure 11.4",
+    "kam",
+    "kam wali taraf",
+    "zyada",
+    "zyada wali taraf",
+    "Energy ki chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Atom",
+     "neecha paaydaan",
+     "ooncha paaydaan",
+     "Seedhi"
+    ],
+    "parts": [],
+    "kahan": {
+     "Atom": "red nucleus with faint shells, left 25% 42%",
+     "neecha paaydaan": "lowest white line, 72% 68%",
+     "ooncha paaydaan": "top white line, 72% 18%",
+     "Seedhi": "stack of white level lines, 72% 43%"
+    }
+   }
+  },
+  {
+   "id": "ghar-do-photosystem",
+   "world": "Do photosystem",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, side view of a thylakoid membrane, soft golden light from the top. Watery stroma above 30 % down; a pink lipid bilayer across the width from 34 % to 62 % down; lumen below. On the left at 28 % across, 48 % down sits PS II, a large dark green ring of proteins and packed pigments; at its centre a red-orange glowing chlorophyll, P680, at 28 % across, 48 % down. On the right at 72 % across, 48 % down sits PS I, a blue-green ring; at its centre a deep red-violet glowing chlorophyll, P700. Both whole and clearly apart, bare membrane between. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5e"
+   ],
+   "bie_ke": [
+    "Electron",
+    "kam",
+    "kam wali taraf",
+    "Roshni",
+    "zyada",
+    "zyada wali taraf",
+    "naya pigment?"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "dono",
+     "P680",
+     "P680 aur P700",
+     "P700",
+     "Photosystem",
+     "upar se"
+    ],
+    "parts": [],
+    "kahan": {
+     "dono": "both photosystems in membrane, 28% and 72%",
+     "P680": "red-orange glowing centre of left ring, 28% 48%",
+     "P680 aur P700": "the two glowing centres, 28% and 72%",
+     "P700": "deep red-violet glowing centre of right ring, 72% 48%",
+     "Photosystem": "the two rings PS II and PS I",
+     "upar se": "stroma above the membrane, 50% 15%"
+    }
+   }
+  },
+  {
+   "id": "ghar-photon-ka-safar",
+   "world": "Photon ka safar",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, the antenna of photosystem II seen face on, soft golden light. Across the middle from left to right: at the far left edge at 12 % across, 48 % down a plain open space for a carotenoid; then yellow-green chlorophyll b molecules at 28 % across, 48 % down; then a chain of blue-green chlorophyll a molecules from 38 % to 58 %; in the centre at 66 % across, 50 % down a red-orange glowing P680 among proteins; above it at 66 % across, 30 % down a small yellow primary acceptor. A small blue wave-packet photon floats top left at 8 % across, 15 % down, and a metal stopwatch with white dial stands top right at 90 % across, 15 % down, each whole with plain ground round it. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5e"
+   ],
+   "bie_ke": [
+    "carotenoid",
+    "Do photosystem",
+    "Electron",
+    "kam",
+    "kam wali taraf",
+    "zyada",
+    "zyada wali taraf",
+    "Energy ki chamak",
+    "Garmi ki lehar"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Aatishi sheesha",
+    "names": [
+     "chlorophyll a",
+     "chlorophyll b",
+     "Ghadi",
+     "kinare ka pigment",
+     "P680",
+     "P680 ke paas wala chlorophyll a",
+     "Photon",
+     "primary acceptor"
+    ],
+    "parts": [
+     "Photon",
+     "Ghadi"
+    ],
+    "kahan": {
+     "chlorophyll a": "blue-green chlorophyll a chain, 48% 48%",
+     "chlorophyll b": "yellow-green chlorophyll b, 28% 48%",
+     "Ghadi": "metal stopwatch, top right 90% 15%",
+     "kinare ka pigment": "open place at left edge for carotenoid, 12% 48%",
+     "P680": "red-orange glowing centre, 66% 50%",
+     "P680 ke paas wala chlorophyll a": "last chlorophyll a next to P680, 58% 49%",
+     "Photon": "small blue wave-packet, top left 8% 15%",
+     "primary acceptor": "small yellow molecule above P680, 66% 30%"
+    }
+   }
+  },
+  {
+   "id": "ghar-adhoora-photosystem",
+   "world": "Adhoora photosystem",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, one photosystem seen face on, soft golden light from the top. A large dark green ring, 22 % to 78 % across and 14 % to 70 % down: outer grey-blue proteins, inside a full antenna of hundreds of packed green, yellow-green and orange pigments. Its very centre at 50 % across, 45 % down is conspicuously empty, a bare hollow with nothing in it. Above, at 50 % across, 24 % down, a small yellow primary acceptor molecule sits alone, whole, plain ground round it. Plain dark fluid outside the ring. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5f"
+   ],
+   "bie_ke": [
+    "Reaction centre",
+    "Roshni",
+    "Energy ki chamak",
+    "Garmi ki lehar",
+    "Halki laal chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "roshni girti rahe, garmi aur halki laal chamak nikalti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "antenna",
+     "Photosystem",
+     "Primary acceptor",
+     "upar se"
+    ],
+    "parts": [],
+    "kahan": {
+     "antenna": "full packed pigment ring, 50% 45%",
+     "Photosystem": "the whole ring with empty centre, 50% 42%",
+     "Primary acceptor": "lone yellow molecule above centre, 50% 24%",
+     "upar se": "top of ring where light falls, 50% 14%"
+    }
+   }
+  },
+  {
+   "id": "ghar-do-paudhe",
+   "world": "Do paudhe",
+   "prompt": "Photoreal photograph, 16:9, two clay flower pots side by side on a sunny courtyard ledge, bright daylight, plain pale wall behind. On the left at 30 % across, 45 % down, a pot with a pale yellow-green, wilting, drooping plant, whole. On the right at 70 % across, 45 % down, a pot with a fresh, upright, deep green healthy plant, whole. The pots are clearly apart. Plain ledge in the lowest quarter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5f"
+   ],
+   "bie_ke": [
+    "Adhoora photosystem"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chl a wala paudha",
+     "Chl b wala paudha"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chl a wala paudha": "fresh deep green plant in right pot, 70% 45%",
+     "Chl b wala paudha": "pale yellow-green wilting plant, left pot 30% 45%"
+    }
+   }
+  },
+  {
+   "id": "ghar-safar-ka-naksha",
+   "world": "Safar ka naksha",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, side view of a long pink thylakoid membrane running left to right between 45 % and 62 % down, soft golden light from above, stroma above, lumen below. The left part, 0 to 22 % across, is plain open stroma left empty. In the membrane at 38 % across, 52 % down sits PS II, a dark green ring of proteins with packed green pigments and a glowing white-green centre; above it at 38 % across, 34 % down a small yellow primary acceptor. At 62 % across, 52 % down sits PS I, a blue-green ring, whole, with plain membrane round it. From 76 % to 95 % across the membrane runs on bare and empty. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-5f"
+   ],
+   "bie_ke": [
+    "Aatishi sheesha",
+    "ATP",
+    "Chlorophyll a",
+    "Chloroplast",
+    "Do paudhe",
+    "Electron",
+    "H2O",
+    "Oxygen",
+    "P680",
+    "P700",
+    "Paani",
+    "Pigment molecule",
+    "Roshni",
+    "Energy ki chamak"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Aatishi sheesha",
+    "names": [
+     "antenna",
+     "khaali raasta",
+     "LHC",
+     "primary acceptor",
+     "PS I",
+     "PS II",
+     "reaction centre"
+    ],
+    "parts": [
+     "PS I"
+    ],
+    "kahan": {
+     "antenna": "packed pigments in PS II ring, 34% 50%",
+     "khaali raasta": "bare empty membrane on right, 86% 53%",
+     "LHC": "pigment-protein rings of both, 38% and 62%",
+     "primary acceptor": "small yellow molecule above PS II, 38% 34%",
+     "PS I": "blue-green ring in membrane, 62% 52%",
+     "PS II": "dark green ring in membrane, 38% 52%",
+     "reaction centre": "glowing white-green centre of PS II, 38% 52%"
+    }
+   }
+  }
+ ],
+ "nahi": {}
+}

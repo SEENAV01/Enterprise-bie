@@ -1,0 +1,1022 @@
+{
+ "schema": "bie.shak/1",
+ "heading": "WHAT IS LIGHT REACTION?",
+ "films": {
+  "h11-5a": [
+   {
+    "n": 1,
+    "cheez": "Chromatogram",
+    "kism": "kya",
+    "q": "Chromatogram kya hota hai?",
+    "a": "Chromatogram kaagaz par pigments ki alag-alag pattiyan hain. Pigments ka ghol solvent ke saath kaagaz par chadhta hai, aur har pigment alag doori tak jaata hai.",
+    "q_en": "What is a chromatogram?",
+    "a_en": "A chromatogram is separate bands of pigments on paper. The pigment mixture climbs the paper with a solvent, and each pigment travels a different distance.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 2,
+    "cheez": "Chlorophyll a",
+    "kism": "kya",
+    "q": "Chlorophyll a ka rang kaisa hota hai?",
+    "a": "Chlorophyll a neela-hara, yaani blue-green, hota hai. Chromatogram par yeh chlorophyll b ki peeli-hari patti se alag dikhta hai.",
+    "q_en": "What colour is chlorophyll a?",
+    "a_en": "Chlorophyll a is blue-green. On the chromatogram it shows apart from the yellow-green band of chlorophyll b.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 2,
+    "cheez": "Xanthophyll",
+    "kism": "kya",
+    "q": "Xanthophyll ka rang kaisa hota hai?",
+    "a": "Xanthophyll peela hota hai. Chromatogram par yeh ek peeli patti ke roop mein dikhta hai.",
+    "q_en": "What colour is xanthophyll?",
+    "a_en": "Xanthophyll is yellow. On the chromatogram it shows as a yellow band.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 3,
+    "cheez": "Chlorophyll b",
+    "kism": "kya",
+    "q": "Chlorophyll b kaunsi roshni sokhta hai?",
+    "a": "Chlorophyll b bhi zyadatar neeli aur laal roshni sokhta hai, par chlorophyll a se thodi alag wavelengths par.",
+    "q_en": "Which light does chlorophyll b absorb?",
+    "a_en": "Chlorophyll b also absorbs mostly blue and red light, but at slightly different wavelengths from chlorophyll a.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 3,
+    "cheez": "Carotenoid",
+    "kism": "shabd",
+    "q": "Carotenoid ko sahayak pigment kyun kehte hain?",
+    "a": "Kyunki woh roshni pakad kar energy chlorophyll a ko deta hai. Isse zyada rang ki roshni pakdi jaati hai, aur woh chlorophyll a ko tez roshni ke nuksaan se bhi bachata hai.",
+    "q_en": "Why is a carotenoid called an accessory pigment?",
+    "a_en": "Because it captures light and passes the energy to chlorophyll a. This captures more colours of light, and it also protects chlorophyll a from damage by strong light.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 4,
+    "cheez": "Patti",
+    "kism": "kyun",
+    "q": "Patti hari kyun dikhti hai?",
+    "a": "Kyunki chlorophyll hari roshni bahut kam sokhta hai. Hari roshni patti se lautti ya paar jaati hai, aur wahi hamari aankh tak aati hai.",
+    "q_en": "Why does a leaf look green?",
+    "a_en": "Because chlorophyll absorbs very little green light. Green light is reflected from or passes through the leaf, and that reaches our eyes.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 5,
+    "cheez": "Membrane",
+    "kism": "kya",
+    "q": "Pigments kis membrane mein baithe hain?",
+    "a": "Chloroplast ke andar thylakoid ki membrane mein. Pigments isi membrane mein proteins ke saath baithe hote hain.",
+    "q_en": "Which membrane are the pigments in?",
+    "a_en": "In the thylakoid membrane inside the chloroplast. The pigments sit in this membrane along with proteins.",
+    "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 8,
+    "cheez": "Ghadi",
+    "kism": "number",
+    "q": "Ek second mein das baar, yeh ginti kiski hai?",
+    "a": "Yeh ek akele pigment ki ginti hai, poori patti ki nahi. Tez dhoop mein ek pigment har second lagbhag das photon pakadta hai.",
+    "q_en": "Ten times a second: whose count is this?",
+    "a_en": "It is the count for one single pigment, not the whole leaf. In bright sunlight one pigment catches about ten photons every second.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 10,
+    "cheez": "Ghadi",
+    "kism": "number",
+    "q": "Second ka laakhvaan hissa kitna chhota hota hai?",
+    "a": "Ek second ko ek laakh baraabar hisson mein baanto; ek hissa laakhvaan hissa hai. Molecule ke kai kaam isse bhi jaldi ho jaate hain.",
+    "q_en": "How small is a hundred-thousandth of a second?",
+    "a_en": "Divide one second into one hundred thousand equal parts; one part is a hundred-thousandth. Many molecular events happen even faster.",
+    "srot": "NCERT Physics Class 11, Chapter 1 (Units and Measurement)"
+   },
+   {
+    "n": 16,
+    "cheez": "Patti",
+    "kism": "shabd",
+    "q": "Patti ke is daur ko photochemical kyun kehte hain?",
+    "a": "Kyunki isme roshni se rasayanik kaam hota hai: photo yaani roshni, chemical yaani rasayanik.",
+    "q_en": "Why is this phase in the leaf called photochemical?",
+    "a_en": "Because in it light drives chemical work: photo means light, chemical means chemical.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 19,
+    "cheez": "Paani",
+    "kism": "kahan_gaya",
+    "q": "Paani tootne ke baad uska kya banta hai?",
+    "a": "Paani tootkar oxygen, hydrogen ion aur electron deta hai. Oxygen bahar nikalti hai, baaki dono light reaction mein aage kaam aate hain.",
+    "q_en": "What does water become after it splits?",
+    "a_en": "Water splits into oxygen, hydrogen ions and electrons. Oxygen goes out; the other two are used further in the light reaction.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 19,
+    "cheez": "Paani",
+    "kism": "kahan_se",
+    "q": "Paani todne ki energy kahan se aati hai?",
+    "a": "Roshni se, PS II ke zariye. PS II electron dekar jo kami banata hai, woh paani se electron lekar bharta hai, aur paani toot jaata hai.",
+    "q_en": "Where does the energy to split water come from?",
+    "a_en": "From light, through PS II. PS II fills the gap left by the electron it gave away by taking electrons from water, and water splits.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 20,
+    "cheez": "Oxygen",
+    "kism": "kahan_gaya",
+    "q": "Bahar nikli oxygen kahan jaati hai?",
+    "a": "Oxygen stomata se hawa mein chali jaati hai. Uska kuchh hissa patti ki apni respiration mein bhi lag jaata hai.",
+    "q_en": "Where does the released oxygen go?",
+    "a_en": "Oxygen goes out into the air through the stomata. Some of it is also used in the leaf's own respiration.",
+    "srot": "NCERT Science Class 10, Chapter 5 (Life Processes)"
+   },
+   {
+    "n": 21,
+    "cheez": "ADP",
+    "kism": "kahan_se",
+    "q": "ATP kis molecule se banta hai?",
+    "a": "ATP, ADP mein ek phosphate judne se banta hai. Is jodne mein energy lagti hai, jo ATP tootne par wapas milti hai.",
+    "q_en": "Which molecule is ATP made from?",
+    "a_en": "ATP is made by adding one phosphate to ADP. This takes energy, which is given back when ATP breaks.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 21,
+    "cheez": "NADP⁺",
+    "kism": "kahan_se",
+    "q": "NADPH kis molecule se banta hai?",
+    "a": "NADPH, NADP⁺ se banta hai. NADP⁺ do electron aur ek hydrogen ion lekar NADPH ban jaata hai.",
+    "q_en": "Which molecule is NADPH made from?",
+    "a_en": "NADPH is made from NADP⁺. NADP⁺ takes two electrons and one hydrogen ion and becomes NADPH.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 22,
+    "cheez": "ATP",
+    "kism": "kahan_gaya",
+    "q": "Energy dene ke baad ATP ka kya hota hai?",
+    "a": "ATP phir ADP aur phosphate ban jaata hai. Yeh ADP light reaction mein lautkar dobara ATP banta hai.",
+    "q_en": "What becomes of ATP after it gives its energy?",
+    "a_en": "ATP becomes ADP and phosphate again. This ADP returns to the light reaction and is made into ATP again.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 22,
+    "cheez": "NADPH",
+    "kism": "kahan_gaya",
+    "q": "NADPH apne electron kisko deta hai?",
+    "a": "Calvin cycle mein CO2 se bane molecule ko; isi se sugar banti hai. Electron dekar NADPH phir NADP⁺ ban jaata hai.",
+    "q_en": "Whom does NADPH give its electrons to?",
+    "a_en": "To the molecule made from CO2 in the Calvin cycle; this is how sugar is made. After giving them, NADPH becomes NADP⁺ again.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+   },
+   {
+    "n": 26,
+    "cheez": "Enzyme",
+    "kism": "kya",
+    "q": "Enzyme kya hota hai?",
+    "a": "Enzyme woh molecule hai jo kisi reaction ko tez karta hai aur khud kharch nahi hota. Zyadatar enzyme protein hote hain.",
+    "q_en": "What is an enzyme?",
+    "a_en": "An enzyme is a molecule that speeds up a reaction without being used up. Most enzymes are proteins.",
+    "srot": "NCERT Biology Class 11, Chapter 9 (Biomolecules)"
+   },
+   {
+    "n": 26,
+    "cheez": "Enzyme",
+    "kism": "kya",
+    "q": "Sugar banane wala mukhya enzyme kaunsa hai?",
+    "a": "RuBisCO. Yeh CO2 ko RuBP se jodta hai, jo Calvin cycle ka pehla kadam hai.",
+    "q_en": "Which is the main enzyme for making sugar?",
+    "a_en": "RuBisCO. It joins CO2 to RuBP, the first step of the Calvin cycle.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+   },
+   {
+    "n": 28,
+    "cheez": "Sugar",
+    "kism": "kahan_se",
+    "q": "Sugar ka carbon kahan se aata hai?",
+    "a": "Hawa ki CO2 se. ATP aur NADPH ki madad se stroma mein CO2 sugar mein badalti hai.",
+    "q_en": "Where does the carbon of sugar come from?",
+    "a_en": "From CO2 in the air. With the help of ATP and NADPH, CO2 is turned into sugar in the stroma.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+   },
+   {
+    "n": 28,
+    "cheez": "Sugar",
+    "kism": "agar_na",
+    "q": "ATP aur NADPH na banein to sugar ka kya hoga?",
+    "a": "Tab sugar nahi banegi. Calvin cycle ko energy ATP deta hai aur electron NADPH deta hai.",
+    "q_en": "If ATP and NADPH are not made, what happens to sugar?",
+    "a_en": "Then sugar will not be made. ATP gives the Calvin cycle its energy and NADPH gives its electrons.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 8 (Photosynthesis: The Carbon Reactions)"
+   }
+  ],
+  "h11-5b": [
+   {
+    "n": 2,
+    "cheez": "Membrane",
+    "kism": "kya",
+    "q": "Membrane kis cheez ki bani hoti hai?",
+    "a": "Membrane zyadatar lipid ki do parton aur unmein dhanse proteins se bani hai. Thylakoid membrane mein pigments bhi inhi ke saath hote hain.",
+    "q_en": "What is a membrane made of?",
+    "a_en": "A membrane is mostly two layers of lipid with proteins set in them. In the thylakoid membrane the pigments sit with these too.",
+    "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 3,
+    "cheez": "Protein",
+    "kism": "kyun",
+    "q": "Protein pigments ko pakad kar kyun rakhte hain?",
+    "a": "Taaki pigments sahi doori aur disha mein rahein. Bikhre hon to energy ek pigment se doosre tak theek se nahi pahunchti.",
+    "q_en": "Why do proteins hold the pigments?",
+    "a_en": "So that the pigments stay at the right distance and direction. If scattered, energy would not pass well from one pigment to the next.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 4,
+    "cheez": "Daal",
+    "kism": "kahan_gaya",
+    "q": "Daal aur doodh ka protein shareer mein kahan jaata hai?",
+    "a": "Pachne par protein amino acids mein toot jaata hai. Shareer un amino acids se apne naye protein banata hai.",
+    "q_en": "Where does the protein of dal and milk go in the body?",
+    "a_en": "On digestion, protein breaks into amino acids. The body builds its own new proteins from those amino acids.",
+    "srot": "NCERT Science Class 10, Chapter 5 (Life Processes)"
+   },
+   {
+    "n": 4,
+    "cheez": "Doodh",
+    "kism": "farak",
+    "q": "Doodh ka protein aur patti ka protein ek hi hai kya?",
+    "a": "Nahi. Dono amino acids se bane hain, par unki tarteeb alag hai, isliye unka kaam bhi alag hai.",
+    "q_en": "Is the protein in milk the same as the protein in a leaf?",
+    "a_en": "No. Both are made of amino acids, but their order differs, so their work differs too.",
+    "srot": "NCERT Biology Class 11, Chapter 9 (Biomolecules)"
+   },
+   {
+    "n": 7,
+    "cheez": "Protein complex",
+    "kism": "farak",
+    "q": "Protein complex akele protein se kaise alag hai?",
+    "a": "Akela protein ek molecule hai; complex kai proteins ka juda jhund hai. Complex ke hisse milkar woh kaam karte hain jo ek akela nahi karta.",
+    "q_en": "How is a protein complex different from a single protein?",
+    "a_en": "A single protein is one molecule; a complex is a joined group of many proteins. Its parts together do work that one alone does not.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 8,
+    "cheez": "Purzon wali machine",
+    "kism": "agar_na",
+    "q": "Machine ka ek purza na ho to kya hoga?",
+    "a": "Machine theek se nahi chalegi. Protein complex mein bhi koi zaroori protein na ho, to uska kaam ruk sakta hai.",
+    "q_en": "What if one part of the machine is missing?",
+    "a_en": "The machine will not run properly. In a protein complex too, if a needed protein is missing, its work can stop.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 11,
+    "cheez": "Chloroplast",
+    "kism": "kahan_se",
+    "q": "Chloroplast patti mein kahan milte hain?",
+    "a": "Zyadatar patti ke mesophyll cells mein. Ek cell mein kai chloroplast ho sakte hain.",
+    "q_en": "Where in the leaf are chloroplasts found?",
+    "a_en": "Mostly in the mesophyll cells of the leaf. One cell can have many chloroplasts.",
+    "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 11,
+    "cheez": "Thylakoid",
+    "kism": "kya",
+    "q": "Thylakoid ki thailiyan kaise lagi hoti hain?",
+    "a": "Sikkon ki tarah ek ke upar ek jami hoti hain; is dher ko granum kehte hain. Inke charon taraf ke dravya ko stroma kehte hain.",
+    "q_en": "How are the thylakoid sacs arranged?",
+    "a_en": "They are stacked one on another like coins; a stack is called a granum. The fluid around them is called the stroma.",
+    "srot": "NCERT Biology Class 11, Chapter 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 13,
+    "cheez": "LHC",
+    "kism": "number",
+    "q": "Ek LHC mein kitne pigment molecule hote hain?",
+    "a": "Sainkdon. LHC sainkdon pigment molecules ke proteins se judne se bante hain.",
+    "q_en": "How many pigment molecules are in one LHC?",
+    "a_en": "Hundreds. LHCs are made of hundreds of pigment molecules bound to proteins.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 14,
+    "cheez": "Kisan",
+    "kism": "kahan_gaya",
+    "q": "Kisan ki tarah LHC batori roshni kahan le jaata hai?",
+    "a": "Ek khaas chlorophyll a molecule tak, jise reaction centre kehte hain. Wahin se rasayanik kaam shuru hota hai.",
+    "q_en": "Like the farmer, where does the LHC take the light it gathers?",
+    "a_en": "To one special chlorophyll a molecule, called the reaction centre. Chemical work starts there.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 14,
+    "cheez": "Fasal",
+    "kism": "agar_na",
+    "q": "Roshni kam ho to LHC ki fasal ka kya hoga?",
+    "a": "Kam photon pakde jaayenge, isliye light reaction dheemi ho jaayegi. Kam roshni mein photosynthesis ka rate ghat jaata hai.",
+    "q_en": "If light is low, what happens to the LHC's harvest?",
+    "a_en": "Fewer photons will be caught, so the light reaction slows. In low light the rate of photosynthesis falls.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 9 (Photosynthesis: Physiological and Ecological Considerations)"
+   },
+   {
+    "n": 18,
+    "cheez": "Chlorophyll a",
+    "kism": "kyun",
+    "q": "LHC ke saath khaas chlorophyll a kyun chahiye?",
+    "a": "Kyunki wahi uchhla electron aage de sakta hai. LHC ke pigment sirf energy aage badhaate hain.",
+    "q_en": "Why does the LHC need a special chlorophyll a?",
+    "a_en": "Because only it can pass an excited electron on. The LHC's pigments only pass the energy along.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 20,
+    "cheez": "Reaction centre",
+    "kism": "shabd",
+    "q": "Photosystem ke us khaas chlorophyll a ko kya kehte hain?",
+    "a": "Reaction centre. Yahi ek chlorophyll a molecule electron chhodkar rasayanik kaam shuru karta hai.",
+    "q_en": "What is that special chlorophyll a of a photosystem called?",
+    "a_en": "The reaction centre. This one chlorophyll a molecule gives off an electron and starts the chemical work.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 21,
+    "cheez": "PS II",
+    "kism": "kahan_se",
+    "q": "PS II aur PS I thylakoid mein kahan baithe hain?",
+    "a": "Dono thylakoid membrane mein hain. PS II zyadatar granum ki judi parton mein, PS I stroma ki taraf khuli parton mein.",
+    "q_en": "Where in the thylakoid do PS II and PS I sit?",
+    "a_en": "Both are in the thylakoid membrane. PS II is mostly in the stacked layers of the granum, PS I in the layers open to the stroma.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 28,
+    "cheez": "Khoj ki patti",
+    "kism": "number",
+    "q": "Khoj ki patti par I aur II kya ginte hain?",
+    "a": "Yeh ki kaunsa photosystem pehle khoja gaya. Kaam mein pehle PS II aata hai, phir PS I.",
+    "q_en": "What do I and II count on the discovery strip?",
+    "a_en": "Which photosystem was discovered first. In the work, PS II comes first, then PS I.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 29,
+    "cheez": "PS I",
+    "kism": "kahan_se",
+    "q": "PS I ko electron kahan se milte hain?",
+    "a": "PS II se. PS II ke electron ek chain se hote hue PS I tak pahunchte hain.",
+    "q_en": "Where does PS I get its electrons from?",
+    "a_en": "From PS II. Electrons from PS II reach PS I through a chain.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 30,
+    "cheez": "Vaigyanik",
+    "kism": "kahan_se",
+    "q": "Vaigyanikon ko kaise pata chala ki photosystem do hain?",
+    "a": "Emerson ke prayog se. Lambi laal roshni ke saath chhoti wavelength ki roshni bhi dene par photosynthesis dono ke alag-alag jod se zyada hua.",
+    "q_en": "How did scientists learn there are two photosystems?",
+    "a_en": "From Emerson's experiment. Giving shorter-wavelength light along with far-red light gave more photosynthesis than the sum of the two given separately.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 31,
+    "cheez": "Register",
+    "kism": "farak",
+    "q": "Register ka roll number aur line ki jagah alag kyun?",
+    "a": "Kyunki roll number admission ke kram se tay hua, line ki jagah kaam se. Photosystem ke naam bhi khoj se hain, kaam se nahi.",
+    "q_en": "Why do the register's roll number and the line place differ?",
+    "a_en": "Because the roll number was set by admission order, the line place by the work. Photosystem names too come from discovery, not work.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 33,
+    "cheez": "Bachche",
+    "kism": "kya",
+    "q": "Bachche PS I aur PS II ka kram kaise yaad rakhein?",
+    "a": "Electron ke raaste se: paani se PS II, phir PS I, phir NADP⁺. Isliye kaam mein II pehle, I baad mein.",
+    "q_en": "How can students remember the order of PS I and PS II?",
+    "a_en": "By the electron's path: water to PS II, then PS I, then NADP⁺. So in the work II comes first, I after.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   }
+  ],
+  "h11-5c": [
+   {
+    "n": 2,
+    "cheez": "LHC",
+    "kism": "kyun",
+    "q": "Ek LHC mein itne sainkdon pigment kyun hote hain?",
+    "a": "Taaki kam roshni bhi bekaar na jaaye. Akela pigment bahut kam photon pakadta hai; sainkdon milkar ek jagah ko lagaataar energy dete hain.",
+    "q_en": "Why does one LHC have hundreds of pigments?",
+    "a_en": "So that even little light is not wasted. One pigment catches very few photons; hundreds together keep feeding one place with energy.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 4,
+    "cheez": "Protein",
+    "kism": "agar_na",
+    "q": "Protein na hon to pigments ka kya hoga?",
+    "a": "Pigments sahi doori aur disha mein nahi tikenge. Tab energy paas wale pigment tak theek se nahi pahunchegi aur zyada bekaar jaayegi.",
+    "q_en": "What would happen to the pigments without proteins?",
+    "a_en": "The pigments would not stay at the right distance and direction. Energy would not reach the next pigment well and more would be wasted.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 5,
+    "cheez": "Pigment molecule",
+    "kism": "number",
+    "q": "Energy ek pigment molecule se doosre tak kitni der mein koodti hai?",
+    "a": "Bahut jaldi: ek kood second ke arabvein hisse se bhi bahut kam samay leti hai.",
+    "q_en": "How long does energy take to jump from one pigment molecule to the next?",
+    "a_en": "Very fast: one jump takes much less than a billionth of a second.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 7,
+    "cheez": "PS II",
+    "kism": "kya",
+    "q": "PS II mein bhi aisa antenna hota hai?",
+    "a": "Haan. Har photosystem mein ek chlorophyll a ko chhodkar baaki saare pigment antenna banate hain.",
+    "q_en": "Does PS II also have such an antenna?",
+    "a_en": "Yes. In every photosystem all pigments except one chlorophyll a form the antenna.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 7,
+    "cheez": "Reaction centre",
+    "kism": "kya",
+    "q": "Chhoda hua woh ek chlorophyll a kya karta hai?",
+    "a": "Woh reaction centre banta hai. Antenna ki energy paakar wahi electron chhodta hai aur rasayanik kaam shuru karta hai.",
+    "q_en": "What does that one left-out chlorophyll a do?",
+    "a_en": "It forms the reaction centre. Receiving the antenna's energy, it gives off an electron and starts the chemical work.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "TV antenna",
+    "kism": "farak",
+    "q": "TV antenna aur pigment antenna mein kya farak hai?",
+    "a": "TV antenna radio tarangein pakadkar bijli ka signal banata hai. Pigment antenna roshni pakadkar uski energy reaction centre tak bhejta hai.",
+    "q_en": "How is a TV antenna different from a pigment antenna?",
+    "a_en": "A TV antenna catches radio waves and makes an electric signal. A pigment antenna catches light and sends its energy to the reaction centre.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "Mobile tower",
+    "kism": "farak",
+    "q": "Mobile tower ki tarangein roshni se kaise alag hain?",
+    "a": "Dono electromagnetic tarangein hain; farak wavelength ka hai. Mobile ki tarangein centimetre jitni lambi hain, dikhne wali roshni lagbhag 400 se 700 nm.",
+    "q_en": "How are mobile tower waves different from light?",
+    "a_en": "Both are electromagnetic waves; the difference is wavelength. Mobile waves are centimetres long, visible light about 400 to 700 nm.",
+    "srot": "NCERT Physics Class 12, Chapter 8 (Electromagnetic Waves)"
+   },
+   {
+    "n": 14,
+    "cheez": "Chromatogram",
+    "kism": "kya",
+    "q": "Chromatogram ke saare pigment antenna mein hi hote hain?",
+    "a": "Haan, chlorophyll b, xanthophylls, carotenoids aur zyadatar chlorophyll a antenna mein hote hain. Har photosystem mein sirf ek chlorophyll a reaction centre banta hai.",
+    "q_en": "Are all the chromatogram's pigments in the antenna?",
+    "a_en": "Yes, chlorophyll b, xanthophylls, carotenoids and most chlorophyll a are in the antenna. In each photosystem only one chlorophyll a forms the reaction centre.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 15,
+    "cheez": "Xanthophyll",
+    "kism": "kya",
+    "q": "Xanthophyll kaunsa rang sokhta hai?",
+    "a": "Zyadatar neeli roshni. Neeli sokh lene se woh khud peela dikhta hai.",
+    "q_en": "Which colour does xanthophyll absorb?",
+    "a_en": "Mostly blue light. Because it absorbs blue, it looks yellow itself.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 15,
+    "cheez": "Chlorophyll b",
+    "kism": "kahan_gaya",
+    "q": "Chlorophyll b apni pakdi energy kise deta hai?",
+    "a": "Paas ke chlorophyll a ko. Wahan se energy reaction centre tak pahunchti hai.",
+    "q_en": "To whom does chlorophyll b give the energy it catches?",
+    "a_en": "To a nearby chlorophyll a. From there the energy reaches the reaction centre.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Carotenoid",
+    "kism": "kyun_nahi",
+    "q": "Carotenoid laal roshni kyun nahi sokhta?",
+    "a": "Laal roshni ki energy uske electron ko uchhalne ke liye kam padti hai. Uski banawat neeli-hari roshni ki energy se mel khaati hai.",
+    "q_en": "Why does a carotenoid not absorb red light?",
+    "a_en": "Red light's energy is too little to lift its electrons. Its structure matches the energy of blue-green light.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Carotenoid",
+    "kism": "kya",
+    "q": "Carotenoid roshni pakadne ke alawa kya karta hai?",
+    "a": "Chlorophyll a ko tez roshni ke nuksaan se bachata hai. Is nuksaan ko photo-oxidation kehte hain.",
+    "q_en": "What does a carotenoid do besides catching light?",
+    "a_en": "It protects chlorophyll a from damage by strong light. This damage is called photo-oxidation.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Chlorophyll a",
+    "kism": "kyun_nahi",
+    "q": "Chlorophyll a hari roshni kyun nahi sokhta?",
+    "a": "Woh hari roshni bahut kam sokhta hai, bilkul na sokhe aisa nahi. Isliye hari roshni lautkar aankh tak aati hai aur patti hari dikhti hai.",
+    "q_en": "Why does chlorophyll a not absorb green light?",
+    "a_en": "It absorbs very little green light, not none. So green light comes back to the eye and the leaf looks green.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 25,
+    "cheez": "Reaction centre",
+    "kism": "agar_na",
+    "q": "Reaction centre par zaroorat se zyada energy aaye to?",
+    "a": "Tez roshni mein faltu energy garmi banakar nikaali jaati hai, carotenoids isme madad karte hain. Phir bhi bahut tez roshni nuksaan kar sakti hai.",
+    "q_en": "What if more energy than needed reaches the reaction centre?",
+    "a_en": "In strong light the extra energy is given off as heat, with carotenoids helping. Still, very strong light can cause damage.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 28,
+    "cheez": "Aatishi sheesha",
+    "kism": "kya",
+    "q": "Aatishi sheesha dhoop ko ek point par kaise laata hai?",
+    "a": "Yeh convex lens hai. Isse guzarti roshni ek point par aakar milti hai, jise focus kehte hain.",
+    "q_en": "How does a magnifying glass bring sunlight to one point?",
+    "a_en": "It is a convex lens. Light passing through it bends and meets at one point, called the focus.",
+    "srot": "NCERT Science Class 10, Chapter 10 (Light: Reflection and Refraction)"
+   },
+   {
+    "n": 28,
+    "cheez": "Suraj",
+    "kism": "kya",
+    "q": "Suraj ki dhoop mein kaun-kaun se rang hote hain?",
+    "a": "Bainganee se laal tak saare rang. Prism se guzarne par yeh rang alag-alag dikhte hain.",
+    "q_en": "Which colours are in sunlight?",
+    "a_en": "All colours from violet to red. Passed through a prism, these colours show separately.",
+    "srot": "NCERT Science Class 10, Chapter 11 (The Human Eye and the Colourful World)"
+   },
+   {
+    "n": 30,
+    "cheez": "Kaagaz",
+    "kism": "kyun",
+    "q": "Point par kaagaz kyun sulagta hai?",
+    "a": "Kyunki point par bahut si dhoop ki energy chhoti jagah mein jamti hai. Kaagaz itna garam hota hai ki uska jalne ka taapmaan paar ho jaata hai.",
+    "q_en": "Why does the paper catch fire at the point?",
+    "a_en": "Because much of the sunlight's energy gathers in a small spot. The paper gets hot enough to pass its ignition temperature.",
+    "srot": "NCERT Science Class 8, Chapter 6 (Combustion and Flame)"
+   }
+  ],
+  "h11-5d": [
+   {
+    "n": 5,
+    "cheez": "Pigment molecule",
+    "kism": "kya",
+    "q": "Asal mein yeh pigment molecule kaun-kaun se hain?",
+    "a": "Chlorophyll a, chlorophyll b, xanthophylls aur carotenoids. Figure sabko ek jaisa hara dikhata hai, par inka rang aur sokhi roshni alag hai.",
+    "q_en": "Which pigment molecules are these really?",
+    "a_en": "Chlorophyll a, chlorophyll b, xanthophylls and carotenoids. The figure draws all alike green, but their colour and absorbed light differ.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 7,
+    "cheez": "Photon",
+    "kism": "number",
+    "q": "Ek photon mein kitni energy hoti hai?",
+    "a": "Yeh uski wavelength par nirbhar hai: wavelength jitni chhoti, energy utni zyada. Isliye neela photon laal se zyada energy rakhta hai.",
+    "q_en": "How much energy does one photon have?",
+    "a_en": "It depends on its wavelength: the shorter the wavelength, the more the energy. So a blue photon carries more energy than a red one.",
+    "srot": "NCERT Physics Class 12, Chapter 11 (Dual Nature of Radiation and Matter)"
+   },
+   {
+    "n": 8,
+    "cheez": "Photon",
+    "kism": "kahan_se",
+    "q": "Patti par yeh photon kahan se aata hai?",
+    "a": "Suraj se. Suraj apni garmi se har disha mein roshni ke photon chhodta hai.",
+    "q_en": "Where does this photon on the leaf come from?",
+    "a_en": "From the Sun. The Sun's heat makes it send out photons of light in every direction.",
+    "srot": "NCERT Physics Class 12, Chapter 11 (Dual Nature of Radiation and Matter)"
+   },
+   {
+    "n": 8,
+    "cheez": "Photon",
+    "kism": "kahan_gaya",
+    "q": "Pigment par padkar photon kahan gaya?",
+    "a": "Pigment ne use sokh liya; ab woh photon nahi raha. Uski energy pigment ke paas aa gayi.",
+    "q_en": "Where did the photon go after hitting the pigment?",
+    "a_en": "The pigment absorbed it; it is no longer a photon. Its energy is now with the pigment.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 12,
+    "cheez": "Reaction centre",
+    "kism": "farak",
+    "q": "Reaction centre ka chlorophyll a antenna wale se kaise alag hai?",
+    "a": "Yeh apne khaas proteins ke beech, primary acceptor ke paas baitha hai. Isliye uchhla electron yahin se aage jaata hai.",
+    "q_en": "How is the reaction centre's chlorophyll a different from the antenna's?",
+    "a_en": "It sits among its special proteins, next to the primary acceptor. So the excited electron moves on from here.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 16,
+    "cheez": "Primary acceptor",
+    "kism": "kya",
+    "q": "Primary acceptor kaunsa molecule hai?",
+    "a": "PS II mein yeh pheophytin hai, jo magnesium ke bina wala chlorophyll jaisa molecule hai. PS I mein yeh ek khaas chlorophyll a hai.",
+    "q_en": "Which molecule is the primary acceptor?",
+    "a_en": "In PS II it is pheophytin, a chlorophyll-like molecule without magnesium. In PS I it is a special chlorophyll a.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Electron",
+    "kism": "kahan_se",
+    "q": "Teer wala electron kahan se aaya?",
+    "a": "Reaction centre ke chlorophyll a ka apna electron hai. Energy milne par woh use chhod deta hai.",
+    "q_en": "Where did the arrow's electron come from?",
+    "a_en": "It is the reaction centre chlorophyll a's own electron. On getting energy, it gives it off.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 19,
+    "cheez": "Atom",
+    "kism": "kya",
+    "q": "Atom mein electron kahan rehte hain?",
+    "a": "Nucleus ke charon taraf tay energy levels mein. Har level ki apni ek khaas energy hoti hai.",
+    "q_en": "Where do electrons stay in an atom?",
+    "a_en": "In fixed energy levels around the nucleus. Each level has its own particular energy.",
+    "srot": "NCERT Chemistry Class 11, Chapter 2 (Structure of Atom)"
+   },
+   {
+    "n": 20,
+    "cheez": "Electron",
+    "kism": "agar_na",
+    "q": "Energy kam mile to electron ka kya hoga?",
+    "a": "Do paaydaanon ke farak se kam energy par electron upar nahi uchhalta. Isliye har pigment kuchh khaas wavelengths hi sokhta hai.",
+    "q_en": "What happens to the electron if it gets too little energy?",
+    "a_en": "With less energy than the gap between two steps, the electron does not jump up. So each pigment absorbs only certain wavelengths.",
+    "srot": "NCERT Chemistry Class 11, Chapter 2 (Structure of Atom)"
+   },
+   {
+    "n": 21,
+    "cheez": "Electron",
+    "kism": "kahan_gaya",
+    "q": "Excite hua electron kuchh der baad kahan jaata hai?",
+    "a": "Use koi na le to woh neeche ke paaydaan par laut aata hai. Tab uski energy paas ke pigment ko jaati hai, ya garmi ya halki roshni banti hai.",
+    "q_en": "Where does an excited electron go after a while?",
+    "a_en": "If nothing takes it, it drops back to the lower step. Its energy then goes to a nearby pigment, or becomes heat or faint light.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 25,
+    "cheez": "Primary acceptor",
+    "kism": "kahan_gaya",
+    "q": "Electron lekar primary acceptor ka kya hota hai?",
+    "a": "Woh reduce ho jaata hai, yaani uspar ek electron zyada ho jaata hai. Phir woh yeh electron agle molecule ko de deta hai.",
+    "q_en": "What becomes of the primary acceptor after taking the electron?",
+    "a_en": "It becomes reduced, meaning it has one extra electron. Then it passes this electron to the next molecule.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 27,
+    "cheez": "Primary acceptor",
+    "kism": "kyun_nahi",
+    "q": "Primary acceptor electron wapas reaction centre ko kyun nahi deta?",
+    "a": "Woh electron turant aage ke molecule ko de deta hai. Isliye wapas lautne ka mauka bahut kam rehta hai.",
+    "q_en": "Why does the primary acceptor not give the electron back to the reaction centre?",
+    "a_en": "It quickly passes the electron to the next molecule. So the chance to go back stays very small.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 31,
+    "cheez": "Reaction centre",
+    "kism": "kahan_gaya",
+    "q": "Electron dene ke baad reaction centre mein kya bachta hai?",
+    "a": "Ek electron ki kami, yaani positive charge. Yeh kami doosra electron milne par hi bharti hai.",
+    "q_en": "What is left in the reaction centre after it gives the electron?",
+    "a_en": "A missing electron, that is a positive charge. This gap is filled only when another electron arrives.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   }
+  ],
+  "h11-5e": [
+   {
+    "n": 2,
+    "cheez": "Reaction centre",
+    "kism": "kahan_se",
+    "q": "Reaction centre photosystem mein kahan baitha hota hai?",
+    "a": "Antenna ke pigmenton ke beech, proteins mein jada hua. Iske paas hi primary acceptor hota hai.",
+    "q_en": "Where does the reaction centre sit in the photosystem?",
+    "a_en": "Among the antenna pigments, set in proteins. The primary acceptor is right next to it.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "P700",
+    "kism": "kahan_gaya",
+    "q": "P700 apna electron kisko deta hai?",
+    "a": "PS I ke primary acceptor ko. Wahan se electron aage NADP⁺ tak jaata hai, jo NADPH ban jaata hai.",
+    "q_en": "Whom does P700 give its electron to?",
+    "a_en": "To the primary acceptor of PS I. From there the electron goes on to NADP⁺, which becomes NADPH.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 11,
+    "cheez": "P680",
+    "kism": "kahan_se",
+    "q": "P680 apna khoya electron kahan se bharta hai?",
+    "a": "Paani ke tootne se. Paani ke electron P680 ki kami bharte hain, aur isi se oxygen nikalti hai.",
+    "q_en": "Where does P680 refill its lost electron from?",
+    "a_en": "From the splitting of water. Water's electrons fill P680's gap, and this releases oxygen.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 15,
+    "cheez": "Chromatogram",
+    "kism": "kahan_se",
+    "q": "Chromatogram ke chlorophyll a ki choti kaise naapi jaati hai?",
+    "a": "Alag kiye chlorophyll a ke ghol par har wavelength ki roshni daal kar sokhna naapa jaata hai. Jahan sabse zyada sokhe, wahi choti hai.",
+    "q_en": "How is the peak of the chromatogram's chlorophyll a measured?",
+    "a_en": "Light of each wavelength is shone on a solution of the separated chlorophyll a and absorption measured. Where it absorbs most is the peak.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 23,
+    "cheez": "Photon",
+    "kism": "number",
+    "q": "450 nm wala photon neela kyun kehlata hai?",
+    "a": "Kyunki 450 nm ki roshni hamari aankh ko neeli dikhti hai. Lagbhag 400 se 500 nm ki roshni bainganee-neeli hoti hai.",
+    "q_en": "Why is a 450 nm photon called blue?",
+    "a_en": "Because 450 nm light looks blue to our eye. Light of about 400 to 500 nm is violet-blue.",
+    "srot": "NCERT Science Class 10, Chapter 11 (The Human Eye and the Colourful World)"
+   },
+   {
+    "n": 24,
+    "cheez": "Carotenoid",
+    "kism": "kyun_nahi",
+    "q": "Carotenoid khud electron kyun nahi deta?",
+    "a": "Uske paas electron lene wala acceptor nahi hai. Isliye woh energy paas ke chlorophyll ko de deta hai, warna woh garmi ban jaati.",
+    "q_en": "Why does the carotenoid not give an electron itself?",
+    "a_en": "It has no acceptor next to it to take an electron. So it passes the energy to a nearby chlorophyll, otherwise it would become heat.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 28,
+    "cheez": "Ghadi",
+    "kism": "number",
+    "q": "Second ka arabvaan hissa kitna hota hai?",
+    "a": "Ek second ko sau crore baraabar hisson mein baanto; ek hissa arabvaan hissa hai. Ise nanosecond kehte hain.",
+    "q_en": "How much is a billionth of a second?",
+    "a_en": "Divide one second into a hundred crore equal parts; one part is a billionth. It is called a nanosecond.",
+    "srot": "NCERT Physics Class 11, Chapter 1 (Units and Measurement)"
+   },
+   {
+    "n": 29,
+    "cheez": "Primary acceptor",
+    "kism": "farak",
+    "q": "PS II aur PS I ke primary acceptor ek hi hain?",
+    "a": "Nahi. PS II ka primary acceptor pheophytin hai, PS I ka ek khaas chlorophyll a.",
+    "q_en": "Are the primary acceptors of PS II and PS I the same?",
+    "a_en": "No. The primary acceptor of PS II is pheophytin, that of PS I a special chlorophyll a.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 30,
+    "cheez": "Kaagaz",
+    "kism": "kya",
+    "q": "Kaagaz ka sulagna is safar mein kis pal jaisa hai?",
+    "a": "P680 ke electron ke uchhalkar primary acceptor tak jaane jaisa. Usi pal roshni ki energy rasayanik kaam banti hai.",
+    "q_en": "Which moment of this journey is like the paper burning?",
+    "a_en": "Like P680's electron jumping to the primary acceptor. At that moment light's energy becomes chemical work.",
+    "srot": "kitaab"
+   }
+  ],
+  "h11-5f": [
+   {
+    "n": 10,
+    "cheez": "Primary acceptor",
+    "kism": "agar_na",
+    "q": "Reaction centre na ho to primary acceptor ka kya hoga?",
+    "a": "Use koi electron nahi milega. Tab aage ki chain mein electron nahi chalenge aur NADPH nahi banega.",
+    "q_en": "Without a reaction centre, what happens to the primary acceptor?",
+    "a_en": "It will get no electron. Then no electrons will move down the chain and no NADPH will be made.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 11,
+    "cheez": "Electron",
+    "kism": "kahan_gaya",
+    "q": "Antenna pigment ka uchhla electron phir kahan jaata hai?",
+    "a": "Apne hi molecule mein neeche laut aata hai. Tab uski energy paas ke pigment ko jaati hai, ya garmi ya halki roshni banti hai.",
+    "q_en": "Where does an antenna pigment's excited electron go then?",
+    "a_en": "It drops back down in its own molecule. Its energy then goes to a nearby pigment, or becomes heat or faint light.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 12,
+    "cheez": "Pigment molecule",
+    "kism": "shabd",
+    "q": "Halki chamak ka matlab, pigment molecule chamakta hai kya?",
+    "a": "Haan, ise fluorescence kehte hain. Pigment sokhi energy ka kuchh hissa thodi lambi wavelength ki roshni ban kar chhod deta hai.",
+    "q_en": "Faint glow: does the pigment molecule really glow?",
+    "a_en": "Yes, it is called fluorescence. The pigment gives off part of the absorbed energy as light of a slightly longer wavelength.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 14,
+    "cheez": "Chl a wala paudha",
+    "kism": "agar_na",
+    "q": "Sirf chlorophyll a wala paudha photosynthesis kar sakta hai?",
+    "a": "Haan, kyunki usme reaction centre ban sakta hai. Par sahayak pigment na hone se woh kam rang ki roshni pakdega.",
+    "q_en": "Can a plant with only chlorophyll a do photosynthesis?",
+    "a_en": "Yes, because it can form a reaction centre. But without accessory pigments it will catch fewer colours of light.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 16,
+    "cheez": "Chloroplast",
+    "kism": "kahan_se",
+    "q": "Light reaction chloroplast mein kahan hoti hai?",
+    "a": "Thylakoid membrane par. Sugar banane wali reactions chloroplast ke stroma mein hoti hain.",
+    "q_en": "Where in the chloroplast does the light reaction happen?",
+    "a_en": "On the thylakoid membrane. The sugar-making reactions happen in the chloroplast's stroma.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Paani",
+    "kism": "number",
+    "q": "Ek oxygen molecule ke liye kitne paani molecule toot-te hain?",
+    "a": "Do. Do H2O se ek O2, chaar hydrogen ion aur chaar electron bante hain.",
+    "q_en": "How many water molecules split for one oxygen molecule?",
+    "a_en": "Two. Two H2O give one O2, four hydrogen ions and four electrons.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "Oxygen",
+    "kism": "farak",
+    "q": "Paani ki oxygen aur CO2 ki oxygen mein kya farak hai?",
+    "a": "Paani ki oxygen hawa mein O2 ban kar nikalti hai. CO2 ki oxygen sugar aur paani mein chali jaati hai.",
+    "q_en": "How does oxygen from water differ from oxygen from CO2?",
+    "a_en": "Oxygen from water goes out into the air as O2. Oxygen from CO2 goes into sugar and water.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 17,
+    "cheez": "ATP",
+    "kism": "kahan_se",
+    "q": "Light reaction mein ATP kaise banta hai?",
+    "a": "Electron ke chalne se thylakoid ke andar H⁺ jama hote hain. Woh ATP synthase se bahar aate hain, aur isi se ADP mein phosphate judkar ATP banta hai.",
+    "q_en": "How is ATP made in the light reaction?",
+    "a_en": "Moving electrons pile H⁺ inside the thylakoid. They flow out through ATP synthase, and this joins phosphate to ADP to make ATP.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 18,
+    "cheez": "LHC",
+    "kism": "kahan_se",
+    "q": "LHC photosystem mein kahan hota hai?",
+    "a": "Reaction centre ke charon taraf, antenna ke roop mein. Wahi roshni pakadkar energy beech ke reaction centre ko bhejta hai.",
+    "q_en": "Where is the LHC in the photosystem?",
+    "a_en": "Around the reaction centre, as the antenna. It catches light and sends the energy to the reaction centre in the middle.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 18,
+    "cheez": "PS II",
+    "kism": "farak",
+    "q": "PS II aur PS I ke kaam mein kya farak hai?",
+    "a": "PS II paani todkar electron leta hai, isi se oxygen nikalti hai. PS I electron ko NADP⁺ tak pahunchakar NADPH banwata hai.",
+    "q_en": "How does the work of PS II differ from PS I?",
+    "a_en": "PS II takes electrons by splitting water, which releases oxygen. PS I sends electrons to NADP⁺ and gets NADPH made.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 22,
+    "cheez": "P700",
+    "kism": "kahan_se",
+    "q": "P700 ka khoya electron kahan se bharta hai?",
+    "a": "PS II se aaye electron se. PS II ka electron chain se hota hua P700 ki kami bhar deta hai.",
+    "q_en": "Where does P700 refill its lost electron from?",
+    "a_en": "From an electron that came from PS II. PS II's electron travels down the chain and fills P700's gap.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 22,
+    "cheez": "PS I",
+    "kism": "kya",
+    "q": "PS I ka kaam kya hai?",
+    "a": "PS I electron ko dobara energy deta hai, taaki woh NADP⁺ tak pahunchkar NADPH bana sake.",
+    "q_en": "What is the work of PS I?",
+    "a_en": "PS I gives the electron energy again, so that it can reach NADP⁺ and make NADPH.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 23,
+    "cheez": "P680",
+    "kism": "kyun",
+    "q": "P680 paani se electron kaise kheench leta hai?",
+    "a": "Electron dekar P680 bahut taakatwar electron-lobhi ban jaata hai. Itna taakatwar ki paani se bhi electron kheench leta hai.",
+    "q_en": "How does P680 pull electrons from water?",
+    "a_en": "After giving its electron, P680 becomes very strongly electron-hungry. Strong enough to pull electrons even from water.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 26,
+    "cheez": "Reaction centre",
+    "kism": "number",
+    "q": "Ek reaction centre ke liye kitne pigment energy batorte hain?",
+    "a": "Lagbhag do sau se teen sau chlorophyll molecule ek reaction centre ke liye kaam karte hain.",
+    "q_en": "How many pigments gather energy for one reaction centre?",
+    "a_en": "About two hundred to three hundred chlorophyll molecules work for one reaction centre.",
+    "srot": "Taiz & Zeiger, Plant Physiology, Chapter 7 (Photosynthesis: The Light Reactions)"
+   }
+  ]
+ },
+ "giraye": [
+  {
+   "film": "h11-5a",
+   "n": 2,
+   "q": "Carotenoid aur xanthophyll mein kya farak dikhta hai?",
+   "a": "Rang ka farak dikhta hai: xanthophyll peela, carotenoids peele se naarangi. Chromatogram par dono alag pattiyon mein alag ho jaate hain.",
+   "faisla": "kachcha",
+   "kya": "Xanthophylls khud carotenoids ka hi ek varg hain; yahan 'carotenoid' ka arth carotene hai, jo kaha nahi gaya."
+  },
+  {
+   "film": "h11-5b",
+   "n": 29,
+   "q": "Electron pehle PS II mein kahan se aata hai?",
+   "a": "PS II ke reaction centre se. Uski jo kami bachti hai, woh paani ke tootne se bharti hai.",
+   "faisla": "kachcha",
+   "kya": "Reaction centre electron chhodta hai, par PS II ke electron ka asli srot paani hai; jawab use doosre vaakya mein chhupa deta hai."
+  },
+  {
+   "film": "h11-5c",
+   "n": 24,
+   "q": "Har second sainkdon baar, yeh ginti kahan se aayi?",
+   "a": "Pigments ke jod se. Ek pigment das-ek baar pakadta hai; sainkdon pigment ek hi jagah bhejen to wahan sainkdon baar energy pahunchti hai.",
+   "faisla": "kachcha",
+   "kya": "Sainkdon pigment, har ek lagbhag das photon har second: yeh hazaaron banta hai, sainkdon nahi; ginti ka gunna mel nahi khaata."
+  },
+  {
+   "film": "h11-5c",
+   "n": 30,
+   "q": "Kaagaz se uthta dhuaan kya hai?",
+   "a": "Adhjale kaagaz ke baarik kan aur gaison ka mishran. Kaagaz ka carbon jalkar CO2 aur paani ki bhaap bhi banata hai.",
+   "faisla": "galat",
+   "kya": "Paani ki bhaap carbon se nahi, kaagaz (cellulose) ke hydrogen ke jalne se banti hai."
+  },
+  {
+   "film": "h11-5d",
+   "n": 13,
+   "q": "Sheesha chamakta bindu na banaye to kya hoga?",
+   "a": "Energy ek jagah nahi jamegi, kaagaz nahi sulgega. Waise hi reaction centre na ho to antenna ki energy garmi ban kar nikal jaati hai.",
+   "faisla": "kachcha",
+   "kya": "Reaction centre na ho to antenna ki energy sirf garmi nahi banti, fluorescence (halki roshni) ban kar bhi nikalti hai."
+  },
+  {
+   "film": "h11-5e",
+   "n": 29,
+   "q": "Primary acceptor ke baad electron kahan jaata hai?",
+   "a": "Electron transport chain ke molecules se hota hua PS I tak. Raaste mein isi se ATP banne ki energy bhi milti hai.",
+   "faisla": "kachcha",
+   "kya": "Yeh sirf PS II ke primary acceptor ke liye sach hai; PS I ke primary acceptor ke baad electron ferredoxin se NADP+ ki taraf jaata hai."
+  },
+  {
+   "film": "h11-5f",
+   "n": 7,
+   "q": "Antenna ka chlorophyll a reaction centre wale se kaise alag hai?",
+   "a": "Molecule ek hi tarah ka hai; farak jagah ka hai. Reaction centre wala khaas proteins aur primary acceptor ke paas baitha hai, isliye wahi electron aage deta hai.",
+   "faisla": "kachcha",
+   "kya": "'farak jagah ka hai' kam kehta hai: reaction centre ka chlorophyll a khaas protein mahaul mein hai, isliye uski absorption choti bhi alag hai (P680/P700), jaisa kitaab kehti hai."
+  },
+  {
+   "film": "h11-5f",
+   "n": 13,
+   "q": "Chl b wale paudhe ki pakdi energy kahan jaayegi?",
+   "a": "Garmi ya halki chamak ban kar nikal jaayegi. Use lene wala reaction centre nahi hai, isliye sugar nahi banegi.",
+   "faisla": "kachcha",
+   "kya": "Sharat chhooti: har hara paudha chl b ke saath chl a bhi rakhta hai; jawab sirf us kalpit paudhe par sach hai jismein sirf chl b ho."
+  },
+  {
+   "film": "h11-5f",
+   "n": 27,
+   "q": "Patti mein roshni jamti hai, to patti kaagaz jaisi kyun nahi jalti?",
+   "a": "Kyunki reaction centre par pahunchi energy garmi nahi banti, electron ke chalne mein lag jaati hai. Aur ek baar mein ek photon ki hi energy aati hai.",
+   "faisla": "galat",
+   "kya": "Patti lens ki tarah roshni ek bindu par nahi jamati, aur sokhi energy ka bada hissa garmi banta hi hai; patti isliye nahi jalti ki roshni ki tivrata kam hai aur garmi transpiration se nikal jaati hai."
+  }
+ ]
+}
