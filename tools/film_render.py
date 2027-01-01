@@ -107,8 +107,7 @@ def _step_js() -> str:
 # were dropped from Chromium's decoded-image memory while the clock stood still, and frames were taken before they came
 # back: job w10a-film-122a (22 December 2026) showed the plain stage in 13 stretches, and again when rendered alone,
 # while the same page rendered here, and its frames in film_look, showed every picture
-DECODE_JS = ("() => Promise.all([...document.querySelectorAll('img, image')].filter(i => i.decode)"
-             ".map(i => i.decode().catch(() => 0))).then(() => 0)")
+DECODE = "img, image"       # (``film_look.tasveerein_kholo``)
 DECODE_EVERY = 25           # frames (one second at 25 fps)
 
 
@@ -139,12 +138,13 @@ class Tasveer:
 
     def lo(self) -> bytes:
         how = {"format": "jpeg", "quality": QUALITY, "optimizeForSpeed": True}
-        if self.apna:
+        for _ in range(20 if self.apna else 0):       # a page's first frames may come before it is laid out and hand over nothing: asked again, for a screenshot waits for a frame that nobody else makes
             got = self.cdp.send("HeadlessExperimental.beginFrame", {"screenshot": how}).get("screenshotData")
             if got:
                 self.last = base64.b64decode(got)
             if self.last:
                 return self.last
+            time.sleep(0.05)
         self.last = base64.b64decode(self.cdp.send("Page.captureScreenshot", how)["data"])
         return self.last
 
@@ -482,12 +482,17 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
         apna = not bina and apne_frame_chalte(p, film_look.VIEW)
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required", *(APNE_FRAME if apna else [])])
         pahra.kaam = "the page to open"
-        ctx, tab = film_look.khol(browser, page)
+        made = {}
+
+        def haath(ctx, tab):                          # the browser's frames under our hand, for this page
+            cdp = ctx.new_cdp_session(tab)
+            if apna:
+                cdp.send("HeadlessExperimental.enable")
+            made["tasveer"] = Tasveer(cdp, apna)
+            return made["tasveer"].lo if apna else None
+        ctx, tab = film_look.khol(browser, page, frame=haath)
         pahra.kaam = "the film to come to this part"
-        cdp = ctx.new_cdp_session(tab)
-        if apna:
-            cdp.send("HeadlessExperimental.enable")
-        tasveer, STEP_JS = Tasveer(cdp, apna), _step_js()
+        tasveer, STEP_JS = made["tasveer"], _step_js()
         tab.evaluate("() => window.BIEFilm.play()")
         if beech:
             jump = "([i, k]) => { stop(); show(i, k); if (!playing) document.getElementById('play').click(); }"
@@ -523,7 +528,7 @@ def _render_part(page: Path, target: Path, fps: int, limit_s: float, start: tupl
                 this_shot = state["last"]["shot"] if state.get("last") else None
                 if this_shot != seen_shot or frames % DECODE_EVERY == 0:
                     pahra.kaam = "the stage's pictures to be decoded"
-                    tab.evaluate(DECODE_JS)           # every picture of the stage decoded before its frame is taken
+                    film_look.tasveerein_kholo(tab, DECODE, tasveer.lo if apna else None)      # every picture of the stage decoded before its frame is taken
                     seen_shot = this_shot
                 pahra.kaam = "the browser's picture"
                 shot = tasveer.lo()

@@ -173,16 +173,39 @@ def chal_raha(tab, ms: int = 200) -> bool:
     return pehle is None or tab.evaluate(beat) > pehle
 
 
-def khol(browser, page: Path, tries: int = 3):
+# the pictures of the page opened (decoded), told to the page and not waited for inside it
+KHOLO_JS = ("sel => { window.__khuli = 0; Promise.all([...document.querySelectorAll(sel)].filter(i => i.decode).map(i => i.decode().catch(() => 0)))"
+            ".then(() => { window.__khuli = 1; }); }")
+
+
+def tasveerein_kholo(tab, sel: str, frame=None, hadd: float = 20.0) -> bool:
+    """Every picture of the page opened. ``frame`` makes the browser take a frame, where its frames are under our own hand: the studio machine's
+    browser (Chromium 131) opens a picture only with its next frame, and a page that was asked to wait for its pictures with no frame coming
+    waited for ever. Each half of each MP4 stood so for four minutes before it was taken again with screenshots (found 1 January 2027, with
+    that very browser on the workspace; the newer one opens them without a frame)."""
+    tab.evaluate(KHOLO_JS, sel)
+    end = time.monotonic() + hadd
+    while not tab.evaluate("() => window.__khuli"):
+        if time.monotonic() > end:
+            return False
+        if frame:
+            frame()
+        else:
+            time.sleep(0.01)
+    return True
+
+
+def khol(browser, page: Path, tries: int = 3, frame=None):
     """(its context, the film's page) open and ready to play, silent, on a clock that only the tool moves, with its drawing loop seen to go
-    with that clock; a page whose loop does not is closed and opened afresh, and after ``tries`` of them it is an error."""
+    with that clock; a page whose loop does not is closed and opened afresh, and after ``tries`` of them it is an error. ``frame``: (context,
+    page) → what makes that page's browser take a frame (``tasveerein_kholo``)."""
     for _ in range(tries):
         ctx = browser.new_context(viewport=VIEW)
         tab = ctx.new_page()
         tab.clock.install()
         tab.goto(Path(page).resolve().as_uri() + "#cinema")
         tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
-        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
+        tasveerein_kholo(tab, "img", frame(ctx, tab) if frame else None)
         ghadi_rok(tab)
         tab.evaluate(SILENT_JS)
         tab.clock.run_for(300)

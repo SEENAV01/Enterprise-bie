@@ -92,14 +92,28 @@ setInterval(() => rang++, 100);</script>"""
             film_look.ghadi_rok(tab)
         self.assertEqual(tab.clock.pause_at.call_count, 3)                      # another fault is told at once
 
+    def test_pictures_are_opened_with_frames_where_the_frames_are_under_our_hand(self):
+        """Chromium 131, the studio machine's browser, opens a picture only with its next frame: a page that waited for its pictures with no frame coming
+        held each half of each MP4 for four minutes (1 January 2027)."""
+        khuli, frames = iter([0, 0, 1]), []
+        tab = mock.Mock()
+        tab.evaluate.side_effect = lambda js, *a: None if a else next(khuli)
+        self.assertTrue(film_look.tasveerein_kholo(tab, "img", lambda: frames.append(1)))
+        self.assertEqual(len(frames), 2)
+        self.assertNotIn("await", film_look.KHOLO_JS)                          # the page is told, and never waited for inside the call
+        tab.evaluate.side_effect = lambda js, *a: 0
+        self.assertFalse(film_look.tasveerein_kholo(tab, "img", lambda: None, hadd=0.05))      # one that never opens does not hold the film
+        tab = self.tab("<img src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'><img src='nowhere.png'>")
+        self.assertTrue(film_look.tasveerein_kholo(tab, "img, image"))
+
     def test_a_page_whose_loop_does_not_beat_is_opened_afresh(self):
         browser = mock.Mock()
         browser.new_context.side_effect = lambda **k: mock.MagicMock()
         beats = iter([False, True])
-        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "chal_raha", lambda tab: next(beats)):
+        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "tasveerein_kholo"), mock.patch.object(film_look, "chal_raha", lambda tab: next(beats)):
             film_look.khol(browser, Path("film.html"))
         self.assertEqual(browser.new_context.call_count, 2)
-        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "chal_raha", lambda tab: False), self.assertRaises(RuntimeError):
+        with mock.patch.object(film_look, "ghadi_rok"), mock.patch.object(film_look, "tasveerein_kholo"), mock.patch.object(film_look, "chal_raha", lambda tab: False), self.assertRaises(RuntimeError):
             film_look.khol(browser, Path("film.html"))
 
 

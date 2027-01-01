@@ -24,7 +24,7 @@ from test_vm_claude_film import chapter, parts  # noqa: E402
 class TheRenderer(unittest.TestCase):
     def test_every_frame_is_the_page_at_its_own_moment(self):
         source = (ROOT / "tools" / "film_render.py").read_text(encoding="utf-8")
-        for hook in ("film_look.khol(browser, page)", "tab.clock.run_for(", "Page.captureScreenshot",
+        for hook in ("film_look.khol(browser, page, ", "tab.clock.run_for(", "Page.captureScreenshot",
                      "image2pipe", "t0 + frames * step_ms", "film_watch.mp4("):
             self.assertIn(hook, source)
         self.assertEqual(film_render.FPS, 25)
@@ -291,8 +291,8 @@ class PicturesAreDecodedBeforeAFrame(unittest.TestCase):
 
     def test_the_decode_covers_html_and_svg_pictures_and_never_throws(self):
         import film_render
-        self.assertIn("img, image", film_render.DECODE_JS)
-        self.assertIn(".catch(() => 0)", film_render.DECODE_JS)
+        self.assertEqual(film_render.DECODE, "img, image")
+        self.assertIn(".catch(() => 0)", film_look.KHOLO_JS)
         self.assertEqual(film_render.DECODE_EVERY, film_render.FPS)
 
 
@@ -419,8 +419,12 @@ let t0 = performance.now(); requestAnimationFrame(tick);</script>"""
         new = Cdp([b"one", None, b"two"])
         t = film_render.Tasveer(new, True)
         self.assertEqual([t.lo(), t.lo(), t.lo()], [b"one", b"one", b"two"])       # nothing changed: the last picture stands
-        first = Cdp([None, b"seen"])                       # no picture at all yet: the screen is taken
-        self.assertEqual(film_render.Tasveer(first, True).lo(), b"seen")
+        from unittest import mock
+        first, never = Cdp([None, None, b"seen"]), Cdp([None] * 20 + [b"screen"])
+        with mock.patch.object(film_render.time, "sleep"):
+            self.assertEqual(film_render.Tasveer(first, True).lo(), b"seen")       # a page's first frames hand over nothing: asked again
+            self.assertNotIn("Page.captureScreenshot", first.asked)                # a screenshot would wait there for a frame that nobody makes
+            self.assertEqual(film_render.Tasveer(never, True).lo(), b"screen")
 
     def test_what_glides_goes_by_the_time_that_has_passed(self):
         """The light and the eye on a travelling part moved a share of the way at each picture: twice as fast on a tablet
