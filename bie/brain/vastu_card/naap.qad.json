@@ -1,0 +1,309 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.qad",
+ "naam": "Qad (a thing at its true size)",
+ "kya": "a thing on the line of sizes (naap.seedhi) at its own true size, given in maan as the book says it (\"10–20 µm\", \"0.3 nm\", \"2 m\"), with its name; with guna_se it says how many times as large or small it is as another thing there",
+ "shabd": [
+  "size",
+  "naap",
+  "kitna bada",
+  "kitna chhota",
+  "guna bada"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 1,
+   "min": 1e-13,
+   "max": 10000000000.0,
+   "kya": "its size in metres, or as the book says it (\"10–20 µm\", \"0.3 nm\", \"2 m\")",
+   "dheere": true
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 26,
+   "kya": "its name"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "1: its size is written, 0: not"
+  },
+  "likha": {
+   "type": "text",
+   "default": "",
+   "max": 18,
+   "kya": "its size as the book says it, when it is no single number (\"10–20 µm\"); empty: code writes the number"
+  },
+  "lamba": {
+   "type": "number",
+   "default": 7,
+   "min": 2,
+   "max": 34,
+   "kya": "how high over the line its name stands (code sets it)"
+  },
+  "hat_naam": {
+   "type": "number",
+   "default": 0,
+   "min": -40,
+   "max": 40,
+   "kya": "how far to the side its name stands (code sets it)"
+  },
+  "guna_se": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 10000000000.0,
+   "kya": "the name of the other thing it is measured against; an arc goes from that one to this and says how many times; nothing: none"
+  },
+  "bana": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "how far that arc has grown",
+   "dheere": true
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "lit (1) or quiet (0)"
+  }
+ },
+ "hisaab": {
+  "x": "X(maan)",
+  "L": "log10(maan)",
+  "h_naam": "-lamba - 3.4",
+  "g": "agar(guna_se > 0, max(maan, guna_se) / min(maan, max(guna_se, 0.0000000000001)), 1)",
+  "x0": "agar(guna_se > 0, X(max(guna_se, 0.0000000000001)), x)",
+  "mid": "(x + x0) / 2",
+  "gp": "floor(log10(g) + 0.0001)",
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
+ },
+ "banao": [
+  {
+   "kab": "roshan * andar",
+   "op": 0.35,
+   "circle": [
+    "x",
+    "0",
+    "2.6"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "andar",
+   "line": [
+    "x",
+    "0",
+    "x",
+    "-lamba"
+   ],
+   "mota": 0.34,
+   "rang": "rang"
+  },
+  {
+   "kab": "andar",
+   "circle": [
+    "x",
+    "0",
+    "1.15"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": 0.8
+  },
+  {
+   "kab": "andar * (naam_l > 0)",
+   "text": "{naam}",
+   "at": [
+    "x + hat_naam",
+    "h_naam"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "kab": "andar * ank * (likha_l > 0)",
+   "text": "{likha}",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan / 1000"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= 3 - 0.0005)",
+   "text": "{n_|~1} km",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= 0 - 0.0005) * (L < 3 - 0.0005)",
+   "text": "{n_|~1} m",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan * 100"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= -2 - 0.0005) * (L < 0 - 0.0005)",
+   "text": "{n_|~1} cm",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan * 1000"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= -3 - 0.0005) * (L < -2 - 0.0005)",
+   "text": "{n_|~1} mm",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan * 1000000"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= -6 - 0.0005) * (L < -3 - 0.0005)",
+   "text": "{n_|~1} µm",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "mano": {
+    "n_": "maan * 1000000000"
+   },
+   "kab": "(likha_l == 0) * andar * ank * (L >= -12 - 0.0005) * (L < -6 - 0.0005)",
+   "text": "{n_|~1} nm",
+   "at": [
+    "x + hat_naam",
+    "h_naam + 2.5"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "kab": "(guna_se > 0) * (bana > 0.02)",
+   "curve": {
+    "i": "u",
+    "se": "0",
+    "tak": "bana",
+    "n": 40,
+    "x": "x0 + (x - x0) * u",
+    "y": "11 + 5 * sin(pi * u)"
+   },
+   "mota": 0.5,
+   "rang": "rang"
+  },
+  {
+   "kab": "(guna_se > 0) * (bana > 0.95)",
+   "poly": [
+    [
+     "x",
+     "11"
+    ],
+    [
+     "x - 1.3",
+     "13"
+    ],
+    [
+     "x + 1.3",
+     "13"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(guna_se > 0) * (bana > 0.95) * (g < 10000)",
+   "text": "{g|~0} times",
+   "at": [
+    "mid",
+    "19.4"
+   ],
+   "size": 2.6,
+   "rang": "rang"
+  },
+  {
+   "kab": "(guna_se > 0) * (bana > 0.95) * (g >= 10000) * (g < 1000000)",
+   "mano": {
+    "hz": "floor(g / 1000 + 0.5)"
+   },
+   "text": "{hz},000 times",
+   "at": [
+    "mid",
+    "19.4"
+   ],
+   "size": 2.6,
+   "rang": "rang"
+  },
+  {
+   "kab": "(guna_se > 0) * (bana > 0.95) * (g >= 1000000)",
+   "mano": {
+    "ml": "g / 1000000"
+   },
+   "text": "{ml|~1} million times",
+   "at": [
+    "mid",
+    "19.4"
+   ],
+   "size": 2.6,
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x",
+   "-lamba / 2"
+  ],
+  "upar": [
+   "x",
+   "h_naam - 2"
+  ],
+  "neeche": [
+   "x",
+   "0"
+  ]
+ }
+}

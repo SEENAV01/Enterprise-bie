@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:38 · The first way that was missing whole: sizes from an atom to a man (TG-222)
+
+- **Why this one:** in the list of what Biology needs (`taiyaari.book`) three ways were missing altogether. This one stands in 11 ideas of 4 chapters, and comes back in Chemistry (atoms) and Physics (orders of magnitude).
+- **Built (IMPLEMENTED with tests, branch jaan91):** two cards and `seedhi.py`. The writer lists the things with their sizes as the book says them; the line, the places of the names and the arc "200,000 times" are code's. Looked at with eight things of our own (virus to DNA): on the first try one pole ran through another's name; names now stand to the side of their pole where two things are close, and a test holds it for all 28 choices of six of the eight.
+- **Not yet:** a scale bar on a painted picture that grows shorter as the picture is gone into; pictures of the things on their poles; no film has used it, so its state in the table is "aadha".
+
 ## 1 January 2027, 13:32 · What a whole book needs, and what of it BIE has, before the book is begun (`taiyaari.book`)
 
 - **Asked by Navin** (1 January, 13:17, and 13:26: a goal for every subject and every book, "aise kaamo ki list jo bie mein ek unique capability jodenge ... ek heading ek film nahi").

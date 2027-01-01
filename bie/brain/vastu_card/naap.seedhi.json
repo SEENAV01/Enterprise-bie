@@ -1,0 +1,278 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.seedhi",
+ "naam": "Naap ki seedhi (sizes on one line)",
+ "kya": "a line of sizes from the very small to the large: from one mark to the next everything is 10 times as large, so that an atom, a cell and a man stand on it together (1 nm, 1 µm, 1 mm, 1 m). Things stand on it at their true size (card naap.qad)",
+ "shabd": [
+  "size ladder",
+  "naap ki seedhi",
+  "scale of sizes",
+  "10 guna"
+ ],
+ "maan": {
+  "se": {
+   "type": "number",
+   "default": -9,
+   "min": -12,
+   "max": 6,
+   "kya": "the power of ten of its left end, in metres (-9: 1 nm); code sets it from the things on it"
+  },
+  "tak": {
+   "type": "number",
+   "default": 0,
+   "min": -11,
+   "max": 9,
+   "kya": "the power of ten of its right end, in metres (0: 1 m); code sets it"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 86,
+   "min": 20,
+   "max": 92,
+   "kya": "its length on the screen, of 100"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "1: its sizes are written, 0: not"
+  },
+  "naam": {
+   "type": "text",
+   "default": "each mark: 10 times the size",
+   "max": 40,
+   "kya": "what is said under it, or nothing"
+  },
+  "rang": {
+   "type": "color",
+   "default": "white",
+   "kya": "its colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "lit (1) or quiet (0)"
+  }
+ },
+ "hisaab": {
+  "k0": "ceil(se - 0.0001)",
+  "n": "min(22, floor(tak + 0.0001) - k0 + 1)",
+  "per": "chaudai / max(0.5, tak - se)"
+ },
+ "naksha": {
+  "X": "(log10(v) - se) * (chaudai / max(0.5, tak - se)) - chaudai / 2",
+  "Y": "0",
+  "V": "0",
+  "KH": "0",
+  "XL": "-chaudai / 2",
+  "XH": "chaudai / 2",
+  "YL": "1000",
+  "YH": "-1000",
+  "UL": "1"
+ },
+ "banao": [
+  {
+   "kab": "roshan",
+   "op": 0.3,
+   "line": [
+    "-chaudai / 2 - 1.6",
+    "0",
+    "chaudai / 2 + 1.6",
+    "0"
+   ],
+   "mota": 2.2,
+   "rang": "gold"
+  },
+  {
+   "line": [
+    "-chaudai / 2 - 1.6",
+    "0",
+    "chaudai / 2 + 1.6",
+    "0"
+   ],
+   "mota": 0.4,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2",
+    "bada": "mod(k0 + i, 3) == 0"
+   },
+   "line": [
+    "x",
+    "-0.8 - bada * 0.9",
+    "x",
+    "0.8 + bada * 0.9"
+   ],
+   "mota": "0.24 + bada * 0.16",
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == -12)",
+   "text": "0.001 nm",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == -9)",
+   "text": "1 nm",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == -6)",
+   "text": "1 µm",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == -3)",
+   "text": "1 mm",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == 0)",
+   "text": "1 m",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == 3)",
+   "text": "1 km",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == 6)",
+   "text": "1,000 km",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "x": "(k0 + i - se) * per - chaudai / 2"
+   },
+   "kab": "ank * ((k0 + i) == 9)",
+   "text": "1,000,000 km",
+   "at": [
+    "x",
+    "4.9"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "naam_l > 0",
+   "text": "{naam}",
+   "at": [
+    "0",
+    "8.4"
+   ],
+   "size": 1.9,
+   "rang": "grey"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "baayan sira": [
+   "-chaudai / 2",
+   "0"
+  ],
+  "daayan sira": [
+   "chaudai / 2",
+   "0"
+  ]
+ }
+}
