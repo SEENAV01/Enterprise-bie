@@ -560,6 +560,35 @@ function dherStep(now){for(const h of DHER){const d=h.d,t=Math.max(0,(now-h.born
     g.setAttribute('transform',`translate(${x.toFixed(2)} ${(y*.5625).toFixed(2)})`);g.setAttribute('opacity',a.toFixed(2));if(a>.6)pts.push([x,y*.5625]);});
   if(d.chamak&&pts.length>1&&speed>.05){const n=Math.floor(ph/1.1),f=ph/1.1-n,i=(n*7)%pts.length,j=(i+1+(n*3)%(pts.length-1))%pts.length,s=Math.sin(Math.PI*Math.min(1,f/.5));
     h.star.setAttribute('transform',`translate(${((pts[i][0]+pts[j][0])/2).toFixed(2)} ${((pts[i][1]+pts[j][1])/2).toFixed(2)}) scale(${(.4+1.1*Math.max(0,s)).toFixed(2)})`);h.star.setAttribute('opacity',(f<.5?Math.max(0,s):0).toFixed(2));}else h.star.setAttribute('opacity',0);}}
+// A living thing that moves by itself (bie/brain/tasveer_karo.py, "jeev"; 1 January 2027): cilia beat in waves (each a little after its neighbour; quick and straight one way, slow and bent back, and so what lies on them is carried one way),
+// a flagellum sends its bends from the cell to its tip and the cell goes the other way, an amoeba puts out a foot and flows into it with its size unchanged. Where everything is at a moment is worked out from the line's own clock.
+let JEEV=[];
+function jeevGo(list,now){JEEV.forEach(h=>h.g.remove());JEEV=(list||[]).map(d=>({d,g:sv('g',{class:'jeev'},wsvg),born:now}));jeevStep(now);}
+const jNarm=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+// how one of the cilia stands at the share u of its beat: how far its middle and its tip lean (radians), and how long it is
+function ciliaAt(u){u=((u%1)+1)%1;if(u<.34){const v=u/.34,a=-.72+1.44*v;return [a,a,1];}const v=(u-.34)/.66;return [.72-1.44*jNarm(v*1.25),.72-1.44*jNarm((v-.2)/.8),1-.3*Math.sin(Math.PI*v)];}
+// where the flagellum's bend stands, s along it from the cell, at the moment t
+const flagAt=(s,L,t)=>1.5*Math.pow(s/L,.7)*Math.sin(2*Math.PI*(s/5.2-1.7*t));
+// the amoeba's outline round its middle, its area always that of a circle of R
+function amoebaAt(R,phi,t){const n=56,P=[],one=.5-.5*Math.cos(2*Math.PI*t/2.6),two=.5-.5*Math.cos(2*Math.PI*(t/2.6+.45)),near=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;};
+  for(let i=0;i<n;i++){const a=2*Math.PI*i/n,r=R*(1+.07*Math.sin(3*a+.9*t)+.05*Math.sin(5*a-1.3*t)+(.25+.95*one)*Math.exp(-Math.pow(near(a,phi)/.34,2))+.7*two*Math.exp(-Math.pow(near(a,phi+.85)/.28,2))-.16*Math.exp(-Math.pow(near(a,phi+Math.PI)/.9,2)));P.push([r*Math.cos(a),r*Math.sin(a)]);}
+  let A=0;P.forEach((p,i)=>{const q=P[(i+1)%n];A+=p[0]*q[1]-q[0]*p[1];});const k=Math.sqrt(Math.PI*R*R/Math.abs(A/2));return P.map(p=>[p[0]*k,p[1]*k]);}
+const jRaah=P=>P.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join('');
+function jeevStep(now){for(const h of JEEV){const d=h.d,t=Math.max(0,(now-h.born)/1000),at=d.at||0,go=Math.max(0,t-at),w=reduced?0:Math.min(1,go/.7),[a,b]=d.points.map(p=>[p[0],p[1]*.5625]),c=COL[d.colour]||COL.white,z=d.size||1;h.g.style.opacity=d.pehle_se?1:Math.min(1,go/.4);
+  const put=(i,tag,A)=>{let e=h.g.childNodes[i];if(!e||e.tagName!==tag){const q=sv(tag,{});if(e)h.g.replaceChild(q,e);else h.g.appendChild(q);e=q;}for(const k in A)e.setAttribute(k,A[k]);return e;};let j=0;
+  if(d.kya==='cilia'){const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,n=Math.max(7,Math.min(36,Math.round(L/(.95*z)))),s=d.disha==='left'?-1:1,H=3.6*z;h.g.setAttribute('transform',`translate(${a[0].toFixed(2)} ${a[1].toFixed(2)}) rotate(${(Math.atan2(b[1]-a[1],b[0]-a[0])*57.3).toFixed(2)})`);
+    for(let i=0;i<n;i++){const x=L*i/(n-1),[m,q,k]=ciliaAt(go*.9*w-s*x/(17*z)+.02*Math.sin(i*7)),B=[x,0],M=[x+s*H*.55*Math.sin(m),-H*.55*Math.cos(m)],T=[x+s*H*k*Math.sin(q),-H*k*Math.cos(q)],D=`M${B[0].toFixed(2)} 0Q${M[0].toFixed(2)} ${M[1].toFixed(2)} ${T[0].toFixed(2)} ${T[1].toFixed(2)}`;
+      put(j++,'path',{d:D,fill:'none',stroke:c[2],'stroke-width':(.5*z).toFixed(2),'stroke-linecap':'round',opacity:.5});put(j++,'path',{d:D,fill:'none',stroke:c[0],'stroke-width':(.28*z).toFixed(2),'stroke-linecap':'round'});}
+    for(let i=0;i<3;i++){const x=(((i+.5)*L/3+s*go*w*2.6*z)%L+L)%L,e=Math.min(1,Math.min(x,L-x)/(1.5*z));put(j++,'circle',{cx:x.toFixed(2),cy:(-H*1.32-.25*Math.sin(go*3+i*2)).toFixed(2),r:(.62*z).toFixed(2),fill:'#8a6a3c',stroke:'#3a2a14','stroke-width':.1,opacity:e.toFixed(2)});}}
+  else{const u=Math.min(1,go*1000/Math.max(1500,d.ms||5000)),D=Math.hypot(b[0]-a[0],b[1]-a[1]),f=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    if(d.kya==='flagellum'){const L=9*z,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u,P=[];for(let i=0;i<=28;i++){const s=L*i/28;P.push([-1.3*z-s,z*flagAt(s/z,L/z,go*w)]);}h.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(f*57.3+(D?2.4*Math.sin(go*10.7)*w:0)).toFixed(2)})`);
+      put(j++,'path',{d:jRaah(P),fill:'none',stroke:c[2],'stroke-width':(.62*z).toFixed(2),'stroke-linecap':'round','stroke-linejoin':'round',opacity:.6});put(j++,'path',{d:jRaah(P),fill:'none',stroke:c[1],'stroke-width':(.38*z).toFixed(2),'stroke-linecap':'round','stroke-linejoin':'round'});
+      put(j++,'ellipse',{cx:0,cy:0,rx:(1.9*z).toFixed(2),ry:(1.15*z).toFixed(2),fill:`url(#g-${COL[d.colour]?d.colour:'white'})`,stroke:c[2],'stroke-width':.12});put(j++,'ellipse',{cx:(.25*z).toFixed(2),cy:(.05*z).toFixed(2),rx:(.7*z).toFixed(2),ry:(.55*z).toFixed(2),fill:c[2],opacity:.5});}
+    else{const R=4.2*z,step=go/2.6,k=Math.floor(step),n=Math.max(1,Math.round(Math.max(1500,d.ms||5000)/2600)),v=Math.min(1,(k+jNarm((step-k-.25)/.7))/n),x=a[0]+(b[0]-a[0])*v,y=a[1]+(b[1]-a[1])*v,P=amoebaAt(R,f,go*w),pick=i=>P[(i+P.length)%P.length],mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let O='';P.forEach((p,i)=>{const m=mid(p,pick(i+1));O+=i?`Q${p[0].toFixed(2)} ${p[1].toFixed(2)} ${m[0].toFixed(2)} ${m[1].toFixed(2)}`:`M${m[0].toFixed(2)} ${m[1].toFixed(2)}`;});const z0=mid(P[0],P[1]);O+=`Q${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} ${z0[0].toFixed(2)} ${z0[1].toFixed(2)}Z`;
+      h.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);put(j++,'path',{d:O,fill:c[1],stroke:c[2],'stroke-width':.3,opacity:.62});put(j++,'path',{d:O,fill:c[0],opacity:.45,transform:'scale(.84)'});
+      for(let i=0;i<14;i++){const q=(go*w*.32+i*.618)%1,l=(i%5-2)/2.6,X=R*(-.75+1.7*q),Y=R*l*.62*Math.sin(Math.PI*Math.min(1,.18+q*.82));put(j++,'circle',{cx:(X*Math.cos(f)-Y*Math.sin(f)).toFixed(2),cy:(X*Math.sin(f)+Y*Math.cos(f)).toFixed(2),r:(.16+.1*(i%3)).toFixed(2),fill:c[2],opacity:(.75*Math.sin(Math.PI*q)).toFixed(2)});}
+      put(j++,'circle',{cx:(-.28*R*Math.cos(f)).toFixed(2),cy:(-.28*R*Math.sin(f)).toFixed(2),r:(.27*R).toFixed(2),fill:c[2],opacity:.62});put(j++,'circle',{cx:(.3*R*Math.cos(f+2)).toFixed(2),cy:(.42*R*Math.sin(f+2)).toFixed(2),r:(.15*R*(1+.2*Math.sin(go*1.6))).toFixed(2),fill:'#ffffff',stroke:c[2],'stroke-width':.1,opacity:.7});}}
+  while(h.g.childNodes.length>j)h.g.lastChild.remove();}}
 // the thing itself travels its route with a short tail that fades at once; no line stays on the picture (Navin, 23
 // November 2026: "Cheez khud chale")
 const TAIL=[.035,.07,.105];
@@ -1143,7 +1172,7 @@ function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.no
 // not there at all, while words and marks went on. Two looks and one MP4 of job ph35-a were lost so, and older ones before it. What failed is kept in BIEGalti, for the look to report; and a loop
 // that has not turned for a while though the film plays is started again.
 const GALTI=window.BIEGalti=[];let agla=0,nabz=performance.now();const galti=(e,f)=>{const s=(f?f+': ':'')+String(e&&e.message||e).slice(0,160)+' '+String(e&&e.stack||'').split('\n').slice(1,2).join('').trim().slice(0,120);if(GALTI.length<12&&!GALTI.includes(s))GALTI.push(s);};
-const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,dherStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
+const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,dherStep,jeevStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
 function tick(now){nabz=performance.now();for(const f of KADAM)try{f(now);}catch(e){galti(e,f.name);}aglaTick();}
 setInterval(()=>{if(!playing||performance.now()-nabz<1500)return;galti('the loop stood still and was started again');try{cancelAnimationFrame(agla);}catch(e){}nabz=performance.now();agla=requestAnimationFrame(tick);},700);
 function actorsStep(now){
@@ -1925,7 +1954,7 @@ function thingsStep(now){if(!TH||!wsvg)return;const done={};
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,Object.assign({},up?up.on:null,it.fn),(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
     if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);const phir=it.phir==null?1:Math.min(1,(now-it.phir)/380);it.g.style.opacity=(it.now.dikhe==null?1:it.now.dikhe)*phir;if(phir>=1)it.phir=null;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
-function clearShot(){clip=null;MS=null;TH=null;actors=[];DHER=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function clearShot(){clip=null;MS=null;TH=null;actors=[];DHER=[];JEEV=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl,#stage>.side').forEach(e=>e.remove());blockGone();
@@ -2116,7 +2145,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // what the line names lights in the picture's drawing and in the book figure's panel (N5)
   const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dherGo(t.dher,now);dreamLine(t,now);tallLine(t,k);
+  dherGo(t.dher,now);jeevGo(t.jeev,now);dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
 function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my!==token)return;if(t.socho&&playing)sochoAsk(t.socho,()=>{if(my===token)next();});else next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}

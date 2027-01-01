@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 15:25 · The last way that was missing whole in Biology but one: living things that move by themselves (TG-230)
+
+- **Why:** of the 24 ways that Biology's 270 ideas need, two did not exist at all: how cilia, a flagellum and an amoeba move (5 ideas), and a flower's formula that draws its diagram (2).
+- **Built (IMPLEMENTED with tests, branch jaan94):** the three, by their own laws, in the player: each of the cilia beats a little after its neighbour, quick and straight one way, slow and bent back; the flagellum's bend runs from the cell to the tip; the amoeba's outline keeps its area. The form asks for them with one word (`jeev`), and the form's moments find them by themselves. Beside them: what divides doubles generation by generation, and a test tube whose liquid takes another colour.
+- **Measured:** the laws themselves, in a browser: the crest moves towards the tip, the stroke forward is quicker than the one back, the amoeba's area stays within 0.5 percent. Looked at: the waves over a row of cilia are seen at once. No film has them.
+
 ## 1 January 2027, 15:06 · The form had said it all, word by word, and the film threw it away (TG-228, TG-229)
 
 - **Why:** the film of a heading BIE had never met (11.10.4 b) was understood without its sound in 15 of 41 lines. Read beside the heading's form, most of the lines that said nothing had been told exactly in the form: on "bahar hawa" twelve beads stand outside, on "bahut kam" one goes in. Code had kept one happening of a line for painted places and guessed the rest from free words.

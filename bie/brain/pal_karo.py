@@ -46,6 +46,8 @@ BATE = re.compile(r"(?i)\b(do\s+mein\s+(?:bat|bant|toot)\w*|(?:ek\s+se\s+)?do\s+
 JEEV_CELL = re.compile(r"(?i)\b(cells?|koshika\w*|bacteri\w*|jeevanu\w*|yeast|zygote|amoeba\w*|spores?)\b")
 BARTAN = re.compile(r"(?i)\b(test ?tube\w*|parakhnali\w*|ghol|solution|indicator|litmus|jaar|beaker|iodine|starch|benedict\w*)\b")
 RANG_BOL = re.compile(r"(?i)\b(teal|peel\w*|sunehr\w*|neel\w*|laal|hara|hari|hare|baingan\w*|narang\w*|gulab\w*|bhoor\w*|safed|kaal[aei]|berang|saaf)\b")
+JEEV = ((re.compile(r"(?i)\b(cilia|cilium|pakshmabh\w*|roma\w*)\b"), "cilia"), (re.compile(r"(?i)\b(flagell\w*|kashabh\w*|euglena|sperm\w*|shukranu\w*|chlamydomonas)\b"), "flagellum"), (re.compile(r"(?i)\b(amoeba\w*|pseudopod\w*|padabh\w*)\b"), "amoeba"))
+HILE = re.compile(r"(?i)\b(hil\w*|lehr\w*|chal\w*|tair\w*|reng\w*|dhak\w*|aage\s+badh\w*|phenk\w*|nik[aá]l\w*|phail\w*|beh\w*|jhaad\w*)\b")
 ANJAANI = ("koshika", "kan", "anu")             # what no one has seen with his own eyes needs its name
 KAI_SAU = re.compile(r"(?i)\b(do|teen|chaar|char|paanch|chhe|chhah|saat|aath|nau|kai|\d+)\s+sau\b")      # three hundred are not a hundred
 BANE = re.compile(r"(?i)\b(ban\w*|paida|taiyaar)\b")
@@ -457,6 +459,21 @@ class Likhne:
             e["rahe"] = self.tab_tak[key] = line + 1
         return [e]
 
+    def jeev(self, p: dict, w: dict, row: dict) -> list:
+        """Cilia, a flagellum or an amoeba that the moment lets move; [] for anything else."""
+        naam, dikhe = str(p.get("cheez") or ""), str(p.get("dikhe") or "")
+        kya = next((k for words, k in JEEV if words.search(naam)), "")
+        if not kya or not HILE.search(dikhe):
+            return []
+        par = self.jagah(p.get("se"), w, row) or (naam if tasveer_karo.kahan(w, naam) else "") or kahan_bola(dikhe, w, [naam]) or self.nayi(w, row, naam)
+        tak = self.jagah(p.get("tak"), w, row) if kya != "cilia" else ""
+        e = {"jeev": kya, "par": par, "naam": naam}
+        if tak and norm(tak) != norm(par):
+            e["tak"] = tak
+        if re.search(r"(?i)\b(baayein|left)\b", dikhe):
+            e["disha"] = "left"
+        return [e]
+
     def rang_badle(self, p: dict) -> list:
         """What is in a vessel takes another colour, in a test tube in the corner; [] when the moment does not say both colours."""
         said = f"{p.get('se') or ''} {p.get('dikhe') or ''} {p.get('tak') or ''}"
@@ -469,6 +486,8 @@ class Likhne:
     def ek(self, p: dict, w: dict, row: dict, text: str) -> tuple:
         """([entries], "") for a moment that code can write, ([], "") for one that the drawn states show already, (None, why) for what it cannot."""
         k, n, naam = str(p.get("kriya") or ""), int(row.get("n") or 0), str(p.get("cheez") or "")
+        if not (k in ROOP and self.sthir(n, p, w)) and (got := self.jeev(p, w, row)):
+            return got, ""
         if k != "aana-jaana" and not (k in ROOP and self.sthir(n, p, w)):
             if got := self.bate(p, w, row) or self.rang_badle(p):
                 return got, ""

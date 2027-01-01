@@ -170,6 +170,44 @@ class WhereItIsMet(unittest.TestCase):
         self.assertEqual((gyaan.taraf("O₂", "PS II"), gyaan.taraf("Paani", "Tanki")), ("lumen", ""))
 
 
+class WhatLivesAndMoves(unittest.TestCase):
+    def one(self, text, p, at):
+        got = pal_karo.likho({"lines": [{"n": 1, "pal": [p]}]}, {"duniya": [{"naam": "Saans ki nali", "scale": "koshika"}], "lines": [{"n": 1, "duniya": "Saans ki nali", "kriya": p["kriya"], "shabd": p["shabd"]}]}, [text], {"worlds": {"Saans ki nali": {"picture": "p", "at": at}}}, [{"naam": "Cilia", "scale": "koshika"}, {"naam": "Amoeba", "scale": "koshika"}])
+        return [{k: v for k, v in e.items() if k != "shabd"} for e in got["lines"].get("1") or []]
+
+    def test_cilia_beat_and_an_amoeba_goes(self):
+        self.assertEqual(self.one("Cilia dhool ko bahar dhakelte hain", pal("dhakelte", "Cilia", "ghoomna", "cilia ek lehar mein hilein"), {"Cilia": [50, 50]}), [{"jeev": "cilia", "par": "Cilia", "naam": "Cilia"}])
+        self.assertEqual(self.one("Amoeba bhojan tak rengta hai", pal("rengta", "Amoeba", "aana-jaana", "amoeba pair nikaal kar reng kar jaaye", tak="bhojan"), {"Amoeba": [20, 50], "bhojan": [70, 50]})[0], {"jeev": "amoeba", "par": "Amoeba", "tak": "bhojan", "naam": "Amoeba"})
+        self.assertNotIn("jeev", (self.one("Yeh cilia hain", pal("cilia", "Cilia", "chamakna", "cilia chamkein"), {"Cilia": [50, 50]}) or [{}])[0])
+
+    def test_they_move_by_their_laws(self):
+        """A bend goes from the cell to the tip, a neighbour beats a little later, and an amoeba keeps its size."""
+        from pathlib import Path
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed")
+        s = (Path(__file__).resolve().parents[1] / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        js = s[s.index("const jNarm="):s.index("const jRaah=")]
+        with sync_playwright() as play:
+            try:
+                browser = play.chromium.launch()
+            except Exception as exc:
+                self.skipTest(f"no browser: {type(exc).__name__}")
+            got = browser.new_page().evaluate("()=>{" + js + """
+                const crest=t=>{let b=0,q=-9;for(let s=3.5;s<7.5;s+=.01){const y=flagAt(s,9,t);if(y>q){q=y;b=s;}}return b;};
+                const area=P=>{let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1];});return Math.abs(A/2);};
+                let quick=0,slow=0;for(let u=0;u<.34;u+=.01)quick=Math.max(quick,ciliaAt(u+.01)[1]-ciliaAt(u)[1]);for(let u=.36;u<.99;u+=.01)slow=Math.max(slow,ciliaAt(u)[1]-ciliaAt(u+.01)[1]);
+                const front=t=>Math.max(...amoebaAt(4,0,t).map(p=>p[0]));
+                return {crest:[crest(.02),crest(.06)],area:[0,.7,1.3,2].map(t=>area(amoebaAt(4,0,t))),quick,slow,straight:ciliaAt(.2)[0]===ciliaAt(.2)[1],bent:Math.abs(ciliaAt(.55)[0]-ciliaAt(.55)[1]),front:[front(0),front(1.3)]};}""")
+            browser.close()
+        self.assertGreater(got["crest"][1], got["crest"][0])
+        for a in got["area"]:
+            self.assertAlmostEqual(a, 3.14159 * 16, delta=.2)
+        self.assertTrue(got["straight"] and got["bent"] > .2 and got["quick"] > got["slow"])
+        self.assertGreater(got["front"][1], got["front"][0] + 1.5)
+
+
 class WhatDividesAndWhatTakesAnotherColour(unittest.TestCase):
     def likho(self, *rows):
         maps = {"worlds": {"Talaab ki boond": {"picture": "p", "at": {"Jeevanu": [40, 40], "paani": [70, 60]}}}}
