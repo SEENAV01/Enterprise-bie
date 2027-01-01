@@ -1633,7 +1633,7 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     """Something on the screen moves or changes on this line: a move, an act other than a glow, an effect, a reaction, a
     joining, a growing, a cycle, a step picture other than the one already shown, a 3D clip of the shot, or a word that
     flies, splits or joins."""
-    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo", "jeev")) or any(d.get("pehle") != d.get("kitne") or any(d.get("chaal") or []) for d in sentence.get("dher") or []):
+    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo", "jeev")) or any(d.get("pehle") != d.get("kitni") for d in sentence.get("lau") or []) or any(d.get("pehle") != d.get("kitne") or any(d.get("chaal") or []) for d in sentence.get("dher") or []):
         return True
     if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
         return True
@@ -1684,7 +1684,7 @@ def still_line_problems(film: dict) -> list:
             drawn = [w for w in sentence.get("words") or [] if w.get("do") != "gone"] + list(sentence.get("sketch") or [])
             board = sentence.get("board") or {}
             new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
-                   or bool(sentence.get("badlo") or sentence.get("dher") or sentence.get("jeev"))          # a thing of code changes (job ph20-a: two lines called still)
+                   or bool(sentence.get("badlo") or sentence.get("dher") or sentence.get("jeev") or sentence.get("lau"))          # a thing of code changes (job ph20-a: two lines called still)
                    or bool(drawn) or bool(board.get("add") or board.get("lit"))
                    or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
             if k > 1 and not new:
@@ -3004,7 +3004,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev", "lau"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
                 #                                                                       ungli: what stands there lights as it is said
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)

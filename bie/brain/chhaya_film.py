@@ -1253,6 +1253,7 @@ class Writer:
         self.last_zoom = dict(FIRST_ZOOM)
         self.soch_khule: list = []         # the cloud of a wrong thought that still stands (``soch_badal``)
         self.dher_khade: dict = {}         # the things that stand in numbers in a world till a line changes them (``tasveer_karo``)
+        self.lau_khadi: dict = {}          # how well each flame of a world burns since the last line that spoke of it (``tasveer_karo.lau_khadi``)
         self.kone_khade: dict = {}         # how full each gauge in a corner stood last, by world (``tasveer_karo.kone_mein``)
         self.haalat: dict = {}             # {line: [the drawn state its picture goes to, the word]} (``tasveer_karo``)
         self.poochha: list = []            # the "?" that stand on things till their question is answered: [(line, its id)]

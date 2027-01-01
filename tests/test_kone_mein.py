@@ -246,6 +246,7 @@ class WhatIsUsedUp(unittest.TestCase):
 
     def test_a_crowd_stands_only_to_the_line_that_still_speaks_of_it(self):
         class W:
+            rows, worlds, lau_khadi = [], {}, {}
             dher_khade = {(chhaya_film.norm(GHAR), "a"): {"id": "a", "kitne": 3, "tab_tak": 4}, (chhaya_film.norm(GHAR), "b"): {"id": "b", "kitne": 2, "tab_tak": 0}}
         for n, here in ((4, ["a", "b"]), (5, ["b"])):
             s = {}
