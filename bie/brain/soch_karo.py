@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
+from . import aatma, ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -413,11 +413,12 @@ CODE_KA = re.compile(r"hat_naam|bana|likha|(?:x_)?naam_(?:kahan|neeche|hat|hissa
 SAB_JAGAH = {"maan": "its value", "naam": "its name", "ikai": "its unit", "se": "the least", "tak": "the most, or up to where it is drawn", "kadam": "the step of its numbers", "ank": "1: its number is written, 0: not"}      # one meaning in every card
 
 
-def card_suchi() -> str:
-    """BIE's measuring cards in short, for the writer who lists a world's things: what each is, and each name it is set by with its meaning."""
+def card_suchi(course: str = "") -> str:
+    """BIE's measuring cards in short, for the writer who lists a world's things: what each is, and each name it is set by with its meaning.
+    A card of some subjects only (its ``vishay``: an orbital, a strip of light) is offered to a heading of those (1 January 2027)."""
     out = ["  In every card: " + "; ".join(f"{k} {v}" for k, v in SAB_JAGAH.items()) + ". Where words stand, how large a thing is and what glows is code's."]
     for card in vastu.film_cards().values():
-        if card["id"].startswith("naap."):
+        if card["id"].startswith("naap.") and not card.get("vishay") or aatma.subject_of(course) in (card.get("vishay") or ()):
             names = []
             for k, spec in (card.get("maan") or {}).items():
                 if not CODE_KA.fullmatch(k):

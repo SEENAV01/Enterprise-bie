@@ -395,7 +395,7 @@ def brief_lists(lists: dict) -> str:
     return "\n\n".join(out)
 
 
-def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
+def soch_task(lists: dict, model: dict | None, example_name: str, course: str = "") -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
     from bie.brain import patra, sawaal, soch_karo
@@ -412,7 +412,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=(SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "") + SOCH_NAAP.format(
-                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())))
+                           cards=soch_karo.card_suchi(course), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())))
 
 
 def banavat_task() -> str:
@@ -1134,7 +1134,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         if vm_claude_saancha.is_motion(args.course, heading.get("title") or ""):       # its lines that no motion stands behind: stage saancha writes them first
             said = vm_claude_saancha.script_points(script, heading.get("section") or "")
             summary["bina_gati"] = {"lines": len(gati.chhoote(None, said)), "chhoote": gati.chhoote(motion, said)}
-        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name), banavat=banavat_task(),
+        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name, args.course), banavat=banavat_task(),
                     soch_files=", ".join(f"soch-{f}.json" for f in films), title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,

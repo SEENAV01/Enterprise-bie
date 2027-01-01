@@ -141,6 +141,19 @@ class Clouds(unittest.TestCase):
             self.assertEqual(hashlib.sha256((folder / f"{name}.webp").read_bytes()).hexdigest(), said[name]["sha256"])
 
 
+class TheOffer(unittest.TestCase):
+    def test_a_card_of_one_subject_is_offered_to_its_own_headings(self):
+        from bie.brain import soch_karo
+        plant, atom, motion = (soch_karo.card_suchi(f"Class 11 {x} (NCERT), Chapter 2") for x in ("Biology", "Chemistry", "Physics"))
+        self.assertNotIn("anu.orbital", plant)
+        self.assertEqual(plant, soch_karo.card_suchi())                                    # a Biology heading's message is as it was
+        self.assertIn("anu.orbital", atom)
+        self.assertNotIn("naap.sadish", atom)
+        self.assertIn("naap.sadish", motion)
+        for text in (plant, atom, motion):
+            self.assertIn("naap.graph", text)
+
+
 class TheReadiness(unittest.TestCase):
     def test_two_new_chapters_are_read_idea_by_idea(self):
         for chapter in ("kech102", "keph103"):
