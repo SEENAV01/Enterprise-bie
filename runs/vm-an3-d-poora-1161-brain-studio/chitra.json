@@ -1,0 +1,471 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-roller-coaster",
+   "world": "Roller coaster",
+   "prompt": "Photoreal photograph of an amusement park roller coaster track seen exactly side-on from far away, 16:9, clear late-afternoon daylight, pale blue sky, green grass below. Metal track runs left to right: a small loading station platform at the left at 10 % across and 62 % down; the first tall climb rising to its peak at 30 % across and 22 % down; a long deep drop and low dip at 52 % across and 64 % down; the second tall climb peaking at 75 % across and 24 % down, then the track runs off right. One small red roller coaster car sits alone on the empty station track at 10 % across and 56 % down, whole, with open sky and plain track all round it, nothing in front of it. No riders, no text, no signs, no letters, no arrows. Lowest quarter only grass.",
+   "films": [
+    "h11-6-1a"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "do chadhaiyan",
+     "doosri chadhai",
+     "gaadi",
+     "pehli chadhai",
+     "Roller coaster gaadi",
+     "shuru ka station",
+     "utraai"
+    ],
+    "parts": [
+     "Roller coaster gaadi"
+    ],
+    "kahan": {
+     "do chadhaiyan": "both climbs, at 30 % and 75 % across",
+     "doosri chadhai": "second tall climb, peak 75 % across, 24 % down",
+     "gaadi": "the same red car at the station, 10 % across",
+     "pehli chadhai": "first tall climb, peak 30 % across, 22 % down",
+     "Roller coaster gaadi": "red car alone on station track, 10 % across, 56 % down",
+     "shuru ka station": "loading platform at far left, 10 % across, 62 % down",
+     "utraai": "long drop and dip, 52 % across, 64 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-gilaas-wali-mez",
+   "world": "Gilaas wali mez",
+   "prompt": "Photoreal photograph of a plain wooden table in a quiet Indian home, seen from the front at table height, 16:9, soft window daylight from the left, plain cream wall behind. One clear glass tumbler of still, calm water stands alone in the middle of the table at 50 % across and 50 % down, whole, with empty tabletop and plain wall all round it. The table top runs across the picture at 62 % down; below it only the plain wooden front of the table. No text, no labels, no logos, nothing else on the table.",
+   "films": [
+    "h11-6-1a"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Gilaas"
+    ],
+    "parts": [],
+    "kahan": {
+     "Gilaas": "clear glass of still water, middle, 50 % across, 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-roti-ki-mez",
+   "world": "Roti ki mez",
+   "prompt": "Photoreal photograph of an Indian home kitchen counter seen from the front, slightly above, 16:9, warm soft daylight, plain tiled wall behind. On the left at 20 % across and 55 % down an iron tawa on a cold stove; in the middle at 50 % across and 52 % down a neat stack of round wheat rotis, golden brown; on the right at 80 % across and 56 % down an empty steel dinner plate with plain room on it. Each stands clearly apart with bare counter between. Below 74 % down only plain counter surface. No text, no labels, no numbers, no people.",
+   "films": [
+    "h11-6-1a"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "plate",
+     "Roti"
+    ],
+    "parts": [],
+    "kahan": {
+     "plate": "empty steel plate on the right, 80 % across, 56 % down",
+     "Roti": "stack of wheat rotis in the middle, 50 % across, 52 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-rasoi",
+   "world": "Rasoi",
+   "prompt": "Photoreal photograph of a real Indian village kitchen, 16:9, soft morning light from a side window. Front view. In the middle a woman in a plain cotton saree sits behind a large clay matka, her face seen, mouth free. The matka, cut open like a clean museum cutaway on its front half, stands at 45 % across and 52 % down; inside, thick white curd fills it to a level at 45 % down, a wooden churning stick stands upright in it at 45 % across and 35 % down with its rope. Her two hands hold the two rope ends apart at 33 % and 57 % across, 35 % down, in clear air. On the right on bare floor: a small steel katori alone at 72 % across, 64 % down; a lump of pale yellow-white butter alone on a leaf at 84 % across, 64 % down; a clear glass of thin bluish-white buttermilk, filled to half, at 92 % across, 58 % down. A small brass two-pan balance in the left corner at 12 % across, 58 % down. Plain floor below. No text, no labels, no logos.",
+   "films": [
+    "h11-6-1b",
+    "h11-6-1c",
+    "h11-6-1d",
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "Khula maidan"
+   ],
+   "need": {
+    "people": true,
+    "levels": true,
+    "air": false,
+    "flow": "mathte waqt mathani aage-peeche ghoomti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "andar",
+     "bahar",
+     "Chhachh",
+     "Dahi",
+     "dahi ke andar",
+     "Gilaas",
+     "Haath",
+     "katori",
+     "kheenchta haath",
+     "Makhan",
+     "Mathani",
+     "Matka",
+     "matke ki sataah",
+     "matke ki upari sataah",
+     "Taraazu"
+    ],
+    "parts": [
+     "Matka",
+     "Mathani",
+     "Dahi",
+     "Haath",
+     "Makhan",
+     "Chhachh"
+    ],
+    "kahan": {
+     "andar": "inside of the pot, 45 % across, 55 % down",
+     "bahar": "kitchen air outside the pot, 65 % across, 35 % down",
+     "Chhachh": "bluish-white buttermilk in the glass, 92 % across, 60 % down",
+     "Dahi": "thick white curd filling the pot, 45 % across, 50 % down",
+     "dahi ke andar": "inside the curd in the pot, 45 % across, 55 % down",
+     "Gilaas": "glass of buttermilk on the right, 92 % across, 58 % down",
+     "Haath": "two hands holding the rope ends, 33 % and 57 % across",
+     "katori": "empty steel bowl on floor, 72 % across, 64 % down",
+     "kheenchta haath": "right hand pulling rope, 57 % across, 35 % down",
+     "Makhan": "butter lump alone on leaf, 84 % across, 64 % down",
+     "Mathani": "wooden churning stick upright in pot, 45 % across, 35 % down",
+     "Matka": "clay pot, front cut open, 45 % across, 52 % down",
+     "matke ki sataah": "curd surface in the pot, 45 % across, 45 % down",
+     "matke ki upari sataah": "top of the curd at pot mouth, 45 % across, 44 % down",
+     "Taraazu": "small brass balance in left corner, 12 % across, 58 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "saboot dahi"
+    },
+    {
+     "naam": "bilaa hua",
+     "hai": "Inside the cut-open matka the thick curd is gone: round pale yellow-white butter balls float together on top, and thin watery bluish-white buttermilk fills the pot below them."
+    },
+    {
+     "naam": "barabar",
+     "hai": "As churned, and now the brass balance's right pan holds a butter lump and a small bowl of buttermilk, the left pan a bowl of white curd, both pans hanging exactly level."
+    }
+   ],
+   "kab": {
+    "h11-6-1b": {
+     "25": [
+      1,
+      2
+     ],
+     "28": [
+      3
+     ],
+     "29": [
+      2
+     ]
+    },
+    "h11-6-1c": {
+     "22": [
+      3
+     ]
+    },
+    "h11-6-1e": {
+     "5": [
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "55b5cbac570a"
+  },
+  {
+   "id": "ghar-khula-maidan",
+   "world": "Khula maidan",
+   "prompt": "Photoreal photograph of an open green field in India on a clear morning, 16:9, soft sunlight from the left, green trees in a line far behind, wide pale blue sky. One child of about ten in plain everyday clothes stands alone in the middle at 50 % across and 50 % down, whole, breathing in, face generic, with open grass and sky all round, nothing in front. Clear open air above and beside the child from 20 % to 80 % across at 25 % down left empty. Below 74 % down only grass. No text, no logos.",
+   "films": [
+    "h11-6-1b",
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "O₂"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bachcha",
+     "hawa"
+    ],
+    "parts": [
+     "Bachcha"
+    ],
+    "kahan": {
+     "Bachcha": "child standing alone in field, 50 % across, 50 % down",
+     "hawa": "open clear air around the child, 30 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-thylakoid-thaili",
+   "world": "Thylakoid thaili",
+   "prompt": "Photoreal structural-biology cutaway of one thylakoid sac, 16:9, seen from the side, soft light, matte natural surfaces. The upper half is thick pale green stroma fluid at 50 % across, 20 % down. Across the picture at 45 % down runs the pink lipid bilayer membrane, curving down at both ends to close the sac. Below it, the narrow enclosed lumen space with a faint pale yellow glow at 50 % across, 62 % down. One large dark green PS II protein complex sits embedded across the membrane at 45 % across, 45 % down, spanning both faces. Under it, just clear of it with a thin gap of plain lumen all round, a small orange protein piece with metal atoms inside, whole, at 45 % across, 57 % down. Plain lumen and stroma elsewhere. No text, no labels, no arrows.",
+   "films": [
+    "h11-6-1d",
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "Chloroplast",
+    "Paani",
+    "Purani soch",
+    "Electron",
+    "H⁺",
+    "O₂",
+    "Patti ka cutaway",
+    "galat chitra",
+    "Do paani",
+    "Lumen aur Stroma ke beech, jhoolte hue"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "1e ki line 13 se lumen mein H⁺ jama hote rahein",
+    "dive_from": "",
+    "turn_after": "Rasoi",
+    "names": [
+     "lumen",
+     "Lumen ki jagah",
+     "membrane",
+     "PS II (P680)",
+     "stroma",
+     "Stroma dravya",
+     "Thylakoid membrane",
+     "us hisse",
+     "Water splitting complex",
+     "PS II"
+    ],
+    "parts": [
+     "Water splitting complex"
+    ],
+    "kahan": {
+     "lumen": "inner space below membrane, 70 % across, 62 % down",
+     "Lumen ki jagah": "pale yellow enclosed space, 50 % across, 62 % down",
+     "membrane": "pink bilayer wall, 75 % across, 45 % down",
+     "PS II (P680)": "dark green complex in membrane, 45 % across, 45 % down",
+     "stroma": "outer side above membrane, 70 % across, 22 % down",
+     "Stroma dravya": "pale green fluid above membrane, 50 % across, 20 % down",
+     "Thylakoid membrane": "pink bilayer across at 45 % down",
+     "us hisse": "lumen face of PS II, 45 % across, 55 % down",
+     "Water splitting complex": "orange piece under PS II, 45 % across, 57 % down",
+     "PS II": "the same dark green complex, 45 % across"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "jude"
+    },
+    {
+     "naam": "khule",
+     "hai": "The small orange protein piece under PS II is opened into four or five separate orange protein subunits, spread a little apart from each other in the lumen, the metal atoms between them."
+    }
+   ],
+   "kab": {
+    "h11-6-1d": {
+     "14": [
+      1,
+      2
+     ],
+     "15": [
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "95b9f9a9928a"
+  },
+  {
+   "id": "ghar-chloroplast",
+   "world": "Chloroplast",
+   "prompt": "Photoreal structural-biology cutaway of one whole lens-shaped green chloroplast, cut in half lengthwise, seen from outside at a slight angle, 16:9, soft diffuse light, matte natural surfaces, dark neutral background. The chloroplast fills the middle at 50 % across, 45 % down, from 12 % to 88 % across. Its smooth outer envelope membrane forms the rim; inside, pale green stroma fluid with many neat stacks of flat disc-shaped thylakoids, the grana, standing apart at 30 %, 50 % and 70 % across, 45 % down. Below 74 % only the plain background. No text, no labels, no arrows.",
+   "films": [
+    "h11-6-1d"
+   ],
+   "bie_ke": [
+    "Thylakoid thaili"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chloroplast": "whole halved green chloroplast, 50 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-complex-paas-se",
+   "world": "Complex paas se",
+   "prompt": "Photoreal structural-biology close-up inside the orange water-splitting protein complex, 16:9, soft light, matte natural surfaces. At the top a broad dark green PS II protein surface across 10 % to 90 % at 12 % down. In the middle the orange protein pocket; at its heart a cluster of four purple manganese atoms joined by red oxygen bridges at 50 % across, 42 % down; a yellow-green calcium atom beside it at 62 % across, 40 % down; a pale green chloride ion apart at 36 % across, 46 % down. Below, the pale yellow-glowing lumen at 50 % across, 68 % down, with a few bent water molecules, red O and two white H, at 30 % and 70 % across, 66 % down. Plain open room above the cluster at 50 % across, 28 % down. No text, no labels, no arrows.",
+   "films": [
+    "h11-6-1d"
+   ],
+   "bie_ke": [
+    "Electron",
+    "O₂",
+    "nikalte bulbule"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Calcium",
+     "Chloride",
+     "Lumen",
+     "Manganese",
+     "Manganese ka jhund",
+     "paani",
+     "PS II"
+    ],
+    "parts": [],
+    "kahan": {
+     "Calcium": "yellow-green atom, 62 % across, 40 % down",
+     "Chloride": "pale green ion, 36 % across, 46 % down",
+     "Lumen": "pale yellow space below, 50 % across, 68 % down",
+     "Manganese": "purple atoms of the cluster, 50 % across, 42 % down",
+     "Manganese ka jhund": "four purple atoms cluster, 50 % across, 42 % down",
+     "paani": "bent water molecules in lumen, 30 % and 70 % across",
+     "PS II": "dark green protein surface at top, 12 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ka-cutaway",
+   "world": "Patti ka cutaway",
+   "prompt": "Photoreal structural-biology cutaway of a green leaf, 16:9, seen from the side, soft daylight. The leaf's cut section runs across the upper half; one green leaf cell is shown large at 45 % across, 35 % down, with a large green lens-shaped chloroplast inside it at 45 % across, 35 % down. On the leaf's lower surface a small stoma pore with two guard cells at 60 % across, 55 % down. Below the leaf, clear open outside air, soft and bright, at 60 % across, 68 % down. Plain air fills the rest below. No text, no labels, no arrows.",
+   "films": [
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "O₂",
+    "Thylakoid thaili"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bahar ki hawa",
+     "patti ke chhed"
+    ],
+    "parts": [],
+    "kahan": {
+     "bahar ki hawa": "clear outside air below leaf, 60 % across, 68 % down",
+     "patti ke chhed": "stoma pore on leaf underside, 60 % across, 55 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-paudha-aur-mitti",
+   "world": "Paudha aur mitti",
+   "prompt": "Photoreal photograph of a young green plant growing in soil, seen from the side, with the soil cut open like a clean museum cutaway, 16:9, bright soft daylight. The soil section at 30 % across, 62 % down shows brown roots spreading at 30 % across, 64 % down. A green stem rises at 30 % across, 40 % down to broad green leaves at 30 % across, 18 % down. Clear open air between the plant and a child at 55 % across, 30 % down. On the right a child of about ten in plain clothes stands whole, breathing in, generic face, at 78 % across, 45 % down. Below 74 % down only more soil and ground. No text, no labels, no arrows.",
+   "films": [
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "hydrogen atom",
+    "O₂",
+    "Paani",
+    "PS II ka paani"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "jad se paani tane ke raaste upar chadhta rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bachcha",
+     "hawa",
+     "jad",
+     "mitti",
+     "Patti",
+     "Paudha",
+     "tana"
+    ],
+    "parts": [],
+    "kahan": {
+     "Bachcha": "child breathing on the right, 78 % across, 45 % down",
+     "hawa": "clear open air between plant and child, 55 % across",
+     "jad": "brown roots in the soil, 30 % across, 64 % down",
+     "mitti": "cut-open soil section, 30 % across, 62 % down",
+     "Patti": "green leaves at top, 30 % across, 18 % down",
+     "Paudha": "whole plant on the left, 30 % across",
+     "tana": "green stem, 30 % across, 40 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-1941-prayog",
+   "world": "1941 prayog",
+   "prompt": "Photoreal photograph of a laboratory bench experiment, 16:9, soft cool daylight, plain grey wall behind. One tall clear glass test tube stands upright in a stand in the middle at 50 % across, 45 % down. It holds clear water with green algae suspended in it, filled up to 40 % down, the water marked only by a faint yellow tint; above the water, the empty clear upper part of the tube at 50 % across, 25 % down, left plain for the rising gas. Bench surface below. No text, no labels, no numbers, no arrows.",
+   "films": [
+    "h11-6-1e"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "O₂"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "nali ke upar ki gas",
+     "Oxygen-18 paani"
+    ],
+    "parts": [],
+    "kahan": {
+     "nali ke upar ki gas": "empty upper part of tube, 50 % across, 25 % down",
+     "Oxygen-18 paani": "faint yellow-tinted water with algae in tube, 50 % across, 55 % down"
+    }
+   }
+  }
+ ],
+ "nahi": {
+  "Do paani ka model": "only BIE's own molecule models; nothing to paint"
+ }
+}

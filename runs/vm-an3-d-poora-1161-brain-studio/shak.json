@@ -1,0 +1,766 @@
+{
+ "schema": "bie.shak/1",
+ "heading": "Splitting of Water",
+ "films": {
+  "h11-6-1a": [
+   {
+    "n": 2,
+    "cheez": "Roller coaster gaadi",
+    "kism": "kyun",
+    "q": "Roller coaster gaadi ki tarah electron ko do baar kyun uthana padta hai?",
+    "a": "Kyunki ek photosystem ki roshni electron ko NADP⁺ tak pahunchane laayak urja nahi deti. PS II aur PS I baari-baari urja dete hain, isliye Z scheme mein do chadhaai hain.",
+    "q_en": "Why must the electron be lifted twice, like a roller coaster car?",
+    "a_en": "Because the light of one photosystem does not give the electron enough energy to reach NADP⁺. PS II and PS I give energy in turn, so the Z scheme has two climbs.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 3,
+    "cheez": "NADPH",
+    "kism": "kahan_gaya",
+    "q": "Bana hua NADPH aage kahan jaata hai?",
+    "a": "NADPH stroma mein Calvin cycle mein jaata hai. Wahan uski urja aur hydrogen CO₂ se sugar banane mein lagte hain.",
+    "q_en": "Where does the NADPH that is made go next?",
+    "a_en": "NADPH goes to the Calvin cycle in the stroma. There its energy and hydrogen are used to make sugar from CO₂.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 4,
+    "cheez": "Khaali jagah",
+    "kism": "kahan_se",
+    "q": "PS I mein yeh khaali jagah bani kaise?",
+    "a": "Roshni ne P700 ka electron uchhaal kar aage bhej diya, isliye wahan ek electron kam ho gaya. Wahi kami khaali jagah hai.",
+    "q_en": "How did this empty place form in PS I?",
+    "a_en": "Light threw P700's electron forward, so one electron was missing there. That shortage is the empty place.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 4,
+    "cheez": "PS I (P700)",
+    "kism": "number",
+    "q": "P700 mein 700 kis cheez ka number hai?",
+    "a": "700 nanometre roshni ki lambai hai. P700 is lambai ki roshni sabse zyada sokhta hai, isliye uska naam P700 hai.",
+    "q_en": "What is the number 700 in P700?",
+    "a_en": "700 nanometres is a wavelength of light. P700 absorbs light of this wavelength the most, so it is named P700.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 8,
+    "cheez": "PS II (P680)",
+    "kism": "number",
+    "q": "P680 ka 680 kya batata hai?",
+    "a": "680 nanometre roshni ki lambai hai. PS II ka reaction centre is lambai ki roshni sabse zyada sokhta hai, isliye P680 kehlata hai.",
+    "q_en": "What does the 680 in P680 tell?",
+    "a_en": "680 nanometres is a wavelength of light. The reaction centre of PS II absorbs this wavelength the most, so it is called P680.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "Gilaas",
+    "kism": "kyun_nahi",
+    "q": "Gilaas ka paani hamein electron kyun nahi deta?",
+    "a": "Kyunki paani apne electron bahut kas kar pakadta hai. Unhe nikaalne ke liye bahut taaqatwar kheenchne wala chahiye, jo gilaas mein nahi hota.",
+    "q_en": "Why does the water in a glass not give us electrons?",
+    "a_en": "Because water holds its electrons very tightly. Taking them needs a very strong puller, and there is none in a glass.",
+    "srot": "NCERT Chemistry Class 11, Ch 8 (Redox Reactions)"
+   },
+   {
+    "n": 18,
+    "cheez": "Thylakoid thaili",
+    "kism": "kya",
+    "q": "Thylakoid thaili kya hai, aur kahan hoti hai?",
+    "a": "Thylakoid chloroplast ke andar ek chapti, band thaili hai. Iski jhilli mein PS II, PS I aur electron kadi baithe hain.",
+    "q_en": "What is the thylakoid sac, and where is it?",
+    "a_en": "A thylakoid is a flat, closed sac inside the chloroplast. PS II, PS I and the electron chain sit in its membrane.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 21,
+    "cheez": "Electron",
+    "kism": "agar_na",
+    "q": "PS II ke electron ruk jaayein, toh kya NADPH banega?",
+    "a": "Nahi. NADP⁺ tak jaane wale electron PS II se hi chalte hain; PS II ruka toh PS I bhi khaali rehta aur NADPH banna ruk jaata.",
+    "q_en": "If PS II's electrons stop, will NADPH be made?",
+    "a_en": "No. The electrons that reach NADP⁺ start from PS II; if PS II stopped, PS I would stay empty and NADPH would stop being made.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 24,
+    "cheez": "Paani",
+    "kism": "kahan_se",
+    "q": "Patti mein PS II tak paani kahan se aata hai?",
+    "a": "Jad mitti se paani sokhti hai, aur xylem use tane se patti tak pahunchata hai. Wahan se paani chloroplast tak jaata hai.",
+    "q_en": "Where does the water reaching PS II in the leaf come from?",
+    "a_en": "Roots absorb water from the soil, and the xylem carries it through the stem to the leaf. From there water reaches the chloroplast.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   },
+   {
+    "n": 31,
+    "cheez": "H⁺",
+    "kism": "kya",
+    "q": "Yeh H⁺ kya hai, poora hydrogen atom?",
+    "a": "Nahi, H⁺ hydrogen ion hai: woh hydrogen atom jisne apna ek electron kho diya. Bacha sirf proton, isliye us par plus charge hai.",
+    "q_en": "What is this H⁺, a whole hydrogen atom?",
+    "a_en": "No, H⁺ is a hydrogen ion: a hydrogen atom that has lost its one electron. Only a proton is left, so it has a plus charge.",
+    "srot": "NCERT Chemistry Class 11, Ch 2 (Structure of Atom)"
+   },
+   {
+    "n": 31,
+    "cheez": "Oxygen atom [O]",
+    "kism": "kahan_gaya",
+    "q": "Is [O] ka aakhir kya hota hai?",
+    "a": "Do paani ke hisse ki oxygen milkar ek O₂ molecule banti hai. Yahi oxygen photosynthesis ka ek net product hai.",
+    "q_en": "What finally becomes of this [O]?",
+    "a_en": "The oxygen from two waters joins to form one O₂ molecule. This oxygen is one net product of photosynthesis.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 33,
+    "cheez": "O₂",
+    "kism": "farak",
+    "q": "O₂ aur [O] mein kya farak hai?",
+    "a": "[O] ek paani ke hisse ki ek oxygen ka hisaab hai. O₂ do oxygen atom judkar bana asli molecule hai, jo hawa mein hota hai.",
+    "q_en": "How is O₂ different from [O]?",
+    "a_en": "[O] is the count of one oxygen from one water. O₂ is a real molecule of two joined oxygen atoms, the one found in air.",
+    "srot": "NCERT Science Class 9, Ch 3 (Atoms and Molecules)"
+   },
+   {
+    "n": 36,
+    "cheez": "Roti",
+    "kism": "agar_na",
+    "q": "Agar saari das roti kha lete, toh net kitni roti?",
+    "a": "Tab net zero roti bachti. Net yaani bani minus kharch hui: 10 − 10 = 0.",
+    "q_en": "If all ten rotis were eaten, how many rotis net?",
+    "a_en": "Then zero rotis would be left net. Net means made minus used: 10 − 10 = 0.",
+    "srot": "NCERT Mathematics Class 6, Ch 6 (Integers)"
+   },
+   {
+    "n": 41,
+    "cheez": "PS I (P700)",
+    "kism": "farak",
+    "q": "PS I aur PS II mein kya farak hai?",
+    "a": "PS I ka reaction centre P700 hai, PS II ka P680. PS II paani se electron leta hai; PS I electron NADP⁺ ki taraf bhejta hai.",
+    "q_en": "How is PS I different from PS II?",
+    "a_en": "PS I's reaction centre is P700, PS II's is P680. PS II takes electrons from water; PS I sends electrons towards NADP⁺.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 44,
+    "cheez": "Electron kadi",
+    "kism": "kya",
+    "q": "Electron kadi mein kaun-kaun hote hain?",
+    "a": "Isme electron carriers hote hain, jaise plastoquinone, cytochrome complex aur plastocyanin. Electron ek se doosre par chalta hua PS II se PS I tak pahunchta hai.",
+    "q_en": "What is in the electron chain?",
+    "a_en": "It has electron carriers such as plastoquinone, the cytochrome complex and plastocyanin. The electron passes from one to the next, from PS II to PS I.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 46,
+    "cheez": "NADP⁺",
+    "kism": "kya",
+    "q": "NADP⁺ kya hai, uska kaam kya hai?",
+    "a": "NADP⁺ electron lene wala molecule hai. Yeh do electron aur ek H⁺ lekar NADPH banta hai, jo sugar banane mein kaam aata hai.",
+    "q_en": "What is NADP⁺, and what is its work?",
+    "a_en": "NADP⁺ is an electron-accepting molecule. It takes two electrons and one H⁺ to become NADPH, which is used to make sugar.",
+    "srot": "kitaab"
+   }
+  ],
+  "h11-6-1b": [
+   {
+    "n": 7,
+    "cheez": "Gilaas",
+    "kism": "farak",
+    "q": "Gilaas ka paani aur patti ka paani alag hain kya?",
+    "a": "Nahi, dono ek hi H₂O hain. Patti mein farak paani ka nahi, P680 ka hai, jo paani se electron kheench leta hai.",
+    "q_en": "Is the water in a glass different from the water in a leaf?",
+    "a_en": "No, both are the same H₂O. The difference in the leaf is not the water but P680, which pulls electrons from water.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "Electron",
+    "kism": "kahan_gaya",
+    "q": "Acceptor ko mila electron phir kahan jaata hai?",
+    "a": "Acceptor se electron carriers ki kadi mein aage badhta hai aur PS I tak pahunchta hai. Wahan se NADP⁺ ki taraf jaata hai.",
+    "q_en": "Where does the electron go after the acceptor?",
+    "a_en": "From the acceptor the electron moves along the chain of carriers to PS I. From there it goes towards NADP⁺.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 14,
+    "cheez": "Bachcha",
+    "kism": "kyun_nahi",
+    "q": "Bachche ko laga paani marzi se deta hai; kya paani ki marzi hoti hai?",
+    "a": "Nahi, paani ki koi marzi nahi hoti. Woh electron kas kar pakadta hai; P680 ki kheench us se zyada zor ki hai, isliye electron chala jaata hai.",
+    "q_en": "The child thought water gives by choice; does water have a choice?",
+    "a_en": "No, water has no choice. It holds electrons tightly; P680's pull is stronger, so the electron goes.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 17,
+    "cheez": "Paani",
+    "kism": "kahan_gaya",
+    "q": "Electron jaane ke baad paani ke baaki hisse ka kya hota hai?",
+    "a": "Woh H⁺ aur oxygen ban jaate hain. Do paani ki oxygen milkar ek O₂ banti hai.",
+    "q_en": "What becomes of the rest of the water after its electrons go?",
+    "a_en": "It becomes H⁺ and oxygen. The oxygen of two waters joins to form one O₂.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 20,
+    "cheez": "Khaali jagah",
+    "kism": "kyun",
+    "q": "Khaali jagah har roshni ke baad hi kyun banti hai?",
+    "a": "Kyunki roshni hi P680 ka electron uchhaal kar aage bhejti hai. Roshni na ho toh electron nahi jaata, aur jagah khaali nahi hoti.",
+    "q_en": "Why does the empty place form only after each light?",
+    "a_en": "Because light is what throws P680's electron forward. Without light the electron does not leave, and no place is emptied.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 20,
+    "cheez": "Electron",
+    "kism": "number",
+    "q": "Ek paani ke molecule se kitne electron nikalte hain?",
+    "a": "Do electron. Ek paani toot kar 2H⁺, [O] aur do electron deta hai.",
+    "q_en": "How many electrons come from one water molecule?",
+    "a_en": "Two electrons. One water splits into 2H⁺, [O] and two electrons.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 24,
+    "cheez": "Mathani",
+    "kism": "kyun",
+    "q": "Mathani ko baar-baar kyun kheenchna padta hai?",
+    "a": "Kyunki ek kheench thoda hi makhan alag karti hai. Waise hi P680 har roshni ke baad paani se ek hi electron kheenchta hai.",
+    "q_en": "Why must the churner be pulled again and again?",
+    "a_en": "Because one pull separates only a little butter. In the same way P680 pulls only one electron from water after each light.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 26,
+    "cheez": "Matka",
+    "kism": "kya",
+    "q": "Bilone ka matka asal mein kis jagah jaisa hai?",
+    "a": "Matka woh jagah hai jahan paani toot-ta hai, yaani thylakoid thaili ka andar. Water splitting complex thylakoid membrane ki inner side par hai.",
+    "q_en": "What place is the churning pot really like?",
+    "a_en": "The pot is the place where water splits, the inside of the thylakoid sac. The water splitting complex is on the inner side of the thylakoid membrane.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 29,
+    "cheez": "Dahi",
+    "kism": "kahan_se",
+    "q": "Paani yaani dahi patti mein lagaataar kahan se aata hai?",
+    "a": "Jad mitti se paani sokhti hai aur tane se patti tak bhejti hai. Isi se toota paani baar-baar bharta rehta hai.",
+    "q_en": "Where does the water, the curd, keep coming from in the leaf?",
+    "a_en": "Roots absorb water from the soil and send it through the stem to the leaf. This keeps replacing the split water.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   },
+   {
+    "n": 31,
+    "cheez": "Haath",
+    "kism": "agar_na",
+    "q": "Haath kheenchna band kar de, toh kya hoga?",
+    "a": "Makhan nikalna ruk jaayega. Waise hi roshni na mile toh P680 khaali nahi hota, paani se electron nahi kheenchta, aur paani tootna ruk jaata hai.",
+    "q_en": "What happens if the hand stops pulling?",
+    "a_en": "Butter stops coming out. In the same way, without light P680 is not emptied, does not pull electrons from water, and water stops splitting.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 33,
+    "cheez": "Makhan",
+    "kism": "farak",
+    "q": "Is tulna mein makhan aur chhachh mein kya farak hai?",
+    "a": "Makhan electron hai, jo PS II ki khaali jagah bharne jaata hai. Chhachh H⁺ aur oxygen hai, jo paani tootne ki jagah chhoot-te hain.",
+    "q_en": "In this comparison, how is butter different from buttermilk?",
+    "a_en": "Butter is the electron, which goes to fill PS II's empty place. Buttermilk is H⁺ and oxygen, which are released where water splits.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 34,
+    "cheez": "Chhachh",
+    "kism": "kahan_gaya",
+    "q": "Chhachh yaani H⁺ aur oxygen kis kaam aate hain?",
+    "a": "Oxygen hawa mein jaakar saans ke kaam aati hai. H⁺ thaili ke andar jama hote hain, aur unke farak se ATP banta hai.",
+    "q_en": "What use are the buttermilk, the H⁺ and oxygen?",
+    "a_en": "Oxygen goes into the air and is used for breathing. H⁺ collects inside the sac, and its difference is used to make ATP.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 35,
+    "cheez": "O₂",
+    "kism": "kahan_gaya",
+    "q": "Yeh O₂ patti se nikal kar kahan jaati hai?",
+    "a": "O₂ patti ke stomata se hawa mein chali jaati hai. Wahan se jaanwar aur hum use saans mein lete hain.",
+    "q_en": "Where does this O₂ go after leaving the leaf?",
+    "a_en": "O₂ goes into the air through the leaf's stomata. From there animals and we breathe it in.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   }
+  ],
+  "h11-6-1c": [
+   {
+    "n": 8,
+    "cheez": "H⁺",
+    "kism": "kahan_se",
+    "q": "4H⁺ ke yeh chaar hydrogen kahan se aaye?",
+    "a": "Dono paani ke molecule se: har paani mein do hydrogen, toh do paani mein chaar. Electron nikalne par yahi chaar H⁺ bante hain.",
+    "q_en": "Where did the four hydrogens of 4H⁺ come from?",
+    "a_en": "From the two water molecules: each water has two hydrogens, so two waters have four. When electrons leave, these become four H⁺.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 9,
+    "cheez": "O₂",
+    "kism": "kahan_se",
+    "q": "O₂ ke dono oxygen atom kahan se aaye?",
+    "a": "Har paani ke molecule se ek-ek oxygen aaya. Do paani, do oxygen, aur dono judkar ek O₂ bana.",
+    "q_en": "Where did both oxygen atoms of O₂ come from?",
+    "a_en": "One oxygen came from each water molecule. Two waters, two oxygens, and they joined to form one O₂.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 11,
+    "cheez": "Electron",
+    "kism": "farak",
+    "q": "Electron ka minus aur H⁺ ka plus barabar bade hain kya?",
+    "a": "Haan, dono ka charge barabar hai, bas ulta. Isliye ek H⁺ aur ek electron milkar zero charge dete hain.",
+    "q_en": "Are the electron's minus and H⁺'s plus the same size?",
+    "a_en": "Yes, both charges are equal, only opposite. So one H⁺ and one electron together give zero charge.",
+    "srot": "NCERT Chemistry Class 11, Ch 2 (Structure of Atom)"
+   },
+   {
+    "n": 15,
+    "cheez": "Taraazu",
+    "kism": "kya",
+    "q": "Yahan taraazu kya tol raha hai?",
+    "a": "Taraazu teer ke dono taraf ke atom tol raha hai. Baayein chaar H aur do O, daayein bhi utne, isliye dono palde barabar.",
+    "q_en": "What is the balance weighing here?",
+    "a_en": "The balance weighs the atoms on both sides of the arrow. Four H and two O on the left, the same on the right, so both pans are equal.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 17,
+    "cheez": "Taraazu",
+    "kism": "agar_na",
+    "q": "Agar taraazu ek taraf jhuk jaaye, toh equation kaisi hogi?",
+    "a": "Tab equation galat hogi. Jhukna matlab ek taraf atom zyada hain, jabki reaction mein atom na bante hain, na mit-te hain.",
+    "q_en": "If the balance tipped to one side, what would the equation be?",
+    "a_en": "Then the equation would be wrong. Tipping means one side has more atoms, but in a reaction atoms are neither made nor destroyed.",
+    "srot": "NCERT Science Class 10, Ch 1 (Chemical Reactions and Equations)"
+   },
+   {
+    "n": 22,
+    "cheez": "Dahi",
+    "kism": "kyun",
+    "q": "Jitna dahi gaya, utna hi makhan aur chhachh kyun bana?",
+    "a": "Kyunki matke mein kuch naya nahi judta aur kuch bahar nahi girta. Isliye dahi ka saara vazan makhan aur chhachh mein bant jaata hai, jaise paani ke atom.",
+    "q_en": "Why was as much butter and buttermilk made as curd went in?",
+    "a_en": "Because nothing new is added to the pot and nothing spills out. So all the curd's weight is shared into butter and buttermilk, like water's atoms.",
+    "srot": "NCERT Science Class 9, Ch 3 (Atoms and Molecules)"
+   },
+   {
+    "n": 24,
+    "cheez": "Makhan",
+    "kism": "number",
+    "q": "Do paani se makhan yaani electron kitne nikle?",
+    "a": "Chaar electron nikle. Ek paani se do nikalte hain, aur yahan paani do hain.",
+    "q_en": "How many butters, the electrons, came from two waters?",
+    "a_en": "Four electrons came out. One water gives two, and here there are two waters.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 25,
+    "cheez": "Chhachh",
+    "kism": "kya",
+    "q": "Is hisaab mein chhachh kaun-si cheezein hain?",
+    "a": "Chhachh hain chaar H⁺ aur ek O₂. Yeh paani ke woh hisse hain jo electron nikalne ke baad bachte hain.",
+    "q_en": "In this count, what things are the buttermilk?",
+    "a_en": "The buttermilk is four H⁺ and one O₂. These are the parts of water left after the electrons leave.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 31,
+    "cheez": "Electron",
+    "kism": "kahan_gaya",
+    "q": "Yeh chaar electron aakhir kis molecule mein pahunchte hain?",
+    "a": "NADP⁺ mein. Yeh kadi aur PS I se hokar pahunchte hain; har do electron se ek NADPH banta hai, isliye chaar se do.",
+    "q_en": "Which molecule do these four electrons finally reach?",
+    "a_en": "NADP⁺. They reach it through the chain and PS I; every two electrons make one NADPH, so four make two.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 32,
+    "cheez": "Paani",
+    "kism": "number",
+    "q": "Do paani todne mein aath photon ka hisaab kahan se aaya?",
+    "a": "Har electron ko do photon lage: ek PS II par, ek PS I par. Do paani se chaar electron, toh 4 × 2 = aath photon.",
+    "q_en": "Where does the count of eight photons for two waters come from?",
+    "a_en": "Each electron needed two photons: one at PS II, one at PS I. Two waters give four electrons, so 4 × 2 = eight photons.",
+    "srot": "kitaab"
+   }
+  ],
+  "h11-6-1d": [
+   {
+    "n": 3,
+    "cheez": "Chloroplast",
+    "kism": "kya",
+    "q": "Chloroplast patti ki kin cells mein hota hai?",
+    "a": "Zyaadatar patti ki mesophyll cells mein. Ek cell mein kai chloroplast hote hain.",
+    "q_en": "In which cells of the leaf is the chloroplast found?",
+    "a_en": "Mostly in the leaf's mesophyll cells. One cell has many chloroplasts.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 3,
+    "cheez": "Thylakoid thaili",
+    "kism": "farak",
+    "q": "Thylakoid thaili aur grana mein kya farak hai?",
+    "a": "Thylakoid ek thaili hai; granum aisi kai thailiyon ka sikkon jaisa dher hai. Grana ke beech stroma lamellae unhe jodte hain.",
+    "q_en": "How is a thylakoid sac different from grana?",
+    "a_en": "A thylakoid is one sac; a granum is a stack of many such sacs, like coins. Stroma lamellae join the grana.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 4,
+    "cheez": "Membrane",
+    "kism": "kya",
+    "q": "Thylakoid membrane kis cheez ki bani hai?",
+    "a": "Lipid aur protein ki bani patli jhilli hai. Isi mein PS II, PS I aur electron kadi ke protein dhanse hain.",
+    "q_en": "What is the thylakoid membrane made of?",
+    "a_en": "It is a thin layer made of lipids and proteins. The proteins of PS II, PS I and the electron chain are set in it.",
+    "srot": "NCERT Biology Class 11, Ch 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 5,
+    "cheez": "Stroma dravya",
+    "kism": "kya",
+    "q": "Stroma dravya mein kya kaam hota hai?",
+    "a": "Stroma mein enzymes hote hain jo CO₂ se sugar banate hain. Is kaam ko Calvin cycle kehte hain.",
+    "q_en": "What work happens in the stroma fluid?",
+    "a_en": "The stroma has enzymes that make sugar from CO₂. This work is called the Calvin cycle.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 8,
+    "cheez": "Lumen ki jagah",
+    "kism": "farak",
+    "q": "Lumen ki jagah aur stroma mein kya farak hai?",
+    "a": "Lumen thaili ke andar ki band jagah hai; stroma thailiyon ke bahar ka dravya. Dono ke beech thylakoid membrane hai.",
+    "q_en": "How is the lumen space different from the stroma?",
+    "a_en": "The lumen is the closed space inside the sac; the stroma is the fluid outside the sacs. The thylakoid membrane lies between them.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 11,
+    "cheez": "Paani",
+    "kism": "kya",
+    "q": "Patti mein paani sirf PS II ke paas hi toot-ta hai?",
+    "a": "Photosynthesis mein haan: paani water splitting complex par toot-ta hai, jo PS II se juda hai. Baaki paani doosre kaamon mein lagta hai.",
+    "q_en": "Does water in the leaf split only near PS II?",
+    "a_en": "In photosynthesis, yes: water splits at the water splitting complex, which is joined to PS II. Other water is used for other work.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 17,
+    "cheez": "PS II (P680)",
+    "kism": "kya",
+    "q": "PS II ka electron chhodne wala hissa kis taraf hai?",
+    "a": "Stroma ki taraf. Paani lumen ki taraf toot-ta hai, aur electron membrane ke aar-paar aage jaata hai.",
+    "q_en": "Which side does PS II's electron-giving part face?",
+    "a_en": "The stroma side. Water splits on the lumen side, and the electron goes on across the membrane.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 18,
+    "cheez": "Mathani",
+    "kism": "farak",
+    "q": "Mathani ghoomti hai; kya water splitting complex bhi ghoomta hai?",
+    "a": "Nahi, complex ghoomta nahi. Woh membrane mein PS II se juda tika rehta hai; mathani se sirf yeh dikhta hai ki kaam andar hota hai.",
+    "q_en": "The churner turns; does the water splitting complex turn too?",
+    "a_en": "No, the complex does not turn. It stays fixed to PS II in the membrane; the churner only shows that the work happens inside.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 19,
+    "cheez": "Matka",
+    "kism": "kyun",
+    "q": "Matka upar se khula hai, phir use band thaili kyun maana?",
+    "a": "Kyunki yeh tulna sirf andar aur bahar dikhati hai. Asli thylakoid chaaron taraf se band hai, isliye lumen poori tarah membrane se ghiri hai.",
+    "q_en": "The pot is open at the top, so why is it taken as a closed sac?",
+    "a_en": "Because the comparison only shows inside and outside. The real thylakoid is closed all round, so the lumen is fully enclosed by membrane.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 20,
+    "cheez": "Manganese",
+    "kism": "kya",
+    "q": "Manganese kaisa tatva hai, paudha ise kahan se leta hai?",
+    "a": "Manganese ek dhaatu tatva hai, nishaan Mn. Paudha ise mitti se leta hai; yeh uska zaroori sookshm poshak tatva hai.",
+    "q_en": "What kind of element is manganese, and where does the plant get it?",
+    "a_en": "Manganese is a metal element, symbol Mn. The plant takes it from the soil; it is an essential micronutrient.",
+    "srot": "NCERT Biology Class 11, Ch 12 (Mineral Nutrition), older edition"
+   },
+   {
+    "n": 20,
+    "cheez": "Calcium",
+    "kism": "kya",
+    "q": "Calcium toh haddiyon mein hota hai; yahan kya karta hai?",
+    "a": "Yeh wahi tatva hai. Yahan ek calcium atom manganese ke saath complex ke beech juda hai aur paani todne mein madad karta hai.",
+    "q_en": "Calcium is in bones; what does it do here?",
+    "a_en": "It is the same element. Here one calcium atom is joined with the manganese in the middle of the complex and helps split water.",
+    "srot": "Taiz and Zeiger, Plant Physiology, Ch 7 (Photosynthesis: The Light Reactions)"
+   },
+   {
+    "n": 20,
+    "cheez": "Chloride",
+    "kism": "farak",
+    "q": "Chloride aur chlorine gas mein kya farak hai?",
+    "a": "Chloride chlorine ka ion hai, jisne ek electron lekar minus charge paaya. Chlorine gas do chlorine atom ka molecule hai; complex mein chloride hota hai.",
+    "q_en": "How is chloride different from chlorine gas?",
+    "a_en": "Chloride is the ion of chlorine that gained one electron and a minus charge. Chlorine gas is a molecule of two chlorine atoms; the complex has chloride.",
+    "srot": "NCERT Science Class 10, Ch 3 (Metals and Non-metals)"
+   },
+   {
+    "n": 21,
+    "cheez": "Electron",
+    "kism": "kahan_gaya",
+    "q": "Complex se nikla electron PS II mein kahan jaata hai?",
+    "a": "P680 tak. Electron P680 ki khaali jagah bharta hai, taaki agli roshni par woh phir electron aage bhej sake.",
+    "q_en": "Where in PS II does the electron from the complex go?",
+    "a_en": "To P680. The electron fills P680's empty place, so at the next light it can send an electron on again.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 21,
+    "cheez": "Water splitting complex",
+    "kism": "agar_na",
+    "q": "Water splitting complex na ho, toh PS II ko electron milega?",
+    "a": "Nahi. Paani ke electron yahi complex PS II tak pahunchata hai; iske bina PS II ki khaali jagah nahi bharti aur O₂ bhi nahi banti.",
+    "q_en": "Without the water splitting complex, would PS II get electrons?",
+    "a_en": "No. This complex brings water's electrons to PS II; without it PS II's empty place is not filled and no O₂ is made.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 22,
+    "cheez": "Manganese",
+    "kism": "agar_na",
+    "q": "Mitti mein manganese kam ho, toh paudhe ka kya hoga?",
+    "a": "Paani tootna aur photosynthesis kamzor padte hain. Pattiyon par peelapan jaise kami ke lakshan dikhte hain.",
+    "q_en": "If the soil has too little manganese, what happens to the plant?",
+    "a_en": "Water splitting and photosynthesis weaken. Leaves show deficiency signs such as yellowing.",
+    "srot": "NCERT Biology Class 11, Ch 12 (Mineral Nutrition), older edition"
+   },
+   {
+    "n": 23,
+    "cheez": "O₂",
+    "kism": "kahan_se",
+    "q": "Is O₂ ki oxygen paani se aati hai ya CO₂ se?",
+    "a": "Paani se. Oxygen-18 wale paani ke prayog mein nikli O₂ mein wahi oxygen-18 mila, isliye yeh paani ki oxygen hai.",
+    "q_en": "Does this O₂'s oxygen come from water or from CO₂?",
+    "a_en": "From water. In the experiment with oxygen-18 water, the O₂ released carried that oxygen-18, so it is water's oxygen.",
+    "srot": "kitaab"
+   }
+  ],
+  "h11-6-1e": [
+   {
+    "n": 1,
+    "cheez": "Water splitting complex",
+    "kism": "farak",
+    "q": "Water splitting complex aur PS II ek hi cheez hain kya?",
+    "a": "Nahi. Complex PS II se juda ek hissa hai jo paani todta hai; PS II roshni sokh kar electron aage bhejta hai.",
+    "q_en": "Are the water splitting complex and PS II the same thing?",
+    "a_en": "No. The complex is a part joined to PS II that splits water; PS II absorbs light and sends electrons on.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 7,
+    "cheez": "Makhan",
+    "kism": "kahan_gaya",
+    "q": "Makhan yaani electron PS II ke baad kahan jaata hai?",
+    "a": "PS II se electron kadi se hokar PS I tak, phir NADP⁺ tak jaata hai. Wahan NADPH banta hai.",
+    "q_en": "Where does the butter, the electron, go after PS II?",
+    "a_en": "From PS II the electron goes through the chain to PS I, then to NADP⁺. There NADPH is made.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 10,
+    "cheez": "Membrane",
+    "kism": "kyun_nahi",
+    "q": "Membrane O₂ ko rokti kyun nahi?",
+    "a": "Kyunki O₂ chhota aur bina charge ka molecule hai. Aise molecule membrane ki lipid parat mein se aasaani se fail jaate hain.",
+    "q_en": "Why does the membrane not stop O₂?",
+    "a_en": "Because O₂ is a small molecule with no charge. Such molecules spread easily through the membrane's lipid layer.",
+    "srot": "NCERT Biology Class 11, Ch 8 (Cell: The Unit of Life)"
+   },
+   {
+    "n": 10,
+    "cheez": "Patti",
+    "kism": "kya",
+    "q": "O₂ patti se kis raaste bahar nikalti hai?",
+    "a": "Patti ke chhote chhedon, stomata, se. Andar bani O₂ inhi se bahar ki hawa mein jaati hai.",
+    "q_en": "By which way does O₂ leave the leaf?",
+    "a_en": "Through the leaf's tiny pores, the stomata. The O₂ made inside goes out through them into the air.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   },
+   {
+    "n": 13,
+    "cheez": "Lumen ki jagah",
+    "kism": "kya",
+    "q": "H⁺ jama hone se lumen ki jagah mein kya badalta hai?",
+    "a": "Lumen zyada acidic ho jaati hai: wahan H⁺ stroma se kaafi zyada hote hain. Yahi farak ATP banane mein kaam aata hai.",
+    "q_en": "What changes in the lumen space as H⁺ collects?",
+    "a_en": "The lumen becomes more acidic: it has far more H⁺ than the stroma. This difference is used to make ATP.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 13,
+    "cheez": "H⁺",
+    "kism": "agar_na",
+    "q": "H⁺ lumen mein jama hote rahein, toh aakhir kya hota hai?",
+    "a": "Lumen aur stroma ke beech H⁺ ka bada farak banta hai. H⁺ ATP synthase ke raaste stroma mein lautte hain, aur ATP banta hai.",
+    "q_en": "If H⁺ keeps collecting in the lumen, what finally happens?",
+    "a_en": "A large H⁺ difference forms between lumen and stroma. H⁺ returns to the stroma through ATP synthase, and ATP is made.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 16,
+    "cheez": "O₂",
+    "kism": "number",
+    "q": "Hawa mein kitni O₂ hoti hai?",
+    "a": "Lagbhag 21 pratishat. Baaki mein zyaadatar nitrogen hai.",
+    "q_en": "How much O₂ is there in air?",
+    "a_en": "About 21 percent. Most of the rest is nitrogen.",
+    "srot": "NCERT Science Class 7, Ch 10 (Respiration in Organisms)"
+   },
+   {
+    "n": 17,
+    "cheez": "Oxygen-18 paani",
+    "kism": "farak",
+    "q": "Oxygen-18 paani aam paani se kaise alag hai?",
+    "a": "Iski oxygen mein do neutron zyada hain, isliye woh thodi bhaari hai. Reaction mein woh aam paani jaisa hi rehta hai, par machine use pehchaan leti hai.",
+    "q_en": "How is oxygen-18 water different from ordinary water?",
+    "a_en": "Its oxygen has two more neutrons, so it is a little heavier. It reacts just like ordinary water, but a machine can tell it apart.",
+    "srot": "NCERT Chemistry Class 11, Ch 2 (Structure of Atom)"
+   },
+   {
+    "n": 17,
+    "cheez": "CO₂",
+    "kism": "kahan_gaya",
+    "q": "Toh CO₂ ki oxygen kahan jaati hai?",
+    "a": "Sugar aur naye bane paani mein. Isliye photosynthesis ki equation mein chhe naye paani ke molecule bante hain.",
+    "q_en": "Then where does CO₂'s oxygen go?",
+    "a_en": "Into the sugar and the newly made water. That is why six new water molecules are made in the photosynthesis equation.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 19,
+    "cheez": "Bachcha",
+    "kism": "kahan_gaya",
+    "q": "Bachcha poochhe: jad ka saara paani oxygen banta hai kya?",
+    "a": "Nahi, uska chhota hissa hi patti mein toot-ta hai. Zyaadatar paani patti se bhaap bankar udd jaata hai.",
+    "q_en": "The child asks: does all the water the root takes become oxygen?",
+    "a_en": "No, only a small part splits in the leaf. Most of the water leaves the leaf as vapour.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   },
+   {
+    "n": 22,
+    "cheez": "PS II (P680)",
+    "kism": "farak",
+    "q": "P680 aur baaki chlorophyll a mein kya farak hai?",
+    "a": "P680 bhi chlorophyll a hai, par reaction centre mein baitha khaas jod. Baaki chlorophyll roshni pakad kar urja use dete hain.",
+    "q_en": "How is P680 different from the other chlorophyll a?",
+    "a_en": "P680 is also chlorophyll a, but a special pair in the reaction centre. The other chlorophylls catch light and pass energy to it.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 32,
+    "cheez": "Paudha",
+    "kism": "agar_na",
+    "q": "Paudhe ko paani na mile, toh kya hoga?",
+    "a": "Stomata band hone lagte hain aur photosynthesis dheemi pad jaati hai. Lambe samay tak paani na mile toh paudha murjha jaata hai.",
+    "q_en": "What happens if the plant gets no water?",
+    "a_en": "Stomata start to close and photosynthesis slows down. If it gets no water for long, the plant wilts.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 33,
+    "cheez": "Dahi",
+    "kism": "kya",
+    "q": "Bilone mein lagaataar aata naya dahi patti mein kya hai?",
+    "a": "Jad se aata naya paani. Toota paani isi se baar-baar bharta rehta hai.",
+    "q_en": "In the leaf, what is the new curd that keeps coming in the churning?",
+    "a_en": "New water coming from the root. The split water keeps being replaced by it.",
+    "srot": "NCERT Science Class 10, Ch 6 (Life Processes)"
+   },
+   {
+    "n": 34,
+    "cheez": "Electron kadi",
+    "kism": "kahan_gaya",
+    "q": "Electron kadi mein electron ki urja kahan jaati hai?",
+    "a": "Uski kuch urja H⁺ ko stroma se lumen mein pahunchane mein lagti hai. Isse lumen mein H⁺ aur badhte hain.",
+    "q_en": "Where does the electron's energy go in the electron chain?",
+    "a_en": "Some of its energy is used to move H⁺ from the stroma into the lumen. This raises the H⁺ in the lumen further.",
+    "srot": "kitaab"
+   },
+   {
+    "n": 34,
+    "cheez": "NADP⁺",
+    "kism": "kyun_nahi",
+    "q": "NADP⁺ electron lekar kya ban jaata hai?",
+    "a": "NADP⁺ do electron aur ek H⁺ lekar NADPH ban jaata hai. Yeh NADPH phir stroma mein sugar banane ke kaam aata hai.",
+    "q_en": "What does NADP⁺ become after taking electrons?",
+    "a_en": "NADP⁺ takes two electrons and one H⁺ and becomes NADPH. This NADPH is then used in the stroma to make sugar.",
+    "srot": "kitaab"
+   }
+  ]
+ },
+ "giraye": [
+  {
+   "film": "h11-6-1b",
+   "n": 4,
+   "q": "Yeh taraazu kya naap raha hai?",
+   "a": "Yeh redox potential scale dikhata hai: kaun molecule electron ko kitne zor se pakadta hai. Electron kamzor pakad se mazboot pakad ki taraf jaata hai.",
+   "faisla": "kachcha",
+   "kya": "Electron apne-aap hi kamzor pakad se mazboot pakad ki taraf jaata hai; Z scheme ki do chadhaaiyon par woh ulta, roshni ki urja se jaata hai."
+  },
+  {
+   "film": "h11-6-1b",
+   "n": 16,
+   "q": "P680 ke electron ko uchhalne ki urja kahan se aati hai?",
+   "a": "Roshni se. P680 ka chlorophyll roshni ki urja sokhta hai, aur is urja se uska electron oonchi urja par chadh kar acceptor tak chala jaata hai.",
+   "faisla": "kachcha",
+   "kya": "Zyaadatar roshni antenna ke pigment sokhte hain aur urja P680 tak pahunchaate hain; P680 khud thodi hi roshni sokhta hai."
+  },
+  {
+   "film": "h11-6-1e",
+   "n": 5,
+   "q": "Chhachh aur makhan ke raaste alag kyun hain?",
+   "a": "Kyunki electron ko PS II ki khaali jagah le leti hai. H⁺ aur O₂ ko wahan koi nahi leta, isliye woh lumen mein chhoot-te hain.",
+   "faisla": "kachcha",
+   "kya": "H⁺ aur O₂ lumen mein isliye chhoot-te hain ki water splitting complex membrane ki inner (lumen) side par hai; 'wahan koi nahi leta' akela lumen ki jagah nahi batata."
+  },
+  {
+   "film": "h11-6-1e",
+   "n": 25,
+   "q": "Toote paani ke hydrogen aakhir kahan pahunchte hain?",
+   "a": "Pehle H⁺ lumen mein jama hote hain, phir ATP synthase se stroma mein aate hain. Stroma se hydrogen NADPH ke saath sugar tak pahunchta hai.",
+   "faisla": "kachcha",
+   "kya": "Lumen aur stroma ke H⁺ ek saanjha pool hain, aur lumen ke H⁺ mein cytochrome b₆f se pump kiye gaye H⁺ bhi hote hain. Paani ka hydrogen NADPH tak mukhya roop se apne electronon ke roop mein pahunchta hai; proton stroma ke pool se judta hai."
+  },
+  {
+   "film": "h11-6-1e",
+   "n": 30,
+   "q": "Khaali jagah ek baar mein kitne electron se bharti hai?",
+   "a": "Ek electron se. P680 har roshni ke baad ek electron khota hai, aur paani se ek electron lekar jagah bharta hai.",
+   "faisla": "kachcha",
+   "kya": "P680⁺ har baar ek electron Tyr-Z ke raaste Mn₄CaO₅ cluster se leta hai. Paani seedha ek-ek electron nahi deta: chaar electron nikal jaane (S-states) ke baad do paani ek saath tootte hain."
+  },
+  {
+   "film": "h11-6-1e",
+   "n": 35,
+   "q": "Electron ek hi disha mein kyun chalta hai?",
+   "a": "Kyunki kadi ka har agla carrier electron ko pichhle se zyada kas kar pakadta hai. Electron kamzor pakad se mazboot pakad ki taraf jaata hai.",
+   "faisla": "kachcha",
+   "kya": "'Har agla carrier' poori kadi par sach nahi hai: P680 aur P700 par roshni electron ko upar uthaati hai, yaani kamzor pakad ki taraf. Zyada positive redox potential ki taraf bahaav sirf unke beech ke hisson mein hota hai."
+  }
+ ]
+}

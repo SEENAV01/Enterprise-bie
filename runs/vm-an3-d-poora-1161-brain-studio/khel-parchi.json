@@ -1,0 +1,336 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.6.1-k2",
+   "naam": "Paani se NADP⁺ tak electron",
+   "drishya": "a thylakoid membrane seen from the side, lumen below and stroma above, left to right: the water splitting complex under PS II, PS II, cytochrome b6f, PS I, FNR on the stroma side",
+   "cheez": {
+    "e⁻": {
+     "nishan": "e⁻",
+     "rang": "yellow",
+     "naam": "electron"
+    },
+    "H₂O": {
+     "nishan": "",
+     "rang": "cyan",
+     "naam": "paani"
+    },
+    "H⁺": {
+     "nishan": "H⁺",
+     "rang": "red"
+    },
+    "O₂": {
+     "nishan": "O₂",
+     "rang": "#9ad0ff"
+    },
+    "NADP⁺": {
+     "nishan": "NADP⁺",
+     "rang": "#c9a0ff"
+    },
+    "NADPH": {
+     "nishan": "NADPH",
+     "rang": "#7a3cff"
+    }
+   },
+   "jagah": {
+    "lumen": {
+     "naam": "Lumen",
+     "kahan": "Lumen",
+     "roop": "the narrow watery space below the membrane",
+     "hai": {
+      "H₂O": 8,
+      "H⁺": 0,
+      "O₂": 0
+     }
+    },
+    "mn": {
+     "naam": "Manganese ka jhund",
+     "kahan": "Manganese ka jhund",
+     "roop": "a cluster of four manganese atoms inside the water splitting complex, at its lumen face",
+     "hai": {
+      "e⁻": 4
+     },
+     "seat": {
+      "e⁻": 4
+     },
+     "chhota": true
+    },
+    "p680": {
+     "naam": "P680",
+     "kahan": "P680",
+     "roop": "a pair of pigments inside PS II, low down",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 1
+     }
+    },
+    "pq": {
+     "naam": "Plastoquinone ki seat",
+     "kahan": "Plastoquinone ki seat",
+     "roop": "a small seat in the membrane between PS II and cytochrome b6f",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 1
+     },
+     "chhota": true
+    },
+    "p700": {
+     "naam": "P700",
+     "kahan": "P700",
+     "roop": "a pair of pigments inside PS I, low down",
+     "hai": {
+      "e⁻": 1
+     },
+     "seat": {
+      "e⁻": 1
+     }
+    },
+    "fd": {
+     "naam": "Ferredoxin ki seat",
+     "kahan": "Ferredoxin ki seat",
+     "roop": "a small iron-sulphur seat on the stroma face of PS I",
+     "hai": {
+      "e⁻": 0
+     },
+     "seat": {
+      "e⁻": 2
+     },
+     "chhota": true
+    },
+    "stroma": {
+     "naam": "Stroma",
+     "kahan": "Stroma",
+     "roop": "the thick fluid above the membrane",
+     "hai": {
+      "NADP⁺": 6,
+      "H⁺": 6,
+      "NADPH": 0
+     }
+    },
+    "hawa": {
+     "naam": "Bahar ki hawa",
+     "hai": {
+      "O₂": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Water splitting complex",
+     "kahan": "Water splitting complex",
+     "roop": "a protein knob of PS II facing into the lumen",
+     "leta": {
+      "H₂O@lumen": 2
+     },
+     "deta": {
+      "e⁻@mn": 4,
+      "H⁺@lumen": 4,
+      "O₂@lumen": 1
+     },
+     "srot": "11.6.1-k2 line 11"
+    },
+    {
+     "naam": "Tyrosine Z",
+     "kahan": "Tyrosine Z",
+     "roop": "a tiny amino acid link inside PS II between the manganese cluster and P680",
+     "leta": {
+      "e⁻@mn": 1
+     },
+     "deta": {
+      "e⁻@p680": 1
+     },
+     "srot": "kitab: Tyr Z passes electrons from the Mn cluster to P680⁺"
+    },
+    {
+     "naam": "PS II",
+     "kahan": "PS II",
+     "roop": "a large protein complex sunk across the membrane",
+     "bina": [
+      "roshni"
+     ],
+     "nm": 680,
+     "leta": {
+      "e⁻@p680": 1
+     },
+     "deta": {
+      "e⁻@pq": 1
+     },
+     "srot": "11.6.1-k2 line 2"
+    },
+    {
+     "naam": "Cytochrome b6f",
+     "kahan": "Cytochrome b6f",
+     "roop": "a protein complex across the membrane between the two photosystems",
+     "leta": {
+      "e⁻@pq": 1
+     },
+     "deta": {
+      "e⁻@p700": 1
+     },
+     "srot": "11.6.1-k2 line 27"
+    },
+    {
+     "naam": "PS I",
+     "kahan": "PS I",
+     "roop": "a large protein complex sunk across the membrane, right of cytochrome b6f",
+     "bina": [
+      "roshni"
+     ],
+     "nm": 700,
+     "leta": {
+      "e⁻@p700": 1
+     },
+     "deta": {
+      "e⁻@fd": 1
+     },
+     "srot": "11.6.1-k2 line 23"
+    },
+    {
+     "naam": "FNR",
+     "kahan": "FNR",
+     "roop": "an enzyme on the stroma face beside PS I",
+     "leta": {
+      "e⁻@fd": 2,
+      "NADP⁺@stroma": 1,
+      "H⁺@stroma": 1
+     },
+     "deta": {
+      "NADPH@stroma": 1
+     },
+     "srot": "11.6.1-k2 line 28"
+    },
+    {
+     "naam": "Thylakoid membrane",
+     "kahan": "Thylakoid membrane",
+     "roop": "the thin wall of the sac between lumen and stroma",
+     "paar": "concentration",
+     "leta": {
+      "O₂@lumen": 1
+     },
+     "deta": {
+      "O₂@hawa": 1
+     },
+     "srot": "11.6.1-k7 line 10"
+    }
+   ],
+   "samooh": {
+    "kadi": {
+     "naam": "Electron transport chain",
+     "hisse": [
+      "PS II",
+      "Cytochrome b6f",
+      "PS I"
+     ]
+    }
+   },
+   "star": {
+    "naam": "redox potential scale",
+    "of": "e⁻",
+    "upar": "kamzor pakad, zyada energy",
+    "neeche": "mazboot pakad",
+    "upar_bhi": "redox potential zyada negative",
+    "neeche_bhi": "redox potential zyada positive",
+    "kahan": {
+     "lumen": 3,
+     "mn": 2.5,
+     "p680": 2,
+     "p680*": 9,
+     "pq": 6,
+     "p700": 4,
+     "p700*": 11,
+     "fd": 10
+    },
+    "girta": true,
+    "srot": "11.6.1-k3 line 5"
+   },
+   "sach": [
+    {
+     "kya": "O₂@hawa",
+     "hota": "badhta",
+     "srot": "11.6.1-k7 line 11"
+    },
+    {
+     "kya": "H⁺@lumen",
+     "hota": "badhta",
+     "srot": "11.6.1-k7 line 13"
+    },
+    {
+     "kya": "NADPH@stroma",
+     "hota": "badhta",
+     "srot": "kitab: NADP⁺ is reduced to NADPH in the stroma in the light reaction"
+    },
+    {
+     "kya": "H₂O@lumen",
+     "hota": "ghatta",
+     "srot": "kitab: water is split and used up in the light reaction"
+    }
+   ],
+   "ruke": [
+    {
+     "band": "PS II",
+     "ruka": [
+      "PS I"
+     ],
+     "srot": "11.6.1-k2 line 26"
+    }
+   ],
+   "bolte": {
+    "Electron": "e⁻",
+    "PS II (P680)": "PS II",
+    "electron kadi ka pehla carrier": "pq",
+    "Khaali jagah": "p680",
+    "PS I (P700)": "PS I",
+    "Roshni": null,
+    "PS II ki khaali jagah": "p680",
+    "paani": "H₂O",
+    "Paani": "H₂O",
+    "H⁺": "H⁺",
+    "Oxygen atom [O]": null,
+    "O₂": "O₂",
+    "Roti": null,
+    "Photosynthesis board": null,
+    "PS II": "PS II",
+    "PS I ki khaali jagah": "p700",
+    "Purani soch": null,
+    "Electron kadi": "kadi",
+    "PS I": "PS I",
+    "NADP⁺": "NADP⁺"
+   }
+  },
+  {
+   "point": "11.6.1-k3",
+   "wahi": "11.6.1-k2",
+   "kyun": "redox scale par P680 ka kheenchna; PS II band to kaun rukta"
+  },
+  {
+   "point": "11.6.1-k4",
+   "nahi": "jodna",
+   "kyun": "bilone ki cheezein asli cheezon se jodna"
+  },
+  {
+   "point": "11.6.1-k5",
+   "nahi": "jodna",
+   "kyun": "equation ke dono taraf atom aur charge ginti milana"
+  },
+  {
+   "point": "11.6.1-k6",
+   "nahi": "jodna",
+   "kyun": "complex ko membrane ke sahi chehre par lagana"
+  },
+  {
+   "point": "11.6.1-k7",
+   "wahi": "11.6.1-k2",
+   "kyun": "kya jama hota hai: H⁺ lumen mein, O₂ bahar hawa mein"
+  }
+ ],
+ "bane": [
+  "11.6.1-k2"
+ ],
+ "problems": []
+}

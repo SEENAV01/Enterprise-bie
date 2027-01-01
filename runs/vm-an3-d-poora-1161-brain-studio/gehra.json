@@ -1,0 +1,385 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "Splitting of Water",
+ "films": {
+  "h11-6-1a": {
+   "h11-6-1a.k1.k1": {
+    "pehle": "PS II ke paas electron ka koi bada bhandar nahi hota; har photon ek electron aage bhejta hai.",
+    "q": "PS II ka electron baar-baar aage jaaye aur koi na bhare, to woh jaldi khaali kyun hota?",
+    "baat": "PS II ke reaction centre P680 ke paas electron ka koi bada bhandar nahi hota; har photon par woh ek electron aage bhejta hai, isliye har khaali jagah jaldi bharni padti hai.",
+    "aur": {
+     "q": "Itni jaldi woh khaali jagah bharta kaun hai, aur kis raaste se?",
+     "a": "P680⁺ ki khaali jagah paas ka ek tyrosine (Yz) apna electron de kar bharta hai. Yz ko phir Mn wala cluster electron deta hai, aur Mn cluster paani se electron leta hai. Yani paani se P680 tak electron ek chhoti seedhi se aata hai.",
+     "tal": "P680 tak electron ki seedhi"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, chapter on Photosynthesis: The Light Reactions",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k1.g1": {
+    "pehle": "Gilaas ka paani din bhar rakho: koi current, koi electron nahi nikalta.",
+    "lagta": "Kitaab kehti hai electron paani ke tootne se aate hain; to lagta hai paani hi apne aap electron de raha hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k1.n1": {
+    "pehle": "PS II roshni mein lagaataar electron aage bhejta hai, isliye uski khaali jagah bharni padti hai; sawaal hai ki kaun bharta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k1.n2": {
+    "pehle": "PS II ke paas itne electron pehle se jama kyun nahi ho sakte? Kyunki ek photosystem mein ek hi reaction centre hota hai, bhandar nahi.",
+    "kya": "PS II mein electron jama kyun nahi? P680⁺ ek-ek electron aage deta hai aur jaldi paani se, Yz aur Mn ke raaste, bharta hai; Mn electron nahi, positive charge jama karta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.k1": {
+    "pehle": "Electron nikalne par paani ka bandhan tik nahi paata, isliye molecule H⁺ aur oxygen mein bikhar jaata hai.",
+    "q": "Paani se electron nikalne par paani ka molecule kyun toot jaata hai?",
+    "baat": "Mn cluster par bandha paani, electron nikalne par zyaadatar kadamon mein (har ek mein nahi) H⁺ chhodta hai; chaar electron ke baad do paani ke O milkar O₂ banate hain.",
+    "aur": {
+     "q": "Electron nikalne par paani H⁺ kyun chhod deta hai?",
+     "a": "Electron dene se Mn ka oxidation state badhta hai, yani us par positive charge zyada. Yeh positive Mn apne se bandhe paani ke O ke electron apni taraf kheenchta hai, to O–H bond kamzor hota hai aur H⁺ aasaani se chhoot-ta hai: bandha paani acid jaisa banta hai.",
+     "tal": "Oxidised Mn paani ko acidic banata"
+    },
+    "srot": "Blankenship, Molecular Mechanisms of Photosynthesis, chapter on Photosystem II and oxygen evolution",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.k2": {
+    "pehle": "Water splitting complex sirf PS II se juda hai; PS I ke paas paani todne wala koi hissa nahi.",
+    "q": "Paani apne electron sirf PS II ko hi kyun deta hai, PS I ko kyun nahi?",
+    "baat": "Water splitting complex PS II se juda hai; PS I ke paas paani todne wala koi hissa nahi, aur PS I ko electron PS II se aate hain.",
+    "aur": {
+     "q": "PS I paani se seedhe electron kyun nahi kheench sakta?",
+     "a": "Electron khaali P700⁺ ka redox potential lagbhag +0.5 V hai, jabki paani ko todne ke liye +0.82 V se zyada positive pakad chahiye. P700⁺ ki pakad utni mazboot nahi, isliye woh paani se electron nahi le sakta; P680⁺ (lagbhag +1.2 V) le sakta hai.",
+     "tal": "Redox potential ka farq"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, chapter on Photosynthesis: The Light Reactions",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.g1": {
+    "pehle": "PS II ko rok do (DCMU jaisi dawa): PS I tak electron pahunchna band, jabki paani maujood hai.",
+    "lagta": "Kitaab kehti hai paani electron deta hai aur PS I ko bhi electron chahiye; dono ek hi patti mein paas-paas hain.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.g2": {
+    "pehle": "Do paani tootne par hi ek O₂ nikalti hai; akela [O] kabhi bahar nahi aata.",
+    "lagta": "Kitaab [O] ko alag likhti hai, jaise 2H⁺ aur electron alag hain; to woh ek alag aazaad atom jaisa dikhta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.n1": {
+    "pehle": "paani → PS II → electron transport chain → PS I → NADP⁺; har photosystem apne se pehle wale se bharta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.n2": {
+    "pehle": "Net products = poore hisaab ke baad jo bachta hai; photosynthesis mein O₂ aur sugar.",
+    "faisla": "sahi"
+   },
+   "h11-6-1a.k2.n3": {
+    "pehle": "Jaal: 'paani PS I ko electron deta hai' galat hai; PS I ko PS II se, carriers ke raaste.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-6-1b": {
+   "h11-6-1b.k3.k1": {
+    "pehle": "P680⁺ ka redox potential paani se zyada positive hai, isliye electron paani se P680⁺ ki taraf khud bahta hai.",
+    "q": "Electron kho dene ke baad P680 itna taaqatwar electron kheenchne wala kyun ban jaata hai?",
+    "baat": "P680⁺ ka redox potential (lagbhag +1.2 V) paani (+0.82 V) se zyada positive hai, isliye electron paani se P680⁺ ki taraf bah sakta hai, Mn cluster ke raaste.",
+    "aur": {
+     "q": "P680⁺ ki pakad itni zyada positive kyun hoti hai?",
+     "a": "P680 ke chlorophyll ek protein ke andar aise baithe hain ki unke aas-paas ke charge aur bond electron ko kaskar pakadte hain. Ek electron jaane par jo positive charge bachta hai, use protein ka mahaul sthir nahi karta, isliye woh electron bahut zor se kheenchta hai.",
+     "tal": "Protein ka mahaul aur charge"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, chapter on Photosynthesis: The Light Reactions",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.k2": {
+    "pehle": "Paani ke electron gehri energy par bandhe hain, isliye use todne ke liye bahut mazboot oxidant chahiye.",
+    "q": "Paani apne electron aasaani se kyun nahi chhodta?",
+    "baat": "Paani ke electron oxygen ke paas gehri (kam) energy par bandhe hain, isliye unhe nikaalne ke liye bahut mazboot oxidant chahiye.",
+    "aur": {
+     "q": "Oxygen paani ke electron ko itna kaskar kyun pakadta hai?",
+     "a": "Oxygen ki electronegativity bahut zyada hai: uske nucleus ka positive charge bada hai aur electron paas hain, to O–H bond ke electron O ki taraf kheeche rehte hain. Aise kaskar pakde electron ko bahar nikaalne mein zyada energy lagti hai.",
+     "tal": "Oxygen ki electronegativity"
+    },
+    "srot": "NCERT Chemistry class 11, Classification of Elements and Periodicity in Properties (electronegativity)",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.g1": {
+    "pehle": "Roshni P680 par padti hai; P680 na ho to dhoop mein rakha paani toot-ta nahi.",
+    "lagta": "Paani ka tootna roshni mein hi hota dikhta hai, andhere mein nahi; to lagta hai roshni hi paani ko todti hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.g2": {
+    "pehle": "Redox scale par paani neeche hai; electron sirf tab nikalta hai jab usse bhi neeche koi kheenchne wala ho.",
+    "lagta": "Kitaab mein electron paani se aate dikhte hain, aur paani ke andar electron sach mein hain.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.n1": {
+    "pehle": "Photolysis of water: photo = light, lysis = todna. Light P680 ko oxidise karta hai, P680⁺ paani ko.",
+    "kya": "Photolysis of water: photo = light, lysis = todna. Light P680 ko uttejit (excite) karta hai, woh apna electron pheophytin ko deta hai; P680⁺ Yz aur Mn ke raaste paani ko oxidise karta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.n2": {
+    "pehle": "light → P680 ka electron acceptor ko → P680⁺ khaali → paani se ek electron → paani toot-ta",
+    "kya": "light → P680 ka electron acceptor ko → P680⁺ khaali → Yz/Mn se ek electron → chaar baar ke baad do paani toot-te, ek O₂",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k3.n3": {
+    "pehle": "Agar light paani ko nahi todti to photolysis naam kyun? Kyunki light ke bina P680⁺ banta hi nahi.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k4.g1": {
+    "pehle": "Taraazu par dahi ek taraf, makhan aur chhachh doosri taraf: kaanta barabar.",
+    "lagta": "Bilone ke baad makhan dahi se chhota dikhta hai, aur bartan mein wahi dahi ab nahi dikhta.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k4.n1": {
+    "pehle": "Bilona aur paani ka tootna: dahi = paani, makhan = electron, chhachh = H⁺ aur O₂, haath = P680. Farq: paani mein har photon par ek-ek electron nikalta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1b.k4.n2": {
+    "pehle": "Matka, mathani, upar tairta makhan, katori mein nikala makhan, neeche chhachh.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-6-1c": {
+   "h11-6-1c.k5.k1": {
+    "pehle": "Reaction mein atom na bante hain na mitte hain, sirf unke bandhan badalte hain.",
+    "q": "Paani tootne par ek bhi atom na naya banta hai, na gaayab hota hai; aisa kyun?",
+    "baat": "Chemical reaction mein atom na bante hain na mitte hain; sirf unke beech ke bond badalte hain, isliye dono taraf har atom ki ginti barabar rehti hai.",
+    "aur": {
+     "q": "Reaction mein atom badal kyun nahi sakte?",
+     "a": "Atom ki pehchaan uske nucleus mein protons ki ginti se hai. Chemical reaction sirf bahar ke electron ko hilata hai; nucleus badalne ke liye isse laakhon guna zyada energy chahiye (nuclear reaction). Isliye H, H hi rehta hai aur O, O hi.",
+     "tal": "Nucleus nahi badalta"
+    },
+    "srot": "NCERT Chemistry class 11, Some Basic Concepts of Chemistry (law of conservation of mass) and Structure of Atom",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.k2": {
+    "pehle": "Complex chaar electron ek-ek karke jama karta hai; O–O bond chaar ke baad hi banta hai.",
+    "q": "O₂ ka ek molecule chauthe electron ke baad hi kyun bahar aata hai?",
+    "baat": "Ek O₂ ke liye do paani se chaar electron nikalne padte hain; complex har electron aage bhej kar ek positive charge (oxidising equivalent) jama karta hai; chaar hone par hi O–O bond banta hai.",
+    "aur": {
+     "q": "Chaar electron ek saath kyun nahi nikalte, ek-ek karke kyun?",
+     "a": "P680 ek photon par ek hi electron aage bhejta hai, isliye har baar ek khaali jagah banti hai. Mn cluster har baar ek kadam (S0 se S4) aage jaata hai. Andhere ke chloroplast ko chhoti chamak do to O₂ teesri chamak par, phir har chauthi par nikalti hai.",
+     "tal": "Kok ka S-state cycle"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, chapter on Photosynthesis: The Light Reactions (Kok cycle)",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.g1": {
+    "pehle": "Ek paani mein sirf ek O hai; O₂ ko do O chahiye, yaani do paani.",
+    "lagta": "Paani mein oxygen hai aur usse oxygen nikalti hai; ek cheez se ek cheez banna seedha lagta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.g2": {
+    "pehle": "Har flash ke baad ek electron; O₂ chauthe flash par hi nikalti hai.",
+    "lagta": "Roshni hi electron ko dhakka deti hai, aur ek photon mein kaafi energy lagti hai.",
+    "sach": "Har flash par ek electron; andhere ke baad O₂ pehli baar teesre flash par, phir har chauthe par.",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.n1": {
+    "pehle": "2H₂O → 4H⁺ + O₂ + 4e⁻; ratio 2 : 4 : 1 : 4; atom aur charge dono balance.",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.n2": {
+    "pehle": "Baayein: H 4, O 2, charge 0. Daayein: H 4 (H⁺ mein), O 2 (O₂ mein), charge +4 aur −4.",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.n3": {
+    "pehle": "Chaar photon PS II par chaar electron nikalte; chaar electron se 2 NADPH; PS I par aur chaar photon; kam se kam 8 photon ek O₂ ke saath.",
+    "faisla": "sahi"
+   },
+   "h11-6-1c.k5.n4": {
+    "pehle": "Jaal: Z scheme ka 2e⁻ + 2H⁺ + [O] ek paani ka hai; poori equation do paani ki hai.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-6-1d": {
+   "h11-6-1d.k6.k1": {
+    "pehle": "Complex PS II ka hi hissa hai, isliye PS II jis chehre par hai complex bhi wahin hai.",
+    "q": "Water splitting complex thylakoid membrane ki andar wali (lumen ki) taraf hi kyun hota hai?",
+    "baat": "Complex PS II ka hi hissa hai aur PS II ke lumen wale sire par juda hai, isliye woh membrane ki inner side par, lumen ki taraf rehta hai.",
+    "aur": {
+     "q": "Yeh kaise pata chala ki complex lumen wale sire par hai?",
+     "a": "PS II ki X-ray crystal structure mein Mn₄CaO₅ cluster D1 protein ke lumen wale sire par dikhta hai, aur use dhakne wale chhote protein bhi lumen ki taraf lage hain. Isi ke saath, paani tootne se bane H⁺ lumen mein hi jama hote naapa gaya hai.",
+     "tal": "Crystal structure se saboot"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology, chapter on Photosynthesis: The Light Reactions",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.k2": {
+    "pehle": "Mn atom alag-alag oxidation state mein electron jama karke ek-ek karke PS II ko dete hain.",
+    "q": "Water splitting complex paani ke electron PS II tak kaise pahunchata hai?",
+    "baat": "Mn ek-ek electron Yz ke raaste P680⁺ ko dete hain (S0 se S4), beech mein H⁺ chhodte hain; S4 par do paani se O₂ banti hai aur cluster S0 par lautta hai.",
+    "aur": {
+     "q": "Yeh kaam Mn hi kyun kar paata hai?",
+     "a": "Mn +3 aur +4 dono oxidation state mein tik sakta hai, aur inki energy paas-paas hai. Isliye cluster ka Mn ek-ek electron kho kar bhi toota nahi rehta. Beech mein H⁺ nikalne se jama positive charge kam hota rehta hai, to agla electron nikalna bahut mushkil nahi hota.",
+     "tal": "Mn ke oxidation state"
+    },
+    "srot": "Blankenship, Molecular Mechanisms of Photosynthesis, chapter on Photosystem II and oxygen evolution",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.g1": {
+    "pehle": "PS II membrane ke aar-paar dhansa protein hai; sirf uska complex wala hissa lumen ki taraf nikla hai.",
+    "lagta": "Kitaab kehti hai PS II membrane ki inner side par hai, aur lumen bhi andar hi hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.g2": {
+    "pehle": "Dono chehre chloroplast ke andar hain; inner side sirf lumen wala.",
+    "lagta": "Thylakoid chloroplast ke andar hai, to uske dono chehre 'andar' hi lagte hain.",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.n1": {
+    "pehle": "Thylakoid ka cutaway: bahar stroma, deewar membrane, andar lumen; membrane mein PS II, uska complex lumen ki taraf.",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.n2": {
+    "pehle": "Water splitting complex = oxygen evolving complex; PS II se juda, membrane ki inner side par.",
+    "faisla": "sahi"
+   },
+   "h11-6-1d.k6.n3": {
+    "pehle": "Kaun-se tatva madad karte hain: manganese (4), calcium, chloride.",
+    "faisla": "sahi"
+   }
+  },
+  "h11-6-1e": {
+   "h11-6-1e.k7.k1": {
+    "pehle": "O₂ chhota aur bina charge ka hai, isliye lipid membrane ke beech se fail jaata hai.",
+    "q": "Lumen mein bani O₂ membrane paar karke patti se bahar kaise nikal jaati hai?",
+    "baat": "O₂ chhota aur bina charge ka molecule hai, isliye lipid membrane ke tel jaise beech mein ghul kar fail jaata hai, zyada O₂ se kam O₂ ki taraf.",
+    "aur": {
+     "q": "Bina charge ka molecule membrane mein kyun ghul jaata hai?",
+     "a": "Membrane ka beech lipid ki lambi poonchhon se bana hai, jin par koi charge nahi. O₂ par bhi charge nahi, to use paani ke molecule chhod kar is beech mein aane mein koi khaas energy nahi lagti; woh wahan ghul kar doosri taraf nikal jaata hai.",
+     "tal": "Charge na hona, lipid mein ghulna"
+    },
+    "srot": "Alberts, Molecular Biology of the Cell, chapter on Membrane Transport",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k7.k2": {
+    "pehle": "H⁺ par charge hai; lipid membrane ka tel jaisa beech charge wale kan ko rokta hai.",
+    "q": "H⁺ lumen se membrane paar karke aasaani se bahar kyun nahi ja paate?",
+    "baat": "H⁺ par positive charge hai; lipid membrane ka tel jaisa beech charge wale kan ko aasaani se nahi aane deta, isliye H⁺ lumen mein jama hote hain.",
+    "aur": {
+     "q": "Charge hone se lipid ka beech use kyun rokta hai?",
+     "a": "Paani mein H⁺ ka charge aas-paas ke paani ke charge se sthir rehta hai. Lipid ke beech aisa koi charge nahi, to wahan jaane ko yeh sahara chhodna padta hai; iski energy bahut zyada hai. Isliye H⁺ sirf protein ke raaste (jaise ATP synthase) paar hote hain.",
+     "tal": "Paani ka sahara chhodne ki energy"
+    },
+    "srot": "Alberts, Molecular Biology of the Cell, chapter on Membrane Transport",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k7.g1": {
+    "pehle": "Paani complex par toot-ta hai jo lumen ki taraf hai; isliye H⁺ lumen mein badhte dikhte hain.",
+    "lagta": "NADPH stroma mein banta hai aur usme H hai; to H⁺ ka wahin chhootna theek lagta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k7.g2": {
+    "pehle": "Paudhe se bulbule nikalte dikhte hain (Hydrilla prayog): O₂ bahar aati hai.",
+    "lagta": "O₂ lumen mein banti hai aur lumen chaaron taraf membrane se ghira hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k7.n1": {
+    "pehle": "Complex (lumen ki taraf) → H⁺ aur O₂ lumen mein; electron PS II mein; O₂ membranes paar patti se hawa; H⁺ lumen mein jama.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k7.n2": {
+    "pehle": "O₂ nikal jaati hai to H⁺ kyun nahi? Charge ke kaaran H⁺ lipid layer paar nahi kar paata.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k8.k1": {
+    "pehle": "Dharti ki hawa ki O₂ lagbhag sab oxygenic photosynthesis se aayi hai.",
+    "q": "Hum jo oxygen saans mein lete hain, woh lagbhag saari kahaan se aayi hai?",
+    "baat": "Dharti ki hawa ki O₂ lagbhag saari oxygenic photosynthesis mein paani tootne se bani hai: paudhe, algae aur cyanobacteria mein.",
+    "aur": {
+     "q": "Yeh kaise pata ki hawa ki O₂ photosynthesis se hi aayi?",
+     "a": "Lagbhag 2.4 arab saal pehle se, cyanobacteria ke baad, zameen ke patharon mein hawa ki O₂ se jang lage laal parten (red beds) milne lagti hain. Aur oxygen-18 wale paani ke prayog ne dikhaya ki paudhe se nikli O₂ paani se aati hai.",
+     "tal": "Patharon aur isotope ka saboot"
+    },
+    "srot": "Campbell Biology, chapter on the History of Life on Earth; Taiz & Zeiger, Plant Physiology, Light Reactions",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k8.g1": {
+    "pehle": "Oxygen-18 wala paani do to nishaan wali O₂ nikalti hai; nishaan wala CO₂ do to nahi.",
+    "lagta": "Paudha CO₂ leta hai aur O₂ chhodta hai; CO₂ mein do O hain, O₂ mein bhi do.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k8.n1": {
+    "pehle": "mitti ka paani → jad → tana → patti → PS II par tootna → O₂ hawa mein → hamari saans",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k8.n2": {
+    "pehle": "1941: oxygen-18 prayog ne dikhaya ki O₂ paani se aati hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k9.g1": {
+    "pehle": "Jab NADP⁺ kam ho, electron PS I se ghoom kar laut sakta hai (agli film).",
+    "lagta": "Kitaab ke Z scheme mein electron ka raasta NADP⁺ par hi khatam dikhta hai.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k9.n1": {
+    "pehle": "Light P680 ko khaali karti hai, P680⁺ paani se electron kheenchta hai; do paani se 4H⁺, O₂, 4e⁻; H⁺ aur O₂ lumen mein; electron NADP⁺ tak ek disha mein.",
+    "faisla": "sahi"
+   },
+   "h11-6-1e.k9.n2": {
+    "pehle": "NADP⁺ na mile to electron kahan jaaye? Yahi cyclic flow ka sawaal hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-6-1a.k1.n2": {
+   "faisla": "kachcha",
+   "kya": "'Ek hi reaction centre' is not the cause. There is no store because the reaction centre holds one electron at a time, and the refill comes from water through Yz and Mn.",
+   "theek": "Kyunki reaction centre ek baar mein ek hi electron rakhta hai; bhandar nahi, bharai paani se hoti hai."
+  },
+  "h11-6-1a.k2.k1": {
+   "faisla": "kachcha",
+   "kya": "Water does not break because its O–H bond pair is taken. Water bound to Mn gives off protons (the oxidised Mn makes it acidic) as electrons leave through Mn and O, and O–O forms only at S4.",
+   "theek": "Mn par bandhe paani se electron nikalte hi woh H⁺ chhodta hai; chaar baar ke baad do O milkar O₂ banate hain."
+  },
+  "h11-6-1b.k3.n1": {
+   "faisla": "kachcha",
+   "kya": "Light excites P680. P680* is oxidised by handing its electron to pheophytin, not by light itself, and P680⁺ oxidises water through Yz and the Mn cluster.",
+   "theek": "Light P680 ko uttejit karta hai, woh electron deta hai; P680⁺ Yz/Mn ke raaste paani ko oxidise karta hai."
+  },
+  "h11-6-1b.k3.n2": {
+   "faisla": "kachcha",
+   "kya": "One electron does not split water; four electrons from two water molecules are needed before O₂ forms.",
+   "theek": "light → P680 ka electron acceptor ko → P680⁺ khaali → Mn se ek electron → chaar baar ke baad do paani toot-te"
+  },
+  "h11-6-1c.k5.k2": {
+   "faisla": "kachcha",
+   "kya": "O₂ yield repeats every four flashes. In dark-adapted samples (mostly in S1) the first peak is at the third flash, then every fourth.",
+   "theek": "Chhoti chamak dene par O₂ teesri chamak par, phir har chauthi chamak par nikalti hai.",
+   "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: The Light Reactions (Kok S-state cycle)"
+  },
+  "h11-6-1c.k5.g2": {
+   "faisla": "kachcha",
+   "kya": "'Chauthe flash par hi' is wrong for dark-adapted chloroplasts: the first O₂ comes at the third flash, then every fourth.",
+   "theek": "Har flash par ek electron; O₂ pehli baar teesre flash par, phir har chauthe par."
+  },
+  "h11-6-1d.k6.k2": {
+   "faisla": "kachcha",
+   "kya": "Water is oxidised step by step through the S-states and O–O forms at S4; the electrons are not all taken from water at the end. The cluster's Mn are +3/+4, not +2, and proton release offsets the charge build-up, so there are not 'chaar positive charge'.",
+   "theek": "Mn ek-ek electron Yz ke raaste P680⁺ ko dete hain (S0→S4, Mn +3/+4), beech mein H⁺ chhodte hain; S4 par paani se O₂ bankar cluster S0 par lautta hai."
+  },
+  "h11-6-1e.k8.k1": {
+   "faisla": "galat",
+   "kya": "Banded iron formations are found in rocks well before 2.4 billion years ago (from ~3.8 Ga), so 'usse pehle ke patharon mein nahi' is false. The evidence for the rise of O₂ is red beds and the loss of sulfur MIF.",
+   "theek": "Lagbhag 2.4 arab saal pehle se patharon mein hawa ki O₂ ke nishaan (laal parten) milte hain, cyanobacteria ke baad; aur oxygen-18 prayog ne dikhaya ki O₂ paani se aati hai."
+  }
+ },
+ "rakha": {},
+ "ginti": {
+  "cards": 49,
+  "kyun": 12,
+  "kept": 0,
+  "calls": 9,
+  "gehre": 12,
+  "pehli_nazar": {
+   "sahi": 41,
+   "kachcha": 7,
+   "galat": 1
+  },
+  "badle": 8,
+  "vivaad": [],
+  "giraye": 0
+ }
+}

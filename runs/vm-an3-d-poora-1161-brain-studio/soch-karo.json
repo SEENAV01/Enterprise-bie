@@ -1,0 +1,702 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.6.1",
+ "films": {
+  "h11-6-1a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Photosynthesis board": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Photosynthesis board",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 2,
+         "naam": "Photosynthesis",
+         "p1": "",
+         "p2": "",
+         "chaudai": 84,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 49.22
+       }
+      ]
+     }
+    },
+    "lines": {
+     "37": [
+      {
+       "badlo": "Photosynthesis board",
+       "maan": {
+        "p1": "12 − 6 ∣ = ∣ 6",
+        "roshan_p": 1
+       },
+       "shabd": "Yaad"
+      },
+      {
+       "badlo": "Photosynthesis board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "net kharch chhe"
+      }
+     ],
+     "38": [
+      {
+       "bada": "NET PRODUCTS",
+       "shabd": "net products"
+      }
+     ],
+     "39": [
+      {
+       "badlo": "Photosynthesis board",
+       "maan": {
+        "p1": "12 − 6 ∣ = ⟦∣ 6⟧"
+       },
+       "shabd": "oxygen"
+      },
+      {
+       "badlo": "Photosynthesis board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "sugar"
+      }
+     ]
+    }
+   },
+   "bane": [
+    38,
+    39
+   ],
+   "baaki": {
+    "37": [
+     "'baarah paani': say in tak the very line that is written on Photosynthesis board, not 'baayi taraf 12H₂O chamke'",
+     "'chhe naye': say in tak the very line that is written on Photosynthesis board, not 'daayi taraf 6H₂O chamke'"
+    ]
+   },
+   "naapne": 3
+  },
+  "h11-6-1b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Redox scale": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Redox patti",
+        "card": "naap.rekha",
+        "maan": {
+         "se": -1.4,
+         "tak": 1.4,
+         "kadam": 0.2,
+         "ank": 0,
+         "naam": "redox potential (V)",
+         "khadi": 1,
+         "ulta": 1,
+         "chaudai": 35,
+         "naam_neeche": 1,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 36.0,
+        "y": 44.0
+       },
+       {
+        "naam": "Paani",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 0.82,
+         "naam": "H₂O",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Redox patti"
+       },
+       {
+        "naam": "PS II (P680)",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": -0.8,
+         "naam": "P680",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Redox patti"
+       },
+       {
+        "naam": "Electron",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": -1.0,
+         "naam": "e⁻",
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Redox patti"
+       }
+      ]
+     }
+    },
+    "lines": {
+     "3": [
+      {
+       "badlo": "Redox patti",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "redox potential scale"
+      },
+      {
+       "likho": "upar kamzor pakad",
+       "par": "Redox patti: daayan sira",
+       "shabd": "redox potential scale"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Electron",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "har"
+      },
+      {
+       "badlo": "Redox patti",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "alag zor"
+      },
+      {
+       "badlo": "Electron",
+       "maan": {
+        "maan": 0.6
+       },
+       "shabd": "apne aap"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Redox patti",
+       "maan": {
+        "roshan": 0
+       },
+       "shabd": "Paani"
+      },
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "bahut neeche"
+      }
+     ],
+     "6": [
+      {
+       "chamke": "Paani",
+       "shabd": "kas kar"
+      },
+      {
+       "likho": "mazboot pakad",
+       "par": "Paani",
+       "shabd": "kas kar"
+      }
+     ],
+     "9": [
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "PS"
+      },
+      {
+       "badlo": "Electron",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "PS"
+      },
+      {
+       "badlo": "PS II (P680)",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ps"
+      },
+      {
+       "badlo": "PS II (P680)",
+       "maan": {
+        "maan": 1.2
+       },
+       "shabd": "roshni ke baad"
+      },
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "roshni ke baad"
+      },
+      {
+       "chamke": "PS II (P680)",
+       "shabd": "zyada mazboot"
+      },
+      {
+       "likho": "paani se mazboot pakad",
+       "par": "PS II (P680)",
+       "shabd": "zyada mazboot"
+      }
+     ],
+     "12": [
+      {
+       "badlo": "Paani",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Electron"
+      },
+      {
+       "chamke": "PS II (P680)",
+       "shabd": "sabse taaqatwar"
+      },
+      {
+       "likho": "sabse mazboot kheench",
+       "par": "PS II (P680)",
+       "shabd": "sabse taaqatwar"
+      }
+     ]
+    }
+   },
+   "bane": [],
+   "baaki": {
+    "3": [
+     "Redox patti leaves the picture"
+    ],
+    "4": [
+     "Redox patti leaves the picture"
+    ],
+    "5": [
+     "Redox patti leaves the picture"
+    ],
+    "6": [
+     "Redox patti leaves the picture"
+    ],
+    "9": [
+     "Redox patti leaves the picture"
+    ],
+    "12": [
+     "Redox patti leaves the picture"
+    ]
+   },
+   "naapne": 6
+  },
+  "h11-6-1c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Hisaab board": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Hisaab board",
+        "card": "naap.board",
+        "maan": {
+         "panktiyan": 5,
+         "naam": "Do paani ka hisaab",
+         "p1": "",
+         "p2": "",
+         "p3": "",
+         "p4": "",
+         "p5": "",
+         "p6": "",
+         "p7": "",
+         "p8": "",
+         "chaudai": 64,
+         "dikhe": 0,
+         "size": 0.954
+        },
+        "x": 50,
+        "y": 51.36
+       }
+      ]
+     }
+    },
+    "lines": {
+     "2": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2H₂O ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4e⁻",
+        "roshan_p": 1,
+        "dikhe": 1
+       },
+       "shabd": "equation padhna"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "⟦2H₂O⟧ ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4e⁻"
+       },
+       "shabd": "bada number"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2⟦H₂O⟧ ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4e⁻"
+       },
+       "shabd": "chhota number"
+      },
+      {
+       "likho": "molecule ki ginti",
+       "par": "Hisaab board",
+       "shabd": "bada number"
+      },
+      {
+       "likho": "atom ki ginti",
+       "par": "Hisaab board",
+       "shabd": "chhota number"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2H₂O ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4e⁻"
+       },
+       "shabd": "plus ya minus"
+      },
+      {
+       "likho": "charge",
+       "par": "Hisaab board",
+       "shabd": "plus ya minus"
+      }
+     ],
+     "5": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "teer"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "banta hai"
+      }
+     ],
+     "6": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 1
+       },
+       "shabd": "2H₂O se"
+      }
+     ],
+     "11": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2H₂O ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4⟦e⟧⁻",
+        "roshan_p": 0
+       },
+       "shabd": "e⁻"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2H₂O ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ 4e⁻"
+       },
+       "shabd": "minus"
+      },
+      {
+       "likho": "electron",
+       "par": "Hisaab board",
+       "shabd": "e⁻"
+      },
+      {
+       "likho": "negative charge",
+       "par": "Hisaab board",
+       "shabd": "minus"
+      }
+     ],
+     "12": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "2H₂O ∣ → ∣ 4H⁺ ∣ + ∣ O₂ ∣ + ∣ ⟦4e⁻⟧",
+        "roshan_p": 1
+       },
+       "shabd": "4 unki ginti"
+      },
+      {
+       "likho": "4 = ginti",
+       "par": "Hisaab board",
+       "shabd": "4 unki ginti"
+      }
+     ],
+     "17": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "dikhe": 0,
+        "p1": "H: 4 ∣ = ∣ 4"
+       },
+       "shabd": "Ek"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "na naya bana"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p2": "O: 2 ∣ = ∣ 2",
+        "roshan_p": 2
+       },
+       "shabd": "na gaayab"
+      }
+     ],
+     "18": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 2
+       },
+       "shabd": "charge"
+      }
+     ],
+     "20": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p2": "O: 2 ∣ = ⟦∣ 2⟧"
+       },
+       "shabd": "kul charge"
+      },
+      {
+       "likho": "kul = ?",
+       "par": "Hisaab board",
+       "shabd": "kul charge"
+      }
+     ],
+     "21": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p2": "O: 2 ∣ = ∣ 2"
+       },
+       "shabd": "chaar plus"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p3": "charge: 0 ∣ = ∣ (+4) + (−4) = 0",
+        "roshan_p": 3
+       },
+       "shabd": "kat jaate"
+      },
+      {
+       "likho": "+4",
+       "par": "Hisaab board",
+       "shabd": "chaar plus"
+      }
+     ],
+     "23": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "do paani"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "chaar H⁺"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 3
+       },
+       "shabd": "ek O₂"
+      }
+     ],
+     "24": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p4": "2e⁻ + 2H⁺ + [O]",
+        "roshan_p": 4
+       },
+       "shabd": "2e⁻ + 2H⁺ + [O]"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p5": "× 2 ∣ = ∣ 4e⁻ + 4H⁺ + O₂",
+        "roshan_p": 5
+       },
+       "shabd": "dugna"
+      }
+     ],
+     "29": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "dikhe": 0,
+        "p1": "ek NADPH = 2e⁻",
+        "p2": "",
+        "p3": "",
+        "p4": "",
+        "p5": "",
+        "roshan_p": 1
+       },
+       "shabd": "Pichhli"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "do electron"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p2": "har e⁻ = 2 photon",
+        "roshan_p": 2
+       },
+       "shabd": "do photon"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p3": "NADPH = ?",
+        "roshan_p": 3
+       },
+       "shabd": "kitne NADPH"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p4": "photon = ?",
+        "roshan_p": 4
+       },
+       "shabd": "kitne photon"
+      }
+     ],
+     "31": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p5": "4e⁻ ∣ → ∣ 2 NADPH",
+        "roshan_p": 5
+       },
+       "shabd": "do NADPH"
+      }
+     ],
+     "32": [
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "roshan_p": 5
+       },
+       "shabd": "chaar PS II"
+      },
+      {
+       "badlo": "Hisaab board",
+       "maan": {
+        "p1": "har e⁻ = 2 photon",
+        "p2": "NADPH = ?",
+        "p3": "photon = ?",
+        "p4": "4e⁻ ∣ → ∣ 2 NADPH",
+        "p5": "photon: 4 + 4 = 8"
+       },
+       "shabd": "chaar PS I"
+      },
+      {
+       "likho": "PS II par 4",
+       "par": "Hisaab board",
+       "shabd": "chaar PS II"
+      }
+     ]
+    }
+   },
+   "bane": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    11,
+    12,
+    17,
+    18,
+    20,
+    24,
+    25,
+    29,
+    32
+   ],
+   "baaki": {
+    "21": [
+     "'chaar minus': nothing on Hisaab board is written or lit: say which line or box"
+    ],
+    "23": [
+     "'chaar electron': say in tak the very line that is written on Hisaab board, not '4e⁻ chamke; exam-nishaan'",
+     "the voice names O₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "30": [
+     "the voice names O₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ],
+    "31": [
+     "'chaar electron': say in tak the very line that is written on Hisaab board, not '4e⁻ chamke'",
+     "the voice names O₂ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   },
+   "naapne": 18
+  },
+  "h11-6-1d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-6-1e": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  }
+ }
+}
