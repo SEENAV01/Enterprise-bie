@@ -14,6 +14,9 @@ storyboard (``tools/chhaya_board.py``).
 With ``khel`` among ``videos`` ("h2-4,khel", or "h2-4,khel,k23" for one teaching point) the games in which the world answers are
 written and made after the form (``tools/vm_claude_parchi.py``).
 
+With ``tasveer`` among them ("h11-5,khel,tasveer") the pictures that the heading orders are drawn and placed in the same job, while the
+writer's other sittings go on (1 January 2027): a film job then finds all it needs in this one run.
+
 With ``kyun`` among ``videos`` ("h11-7-2,kyun", with ``chhaya``) only the notes' answers of a form that stands are taken further: a layer
 under every KYUN and a second reader of every sentence (``gehra_kaam``); the rest is read from the run it goes on from (``pichhe.json``).
 
@@ -58,6 +61,7 @@ PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in t
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
 GEHRA_EK_BAAR = 60                         # so many sentences of the notes one reader judges at a sitting
+SAATH = 3                                   # so many of the writer's sittings at once, where none needs what the other writes; 1: one after the other
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -614,6 +618,107 @@ def pichhla(base: str, work: Path, films: list, read, texts: dict | None = None)
     return held
 
 
+class Saath:
+    """The work that follows a right form, done at once where one piece does not need another (1 January 2027: eleven readings of the notes, the voice's words, the screen's English and the orders for the pictures of 11.2 stood in one line for twelve and a half of its
+    28.6 minutes, each waiting for an answer from far away). ``kaam(name, do, after)``: ``do`` begins when all of ``after`` have ended, well or not. What goes wrong in one is written in ``summary`` under its name and stops no other; how long each took is in
+    ``summary["samay"]``."""
+
+    def __init__(self, summary: dict, saath: int):
+        from concurrent.futures import ThreadPoolExecutor
+        self.summary, self.pool, self.hai = summary, ThreadPoolExecutor(max_workers=12) if saath > 1 else None, {}
+        summary.setdefault("samay", {})
+
+    def kaam(self, naam: str, karo, baad=()) -> None:
+        pehle = [self.hai[b] for b in baad if b in self.hai]
+
+        def ek():
+            for p in pehle:
+                p.result()
+            shuru = time.time()
+            try:
+                got = karo()
+                if got is not None:
+                    self.summary[naam] = got
+            except (Exception, SystemExit) as exc:       # the plan's limit too: what stands stands, and whoever needed this asks for it himself, as before
+                self.summary[naam] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            self.summary["samay"][naam] = round((time.time() - shuru) / 60, 1)
+        if self.pool:
+            self.hai[naam] = self.pool.submit(ek)
+        else:
+            ek()
+
+    def khatm(self) -> None:
+        for f in self.hai.values():
+            f.result()
+        if self.pool:
+            self.pool.shutdown()
+
+
+def likh_do(path: Path, data: dict) -> None:
+    """A file that another sitting may be reading at this moment: it is there whole, as it was or as it is."""
+    import os
+    half = path.with_name(path.name + ".adha")
+    half.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(half, path)
+
+
+def tasveer_kaam(work: Path, out: Path, course: str, before: str = "", *, client=None, model: str = "", look=None) -> dict:
+    """The heading's pictures, drawn and placed now that they are ordered (``vm_khel_tasveer``, the stage ``tasveer`` of its own until 1 January 2027: a heading waited there for somebody to lay a second job). ``before``: the run this one goes on from, whose
+    pictures stay where their order is the same. It reads a copy of the work folder as it stands, and writes ``chitra/``, ``dabbe/``, ``pictures/`` and their maps into ``out``."""
+    import types
+    import vm_claude_film
+    import vm_khel_tasveer
+    import vm_studio
+    if client is None:
+        from bie.model_gateway.live.codex_client import DEFAULT_MODEL, CodexExecClient
+        client, model = CodexExecClient(), model or DEFAULT_MODEL
+    nahi = vm_claude_film.cannot_draw(client)
+    if nahi:
+        return {"status": "stopped: codex cannot draw", "problems": nahi}
+    source, said = out / "tasveer-se", {}
+    shutil.rmtree(source, ignore_errors=True)
+    source.mkdir(parents=True)
+    for name in PUBLISH:                                  # not the whole folder: other sittings are writing in it
+        if (work / name).exists():
+            shutil.copy(work / name, source / name)
+    if before:                                            # what an earlier run drew from the same words lies in that run
+        names = ["chitra-maps.json", "dabbe-hain.json"]
+        for p in (vm_studio.maybe_json(str(source), "chitra.json") or {}).get("pictures") or []:
+            names += [f"chitra/{p['id']}.jpg", *(f"chitra/{h}.jpg" for h in _haalat_naam(p))]
+        names += [f"dabbe/{c['id']}.webp" for c in (vm_studio.maybe_json(str(source), "dabbe.json") or {}).get("chitra") or []]
+        names += [f"pictures/{x}" for x in _khel_naam(source)]
+        for name in names:
+            try:
+                data = vm_studio.read_bytes(before, name)
+            except Exception:                             # not drawn then
+                continue
+            (source / name).parent.mkdir(parents=True, exist_ok=True)
+            (source / name).write_bytes(data)
+    try:
+        vm_khel_tasveer.run(types.SimpleNamespace(from_run=str(source), course=course), client, model, out, said, look=look)
+    except RuntimeError as exc:                           # a heading whose lines and games need no picture of their own
+        if "no slip that asks for a picture" not in str(exc):
+            raise
+        return {"status": "ok", "ordered": 0}
+    finally:
+        shutil.rmtree(source, ignore_errors=True)
+    return said
+
+
+def _haalat_naam(picture: dict) -> list:
+    from bie.brain import chitra_haalat
+    return [chitra_haalat.naam(picture["id"], k) for k, h in enumerate(picture.get("haalat") or [], 1) if h.get("hai")]
+
+
+def _khel_naam(source: Path) -> list:
+    """The pictures that the heading's games ask for, by file name."""
+    import khel_tasveer
+    try:
+        return [f"{row[0]}.png" for sid, kind, slip in khel_tasveer.slips(source) for row in khel_tasveer.hukm(sid, kind, slip)] + [f"{row[0]}.png" for row in khel_tasveer.sharir_hukm(source)]
+    except Exception:
+        return []
+
+
 def shabd_kaam(ask, work: Path, title: str, questions: list, before: dict) -> dict:
     """shabd.json: how the words BIE's voice list lacks are said, and the English of the lines whose script has none, asked once for all the films of the heading. ``before``: what an earlier run of it was told."""
     from bie.brain import bolo_kosh
@@ -958,8 +1063,9 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         script = vm_studio.read_json(args.from_run, "script.json")
         wanted = [w.strip() for w in str(args.videos or "").split(",") if w.strip()]
         khel, only = "khel" in wanted, [w for w in wanted if re.fullmatch(r"k\d+[a-z]?", w)]      # the games too; of these points alone
+        banwao = "tasveer" in wanted                     # its pictures too, in this very job
         bas_kyun = "kyun" in wanted                      # of a form that stands: its notes' answers alone (a layer under each, and a second reader), nothing else is asked
-        wanted = [w for w in wanted if w not in ("khel", "kyun") and w not in only]
+        wanted = [w for w in wanted if w not in ("khel", "kyun", "tasveer") and w not in only]
         if bas_kyun and not getattr(args, "chhaya", ""):
             raise SystemExit("kyun: name the run whose form stands (chhaya)")
         questions = studio_script.film_questions(script, chapter, naksha, wanted=wanted)["questions"]
@@ -1128,66 +1234,72 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
                        lines=n_all, films=films)
         if thought and not problems:
+            import copy
+            import threading
+            baithe, taala = threading.BoundedSemaphore(SAATH), threading.Lock()
+
             def ask(words: str, sitting: str, aur_hold=()) -> tuple:
                 cmd = command(words, work, binary=binary, env=env, session=sitting, hold=[*hold, *aur_hold], model=model, effort=effort)
                 try:
-                    result = vm_claude.call_writer(cmd, env, run)
+                    with baithe:
+                        result = vm_claude.call_writer(cmd, env, run)
                 except vm_claude.Limit as stop:
                     raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
                 got = vm_claude.usage_of(result)
-                for k in usage:
-                    usage[k] += got[k]
+                with taala:
+                    for k in usage:
+                        usage[k] += got[k]
                 return str(result.get("session_id") or sitting), got
-        if khel and thought and not problems:
-            import vm_claude_parchi
-            kept = {}
-            if getattr(args, "chhaya", "") and (slips := vm_studio.maybe_json(args.chhaya, "khel-parchi.json")):      # a run gone on from one that has slips: what stands of them is asked of nobody
-                old = {f: [str((x.get("roman") if isinstance(x, dict) else x) or "") for x in row.get("lines") or []] for f, row in ((vm_studio.maybe_json(args.chhaya, "chhaya.json") or {}).get("films") or {}).items()}
-                kept = vm_claude_parchi.rakhe(slips, (vm_studio.maybe_json(args.chhaya, "soch.json") or {}).get("films") or {}, old, thought, texts)
-            summary["khel"] = vm_claude_parchi.likho(ask, work, title=fill["title"], thought=thought, points=points, texts=texts, model=motion, only=only, kept=kept,
-                                                     script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
-        if thought and not problems:
-            try:                                          # the notes' answers: a layer under every KYUN, and a second reader of every sentence (31 December 2026)
+            pichhli, course = getattr(args, "chhaya", "") or "", args.course or ""
+            pehle_ka = lambda name: (vm_studio.maybe_json(pichhli, name) or {}) if pichhli else {}
+            filmein, form = [q for q in questions if q["id"] in tags_by_film], copy.deepcopy(thought)      # the form as it stands now: the notes' deeper layer and the doubts are put into ``thought`` while others read
+            saath = Saath(summary, SAATH)
+
+            def khel_likho():
+                import vm_claude_parchi
+                kept = {}
+                if pichhli and (slips := vm_studio.maybe_json(pichhli, "khel-parchi.json")):      # a run gone on from one that has slips: what stands of them is asked of nobody
+                    old = {f: [str((x.get("roman") if isinstance(x, dict) else x) or "") for x in row.get("lines") or []] for f, row in (pehle_ka("chhaya.json").get("films") or {}).items()}
+                    kept = vm_claude_parchi.rakhe(slips, pehle_ka("soch.json").get("films") or {}, old, form, texts)
+                return vm_claude_parchi.likho(ask, work, title=fill["title"], thought=form, points=points, texts=texts, model=motion, only=only, kept=kept,
+                                              script_points=vm_claude_saancha.script_points(script, heading.get("section") or ""))
+
+            def soch_rakho():
+                likh_do(work / "soch.json", {**(read_json(work / "soch.json", "soch.json")[0] or {}), "films": thought})
+
+            def gehra():                                  # the notes' answers: a layer under every KYUN, and a second reader of every sentence (31 December 2026)
                 gehre = [f"- ({q.get('ask')}, depth {q.get('depth')}, {q.get('basis')}) {q.get('question')} -> {q.get('answer')}" for i in taught for q in (items[i].get("teacher_understanding") or []) if q.get("ask") in ("why", "how") or (q.get("depth") or 0) > 1]
-                summary["gehra"] = gehra_kaam(ask, work, fill["title"], thought, texts, fill["book"], gehre[:90], args.course or "")
-                soch_file = read_json(work / "soch.json", "soch.json")[0] or {}
-                (work / "soch.json").write_text(json.dumps({**soch_file, "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
-                if bas_kyun:                                # its slips, words, orders and pictures are read from the run it goes on from
-                    pichhe_likho(out, args.chhaya)
-            except (Exception, SystemExit) as exc:       # the plan's limit too: the notes stand as they were
-                summary["gehra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-        if thought and not problems and not bas_kyun:
-            try:                                          # what the voice and the subtitles of these films want: asked here once for the heading, so that no film asks for it again (31 December 2026)
-                summary["shabd"] = shabd_kaam(ask, work, fill["title"], questions, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
-            except (Exception, SystemExit) as exc:       # the plan's limit too: the form stands, and the films' maker is asked then, as before
-                summary["shabd"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-            try:                                          # and what is read on their screen, in English
-                summary["parda"] = parda_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, drawn, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
-            except (Exception, SystemExit) as exc:
-                summary["parda"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-            try:                                          # and on the pages of their notes
-                summary["panna"] = panna_kaam(ask, work, fill["title"], str(heading.get("section") or ""), [q for q in questions if q["id"] in tags_by_film], thought, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
-            except (Exception, SystemExit) as exc:
-                summary["panna"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-            try:                                          # and the doubts a learner will have at these films, answered before he has them
-                summary["shak"] = shak_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, tags_by_film, texts, fill["book"], args.course or "")
-                (work / "soch.json").write_text(json.dumps({**(read_json(work / "soch.json", "soch.json")[0] or {}), "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
-            except (Exception, SystemExit) as exc:
-                summary["shak"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-        if thought and not problems and not bas_kyun and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
-            try:
-                summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
-                                                (vm_studio.maybe_json(args.chhaya, "chitra.json") or {}) if getattr(args, "chhaya", "") else {}, args.from_run or getattr(args, "chhaya", "") or "")
-                if summary["chitra"].get("kept") and getattr(args, "chhaya", ""):      # the pictures that stay lie in the run it goes on from, drawn and placed: the step that draws finds them there
-                    pichhe_likho(out, args.chhaya)
-            except (Exception, SystemExit) as exc:       # each film orders its own then, as before
-                summary["chitra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
-            try:                                          # and the small pictures in the boxes of their boards
-                said_ = dabbe_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, texts, (vm_studio.maybe_json(args.chhaya, "dabbe.json") or {}) if getattr(args, "chhaya", "") else {})
-                if said_:
-                    summary["dabbe"] = said_
-            except (Exception, SystemExit) as exc:       # a box keeps its word then
-                summary["dabbe"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+                got = gehra_kaam(ask, work, fill["title"], thought, texts, fill["book"], gehre[:90], course)
+                soch_rakho()
+                if bas_kyun:                              # its slips, words, orders and pictures are read from the run it goes on from
+                    pichhe_likho(out, pichhli)
+                return got
+
+            def chitra_likho():
+                got = chitra_kaam(ask, work, fill["title"], filmein, tags_by_film, script, course, pehle_ka("chitra.json"), args.from_run or pichhli)
+                if got.get("kept") and pichhli:          # the pictures that stay lie in the run it goes on from, drawn and placed: the step that draws finds them there
+                    pichhe_likho(out, pichhli)
+                return got
+
+            def shak_likho():                             # the doubts a learner will have at these films, answered before he has them
+                got = shak_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, tags_by_film, texts, fill["book"], course)
+                soch_rakho()
+                return got
+            if khel:
+                saath.kaam("khel", khel_likho)
+            saath.kaam("gehra", gehra)
+            if not bas_kyun:
+                # what the voice and the subtitles of these films want, what is read on their screen and on the pages of their notes: asked here once for the heading, so that no film asks for it again (31 December 2026)
+                saath.kaam("shabd", lambda: shabd_kaam(ask, work, fill["title"], questions, pehle_ka("shabd.json")))
+                saath.kaam("parda", lambda: parda_kaam(ask, work, fill["title"], filmein, tags_by_film, drawn, pehle_ka("shabd.json")), ("khel", "shabd"))
+                saath.kaam("panna", lambda: panna_kaam(ask, work, fill["title"], str(heading.get("section") or ""), filmein, {f: dict(t) for f, t in thought.items()}, pehle_ka("shabd.json")), ("gehra", "parda"))
+                if khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or []):      # after the slips: what a chain's world shows needs no picture from here
+                    saath.kaam("chitra", chitra_likho, ("khel",))      # each film orders its own when this does not come
+                    saath.kaam("dabbe", lambda: dabbe_kaam(ask, work, fill["title"], {f: t for f, t in form.items() if f in tags_by_film}, texts, pehle_ka("dabbe.json")) or None, ("chitra",))      # the small pictures in the boxes of their boards; a box keeps its word when they do not come
+                    if banwao:
+                        saath.kaam("tasveer", lambda: tasveer_kaam(work, out, course, pichhli), ("chitra", "dabbe"))
+                saath.kaam("shak", shak_likho, ("gehra",))
+            saath.khatm()
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why
