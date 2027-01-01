@@ -386,6 +386,26 @@ def dibbe_se(small: np.ndarray, box, mask=None):
     return marks == k
 
 
+def dibbe_ke(world: dict, hate=()) -> dict:
+    """{name: {"box", "inside", "outside"}} of the named things whose box and points the look gave (``parts``): of two guard cells a point tells only one (11.10.4 b, lines 14, 15 and 23). ``hate``: names that stand elsewhere now."""
+    return {str(p["name"]): {k: p.get(k) or [] for k in ("box", "inside", "outside")} for p in world.get("parts") or []
+            if p.get("name") and p["name"] not in hate and len(p.get("box") or []) == 4 and len(p.get("inside") or []) >= 2}
+
+
+def _sach_dibba(mask: np.ndarray, want: dict) -> bool:
+    """The cut holds the points that are known to be in the thing and keeps off those known not to be: a field that runs between three bodies that stand apart is none of them."""
+    h, w = mask.shape[:2]
+    share = lambda pts: sum(bool(mask[min(h - 1, int(y / 100 * h)), min(w - 1, int(x / 100 * w))]) for x, y in pts) / max(1, len(pts))
+    return share(want["inside"]) >= .75 and share(want["outside"]) <= .2
+
+
+def haalat_ke(found: dict, pehli: dict, hate=()) -> dict:
+    """The outlines of a later state without those that have run over: what stands where it stood and was so large is not half as large again (a shut pore was lit as the cell beside it)."""
+    size = lambda a: (a["box"][2] - a["box"][0], a["box"][3] - a["box"][1])
+    over = lambda n: n not in hate and n in pehli and any(x > 1.6 * y + 3 for x, y in zip(size(found[n]), size(pehli[n])))
+    return {n: a for n, a in found.items() if not over(n)}
+
+
 def _ek_dibba(mask: np.ndarray, box) -> float:
     """How far a field's own box and the box given for its thing (percent of the frame) are the same: their overlap over their union."""
     ys, xs = np.where(mask)
@@ -443,6 +463,17 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
                 cut = None
         best, by = sam_or_grow(best, cut, score)
         box = (dibbe or {}).get(name)
+        want = box if isinstance(box, dict) else None
+        box = want["box"] if want else box
+        if want and sam is not None and (best is None or _ek_dibba(best, box) < DIBBA_SA):      # asked of SAM by the box alone, and taken only when it holds what is known of the thing
+            try:
+                full, score = sam.mask([p], [], list(box))
+                whole = dibbe_se(small, box, cv2.resize(np.asarray(full, np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0) if score >= SAM_LEAST else None
+            except Exception:
+                whole = None
+            if whole is not None and _sach_dibba(whole, want):
+                best, by = whole, "dibba"
+        box = None if want else box
         if box and (best is None or by == "grow" and best.mean() < 0.62 * (box[2] - box[0]) * (box[3] - box[1]) / 1e4 or by == "sam" and _ek_dibba(best, box) < DIBBA_SA):      # a field, or a cut, that is only a part of the thing (job bi3-e: the head of an ATP synthase, without its stalk and ring)
             whole = None
             if sam is not None:
@@ -683,7 +714,7 @@ def card(path: str | Path, picture_id: str = "", world_name: str = "", world: di
             source[key] = "ai-place"
     if seen["faces"] is None and world.get("people"):
         source["faces"] = "ai-place"
-    found = areas(load(path), world.get("at") or {})        # aankh 2: each named place's whole area, from the pixels
+    found = areas(load(path), world.get("at") or {}, dibbe=dibbe_ke(world))        # aankh 2: each named place's whole area, from the pixels
     if found:
         naksha["areas"], source["areas"] = found, "aankh"
         naksha["areas_v"] = AREAS_V
@@ -890,7 +921,7 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
         for stem, row in (w.get("haalat_at") or {}).items():
             png = work / "pictures" / f"{stem}.png"
             if png.exists() and w.get("at"):
-                row["areas"] = areas(load(png), {**w["at"], **(row.get("at") or {})})
+                row["areas"] = haalat_ke(areas(load(png), {**w["at"], **(row.get("at") or {})}, dibbe=dibbe_ke(w, row.get("at") or {})), w.get("areas") or {}, row.get("at") or {})
                 report.setdefault("haalat", []).append(stem)
     (work / "maps.json").write_text(json.dumps(laid, ensure_ascii=False, indent=1), encoding="utf-8")
     report["faces_by_eyes"] = _detector() is not None

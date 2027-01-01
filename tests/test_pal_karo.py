@@ -161,6 +161,21 @@ class HowFastAndHowMuch(unittest.TestCase):
         e, _ = self.one("O₂ hawa mein laut jaati hai", pal("laut", "O₂", "aana-jaana", "kamre se O₂ wapas gali mein", se="kamre ke andar", tak="bahar ki gali"))
         self.assertEqual(e[0]["phir"], "rahe")                                            # it goes back to where it is told, and is not turned away there
 
+    def test_the_air_of_a_place_that_no_drawn_state_shows_growing_less_is_counted_down(self):
+        """11.10.4 b line 38: "Paani ghate" had lost its drawn state, which was not true, and nothing of it was seen any more."""
+        got, _ = likho([("Kamre ki hawa mein O₂ hai", {}, pal("hawa", "O₂", "chamakna", "kamre ke andar ki hawa chamke")),
+                        ("O₂ ghate, toh diye bujhte hain", {}, pal("O₂ ghate", "O₂", "bharna-khaali", "hawa ghate, diye dheeme", tak="aadhi hawa")),
+                        ("O₂ badhe toh tez jalte hain", {}, pal("badhe", "O₂", "bharna-khaali", "kamre ke andar hawa badhe"))])
+        self.assertEqual([(got[n][0]["ginti"], got[n][0]["par"], got[n][0]["pehle"], got[n][0]["kitne"]) for n in "123"], [("O₂", "kamre ke andar", 0, 5), ("O₂", "kamre ke andar", 5, 2), ("O₂", "kamre ke andar", 2, 5)])
+        got, _ = likho([("O₂ ghate", {}, pal("ghate", "O₂", "bharna-khaali", "hawa ghate"))], {1: ["kamra-1", "kamra-2"]})      # a drawn state shows it: nothing beside it
+        self.assertNotIn("ginti", json.dumps(got))
+        got, _ = likho([("O₂ pehle se kam hai", {}, pal("kam", "O₂", "bharna-khaali", "kamre ke andar O₂ ki parat patli"))])      # line 12: there was less of it already
+        self.assertEqual((got["1"][0]["par"], got["1"][0]["kitne"]), ("kamre ke andar", 2))
+
+    def test_what_a_thing_will_do_is_asked_by_a_mark_beside_it(self):
+        got, _ = likho([("Khidki ab kya karegi?", {}, pal("Khidki", "Khidki", "khulna-band", "khidki thodi hile, faisla na ho, '?'"))])
+        self.assertEqual(got["1"], [{"likho": "?", "par": "Khidki"}])
+
     def test_a_gas_at_a_shut_door_is_never_one_molecule(self):
         e, _ = self.one("O₂ band khidki se lautti hai", pal("lautti", "O₂", "aana-jaana", "O₂ khidki se takra kar laute", se="bahar ki gali", tak="Khidki"))
         self.assertEqual((e[0]["kitne"], e[0]["phir"]), (3, "laute"))
@@ -200,6 +215,14 @@ class WhatIsSaidOfIt(unittest.TestCase):
         self.assertEqual(got["3"], [{"ginti": "O₂", "par": "O₂ ki jagah", "pehle": 0, "kitne": 1}, {"likho": "?", "par": "O₂ ki jagah"}])
         self.assertGreater(all_["jagah"][KAMRA]["O₂ ki jagah"]["at"][1], 30)            # a question's card lies over the top of the picture
         self.assertEqual(got["4"][0]["ginti"], "O₂")
+
+    def test_the_big_word_of_the_line_before_stands_on_when_the_next_line_speaks_under_it(self):
+        """11.10.4 b lines 3 and 4: REACTANTS had gone when the line said which of them water is."""
+        said = [("Inhe reactants kehte hain", {}, pal("reactants", "O₂", "dikhna", "bade shabd: REACTANTS")), ("Unme se ek O₂ hai", {}, pal("O₂", "O₂", "chamakna", "REACTANTS ke neeche 'O₂' chamke"))]
+        got, _ = likho(said)
+        self.assertEqual(got["2"][0], {"bada": "REACTANTS"})
+        got, _ = likho([said[0], ("Khidki dekho", {}, pal("Khidki", "Khidki", "chamakna", "khidki chamke")), said[1]])      # not after another line
+        self.assertNotIn("bada", json.dumps(got["3"]))
 
     def test_a_wrong_thought_stands_and_breaks_on_its_word(self):
         got, all_ = likho([("Hum sochte hain parda roshni rokta hai, par aisa nahi", {"kriya": "tootna"}, pal("sochte", "Purani soch", "dikhna", "soch ke badal mein teer: parda → andhera kamra"), pal("aisa nahi", "Purani soch", "tootna", "✕ se toote")),

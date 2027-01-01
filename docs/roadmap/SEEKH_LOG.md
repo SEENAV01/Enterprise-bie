@@ -10435,3 +10435,21 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 
 - **Two tries have been made by rules of spelling and grammar, and each writer's own paper flatters him.** A third by the same way is not asked for (NIYAM K-3). To be tried when the tutor's stage opens: BIE's writer puts down, as a film is made, twenty to thirty ways in which a child would ask each thing the film can answer, and code finds the nearest; no AI while a child asks. In Astra's trial an AI got 28 of 30 hard ones.
 
+## 2 January 2027, 03:22: a state that a picture cannot show truly, and what a viewer without sound would have missed (stage 1, works 1.4 and 1.5)
+
+**The run** (`an1-k-poora-11104`, 1.7 minutes, no writer asked, Rs 0): one state drawn anew, all twenty pictures and the other twelve states kept byte for byte. The order had the truth of 1 January in it ("the wall and all that is in it sink in together, no gap"), and the cell was drawn with its old wall standing and a second, wavy one inside it. Seen twice now, so it is not asked for a third time (NIYAM TG-241): the walls of a cell in a tissue are its neighbours' too, and an edit that leaves the rest of the picture alone cannot move them.
+
+**Every line of the rehearsed film looked at once more as one who does not hear it.** What would not have been understood, and what code does now (IMPLEMENTED with tests):
+
+| Line | Seen | Now |
+|---|---|---|
+| 38, "water grows less, the enzymes' work slows" | nothing moved: the state was gone, and the needle, which came a second time, stood low from the first | five water molecules become two; a gauge that comes again begins where its line begins it, and falls on the word |
+| 12, "there is little water already" | three seconds of nothing | the water inside the leaf is counted down, and then leaves by the open door |
+| 14 and 15, the door and its two guard cells | one of the two cells was lit, or the cell beside the shut pore | the box and the points that the look gave are asked of SAM: both are cut as one; a cut that runs between bodies that stand apart is refused, and so is an outline that ran over in a later state |
+| 4, "water is one of the reactants" | the word REACTANTS had gone with the line before | it stands on over the next line that speaks under it |
+| 13, the question | a "?" lay on the glucose, none by the guard cells | by its side; and by the thing that the question is about |
+| 6, much effect and little | the thin arrow's head lay under three drops | it ends before them |
+
+- **Passed before, and built again:** 11.6 c, 11.7.2 b and Physics 2.4 g: 107 lines, none differs.
+- **On other headings (work 1.6):** of 1,123 painted lines of six headings six are written otherwise, and each says more than it did; two of them are in headings that this was not made for (11.2: HYPOTHESIS stays over the man who put it; 11.3: a "?" by the tomato).
+- **The silent viewer has not judged.** The film's job is next (1.7), then its count (1.8, at least 37 of 41).
