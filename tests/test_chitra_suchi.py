@@ -304,7 +304,7 @@ class Painter:
         said = messages[0]["content"][0]["text"]
         names = [x[2:] for x in said.splitlines() if x.startswith("- ")]
         cut = [p for p in said.split("cut out and moved: ")[1].split(". view:")[0].split(", ") if not p.startswith("none")]
-        gone = self.blind.pop(0) if self.blind else "nobody"
+        gone = self.blind.pop(0) if self.blind and any(n.startswith(self.blind[0]) for n in names) else "nobody"      # two pictures are in hand at once
         return {"content": json.dumps({"kind": "photo", "places": [{"name": n, "seen": not n.startswith(gone), "ordered": True, "points": [{"x": 10 + 7 * k, "y": 50}]} for k, n in enumerate(names)],
                                        "parts": [{"name": p, "seen": True, "ordered": True, "view": "front", "looks": "a thing", "box": [40, 40, 60, 60], "inside": [{"x": x, "y": 50} for x in (45, 50, 55)], "outside": [{"x": 38, "y": 50}]} for p in cut], "people": [], "levels": [], "flow": [],
                                        "clear": [{"x": 50, "y": 10}], "wrong": ""})}
@@ -322,9 +322,9 @@ class DrawnOnce(unittest.TestCase):
             painter, summary = Painter(["pahiya"]), {}
             vk.run(types.SimpleNamespace(from_run=str(run), course=""), painter, "m", out, summary)          # no game wants a picture: the films' do
             self.assertEqual((summary["status"], summary["chitra"]["drawn"], summary["chitra"]["baaki"]), ("ok", 3, {}))
-            self.assertIn("COULD NOT BE USED: pahiya: not found", painter.orders[1])
+            self.assertEqual(sum("COULD NOT BE USED: pahiya: not found" in o for o in painter.orders), 1)
             maps = json.loads((out / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"]
-            self.assertEqual(sorted(maps), ["Chakki", "Rasoi"])
+            self.assertEqual(list(maps), ["Chakki", "Rasoi"])                                            # in the order they were asked for
             self.assertEqual(maps["Chakki"]["picture"], "ghar-chakki")
             self.assertEqual(sorted(p.name for p in (out / "chitra").iterdir()), ["ghar-chakki.jpg", "ghar-rasoi.jpg"])
             painter, summary = Painter(), {}
@@ -338,6 +338,34 @@ class DrawnOnce(unittest.TestCase):
             last.mkdir()
             vk.run(types.SimpleNamespace(from_run=str(more), course=""), painter, "m", last, summary)        # one is ordered anew: it alone is drawn anew
             self.assertEqual((summary["chitra"]["kept"], summary["chitra"]["drawn"]), (1, 1))
+
+    def test_while_one_is_looked_at_the_next_is_drawn(self):
+        """Job an1-c, 1 January 2027: twenty pictures took 18 minutes, each drawn after the one before it had been looked at."""
+        import threading
+        meet, ek_ek, pehla = threading.Barrier(2, timeout=10), threading.Lock(), threading.Lock()
+
+        class Slow(Painter):
+            def generate_image(self, prompt, target, reference=None):
+                with ek_ek:                                # one drawing at a time, as the real one has it
+                    super().generate_image(prompt, target, reference)
+                    if len(self.orders) == 2:
+                        meet.wait()                        # the second is drawn while the first is still looked at, or nobody comes here
+
+            def chat(self, *, model, messages, schema=None):
+                with pehla:
+                    first, self.asked = not self.asked, self.asked + 1
+                if first:
+                    meet.wait()
+                return super().chat(model=model, messages=messages, schema=schema)
+        suchi = cs.parkho({"pictures": [order("Chakki"), order("Rasoi")]}, want())[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out = Path(tmp) / "run", Path(tmp) / "out"
+            run.mkdir()
+            out.mkdir()
+            (run / "chitra.json").write_text(json.dumps(suchi), encoding="utf-8")
+            summary = {}
+            vk.run(types.SimpleNamespace(from_run=str(run), course=""), Slow(), "m", out, summary)
+        self.assertEqual((summary["chitra"]["drawn"], summary["chitra"]["baaki"]), (2, {}))
 
     def test_a_picture_that_never_comes_right_is_left_to_the_film(self):
         suchi = cs.parkho({"pictures": [order("Rasoi")]}, {"Rasoi": want()["Rasoi"]})[0]

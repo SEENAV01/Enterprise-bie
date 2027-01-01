@@ -149,6 +149,9 @@ def phir_se_dekho(source: str, pid: str, target: Path) -> bool:
         return False
 
 
+EK_SAATH = 2                # pictures in hand at once: one that is drawn, one that is looked at
+
+
 def chitra(source: str, client, model: str, out: Path, summary: dict, course: str = "") -> dict | None:
     """The heading's own pictures (``chitra.json``: bie/brain/chitra_suchi.py), drawn once for all its films, and where everything is in each, by one look (``ek_nazar``): ``chitra/<id>.jpg`` and ``chitra-maps.json``, which a film job
     reads instead of asking for its own. A picture in which something is missing or wrong is drawn once more with the reason; one that an earlier run of this step has drawn and placed is kept as it is. None when nothing is ordered."""
@@ -167,17 +170,24 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
     worlds, said = {}, {"ordered": len(suchi["pictures"]), "kept": 0, "drawn": 0, "baaki": {}}
     needs = {q["world"]: q["need"] for q in suchi["pictures"]}
 
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    taala = threading.Lock()
+
     def naksha():
-        (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], worlds)} for w, m in worlds.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
-    for p in suchi["pictures"]:
+        kept = {q["world"]: worlds[q["world"]] for q in suchi["pictures"] if q["world"] in worlds}      # in the order they were asked for, whichever came first
+        (out / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {w: {**m, **ek_nazar.andar_se(w, needs[w], kept)} for w, m in kept.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def ek_tasveer(p):
         world, target = p["world"], folder / f"{p['id']}.jpg"
         hukm = hashlib.sha1(p["prompt"].encode()).hexdigest()[:12]
         if before.get(world, {}).get("picture") == p["id"] and before[world].get("hukm", hukm) == hukm:      # ordered anew, it is drawn anew
             try:
                 target.write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
-                worlds[world] = before[world]
-                said["kept"] += 1
-                continue
+                with taala:
+                    worlds[world] = before[world]
+                    said["kept"] += 1
+                return
             except Exception:                            # its picture is not there: drawn again
                 pass
         order, bad = science_look(rang_kunji.fix_prompt(p["prompt"], key)[0] if key else p["prompt"]), []
@@ -185,25 +195,32 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
             if world not in before and phir_se_dekho(source, p["id"], target):      # drawn by an earlier run and not taken then: it is looked at once more before another is drawn (bi7-e and bi7-f: a fine kitchen, turned down for standing a little to the left)
                 found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
                 if not bad:
-                    worlds[world] = {**found, "hukm": hukm}
-                    said["kept"] += 1
-                    naksha()
-                    continue
+                    with taala:
+                        worlds[world] = {**found, "hukm": hukm}
+                        said["kept"] += 1
+                        naksha()
+                    return
             for baar in range(2):
                 png = folder / f"{p['id']}.png"
                 vm_studio.draw(client, order + (khel_tasveer.PHIR.format(why="; ".join(bad)[:600]) if bad else ""), png)
-                said["drawn"] += 1
+                with taala:
+                    said["drawn"] += 1
                 Image.open(png).convert("RGB").save(target, "JPEG", quality=JPEG_QUALITY)
                 png.unlink()
                 found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
                 if not bad:
-                    worlds[world] = {**found, "hukm": hukm}
+                    with taala:
+                        worlds[world] = {**found, "hukm": hukm}
                     break
         except Exception as exc:                         # one picture that does not come keeps nobody waiting
             bad = [f"{type(exc).__name__}: {str(exc)[:160]}"]
-        if bad:
-            said["baaki"][world] = "; ".join(bad)[:300]
-        naksha()                                         # after each: a job that is cut off leaves what it has made
+        with taala:
+            if bad:
+                said["baaki"][world] = "; ".join(bad)[:300]
+            naksha()                                         # after each: a job that is cut off leaves what it has made
+    # one picture is drawn at a time on this machine (``generate_image``), and looking at one takes half as long again: while one is looked at, the next is drawn (job an1-c, 1 January 2027: twenty pictures, 18 minutes, one after the other)
+    with ThreadPoolExecutor(max_workers=EK_SAATH) as pool:
+        list(pool.map(ek_tasveer, suchi["pictures"]))
     naksha()                                             # and when all were there already: a film asks this run for its places too
     summary["chitra"] = said
     return said
