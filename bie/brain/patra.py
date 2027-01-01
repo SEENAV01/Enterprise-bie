@@ -174,6 +174,13 @@ def padho(text: str, film: str) -> tuple:
     return ({"schema": LINES_SCHEMA, "film": film, "lines": tags}, {"schema": SOCH_SCHEMA, "film": film, "lines": soch}, problems)
 
 
+def khand(text: str, n: int):
+    """Where the row of line ``n`` stands in a sheet, all of it: (its start, the start of the next row or the end); None when it is not there."""
+    heads = [(m.start(), int(m.group(1))) for m in re.finditer(r"^[ \t]*(\d+)\s*\|", text, re.M)]
+    at = next((i for i, (_, k) in enumerate(heads) if k == n), None)
+    return None if at is None else (heads[at][0], heads[at + 1][0] if at + 1 < len(heads) else len(text))
+
+
 def _saaf(value) -> str:
     return re.sub(r"\s*\n\s*", " ", str(value)).strip()
 

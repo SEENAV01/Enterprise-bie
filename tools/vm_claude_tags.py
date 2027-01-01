@@ -293,6 +293,78 @@ Fix every one in the file it names, with small edits. Where a problem asks for s
 a truer name, a game's second step), think about that line or point itself before you write. Reply DONE."""
 
 
+THEEK = """You are BIE's writer. The form of what is to be seen in the films of heading {title} stands, and BIE's code found {kitne} things in it that are wrong. The rows they are in stand here whole, each with what is wrong and, for a line, what the teacher says on it.
+Write each of these rows again, whole, in the marks it has, with only what is wrong put right; all that is right stays word for word. The script is final. What you need is in this message: open no file.
+
+{rows}
+
+Write {work}/theek.txt: for each row its heading ("== ... ==") as it stands here, and under it the row, all of it, without what is wrong and without the teacher's words. Then reply DONE."""
+CHHOTI, CHHOTI_ROWS = 8, 10      # so few problems, in so few rows, are mended in a sitting of their own
+LIST_KA = re.compile(r"not in the (?:vastu-kosh|list)|is not listed|saamaan")      # to mend these he needs the lists
+
+
+def chhoti_rows(problems: list, work: Path, texts: dict) -> dict:
+    """{(its file, its line's number or its teaching point): (the row as it stands, [what is wrong in it], what the teacher says)} when a few problems are left and each names its row; {} when they are many, or one of them needs more than its row to be mended."""
+    from bie.brain import patra
+    out: dict = {}
+    if not 0 < len(problems) <= CHHOTI or any(LIST_KA.search(p) for p in problems):
+        return {}
+    for p in problems:
+        line, point = re.match(r"(film-([\w-]+)\.txt) lines? (\d+(?:, ?\d+)*)\b", p), re.match(r"(soch-([\w-]+)\.json) baat (\S+?):", p)
+        if line:
+            sheet = (work / line[1]).read_text(encoding="utf-8") if (work / line[1]).exists() else ""
+            for n in map(int, line[3].split(",")):
+                at = patra.khand(sheet, n)
+                if at is None:
+                    return {}
+                said = (texts.get(line[2]) or [])[n - 1:n]
+                out.setdefault((line[1], str(n)), (sheet[at[0]:at[1]].strip(), [], said[0] if said else ""))[1].append(p)
+        elif point:
+            form, _ = read_json(work / point[1], point[1])
+            baat = next((b for b in (form or {}).get("baatein") or [] if isinstance(b, dict) and str(b.get("point")) == point[3]), None)
+            if baat is None:
+                return {}
+            out.setdefault((point[1], point[3]), (json.dumps(baat, ensure_ascii=False), [], ""))[1].append(p)
+        else:
+            return {}
+    return out if len(out) <= CHHOTI_ROWS else {}
+
+
+def chhoti_task(rows: dict, work: Path, title: str) -> str:
+    said = lambda key, row: f"== {key[0]} {key[1]} ==\n" + "".join(f"WRONG: {w}\n" for w in row[1]) + (f"THE TEACHER SAYS: {row[2]}\n" if row[2] else "") + row[0]
+    return THEEK.format(title=title, kitne=sum(len(r[1]) for r in rows.values()), work=work, rows="\n\n".join(said(k, r) for k, r in rows.items()))
+
+
+def chhoti_lagao(rows: dict, work: Path) -> int:
+    """What he wrote (``theek.txt``) put in the place of the rows that were asked for, and of no others; how many were."""
+    from bie.brain import patra
+    path, done = work / "theek.txt", 0
+    parts = re.split(r"^== *(\S+) +(\S+) *==[ \t]*$", path.read_text(encoding="utf-8"), flags=re.M) if path.exists() else []
+    path.unlink(missing_ok=True)
+    for file, key, new in zip(parts[1::3], parts[2::3], parts[3::3]):
+        new = "\n".join(x for x in new.strip().splitlines() if not re.match(r"(?:WRONG|THE TEACHER SAYS):|```", x)).strip()
+        if (file, key) not in rows or not new:
+            continue
+        if file.startswith("film-"):
+            sheet = (work / file).read_text(encoding="utf-8")
+            at = patra.khand(sheet, int(key))
+            if at is None or patra.khand(new, int(key)) != (0, len(new)):      # one row, and that one
+                continue
+            (work / file).write_text(sheet[:at[0]] + new + "\n" + sheet[at[1]:], encoding="utf-8")
+        else:
+            try:
+                baat = json.loads(new)
+            except ValueError:
+                continue
+            form = json.loads((work / file).read_text(encoding="utf-8"))
+            if not isinstance(baat, dict) or str(baat.get("point")) != key:
+                continue
+            form["baatein"] = [baat if isinstance(b, dict) and str(b.get("point")) == key else b for b in form["baatein"]]
+            (work / file).write_text(json.dumps(form, ensure_ascii=False, indent=1), encoding="utf-8")
+        done += 1
+    return done
+
+
 def brief_lists(lists: dict) -> str:
     """The sawaal-suchi in short: every closed list with what each name is and what BIE's code does with it, the fields,
     and what code works out itself."""
@@ -912,6 +984,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             achha = {} if problems else {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
             first = 0 if problems or not (khel or bas_kyun) and banao() else MAX_ROUNDS + 1      # asked for the games of a right form, or its notes' answers: straight to them
+        chhoti = True
         for round_no in range(first, MAX_ROUNDS + 1):
             if round_no and not problems:                 # the form is right; what code could not draw from it is told once
                 task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
@@ -926,20 +999,32 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 task = TASK.format(**fill)
             else:
                 task = AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in problems[:80]))
-            cmd = command(task, work, binary=binary, env=env, session=session, hold=hold, model=model, effort=effort)
+            rows = chhoti_rows(problems, work, texts) if round_no and problems and chhoti else {}
+            if rows:                                      # a few rows are left: mended in a short sitting of their own, without the long one being read again (job an1-a: 639 thousand tokens for three rows of 150 lines)
+                was, before, number = {n: (work / n).read_bytes() for n, _ in rows}, len(problems), f"{round_no} (a few rows)"
+                task, sitting = chhoti_task(rows, work, fill["title"]), ""
+            else:
+                was, sitting, number = {}, session, round_no
+            cmd = command(task, work, binary=binary, env=env, session=sitting, hold=hold, model=model, effort=effort)
             step_started = time.time()
             try:
                 result = vm_claude.call_writer(cmd, env, run)
             except vm_claude.Limit as stop:
                 raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
-            session = str(result.get("session_id") or session)
+            session = session if rows else str(result.get("session_id") or session)
             got = vm_claude.usage_of(result)
             for k in usage:
                 usage[k] += got[k]
+            if rows:
+                chhoti_lagao(rows, work)
             problems = jaancho()
-            summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got,
+            summary["steps"].append({"round": number, "turns": result.get("num_turns"), "usage": got,
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
+            if rows and len(problems) >= before:          # it did not help: as it was, and the long sitting is asked from now on
+                for name, data in was.items():
+                    (work / name).write_bytes(data)
+                problems, chhoti = jaancho(), False
             if not problems:
                 achha = {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
                 left = banao()
