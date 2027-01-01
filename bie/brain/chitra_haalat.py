@@ -175,7 +175,7 @@ NAZAR = {"type": "object", "additionalProperties": False, "required": ["change",
 DEKHO = """Two pictures are attached: the first, and a second that was to be the same picture with only this changed: {hai}
 change: is that change in the second picture "plain" (seen at once, also on a phone), "weak" (one has to search for it) or "none".
 same: is all the rest the same place, the same objects, the same framing. Small differences of texture do not count.
-wrong: one short line when something in the second picture is false (a thing doubled, lost, of another kind, written words), else empty.
+wrong: one short line when something in the second picture is false in itself (a thing doubled, lost, fused, of another kind, written words), else empty. A detail of the change that is less strong than it was asked for is not false: when the change is plain, leave it empty.
 moved: for each of these names the point where it is in the SECOND picture, in percent of the width (x) and height (y) from the top left, only when it lies more than 3 percent from where it was: {names}. A name that did not move is left out."""
 
 

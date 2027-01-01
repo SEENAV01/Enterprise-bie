@@ -542,6 +542,7 @@ KARO_VERBS = {
     "soch": "what people wrongly think, in a cloud over the picture: {\"soch\": words, \"rahe\": 1 when a later line denies it}",
     "soch_toot": "the cloud breaks on the word that denies it: {\"soch_toot\": 1}",
 }
+LAMBA_LIKHO = 40                                # letters of the words beside a thing that the screen has room for
 KARO_EXTRA = tasveer_karo.SAATH | {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan", "jhat"}      # "hate": the later word of the same line on which these words go; "jhat": 1, the change is there at once, with nothing between
 
 
@@ -663,7 +664,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
     by_code = by_code or set()
     maps = tasveer_karo.jodo_jagah(maps, (karo or {}).get("jagah"))
     kosh, drawn = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}, {norm(k): v for k, v in (haalatein or {}).items()}
-    worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+    worlds = tasveer_karo.naapwali(maps, chhaya)
     given = (karo or {}).get("lines") or {}
     out = tasveer_karo.jagah_problems((karo or {}).get("jagah"), worlds)
     places = {norm(r.get("duniya")) for r in chhaya.get("lines") or []}
@@ -763,8 +764,8 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             for x in ([what] if verb == "chale" else []) + ([e["saath"]] if e.get("saath") else []):
                 if INSTRUMENT.search(str(x or "")):
                     out.append(f"line {n}, karo {k + 1}: {x!r} measures or shows; it does not go or push (job ph19a)")
-            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal", "soch") else "") or "")
-            if len(words) > (24 if verb == "bada" else soch_badal.LAMBAI if verb == "soch" else 40):
+            words = str(e.get("likho") or (what if verb in ("likho", "bada", "sawaal", "soch", "bole") else "") or "")
+            if len(words) > (24 if verb == "bada" else soch_badal.LAMBAI if verb == "soch" else LAMBA_LIKHO):
                 out.append(f"line {n}, karo {k + 1}: {words[:30]!r}… is too long for the screen")
             if e.get("shabd") and not on_word(text, e["shabd"]):
                 out.append(f"line {n}, karo {k + 1}: the line does not say {e['shabd']!r}")
@@ -1252,6 +1253,7 @@ class Writer:
         self.last_zoom = dict(FIRST_ZOOM)
         self.soch_khule: list = []         # the cloud of a wrong thought that still stands (``soch_badal``)
         self.dher_khade: dict = {}         # the things that stand in numbers in a world till a line changes them (``tasveer_karo``)
+        self.kone_khade: dict = {}         # how full each gauge in a corner stood last, by world (``tasveer_karo.kone_mein``)
         self.haalat: dict = {}             # {line: [the drawn state its picture goes to, the word]} (``tasveer_karo``)
         self.poochha: list = []            # the "?" that stand on things till their question is answered: [(line, its id)]
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
@@ -2050,7 +2052,7 @@ class Writer:
                                                   [_clip(goal[0]), _clip(goal[1], 4, BAND_TOP)]],
                                        "count": 1, "ms": round(max(1600.0, 0.6 * seconds(text) * 1000)), "loop": False,
                                        "to": "", "by": "", "size": 2.2, "stay": True})
-            elif verb in ("ghoome", "ruke", "chamke") and part_of(world, what):
+            elif verb in ("ghoome", "ruke", "chamke") and part_of(world, what) and not (verb == "chamke" and not now and self.shot_id in self.flipped):      # on a picture that goes from state to state no cut part lies: a ring, or its outline, lights it
                 s["acts"].append({"part": part_of(world, what)["id"],
                                   "do": {"ghoome": "spin", "ruke": "stop", "chamke": "glow"}[verb],
                                   "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": False})
@@ -2097,7 +2099,7 @@ class Writer:
                     s["sketch"].append(sk(sid, "text", [[50, 14]], "ink", on, str(what)))
                 if isinstance(e.get("kaata"), str) and s["sketch"] and s["sketch"][-1]["id"] == sid:      # words that the line denies are struck out on the word that denies them
                     (x, y), half = s["sketch"][-1]["points"][0], .62 * len(str(what)) + 1
-                    s["sketch"].append(sk(f"{sid}~k", "line", [[_clip(x - half, 2, 98), y + .2], [_clip(x + half, 2, 98), y + .2]], "red", on_word(text, e["kaata"]) or on))
+                    s["sketch"].append(sk(f"{sid}~k", "line", [[_clip(x - half, 2, 98), y - 1.3], [_clip(x + half, 2, 98), y - 1.3]], "red", on_word(text, e["kaata"]) or on))
             elif verb == "bada":
                 x, y = clear(str(what), [[50, 9], [50, 14], [50, 50], [50, 55], [50, 80], [30, 9], [70, 9]], 4.4) if now else (50, 14)
                 s["words"].append({"text": str(what), "do": "show", "on": on, "x": x, "y": y, "parts": [], "to": [],
@@ -4917,7 +4919,10 @@ class Writer:
         for k, x in enumerate(lines):
             for thing in [o for r in x["reacts"] for o in r.get("outputs") or []] + [m for m in x["moves"] if m.get("stay")]:
                 what = str(thing.get("what") or "")
-                if what not in studio_film.KIT["molecules"]:
+                if what not in studio_film.KIT["molecules"] or x.get("likhi") and "till" in thing:      # the form says itself how long it stays
+                    continue
+                if k + 1 < len(lines) and lines[k + 1].get("likhi"):      # the next line says all that is seen on it: what this one made is not in its way ("kachcha maal" lay on the H⁺ of the line before, 11.10.4 b line 3)
+                    thing["till"] = 0
                     continue
                 last = k
                 for j in range(k + 1, len(lines)):
@@ -7251,6 +7256,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
     w.feelings(shots)
+    tasveer_karo.kone(shots)
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})

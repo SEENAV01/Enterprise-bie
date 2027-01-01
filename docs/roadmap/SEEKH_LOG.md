@@ -9312,6 +9312,40 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 15:06 · The form had said it all, word by word, and the film threw it away (TG-228, TG-229)
+
+- **Why:** the film of a heading BIE had never met (11.10.4 b) was understood without its sound in 15 of 41 lines. Read beside the heading's form, most of the lines that said nothing had been told exactly in the form: on "bahar hawa" twelve beads stand outside, on "bahut kam" one goes in. Code had kept one happening of a line for painted places and guessed the rest from free words.
+- **Built (IMPLEMENTED with tests, branch jaan93):** `pal_karo.py` writes each word's moment in the fixed form (`chale`, `ginti`, `haalat`, `chamke`, `likho`, `soch`, ...), checks it as a maker's is checked, and says what it could not write. Then the three other films of the heading were rehearsed with it, on which it was not made, and what they lacked was built: matter by the size at which it is seen (drops, a stream, air, vapour, coins, a ball: `ROOP`), the way that the picture itself has (`raah_tasveer`), the thing that goes found in the words when only its taker is named, gauges and a hundred parts in a corner of the screen (`naap.star`, `naap.sau`), something said aloud, a thought that breaks in another place than where it was told, a crowd that goes when no line speaks of it, a thing that no eye has seen named when it lights first, a small partner placed where it is known to be met (`gyaan.taraf`: the water by PS II in the lumen, not in the membrane), and what has its word at the end of a line set out a little before it, or it was never seen.
+- **Measured (a rehearsal on the workspace, no AI; lines of painted places that code writes from the form):** film b 0 → 35 → 37 of 37; with only what film b had taught: a 22 of 36, c 16 of 28, d 31 of 38; after what these three taught: 34 of 36, 26 of 28, 36 of 38. Counted over the heading: 133 of 139. That a line is written does not say that it is understood: that is told by the one who watches without sound, on the studio machine.
+- **Looked at, line by line:** the water of a plant was a molecule as large as its leaf, going up beside the stem; it is a stream in the painted vessels now. Twelve CO₂ of line 19 stood in the air till line 32. A heap of H₂O lay by a bottle for six lines; the bottle's own level falls now.
+- **Open:** a map of India has no picture (none may be drawn by an image model; BIE has no way of its own for maps of places yet); a balance that tips; two things counted by one word; the understanding itself, on the next run.
+
+## 1 January 2027, 14:21 · A picture in every box that names a thing; the states of a heading's pictures have come (TG-227, TG-217)
+
+- **The states (an1-f, an1-g, an1-g2; 2.4 + 9.9 + 1.9 minutes):** the writer asked 12 more states for 10 of the 20 pictures of 11.10.4; Codex drew each as an edit of the first picture, and code put back what the edit had changed by the way. All 12 are there now. Looked at side by side: the door is shut and the same two people sit
+  in the same room; the maize plant droops, then dries; the tyre is flat; the pore is shut. One (the shut pore seen from the leaf's surface) was refused twice because its cells were "plump rather than limp", and came at the third drawing. The look is now told that a detail weaker than ordered is not false when the change itself is plain.
+- **Found for the whole book:** 24 of Biology's 270 showable ideas are trees, rings and loops whose boxes name what a learner has never seen (prothallus, renin, Panthera). BIE drew them as words.
+- **Built (IMPLEMENTED with tests, branch jaan92):** the writer says once for a heading which boxes name a thing that can be seen, and what is in its picture; six small pictures are one order on one plain ground, cut apart by code (holes, a white thing on a pale ground and lines drawn against the order are dealt with); one look that is not told which is
+  which must find each description at its own place; the board gives each box its room and lays its arrows again. In a ring, what only leads to it or from it stands within it.
+- **Cost, by reckoning:** 24 boxes are 4 pictures and 4 looks, not 24 and 24; about 20 KB for each small picture in the page.
+- **Tried:** the cutting, on a sheet of six things that Codex had drawn for a game on 29 December: six of six clean. No run of BIE has made such a board yet.
+- **Film 2.4 g, seen in rehearsal:** the acceleration's arrow ran from 0 to −10 in a fifth of a second and showed "−0.51" for an instant: what never changes is now there at once. A "y" that stood by itself in the sky is now the bar's own name ("y = 25 m").
+
+## 1 January 2027, 14:04 · A learner's own words find the question that is ready (TG-224)
+
+- **Why:** the tutor showed a list of doubts; a learner types his own, in his own spelling ("anaj ek sath q nahi dalte").
+- **Built (IMPLEMENTED with tests, branch jaan92):** in `tutor.js`, code alone: the words are brought to a common spelling, the rare word weighs most, and the kind of the question (why, why not, what if, from where, how many) is read. It asks "Do you mean this?" and never answers a question the learner did not choose. Where nothing fits it says that no checked answer is ready, and keeps the question on the device.
+- **Measured:** 16 of 16 sentences typed in our own spellings found the right one of ten ready questions; 5 of 5 that are about something else found none. These sentences are Claude's and the film is a small test film, so this proves the mechanism and not how well it will do with real learners.
+- **Open:** the questions kept on the device go nowhere yet; a register for the book needs a place to send them (privacy: Navin's word). A question that no ready answer fits needs an AI answer from the book (cost: Navin's word).
+
+## 1 January 2027, 14:02 · A face that speaks, from the heads BIE already had (TG-226)
+
+- **Asked by Navin** (1 January, 12:12): light acting, lips with the voice, a smile, a blink, puzzlement, astonishment.
+- **Found:** the eight heads that were painted on 30 December for each puppet of the games lie on one another to within two dots of 420. So a face can be cut across the nose: the eyes of one head over the mouth of another join without a seam, and eight pictures give fifteen faces and a blink for each. No new picture is needed.
+- **Built (IMPLEMENTED with tests, branch jaan92):** `honth.py`: the syllables of the Devanagari line that the voice reads, each with its length and its mouth, laid over the time in which the voice is heard; blinks; the joining. Rhubarb (MIT), tried on 1 January in the morning, is not needed for this: a script that is written as it sounds says it better than a recogniser made for English, and nothing has to be put on the studio machine.
+- **Sample (Claude's, not BIE output):** two heads, lines 11 and 12 of film b of 11.7.2 in the film's own voice, 13 seconds: she is puzzled and asks, he answers, she is astonished, both are glad.
+- **Open:** only 3 of the 2,276 lines of the scripts have a person whose face changes. Whether two companions come into the films is asked of Navin.
+
 ## 1 January 2027, 13:52 · The doubts ready beforehand (TG-225)
 
 - **Why:** the first layer of the tutor found seven questions for the 41 lines of film b of 11.10.4, and nine of its seventeen things had none.

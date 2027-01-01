@@ -2,7 +2,7 @@
  "schema": "bie.vastu-card/1",
  "id": "naap.dabba",
  "naam": "Naam ka dabba",
- "kya": "a box with a word and a line under it (one of three kinds, a term and its meaning); it can light up",
+ "kya": "a box with a word and a line under it (one of three kinds, a term and its meaning), and a small picture of it where BIE has one; it can light up",
  "shabd": [
   "dabba",
   "khaana",
@@ -60,7 +60,26 @@
    "min": 0,
    "max": 200,
    "kya": "how wide its word is at size 1 (0: as many letters as it has)"
+  },
+  "chitra": {
+   "type": "text",
+   "default": "",
+   "max": 60,
+   "kya": "its small picture (code sets it: dabbe_chitra), never told by a writer"
   }
+ },
+ "hisaab": {
+  "hai": "(chitra_l > 0.5) * (naam_l > 1.5)",
+  "bagal": "(chitra_l > 0.5) * (naam_l > 1.5) * (unchai < 13.5)",
+  "S": "agar(unchai < 13.5, min(unchai - 1.2, chaudai * 0.42), min(unchai - agar(neeche_l > 0, 6.4, 4.6), chaudai - 2))",
+  "W": "chaudai - S - 2",
+  "tx": "(S + 0.2) / 2",
+  "do": "naam_d < naam_l",
+  "don": "neeche_d < neeche_l",
+  "z": "min(min(2.6, W / (0.6 * max(1, naam_d))), (unchai - 1.6) / (1 + do * 1.12 + agar(neeche_l > 0, 0.65 * (1.35 + don * 1.15), 0)))",
+  "zn": "min(min(1.7, z * 0.68), W / (0.6 * max(1, neeche_d)))",
+  "H": "z * (1 + do * 1.12) + agar(neeche_l > 0, zn * (1.35 + don * 1.15), 0)",
+  "y0": "z * 0.8 - H / 2"
  },
  "banao": [
   {
@@ -88,6 +107,7 @@
    "chamak": "roshan"
   },
   {
+   "kab": "1 - hai",
    "text": "{naam}",
    "at": [
     "0",
@@ -97,6 +117,7 @@
    "rang": "white"
   },
   {
+   "kab": "1 - hai",
    "text": "{neeche}",
    "at": [
     "0",
@@ -106,12 +127,83 @@
    "rang": "grey"
   },
   {
+   "kab": "1 - hai",
    "text": "{neeche2}",
    "at": [
     "0",
     "4"
    ],
    "size": "min(1.8, (chaudai - 2.4) / (0.6 * max(1, max(neeche_l, neeche2_l))))",
+   "rang": "grey"
+  },
+  {
+   "kab": "hai",
+   "tasveer": "@chitra",
+   "box": [
+    "agar(bagal, 0.7 - chaudai / 2, 0 - S / 2)",
+    "agar(bagal, 0 - S / 2, 0.8 - unchai / 2)",
+    "S",
+    "S"
+   ]
+  },
+  {
+   "kab": "bagal",
+   "text": "{naam:0}",
+   "at": [
+    "tx",
+    "y0"
+   ],
+   "size": "z",
+   "rang": "white"
+  },
+  {
+   "kab": "bagal * do",
+   "text": "{naam:1}",
+   "at": [
+    "tx",
+    "y0 + z * 1.12"
+   ],
+   "size": "z",
+   "rang": "white"
+  },
+  {
+   "kab": "bagal * (neeche_l > 0)",
+   "text": "{neeche:0}",
+   "at": [
+    "tx",
+    "y0 + z * do * 1.12 + zn * 1.45"
+   ],
+   "size": "zn",
+   "rang": "grey"
+  },
+  {
+   "kab": "bagal * (neeche_l > 0) * don",
+   "text": "{neeche:1}",
+   "at": [
+    "tx",
+    "y0 + z * do * 1.12 + zn * 2.6"
+   ],
+   "size": "zn",
+   "rang": "grey"
+  },
+  {
+   "kab": "hai - bagal",
+   "text": "{naam}",
+   "at": [
+    "0",
+    "unchai / 2 - agar(neeche_l > 0, 3.3, 1.5)"
+   ],
+   "size": "min(2.6, (chaudai - 2) / (0.6 * max(1, naam_l)))",
+   "rang": "white"
+  },
+  {
+   "kab": "(hai - bagal) * (neeche_l > 0)",
+   "text": "{neeche}",
+   "at": [
+    "0",
+    "unchai / 2 - 1.1"
+   ],
+   "size": "min(1.7, (chaudai - 2) / (0.6 * max(1, neeche_l)))",
    "rang": "grey"
   }
  ],

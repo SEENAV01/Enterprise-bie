@@ -53,7 +53,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json", "shak.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json", "shak.json", "dabbe.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
@@ -876,6 +876,27 @@ def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script
     return {**out, "pictures": len(pictures), **({"haalat": states} if states else {}), **({"nahi": bina} if bina else {}), **({"baaki": bad[:40]} if bad else {})}
 
 
+def dabbe_kaam(ask, work: Path, title: str, thought: dict, texts: dict, before: dict) -> dict:
+    """dabbe.json: which boxes of the heading's boards show a small picture of what they name, and what is in it (``bie/brain/dabbe_chitra.py``, NIYAM TG-227); asked once for all its films. ``before``: an earlier run's; a word that it has spoken of is not asked for again. {} when no film has such a board."""
+    from bie.brain import dabbe_chitra as dc
+    want = dc.kaunse(thought, texts)
+    if not want:
+        return {}
+    kaha = {dc.norm(c["naam"]): {"hai": c["hai"]} for c in before.get("chitra") or []} | {dc.norm(w): {"nahi": why} for w, why in (before.get("nahi") or {}).items()}
+    left = {k: x for k, x in want.items() if k not in kaha}
+    out, sitting, bad, got = {"dabbe": len(want), "asked": len(left), "calls": 0}, "", [], {}
+    task = dc.poochho(left, title, work) if left else ""
+    (work / "dabbe.json").unlink(missing_ok=True)
+    while task and out["calls"] < 2:
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        got, bad = dc.parkho(read_json(work / "dabbe.json", "dabbe.json")[0], left)
+        task = dc.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:30])) if bad else ""
+    made = dc.suchi(want, {**{k: kaha[k] for k in want if k in kaha}, **got}, before)
+    (work / "dabbe.json").write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "chitra": len(made["chitra"]), "nahi": len(made["nahi"]), **({"baaki": bad[:30]} if bad else {})}
+
+
 def pichhe_likho(out: Path, source: str) -> None:
     """The run that this one goes on from, named where whoever reads this one finds it (``vm_studio.PICHHE``)."""
     import vm_studio
@@ -1161,6 +1182,12 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                     pichhe_likho(out, args.chhaya)
             except (Exception, SystemExit) as exc:       # each film orders its own then, as before
                 summary["chitra"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            try:                                          # and the small pictures in the boxes of their boards
+                said_ = dabbe_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, texts, (vm_studio.maybe_json(args.chhaya, "dabbe.json") or {}) if getattr(args, "chhaya", "") else {})
+                if said_:
+                    summary["dabbe"] = said_
+            except (Exception, SystemExit) as exc:       # a box keeps its word then
+                summary["dabbe"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why

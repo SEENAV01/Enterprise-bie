@@ -60,7 +60,7 @@ SHOTS = {"long": (5, 12), "short": (2, 5)}
 # haze (Navin, 2 December 2026, a scent seen as a soft mist) is described below and played by the player, but it was
 # missing here, so a maker's form could not ask for it (the VM film of 3 December showed white sparkles instead)
 EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke", "haze")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
@@ -3100,6 +3100,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
+                      **({"kona": shot["kona"]} if shot.get("kona") else {}),      # gauges and hundreds in a corner of the screen, over a painted picture (bie/brain/tasveer_karo.py)
                       # a chain's world: the diary of its game, bent to this voice (bie/brain/ghatna_film.py)
                       **({"ghatna": ghatna_film.for_player(shot["ghatna"], sentences, kahani, images.get(shot.get("id")) or None)} if shot.get("ghatna") else {}),
                       # a thing that runs on a way of the picture by the law of energy (bie/brain/patri.py)
@@ -3112,7 +3113,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     data = finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
                               "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
-    used = [x["card"] for shot in shots for x in shot.get("vastu") or []]
+    used = [x["card"] for shot in shots for x in [*(shot.get("vastu") or []), *(shot.get("kona") or [])]]
     if used:
         from . import vastu
         data["vastu"] = vastu.cards_of(used)
@@ -4392,6 +4393,9 @@ def in_time(moves: list, seconds: float) -> list:
             at = float(move.get("at") if move.get("at") is not None else 0.3)
             ms = float(move.get("ms") or 2400)
             count = max(1, min(12, int(move.get("count") or 1)))
+            if move.pop("jaldi", None):                                   # the fixed form on a painting: where its word is among the line's last, it sets out a little before it, or it is not seen at all (11.10.4c line 5: the fresh air that the shut door stops)
+                at = max(0.1, min(at, seconds - 0.2 - float(move.get("der") or 0) - min(ms, 1500.0) / 1000 * (1 + 0.85 * (count - 1) / count)))
+                move["at"] = round(at, 2)
             last = at + ms / 1000 * (1 + 0.85 * (count - 1) / count)       # the last of a few leaves a little later
             if last > seconds - 0.2 and seconds - 0.2 - at > 0.8:
                 move["ms"] = int(round(max(800.0, (seconds - 0.2 - at) * 1000 / (1 + 0.85 * (count - 1) / count))))

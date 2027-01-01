@@ -75,6 +75,8 @@ FACTS = {
     "ph_sign": -1,                                                                 # more H⁺, lower pH (ncert-chem-ph)
     "prefix": {"inter": "between", "intra": "within", "extra": "outside"},          # latin
 }
+# on which side of a thing its own small partners are met (ncert-bio-11): a water that BIE draws by PS II stands in the lumen, and not inside the membrane or over it
+PAAS_KI_TARAF = {("water", "ps2"): "lumen", ("oxygen", "ps2"): "lumen", ("nadp", "fnr"): "stroma", ("nadph", "fnr"): "stroma", ("nadp", "ps1"): "stroma", ("nadph", "ps1"): "stroma"}
 # where a process happens (ncert-bio-11, ncert-bio-resp)
 PROCESS_SITE = {
     "respiration": (r"(?:aerobic\s+)?respiration|shwasan", "mitochondria", r"mitochondri\w*|cytoplasm|koshika\s*dravya"),
@@ -838,3 +840,9 @@ def _source_of(claim: Claim) -> str:
 def outcomes(text: str) -> list:
     """[(claim, outcome, why)] for every claim the line makes."""
     return [(c, *judge(c)) for c in read(text)]
+
+
+def taraf(naam: str, paas: str) -> str:
+    """The compartment in which a thing is met beside what ``paas`` names ("Paani", "PS II paas se": "lumen"); "" when nothing is known of it."""
+    hai = lambda who, text: any(re.search(rf"(?i)(?<!\w){p}(?!\w)", text or "") for p in NAMES[who])
+    return next((side for (a, b), side in PAAS_KI_TARAF.items() if hai(a, naam) and hai(b, paas)), "")

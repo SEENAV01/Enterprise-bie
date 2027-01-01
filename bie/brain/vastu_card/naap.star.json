@@ -1,0 +1,556 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.star",
+ "naam": "Kitna bhara (a level)",
+ "kya": "how full or how much, without a number: a thermometer, a battery, a bottle, a glass, a bucket or a spoon whose level rises and falls; it stands in a corner of the screen, where a painted one cannot move",
+ "shabd": [
+  "star",
+  "bhara",
+  "khaali"
+ ],
+ "ghar": "kona",
+ "maan": {
+  "bhara": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "how full it is",
+   "dheere": true
+  },
+  "roop": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 6,
+   "kya": "what it looks like: 1 a thermometer, 2 a battery, 3 a bottle, 4 a glass, 5 a spoon, 6 a bucket"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, under it"
+  },
+  "rang": {
+   "type": "color",
+   "default": "blue",
+   "kya": "the colour of what is in it"
+  }
+ },
+ "banao": [
+  {
+   "rect": [
+    "-9",
+    "-13.6",
+    "18",
+    "28"
+   ],
+   "gol": 1.8,
+   "bhara": 1,
+   "rang": "#0d1d2a",
+   "op": 0.88
+  },
+  {
+   "rect": [
+    "-9",
+    "-13.6",
+    "18",
+    "28"
+   ],
+   "gol": 1.8,
+   "mota": 0.16,
+   "rang": "#ffffff",
+   "op": 0.28
+  },
+  {
+   "kab": "abs(roop - 1) < 0.5",
+   "rect": [
+    "-1.7",
+    "-11.4",
+    "3.4",
+    "17.4"
+   ],
+   "gol": 1.7,
+   "bhara": 1,
+   "rang": "#dfeaf0",
+   "op": 0.9
+  },
+  {
+   "kab": "abs(roop - 1) < 0.5",
+   "circle": [
+    "0",
+    "6.6",
+    "2.9"
+   ],
+   "bhara": 1,
+   "rang": "#dfeaf0",
+   "op": 0.9
+  },
+  {
+   "kab": "abs(roop - 1) < 0.5",
+   "circle": [
+    "0",
+    "6.6",
+    "2.15"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "abs(roop - 1) < 0.5",
+   "rect": [
+    "-0.75",
+    "4.6 - 14.6 * bhara",
+    "1.5",
+    "14.6 * bhara + 1"
+   ],
+   "gol": 0.7,
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "abs(roop - 1) < 0.5",
+   "dohrao": {
+    "i": "i",
+    "n": "8"
+   },
+   "line": [
+    "2.3",
+    "4.2 - 2 * i",
+    "2.3 + agar(mod(i, 2) < 0.5, 1.6, 0.9)",
+    "4.2 - 2 * i"
+   ],
+   "mota": 0.2,
+   "rang": "white",
+   "op": 0.85
+  },
+  {
+   "kab": "abs(roop - 2) < 0.5",
+   "rect": [
+    "-1.7",
+    "-11.6",
+    "3.4",
+    "1.8"
+   ],
+   "gol": 0.5,
+   "bhara": 1,
+   "rang": "#c9d6dd"
+  },
+  {
+   "kab": "abs(roop - 2) < 0.5",
+   "rect": [
+    "-4.4",
+    "-10",
+    "8.8",
+    "19"
+   ],
+   "gol": 1.1,
+   "bhara": 1,
+   "rang": "#16252f"
+  },
+  {
+   "kab": "(abs(roop - 2) < 0.5) * (bhara > 0.26)",
+   "rect": [
+    "-3.7",
+    "8.3 - 17.6 * bhara",
+    "7.4",
+    "17.6 * bhara"
+   ],
+   "gol": 0.6,
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(abs(roop - 2) < 0.5) * (bhara <= 0.26) * (bhara > 0.01)",
+   "rect": [
+    "-3.7",
+    "8.3 - 17.6 * bhara",
+    "7.4",
+    "17.6 * bhara"
+   ],
+   "gol": 0.5,
+   "bhara": 1,
+   "rang": "red"
+  },
+  {
+   "kab": "abs(roop - 2) < 0.5",
+   "rect": [
+    "-4.4",
+    "-10",
+    "8.8",
+    "19"
+   ],
+   "gol": 1.1,
+   "mota": 0.42,
+   "rang": "#c9d6dd"
+  },
+  {
+   "kab": "abs(roop - 3) < 0.5",
+   "rect": [
+    "-1.5",
+    "-12",
+    "3",
+    "1.7"
+   ],
+   "gol": 0.4,
+   "bhara": 1,
+   "rang": "#2f7fb5"
+  },
+  {
+   "kab": "abs(roop - 3) < 0.5",
+   "poly": [
+    [
+     "-1.3",
+     "-10.2"
+    ],
+    [
+     "1.3",
+     "-10.2"
+    ],
+    [
+     "1.3",
+     "-8.4"
+    ],
+    [
+     "4",
+     "-5.4"
+    ],
+    [
+     "4",
+     "9"
+    ],
+    [
+     "-4",
+     "9"
+    ],
+    [
+     "-4",
+     "-5.4"
+    ],
+    [
+     "-1.3",
+     "-8.4"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#dff1fa",
+   "op": 0.22
+  },
+  {
+   "kab": "(abs(roop - 3) < 0.5) * (bhara > 0.01)",
+   "rect": [
+    "-3.7",
+    "8.7 - 13.9 * bhara",
+    "7.4",
+    "13.9 * bhara"
+   ],
+   "gol": 0.5,
+   "bhara": 1,
+   "rang": "rang",
+   "op": 0.92
+  },
+  {
+   "kab": "(abs(roop - 3) < 0.5) * (bhara > 0.01)",
+   "line": [
+    "-3.5",
+    "8.7 - 13.9 * bhara",
+    "3.5",
+    "8.7 - 13.9 * bhara"
+   ],
+   "mota": 0.34,
+   "rang": "white",
+   "op": 0.9
+  },
+  {
+   "kab": "abs(roop - 3) < 0.5",
+   "poly": [
+    [
+     "-1.3",
+     "-10.2"
+    ],
+    [
+     "1.3",
+     "-10.2"
+    ],
+    [
+     "1.3",
+     "-8.4"
+    ],
+    [
+     "4",
+     "-5.4"
+    ],
+    [
+     "4",
+     "9"
+    ],
+    [
+     "-4",
+     "9"
+    ],
+    [
+     "-4",
+     "-5.4"
+    ],
+    [
+     "-1.3",
+     "-8.4"
+    ]
+   ],
+   "mota": 0.34,
+   "rang": "#dff1fa"
+  },
+  {
+   "kab": "abs(roop - 4) < 0.5",
+   "poly": [
+    [
+     "-5.2",
+     "-9"
+    ],
+    [
+     "5.2",
+     "-9"
+    ],
+    [
+     "3.9",
+     "8.6"
+    ],
+    [
+     "-3.9",
+     "8.6"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#dff1fa",
+   "op": 0.2
+  },
+  {
+   "kab": "(abs(roop - 4) < 0.5) * (bhara > 0.01)",
+   "poly": [
+    [
+     "-3.75 - 1.2 * bhara",
+     "8.3 - 16.2 * bhara"
+    ],
+    [
+     "3.75 + 1.2 * bhara",
+     "8.3 - 16.2 * bhara"
+    ],
+    [
+     "3.75",
+     "8.3"
+    ],
+    [
+     "-3.75",
+     "8.3"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "op": 0.92
+  },
+  {
+   "kab": "(abs(roop - 4) < 0.5) * (bhara > 0.01)",
+   "line": [
+    "-3.6 - 1.2 * bhara",
+    "8.3 - 16.2 * bhara",
+    "3.6 + 1.2 * bhara",
+    "8.3 - 16.2 * bhara"
+   ],
+   "mota": 0.34,
+   "rang": "white",
+   "op": 0.9
+  },
+  {
+   "kab": "abs(roop - 4) < 0.5",
+   "poly": [
+    [
+     "-5.2",
+     "-9"
+    ],
+    [
+     "5.2",
+     "-9"
+    ],
+    [
+     "3.9",
+     "8.6"
+    ],
+    [
+     "-3.9",
+     "8.6"
+    ]
+   ],
+   "mota": 0.36,
+   "rang": "#dff1fa"
+  },
+  {
+   "kab": "abs(roop - 6) < 0.5",
+   "curve": {
+    "i": "u",
+    "se": "pi",
+    "tak": "2 * pi",
+    "n": 40,
+    "x": "5.9 * cos(u)",
+    "y": "-5.2 + 6 * sin(u)"
+   },
+   "mota": 0.5,
+   "rang": "#b9c6cd"
+  },
+  {
+   "kab": "abs(roop - 6) < 0.5",
+   "poly": [
+    [
+     "-6.4",
+     "-5.2"
+    ],
+    [
+     "6.4",
+     "-5.2"
+    ],
+    [
+     "4.5",
+     "8.8"
+    ],
+    [
+     "-4.5",
+     "8.8"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "#dff1fa",
+   "op": 0.2
+  },
+  {
+   "kab": "(abs(roop - 6) < 0.5) * (bhara > 0.01)",
+   "poly": [
+    [
+     "-4.35 - 1.65 * bhara",
+     "8.5 - 12.6 * bhara"
+    ],
+    [
+     "4.35 + 1.65 * bhara",
+     "8.5 - 12.6 * bhara"
+    ],
+    [
+     "4.35",
+     "8.5"
+    ],
+    [
+     "-4.35",
+     "8.5"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "op": 0.92
+  },
+  {
+   "kab": "(abs(roop - 6) < 0.5) * (bhara > 0.01)",
+   "line": [
+    "-4.2 - 1.65 * bhara",
+    "8.5 - 12.6 * bhara",
+    "4.2 + 1.65 * bhara",
+    "8.5 - 12.6 * bhara"
+   ],
+   "mota": 0.34,
+   "rang": "white",
+   "op": 0.9
+  },
+  {
+   "kab": "abs(roop - 6) < 0.5",
+   "poly": [
+    [
+     "-6.4",
+     "-5.2"
+    ],
+    [
+     "6.4",
+     "-5.2"
+    ],
+    [
+     "4.5",
+     "8.8"
+    ],
+    [
+     "-4.5",
+     "8.8"
+    ]
+   ],
+   "mota": 0.42,
+   "rang": "#c9d6dd"
+  },
+  {
+   "kab": "abs(roop - 5) < 0.5",
+   "line": [
+    "4.6",
+    "-0.6",
+    "8",
+    "-10.6"
+   ],
+   "mota": 1,
+   "rang": "#b9c6cd"
+  },
+  {
+   "kab": "abs(roop - 5) < 0.5",
+   "curve": {
+    "i": "u",
+    "se": "0",
+    "tak": "pi",
+    "n": 40,
+    "x": "-1.4 + 6.2 * cos(u)",
+    "y": "6.4 * sin(u) - 0.4"
+   },
+   "bhara": 1,
+   "rang": "#8d9ba3"
+  },
+  {
+   "kab": "(abs(roop - 5) < 0.5) * (bhara > 0.01)",
+   "mano": {
+    "s": "1 - bhara",
+    "v": "atan2(s, sqrt(1 - s * s))"
+   },
+   "curve": {
+    "i": "u",
+    "se": "v",
+    "tak": "pi - v",
+    "n": 40,
+    "x": "-1.4 + 5.5 * cos(u)",
+    "y": "5.6 * sin(u) - 0.2"
+   },
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "abs(roop - 5) < 0.5",
+   "curve": {
+    "i": "u",
+    "se": "0",
+    "tak": "pi",
+    "n": 40,
+    "x": "-1.4 + 6.2 * cos(u)",
+    "y": "6.4 * sin(u) - 0.4"
+   },
+   "mota": 0.4,
+   "rang": "#dfe8ec"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "12.4"
+   ],
+   "size": "min(1.9, 15.6 / max(5, naam_l * 0.56))",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-13.6"
+  ]
+ }
+}
