@@ -71,7 +71,7 @@ def sawaal(rows: list, asli: list | None = None, texts: dict | None = None) -> l
     return out
 
 
-def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None = None, kosh: dict | None = None, shak: list = ()) -> dict:
+def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None = None, kosh: dict | None = None, shak: list = (), badlav: dict | None = None) -> dict:
     """What the layer knows of one film. ``shak``: the doubts that were written and read for it beforehand (``bie.shak/1``), each with its thing and its line. ``where``: {line: its world}; ``rows``: the rows of its notes, as they are read; ``asli``: the same as the form has them; ``kosh``: names in the screen's language."""
     kosh, texts = kosh or {}, {}
     n = 0
@@ -83,14 +83,21 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
     for m in shak:
         asked.append({"id": f"s{len(asked) + 1}", "kism": str(m.get("kism") or "kyun"), "q": m.get("q_en") or m["q"], "a": [m.get("a_en") or m["a"]], "n": int(m["n"]), "_said": [m["q"]], "_lines": [{"hisse": [m.get("cheez")]}]})
     things, kahan = [], {}
+    placed = {v["naam"] for shot in film.get("shots", []) for v in shot.get("vastu") or [] if v.get("card")}
+    mapped = {spot for m in (maps or {}).get("worlds", {}).values() for spot in m.get("at", {})}
     for key, c in (film.get("cheezein") or {}).items():
         names = [x for x in c.get("names") or [] if str(x).strip()]
-        if not names or key.startswith("abstract."):                        # a box, a meter, a thought's cloud: nothing that a learner asks about by its name
+        # A drawn thing with an identity and geometry is touchable even on a diagram.
+        drawn = next((a for a in names if a in placed and a in mapped), None)
+        # a box, a meter, a thought's cloud: nothing that a learner asks about by its name
+        if not names or (key.startswith("abstract.") and not drawn):
             continue
         lines = sorted({int(x) for x in c.get("lines") or []} | {n for n, t in texts.items() if any(_bola(x, t) for x in names)})
         mine = [q["id"] for q in asked if _chhua(names, q["_lines"], *q["_said"])]
         if lines:
             things.append({"id": key, "naam": str(kosh.get(names[0]) or names[0]), "lines": lines, "sawaal": mine})
+            if drawn:
+                things[-1]["vastu"] = drawn
             for world, m in ((maps or {}).get("worlds") or {}).items():
                 for spot, at in (m.get("at") or {}).items():
                     if at and any(_shabd(spot) == _shabd(a) for a in names):
@@ -104,7 +111,14 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
         said = str((q.pop("_said") or [""])[0] or "")
         q["milan"] = _shabd(" ".join([q["q"], said if said != q["q"] else "", *(names[c] for c in of[q["id"]][:3])]))      # by these words a question typed by a learner finds it, in the voice's language and the screen's
         q.pop("_lines")
-    return {"schema": SCHEMA, "cheez": things, "sawaal": asked, "kahan": kahan, "duniya": {str(k): v for k, v in sorted(where.items())}, "kitni": KITNI, "aage": AAGE}
+    if badlav:
+        for x in badlav["things"]:
+            thing = next((c for c in things if c["id"] == x["id"]), None)
+            if thing is None:
+                thing = {"id": x["id"], "lines": x["lines"], "sawaal": []}
+                things.append(thing)
+            thing["naam"] = x["label"]
+    return {**({"badlav": badlav} if badlav else {}), "schema": SCHEMA, "cheez": things, "sawaal": asked, "kahan": kahan, "duniya": {str(k): v for k, v in sorted(where.items())}, "kitni": KITNI, "aage": AAGE}
 
 
 def page_par(page: str, data: dict) -> str:
@@ -112,8 +126,11 @@ def page_par(page: str, data: dict) -> str:
     if NISHAN in page:
         a = page.index(NISHAN)
         page = page[:a] + page[page.index(NISHAN, a + 1) + len(NISHAN):]
-    at = page.rindex("</body>")
-    layer = f'{NISHAN}<script type="application/json" id="bie-tutor">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script><script>{JS.read_text(encoding="utf-8")}</script>{NISHAN}'
+    at = page.rindex("</body>") if "</body>" in page else len(page)
+    js = JS.read_text(encoding="utf-8")
+    if data.get("badlav"):
+        js = "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("tutor_samajh.js", "tutor_badlav.js")) + "\n" + js
+    layer = f'{NISHAN}<script type="application/json" id="bie-tutor">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script><script>{js}</script>{NISHAN}'
     return page[:at] + layer + page[at:]
 
 
