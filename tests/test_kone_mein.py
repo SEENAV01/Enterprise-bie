@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from bie.brain import chhaya_film, pal_karo, parda_bhasha, studio_film, tasveer_karo, vastu
+from bie.brain import chhaya_film, gyaan, pal_karo, parda_bhasha, studio_film, tasveer_karo, vastu
 
 GHAR, MOLECULE = "Ghar ki tanki", "Paani ke molecule"
 AT = {"Tanki": [70, 14], "Nal": [30, 52], "Aangan": [30, 66], "Khidki": [52, 40], "Munna": [14, 44], "paani ki naali": [[68, 18], [62, 20], [56, 24], [48, 30], [40, 38], [33, 46]], "Deewar": [90, 50]}
@@ -39,7 +39,7 @@ class WhatItLooksLike(unittest.TestCase):
         maps = json.loads(json.dumps(MAPS))
         got = tasveer_karo.naapwali(maps, {"duniya": [{"naam": GHAR, "scale": "roz"}]})
         self.assertEqual(got[chhaya_film.norm(GHAR)]["naap"], "roz")
-        self.assertIs(got[chhaya_film.norm(GHAR)], maps["worlds"][GHAR])
+        self.assertEqual(maps, MAPS)                                                      # the map that was given stays as it was
 
 
 class TheWayItGoes(unittest.TestCase):
@@ -150,6 +150,24 @@ class WordsAndThoughts(unittest.TestCase):
     def test_words_by_a_thing_that_cannot_be_shown_are_written_still(self):
         got, _ = likho([("Deewar teen metre oonchi hai", GHAR, pal("teen metre", "Khidki", "pakadna-chhodna", "haath naape, label: 3 m"))])
         self.assertEqual(got[1], [{"likho": "3 m", "par": "Khidki"}])
+
+
+class WhatIsItsName(unittest.TestCase):
+    def test_a_thing_no_eye_has_seen_has_its_name_when_it_lights_first_and_a_tank_has_none(self):
+        maps = {"worlds": {"Patti ka cell": {"picture": "cell-1", "at": {"Nucleus": [40, 40], "Gamla": [70, 60]}}}}
+        kosh = [{"naam": "Nucleus", "scale": "koshika"}, {"naam": "Gamla", "scale": "roz"}]
+        lines = ["Yeh nucleus hai", "Nucleus hi hukm deta hai", "Gamla bahar hai"]
+        rows = [pal("nucleus", "Nucleus", "chamakna", "nucleus chamke"), pal("hukm", "Nucleus", "chamakna", "nucleus chamke"), pal("Gamla", "Gamla", "chamakna", "gamla chamke")]
+        got = pal_karo.likho({"lines": [{"n": n, "pal": [p]} for n, p in enumerate(rows, 1)]}, {"duniya": [{"naam": "Patti ka cell", "scale": "koshika"}], "lines": [{"n": n, "duniya": "Patti ka cell", "kriya": "chamakna", "shabd": p["shabd"]} for n, p in enumerate(rows, 1)]}, lines, maps, kosh)["lines"]
+        self.assertEqual([[k for e in got[n] for k in e if k in ("chamke", "likho")] for n in "123"], [["chamke", "likho"], ["chamke"], ["chamke"]])
+
+
+class WhereItIsMet(unittest.TestCase):
+    def test_water_by_ps_ii_stands_in_the_lumen(self):
+        maps = {"worlds": {"PS II paas se": {"picture": "p", "at": {"PS II": [40, 50], "lumen (neeche)": [70, 70], "stroma (upar)": [43, 16]}}}}
+        got = pal_karo.likho({"lines": [{"n": 1, "pal": [pal("Paani", "Paani", "dikhna", "paani kone mein")]}]}, {"duniya": [{"naam": "PS II paas se", "scale": "anu"}], "lines": [{"n": 1, "duniya": "PS II paas se", "kriya": "dikhna", "shabd": "Paani"}]}, ["Paani yahan tootta hai"], maps, KOSH)
+        self.assertEqual(got["jagah"]["PS II paas se"]["Paani ki jagah"]["at"], [70.0, 70.0])
+        self.assertEqual((gyaan.taraf("O₂", "PS II"), gyaan.taraf("Paani", "Tanki")), ("lumen", ""))
 
 
 class WhatIsUsedUp(unittest.TestCase):

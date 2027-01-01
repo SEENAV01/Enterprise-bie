@@ -45,6 +45,7 @@ ROOP = ((re.compile(r"(?i)\b(?:boond\w*|drops?|aansu|paseen\w*)\b"), "drop", "bl
         (re.compile(r"(?i)\b(?:chingari\w*|sparks?)\b"), "spark", "gold"), (re.compile(r"(?i)\b(?:dhoop|kiran\w*|ujala)\b"), "light", "gold"))
 DRAV = re.compile(r"(?i)\b(?:paani|pani|jal|water|ghol|ras|khoon|tel|doodh|boond\w*)\b")      # what is wet: at sizes that one sees it goes as drops, and as a stream along a way that the picture has for it
 BAHTE = ("drop", "water", "bhaap", "hawa")      # never one alone, unless the line says one
+ROK_DOOR = 20                                   # what is stopped at a place comes from at least so far
 MUH = 7                                         # a way that ends so near the place leads into it: nothing bends back to the point that the map has for its middle
 PAAS_RAAH = 13                                  # so near a painted way the two ends of a going lie, and it goes along that way
 PAIMANE = {"thermometer": 1, "battery": 2, "bottle": 3, "gilaas": 4, "chammach": 5, "baalti": 6, "meter": 7}      # the gauge's looks (card naap.star); a meter with a needle is a card of its own
@@ -85,13 +86,13 @@ def jodo_jagah(maps: dict, jagah) -> dict:
 
 
 def naapwali(maps: dict, chhaya: dict) -> dict:
-    """{a world's name: its map, with the size at which it is seen ("naap")}: what is water in a root is a molecule by an enzyme."""
+    """{a world's name: its map, with the size at which it is seen ("naap")}: what is water in a root is a molecule by an enzyme. The given maps stay as they are."""
     from .chhaya_film import norm
     size = {norm(d.get("naam")): str(d.get("scale") or "") for d in chhaya.get("duniya") or []}
-    out = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+    out = {norm(k): dict(v) if isinstance(v, dict) else v for k, v in (maps.get("worlds") or {}).items()}
     for k, v in out.items():
         if isinstance(v, dict) and size.get(k):
-            v["naap"] = size[k]                                          # (the map itself is the writer's: others read in it what the writer put there)
+            v["naap"] = size[k]
     return out
 
 
@@ -272,6 +273,7 @@ def shabd_par(film: dict, flips: dict, rows: list) -> dict:
 def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, sid: str, on: str) -> bool:
     """One entry of the form on a painted picture put into the line ``s``; False: it is one of the form's older words, which ``by_karo`` shows itself."""
     from . import chhaya_film as cf
+    world = dict(world, naap=str((w.duniya.get(cf.norm(row.get("duniya"))) or {}).get("scale") or ""))
     if verb == "chale":
         flows = e.get("se") and kya(e["chale"], w.vastu, world)[0] in BAHTE      # air and water go as air and water, and no cut piece of the painted ones slides over the picture
         if cf.part_of(world, e["chale"]) and not flows or not (e.get("se") or e.get("kitne") or e.get("phir") or e.get("chaal")):
@@ -369,7 +371,7 @@ def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: di
     what = "drop" if what == "water" else what
     ms = round(max(1400.0, min(4200.0, .5 * cf.seconds(text) * 1000)) * {"tez": .6, "dheema": 1.6}.get(speed, 1.0))
     size = round(cf.fit_size(what, 2.0 if n == 1 else 1.6), 2) if what not in BAHTE else {"drop": 1.1, "hawa": 1.5, "bhaap": 1.4}[what]
-    one = {"what": what, "colour": rang, "label": "", "loop": False, "to": "", "by": "", "size": size, "on": on, **({"sidha": True} if what == "drop" else {})}
+    one = {"what": what, "colour": rang, "label": "", "loop": False, "to": "", "by": "", "size": size, "on": on, "jaldi": 1, **({"sidha": True} if what == "drop" else {})}
     if phir == "rahe":
         ends, one["size"] = baitho(world, e["tak"], b, n, what, size) if n > 1 else ([b], size)
         for i, end in enumerate(ends):
@@ -378,9 +380,18 @@ def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: di
     else:
         if phir in ("laute", "atke"):                                    # it does not get through: it comes up to the place, and not into it (the CO₂ that was stopped lay on the water that stood in the pore)
             far = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625)
+            if 0 < far < ROK_DOOR:                                       # it is seen to come: from far enough away, as far as the picture reaches
+                a = [min(max(b[0] + (a[0] - b[0]) * ROK_DOOR / far, 3), 97), min(max(b[1] + (a[1] - b[1]) * ROK_DOOR / far, 5), cf.BAND_TOP - 3)]
+                far = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625)
             k = max(.5, 1 - 4.5 / far) if far else 1
             b = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
-        s["moves"].append({**one, "points": [clip(a), *(clip(p) for p in way[1:-1]), clip(b)], "count": n, "ms": ms, "how": PHIR[phir]})
+        if phir == "atke" and n > 1:                                     # they wait there, one behind the other, to the line's end
+            n, tall = min(n, 3), _naap(what, size, 3)[1]                 # (three that wait are enough: more lie on one another)
+            for i in range(n):
+                back = [b[0], b[1] + (i - (n - 1) / 2) * tall]
+                s["moves"].append({**one, "points": [clip(a), *(clip(p) for p in way[1:-1]), clip(back)], "count": 1, "ms": ms, "how": PHIR[phir], "stay": True, "till": 0, "der": round(.28 * i, 2)})
+        else:
+            s["moves"].append({**one, "points": [clip(a), *(clip(p) for p in way[1:-1]), clip(b)], "count": n, "ms": ms, "how": PHIR[phir], **({"stay": True, "till": 0} if phir == "atke" else {})})
         ends = [b]
     if what in ("dot", "hawa", "bhaap") and (what == "dot" or cf.spoken(text, str(e["chale"]))):                                 # a bead (and what has no shape of its own) says what it is once, where it has come, and only on this line
         s["pins"].append({"label": str(e["chale"])[:24], "x": cf._clip(ends[0][0]), "y": cf._clip(ends[0][1], 4, cf.BAND_TOP), "card": False, "bubble": False, "passing": True})
@@ -391,7 +402,7 @@ def kone_mein(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str,
     """A gauge, or a hundred parts, in a corner of the screen: not on the painting, so the camera can go where it likes. It stands there as the line begins, as full as it was, and changes on the word (``kone`` puts it into the shot)."""
     from . import chhaya_film as cf, vastu
     naam = str(e[verb])
-    maan = {"naam": naam[:24], "dikhe": 1}
+    maan = {"naam": chhota_naam(naam), "dikhe": 1}
     if verb == "sau":
         card, before, after = "naap.sau", {"roshan_n": 0, "gaye": 0}, {"roshan_n": e.get("kitne", 0), "gaye": e.get("gaye", 0)}
         maan["rang"] = kya(naam, w.vastu, world)[1] or "blue"
@@ -403,15 +414,25 @@ def kone_mein(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str,
         maan.update({"ank": 0, "se": 0, "tak": 1, "kadam": .25, "ikai": ""} if dial else {"roop": PAIMANE[e["roop"]], "rang": "red" if e["roop"] == "thermometer" else "green" if e["roop"] == "battery" else "blue"})
     maan = {**vastu.defaults(vastu.cards()[card]), **maan}
     w.kone_khade[(cf.norm(row.get("duniya")), cf.norm(naam))] = dict(after)
-    s.setdefault("kone", []).append({"naam": naam, "card": card, "maan": {**maan, **before}, "baad": after, "on": on, "x": e.get("kona") if e.get("kona") in ("left", "right") else khaali_kona(world), "neeche": "?" in text,
+    s.setdefault("kone", []).append({"naam": naam, "card": card, "maan": {**maan, **before}, "baad": after, "on": on, "x": e.get("kona") if e.get("kona") in ("left", "right") else khaali_kona(world, [x.get(k) for x in row.get("karo") or [] if isinstance(x, dict) for k in ("par", "tak", "chamke") if isinstance(x.get(k), str)]), "neeche": "?" in text,
                                      "ms": round(max(900.0, min(2400.0, 450 * cf.seconds(text))))})
 
 
-def khaali_kona(world: dict) -> str:
-    """Left or right: the upper corner from which the things that the picture names are farther."""
+def khaali_kona(world: dict, naam=()) -> str:
+    """Left or right: the upper corner from which the things that the picture names are farther, those that this line speaks of (``naam``) before the others."""
     pts = [q for v in (world.get("at") or {}).values() if v for q in (v if isinstance(v[0], list) else [v])]
-    far = lambda x: min([math.hypot(q[0] - x, (q[1] - 30) * .5625) for q in pts] or [99.0])
-    return "left" if far(12) > far(88) + 4 else "right"
+    mine = [q for n in naam if (q := kahan(world, n))]
+    far = lambda x, those: min([math.hypot(q[0] - x, (q[1] - 30) * .5625) for q in those] or [99.0])
+    if mine and (far(12, mine) < 20) != (far(88, mine) < 20):
+        return "left" if far(88, mine) < 20 else "right"
+    return "left" if far(12, pts) > far(88, pts) + 4 else "right"
+
+
+def chhota_naam(naam: str, most: int = 17) -> str:
+    """A gauge's name as short as it fits under it: "Greenhouse ka CO₂ meter" is its CO₂ meter."""
+    while len(naam) > most and re.search(r"(?i)^.+?\s(?:ka|ki|ke)\s+\S", naam):
+        naam = re.sub(r"(?i)^.+?\s(?:ka|ki|ke)\s+", "", naam)
+    return naam[:24]
 
 
 KONA = {"left": 11.5, "right": 88.5}            # where a gauge stands on the screen, in percent of its width

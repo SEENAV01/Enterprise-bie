@@ -709,6 +709,8 @@ function faceStep(ac,now){const a=ac.ac,t=now-a.born,hit=a.ms*(a.how==='takra'?.
   const shake=reduced?0:Math.sin((t-hit)/90)*.5*Math.max(0,1-(t-hit)/1400);
   ac.g.setAttribute('transform',`translate(${(ac.x+shake).toFixed(2)} ${ac.y.toFixed(2)}) scale(${(.6+.4*easeOut(v)).toFixed(2)})`);
   expr(ac.F,ac.face,now);}
+// moving air lies nearly level, whichever way it goes: its strokes lean half as far as its way does
+function lete(a){a=a%Math.PI;if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;return a*57.3*.5;}
 function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);let path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg,0,m.gino),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);
@@ -1156,7 +1158,7 @@ function actorsStep(now){
         const X=p[0]+jx+(M?M.dx:0),Y=p[1]+jy+(M?M.dy:0),sq=M&&(M.sa!==1||M.sx!==1||M.k!==1)?(()=>{const d=(M.vert?-Math.PI/2:p[2])*57.3;
           return ` rotate(${d.toFixed(1)}) scale(${(M.sa*M.k).toFixed(3)} ${(M.sx*M.k).toFixed(3)}) rotate(${(-d).toFixed(1)})`;})():'';
         if(ac.mol){g.setAttribute('transform',`translate(${X.toFixed(2)} ${Y.toFixed(2)})`);g.firstChild.setAttribute('transform',`${sq} rotate(${(Math.sin(now/420+i)*9).toFixed(1)})`);}   // the body squashes, its name tag does not
-        else g.setAttribute('transform',`translate(${X.toFixed(2)} ${Y.toFixed(2)})${sq} rotate(${ac.rot?(p[2]*57.3).toFixed(1):ac.sidha?0:((now/30+i*40)%360).toFixed(0)})`);
+        else g.setAttribute('transform',`translate(${X.toFixed(2)} ${Y.toFixed(2)})${sq} rotate(${ac.what==='hawa'?lete(p[2]).toFixed(1):ac.rot?(p[2]*57.3).toFixed(1):ac.sidha?0:((now/30+i*40)%360).toFixed(0)})`);
         if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(M&&M.op<1)g.style.opacity=(parseFloat(g.style.opacity)||0)*M.op;
         if(ac.halos&&ac.halos[i]){const hh=ac.halos[i];hh.setAttribute('cx',X.toFixed(2));hh.setAttribute('cy',Y.toFixed(2));hh.setAttribute('opacity',((M?M.halo:0)*(parseFloat(g.style.opacity)||0)).toFixed(2));
           if(ac.how==='charge')hh.setAttribute('r',(2.4+2.6*((now/900+i*.3)%1)).toFixed(2));}

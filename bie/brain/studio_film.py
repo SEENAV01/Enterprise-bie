@@ -4393,6 +4393,9 @@ def in_time(moves: list, seconds: float) -> list:
             at = float(move.get("at") if move.get("at") is not None else 0.3)
             ms = float(move.get("ms") or 2400)
             count = max(1, min(12, int(move.get("count") or 1)))
+            if move.pop("jaldi", None):                                   # the fixed form on a painting: where its word is among the line's last, it sets out a little before it, or it is not seen at all (11.10.4c line 5: the fresh air that the shut door stops)
+                at = max(0.1, min(at, seconds - 0.2 - float(move.get("der") or 0) - min(ms, 1500.0) / 1000 * (1 + 0.85 * (count - 1) / count)))
+                move["at"] = round(at, 2)
             last = at + ms / 1000 * (1 + 0.85 * (count - 1) / count)       # the last of a few leaves a little later
             if last > seconds - 0.2 and seconds - 0.2 - at > 0.8:
                 move["ms"] = int(round(max(800.0, (seconds - 0.2 - at) * 1000 / (1 + 0.85 * (count - 1) / count))))

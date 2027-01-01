@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import re
 
-from . import soch_badal, tasveer_karo
-from .chhaya_film import LAMBA_LIKHO, norm, on_word, part_of
+from . import gyaan, soch_badal, tasveer_karo
+from .chhaya_film import LAMBA_LIKHO, norm, on_word, part_of, spoken
 
 CHALNA = ("aana-jaana", "le jaana")
 ROOP = ("roop badalna", "khulna-band", "bharna-khaali")                 # the painted thing itself becomes another: a drawn state shows it
@@ -42,6 +42,7 @@ GHATE = re.compile(r"(?i)\b(utr\w*|ghat\w*|gir\w*|neeche|khaali\s+ho\w*|khatam|s
 BADHE = re.compile(r"(?i)\b(chadh\w*|badh\w*|bhar\w*|upar|oonch\w*|uth\w*)\b")
 SAU = re.compile(r"(?i)\b(sau|100|percent|pratishat|fisad[i]?)\b|%")
 UTHE = re.compile(r"(?i)\b(uth\w*|ud\w*|nikl\w*|chadh\w*)\b")
+ANJAANI = ("koshika", "kan", "anu")             # what no one has seen with his own eyes needs its name
 KAI_SAU = re.compile(r"(?i)\b(do|teen|chaar|char|paanch|chhe|chhah|saat|aath|nau|kai|\d+)\s+sau\b")      # three hundred are not a hundred
 BANE = re.compile(r"(?i)\b(ban\w*|paida|taiyaar)\b")
 LAGBHAG_SAB = re.compile(r"(?i)\b(lagbhag\s+saar\w*|lagbhag\s+sab|almost all|zyadatar)\b")
@@ -139,6 +140,7 @@ class Likhne:
         self.tab_tak: dict = {}                         # and to which line they do
         self.tez: dict = {}                             # {world: the lively crowd that stands in it}
         self.abhi: dict = {}                            # where each thing of this very line has got to
+        self.naam_aaya: set = set()                     # what has stood with its name in this film
         self.mukhya = None                              # the moment of the line that is its main happening
         self.pichhli = ()                               # (the line, the thing, the place) that code gave a place last
         self.soch = ()                                  # the thought that stands over the picture, and where it was told
@@ -232,7 +234,9 @@ class Likhne:
         """A place for a thing that BIE draws and that has none on this picture, by a name of its own; ``paas``: beside this one."""
         name = f"{naam} ki jagah"
         if norm(name) not in w["apni"]:
-            at = {"at": bagal(w, paas) if paas else khaali(w, kona)}
+            side = gyaan.taraf(naam, f"{row.get('duniya')} {' '.join(jagahen(w))}")      # where it is known to be met there, when the picture has that place
+            there = next((n for n in jagahen(w) if side and re.search(rf"(?i)\b{side}\b", n) and tasveer_karo.kahan(w, n)), "")
+            at = {"at": tasveer_karo.kahan(w, there) if there else bagal(w, paas) if paas else khaali(w, kona)}
             w["apni"][norm(name)] = at
             self.jagah_likho(row, name, at)
         return name
@@ -522,6 +526,12 @@ class Likhne:
             twin = next((f for f in seen[:seen.index(e)] if "ginti" in f and norm(f["ginti"]) != norm(e["ginti"]) and norm(f["par"]) == norm(e["par"])), None)
             if twin and not e.get("rahe") and not twin.get("rahe"):
                 e["par"] = self.nayi(w, row, f"{e['par']} par {e['ginti']}", paas=twin["par"])
+        self.naam_aaya |= {norm(e[k]) for e in seen for k in ("likho", "bada") if k in e}
+        for e in [e for e in seen if "chamke" in e][:2]:                 # what lights for the first time in the film, and is named by the line, has its name by it: a ring alone does not say what it is to one who does not know (a clock or a leaf everyone knows)
+            naam = re.sub(r"\s+\d$", "", str(e["chamke"]))
+            if str((self.kosh.get(norm(naam)) or {}).get("scale")) in ANJAANI and norm(naam) not in self.naam_aaya and spoken(text, naam) and len(naam) <= LAMBA_LIKHO and not any("likho" in f or "bada" in f for f in seen) and len(seen) < 6 and norm(naam) not in norm(row.get("duniya")):
+                self.naam_aaya.add(norm(naam))
+                seen.append({"likho": naam, "par": e["chamke"], **({"shabd": e["shabd"]} if e.get("shabd") else {})})
         named = [e for e in seen if "likho" in e and e.get("par")]
         for i, e in enumerate(named):                                    # two words at one place: what the second says with the first is said once, and another stands under it
             for f in named[:i]:
@@ -549,8 +559,7 @@ def likho(soch_form: dict, tags: dict, texts: list, maps: dict, kosh: list, flip
                 at[int(s["lines"][k])] = [tasveer_karo.naam_haalat(x) for x in way]
     rows = {int(r.get("n") or 0): r for r in tags.get("lines") or []}
     abstract = {norm(d.get("naam")) for d in tags.get("duniya") or [] if str(d.get("scale")) == "abstract"}
-    tasveer_karo.naapwali(maps, tags)
-    w, lines, baaki = Likhne(maps, kosh, at, {int(r.get("n") or 0): {"duniya": (rows.get(int(r.get("n") or 0)) or {}).get("duniya"), "pal": r.get("pal")} for r in soch_form.get("lines") or []}), {}, {}
+    w, lines, baaki = Likhne({"worlds": tasveer_karo.naapwali(maps, tags)}, kosh, at, {int(r.get("n") or 0): {"duniya": (rows.get(int(r.get("n") or 0)) or {}).get("duniya"), "pal": r.get("pal")} for r in soch_form.get("lines") or []}), {}, {}
     for r in sorted(soch_form.get("lines") or [], key=lambda r: int(r.get("n") or 0)):
         n = int(r.get("n") or 0)
         row = rows.get(n) or {}

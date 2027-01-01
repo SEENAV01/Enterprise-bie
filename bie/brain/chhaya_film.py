@@ -1229,7 +1229,7 @@ class Writer:
         self.process_lines = {str(k) for k, v in flips.items() if isinstance(v, list) and len(v) >= 2 and
                               {str(x).rsplit(".", 1)[0] for x in v} <= states.get(str(k).split("|")[0], set())}
         self.shot_id = ""
-        self.worlds = tasveer_karo.naapwali(maps, chhaya)
+        self.worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
         self.molecules = chhaya_molecules(chhaya)    # the chhaya's molecules drawn from their smiles (any chapter)

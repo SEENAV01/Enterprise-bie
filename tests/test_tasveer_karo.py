@@ -84,7 +84,7 @@ class WhatGoesAndWhatBecomesOfIt(unittest.TestCase):
     def test_it_is_turned_back_stuck_used_up_or_it_stays(self):
         karo = lambda phir, **k: [{"chale": "CO₂", "se": "Aasmaan", "tak": "Khet ki mitti", "phir": phir, "shabd": "paani", **k}]
         ways = {phir: likha([{"karo": karo(phir, kitne=3)}])[1][0]["moves"] for phir in tk.PHIR}
-        self.assertEqual({p: (len(m), m[0]["count"], m[0].get("how"), m[0].get("till")) for p, m in ways.items()}, {"rahe": (3, 1, None, 0), "laute": (1, 3, "rok", None), "atke": (1, 3, "atak", None), "ghul": (1, 3, "ghul", None)})
+        self.assertEqual({p: (len(m), m[0]["count"], m[0].get("how"), m[0].get("till")) for p, m in ways.items()}, {"rahe": (3, 1, None, 0), "laute": (1, 3, "rok", None), "atke": (3, 1, "atak", 0), "ghul": (1, 3, "ghul", None)})
         self.assertEqual([m["der"] for m in ways["rahe"]], [0.0, .28, .56])
         self.assertEqual(ways["laute"][0]["points"], [[60.0, 8.0], [51.9, 37.8]])      # up to the place, and not into it
         _, s, _ = likha([{"karo": karo("rahe", rahe=1)}])
