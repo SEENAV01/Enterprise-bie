@@ -294,5 +294,15 @@ class ShownAnew(unittest.TestCase):
         self.assertEqual((sorted(got["lines"]), got["jagah"]), (["2"], self.FORM["jagah"]))
 
 
+
+class WhatItLooksLike(unittest.TestCase):
+    def test_energy_that_is_handed_on_is_a_spark_and_its_level_is_none(self):
+        """11.5, 196 lines that BIE had not met: "energy ki chamak" goes from pigment to pigment on fourteen of them, and had no drawing."""
+        from bie.brain import tasveer_karo
+        what = lambda naam: tasveer_karo.kya(naam, {})[0]
+        self.assertEqual([what(x) for x in ("Energy ki chamak", "Energy", "urja ki lehar", "Excitation")], ["spark"] * 4)
+        self.assertEqual([what(x) for x in ("Energy ka star", "Energy level", "Aatishi sheesha")], ["", "", "lens"])
+
+
 if __name__ == "__main__":
     unittest.main()

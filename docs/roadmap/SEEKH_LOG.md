@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 17:50: two more headings that BIE had not met, 11.3 and 11.5 (works 2 and 3 of the mission)
+
+- **Run:** jobs an3-b (11.3, 277 lines, 8 films) and an3-c (11.5, 196 lines, 6 films): the form, the games' slips, the notes' answers, the words, the doubts and the picture orders of a heading in one job. Claude plan, no key, ₹0.
+- **Measured:** 49.6 minutes and 7.34 million input tokens (352 thousand out) for 277 lines; 37.6 minutes and 6.06 million (260 thousand) for 196. With an3-a (155 lines, 31.9 minutes, 5.40 million) that is 11 to 12 seconds and 26 to 35 thousand input tokens a line. These ran the older code, one sitting after the other; the sittings at once (TG-234's PR) are not in them.
+- **Painted lines that code can write, with stand-ins for the pictures and no change made for these headings:** 237 of 273 and 157 of 184. What 11.5 lacked was one drawing: energy handed from pigment to pigment ("energy ki chamak") is a spark now; 172 of 184. Of the rest about a third is a sum of molecules, which code draws by the older way, and most of the others wait for a drawn state of their picture.
+- **Changed in BIE:** the spark for energy that is handed on (`tasveer_karo.ROOP`; a level of energy is none). IMPLEMENTED.
+
 ## 1 January 2027, 17:35: what Physics' and Chemistry's next chapters need, read idea by idea (works 6 and 7 of the mission)
 
 - **Run:** none yet; the two chapters are being read by BIE on the studio machine (jobs vi1-a, vi1-b). Their 68 ideas of 9 December were read into kits one by one.
