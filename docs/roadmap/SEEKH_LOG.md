@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 07:30 · Film 11.6 part c V3 and its notes V4 made whole (job bi10-f, 12.2 minutes, ₹0)
+
+- **Run:** the same film as bi10-d, with its world found (the run chain made shorter, job bi10-e), rehearsed on the workspace first. All 32 lines were looked at: the mended wording of "greater redox potential" is said and seen both ways. Sent to Navin; no verdict yet.
+- **MP4:** 7.9 minutes for 228 s in two halves (10.9 and 26 minutes in the two runs before). The look on the studio machine stood still once more, so the silent viewer was not asked; the reason is to be told by the page itself from the next run on (#718).
+- **Found in its notes, before they were sent:** on the narrow panel of the notes and of a phone the scale's foot "redox potential kam negative = zyada positive" ran out of the panel, and the cut words were the mended ones. It goes on a second line now (branch jaan82); the notes that Navin has are laid by BIE's code with it.
+- **Found in the rehearsal of film 2.4 g:** two checks reported three faults of a film that had none (the opener of a sum's next piece as "text without its text", TG-187; beads asked for a sum of measures on its board). A maker would have been asked to mend them. Closed (branch jaan83).
+
 ## 1 January 2027, 06:13 · The Physics slice was made by old code, and the page's loop can die (job ph35-a, 66 minutes, ₹0)
 
 - **Run:** film 2.4 g (46 lines), its first time on the studio machine. **It is not shown to Navin:** it is not the film that was rehearsed. It stands on a dark ground with small dots, not in its place with the building.
