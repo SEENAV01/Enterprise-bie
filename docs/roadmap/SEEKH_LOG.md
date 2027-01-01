@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 14:02 · A face that speaks, from the heads BIE already had (TG-226)
+
+- **Asked by Navin** (1 January, 12:12): light acting, lips with the voice, a smile, a blink, puzzlement, astonishment.
+- **Found:** the eight heads that were painted on 30 December for each puppet of the games lie on one another to within two dots of 420. So a face can be cut across the nose: the eyes of one head over the mouth of another join without a seam, and eight pictures give fifteen faces and a blink for each. No new picture is needed.
+- **Built (IMPLEMENTED with tests, branch jaan92):** `honth.py`: the syllables of the Devanagari line that the voice reads, each with its length and its mouth, laid over the time in which the voice is heard; blinks; the joining. Rhubarb (MIT), tried on 1 January in the morning, is not needed for this: a script that is written as it sounds says it better than a recogniser made for English, and nothing has to be put on the studio machine.
+- **Sample (Claude's, not BIE output):** two heads, lines 11 and 12 of film b of 11.7.2 in the film's own voice, 13 seconds: she is puzzled and asks, he answers, she is astonished, both are glad.
+- **Open:** only 3 of the 2,276 lines of the scripts have a person whose face changes. Whether two companions come into the films is asked of Navin.
+
 ## 1 January 2027, 13:52 · The doubts ready beforehand (TG-225)
 
 - **Why:** the first layer of the tutor found seven questions for the 41 lines of film b of 11.10.4, and nine of its seventeen things had none.
