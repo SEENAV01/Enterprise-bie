@@ -1,0 +1,904 @@
+{
+ "schema": "bie.soch-karo/1",
+ "heading": "11.10.4",
+ "films": {
+  "h11-10-4a": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Garmi ki pahaadi": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Graph ke axes",
+        "card": "naap.graph",
+        "maan": {
+         "x_se": 0,
+         "x_tak": 10,
+         "y_se": 0,
+         "y_tak": 10,
+         "x_naam": "garmi",
+         "y_naam": "kaam ki rate",
+         "ank": 0,
+         "jaali": 0,
+         "chaudai": 64,
+         "unchai": 30,
+         "x_kadam": 1,
+         "y_kadam": 1,
+         "dikhe": 0
+        },
+        "x": 50,
+        "y": 36
+       },
+       {
+        "naam": "C₃ ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 10.0,
+         "rang": "cyan",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           1.0,
+           2.5
+          ],
+          [
+           2.0,
+           5.0,
+           1.3333333333333333
+          ],
+          [
+           4.0,
+           7.0,
+           0.0
+          ],
+          [
+           6.0,
+           5.0,
+           -1.2
+          ],
+          [
+           8.0,
+           2.0,
+           -1.0
+          ],
+          [
+           10.0,
+           0.5,
+           -0.375
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "C₄ ki curve",
+        "card": "naap.vakra",
+        "maan": {
+         "dhaaga": 1,
+         "se": 0.0,
+         "tak": 10.0,
+         "rang": "purple",
+         "a": 0.0,
+         "b": 0.0,
+         "c": 0.0,
+         "d": 0.0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           0.5,
+           0.375
+          ],
+          [
+           2.0,
+           2.0,
+           1.5
+          ],
+          [
+           4.0,
+           5.0,
+           1.5
+          ],
+          [
+           6.0,
+           8.0,
+           1.5
+          ],
+          [
+           7.0,
+           8.5,
+           0.0
+          ],
+          [
+           8.0,
+           7.0,
+           -1.6875
+          ],
+          [
+           10.0,
+           3.0,
+           -2.3333333333333335
+          ]
+         ]
+        },
+        "chaal": {
+         "tak": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       },
+       {
+        "naam": "Choti",
+        "card": "naap.bindu",
+        "maan": {
+         "maan": 4.0,
+         "ank": 0,
+         "dikhe": 0
+        },
+        "par": "Graph ke axes",
+        "jod": {
+         "uncha": "ty({Choti.maan})"
+        },
+        "taar": {
+         "ty": [
+          [
+           0.0,
+           1.0,
+           2.5
+          ],
+          [
+           2.0,
+           5.0,
+           1.3333333333333333
+          ],
+          [
+           4.0,
+           7.0,
+           0.0
+          ],
+          [
+           6.0,
+           5.0,
+           -1.2
+          ],
+          [
+           8.0,
+           2.0,
+           -1.0
+          ],
+          [
+           10.0,
+           0.5,
+           -0.375
+          ]
+         ]
+        },
+        "chaal": {
+         "maan": [
+          [
+           -10.0,
+           -10.0,
+           1.0
+          ],
+          [
+           20.0,
+           20.0,
+           1.0
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "lines": {
+     "2": [
+      {
+       "badlo": "C₃ ki curve",
+       "maan": {
+        "tak": 4.0
+       },
+       "shabd": "Ek"
+      },
+      {
+       "badlo": "Graph ke axes",
+       "maan": {
+        "dikhe": 1,
+        "x_naam_kahan": 1
+       },
+       "shabd": "garmi badhe"
+      },
+      {
+       "badlo": "C₃ ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "garmi badhe"
+      },
+      {
+       "badlo": "Choti",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "choti"
+      },
+      {
+       "chamke": "Choti",
+       "shabd": "choti"
+      },
+      {
+       "badlo": "C₃ ki curve",
+       "maan": {
+        "tak": 10.0
+       },
+       "shabd": "girne"
+      }
+     ],
+     "3": [
+      {
+       "badlo": "C₄ ki curve",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "har paudhe"
+      }
+     ],
+     "4": [
+      {
+       "badlo": "C₄ ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "C₄"
+      },
+      {
+       "badlo": "C₃ ki curve",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "C₃"
+      }
+     ]
+    }
+   },
+   "bane": [
+    2,
+    3
+   ],
+   "baaki": {
+    "4": [
+     "the voice names C₄, C₃ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   },
+   "naapne": 3
+  },
+  "h11-10-4b": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Do shaakhon ka chitra": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Water stress dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Water stress",
+         "neeche": "paani zaroorat se kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 15.5,
+        "y": 45.0
+       },
+       {
+        "naam": "Band stomata dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Band stomata",
+         "neeche": "CO₂ kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 50.0,
+        "y": 27.5
+       },
+       {
+        "naam": "Wilt dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Wilt",
+         "neeche": "sateh aur metabolic",
+         "neeche2": "activity kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 13.0
+        },
+        "x": 50.0,
+        "y": 62.5
+       },
+       {
+        "naam": "Photosynthesis kam dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Photosynthesis kam",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 84.5,
+        "y": 45.0
+       },
+       {
+        "naam": "Water stress dabba → Band stomata dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Water stress dabba",
+         "tak": "Band stomata dabba",
+         "lamba": 8.01,
+         "disha": 15.92,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 28.9,
+        "y": 38.2
+       },
+       {
+        "naam": "Band stomata dabba → Photosynthesis kam dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Band stomata dabba",
+         "tak": "Photosynthesis kam dabba",
+         "lamba": 8.01,
+         "disha": -15.92,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 63.4,
+        "y": 34.3
+       },
+       {
+        "naam": "Water stress dabba → Wilt dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Water stress dabba",
+         "tak": "Wilt dabba",
+         "lamba": 8.01,
+         "disha": -15.92,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 28.9,
+        "y": 51.8
+       },
+       {
+        "naam": "Wilt dabba → Photosynthesis kam dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Wilt dabba",
+         "tak": "Photosynthesis kam dabba",
+         "lamba": 8.01,
+         "disha": 15.92,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 63.4,
+        "y": 55.7
+       }
+      ]
+     }
+    },
+    "lines": {
+     "24": [
+      {
+       "badlo": "Water stress dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "CO₂ ke raaste"
+      },
+      {
+       "badlo": "Band stomata dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "CO₂ ke raaste"
+      },
+      {
+       "badlo": "Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "roka"
+      },
+      {
+       "badlo": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "CO₂ ke raaste"
+      },
+      {
+       "badlo": "Band stomata dabba → Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "roka"
+      }
+     ],
+     "25": [
+      {
+       "badlo": "Wilt dabba",
+       "maan": {
+        "naam": "?",
+        "neeche": "",
+        "neeche2": ""
+       },
+       "shabd": "Par"
+      },
+      {
+       "badlo": "Wilt dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "doosra raasta"
+      },
+      {
+       "badlo": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "doosra raasta"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "do raaston"
+      },
+      {
+       "badlo": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "do raaston"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Band stomata"
+      },
+      {
+       "badlo": "Photosynthesis kam dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "kam"
+      },
+      {
+       "badlo": "Wilt dabba",
+       "maan": {
+        "naam": "Wilt",
+        "neeche": "sateh aur metabolic",
+        "neeche2": "activity kam",
+        "roshan": 1
+       },
+       "shabd": "murjhaayi patti"
+      },
+      {
+       "badlo": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "Band stomata"
+      },
+      {
+       "badlo": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "murjhaayi patti"
+      },
+      {
+       "badlo": "Band stomata dabba → Photosynthesis kam dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "kam"
+      },
+      {
+       "badlo": "Wilt dabba → Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "kam"
+      }
+     ]
+    }
+   },
+   "bane": [
+    24,
+    25,
+    40,
+    41
+   ],
+   "baaki": {},
+   "naapne": 4
+  },
+  "h11-10-4c": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {},
+    "lines": {}
+   },
+   "bane": [],
+   "baaki": {},
+   "naapne": 0
+  },
+  "h11-10-4d": {
+   "karo": {
+    "schema": "bie.karo/1",
+    "duniya": {
+     "Do shaakhon ka chitra": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Water stress dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Water stress",
+         "neeche": "paani zaroorat se kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 30.5,
+        "y": 27.5
+       },
+       {
+        "naam": "Band stomata dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Band stomata",
+         "neeche": "CO₂ kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 69.5,
+        "y": 27.5
+       },
+       {
+        "naam": "Wilt dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Wilt",
+         "neeche": "sateh aur metabolic",
+         "neeche2": "activity kam",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 13.0
+        },
+        "x": 69.5,
+        "y": 62.5
+       },
+       {
+        "naam": "Photosynthesis kam dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Photosynthesis kam",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 1,
+         "chaudai": 25.0,
+         "unchai": 11.0
+        },
+        "x": 30.5,
+        "y": 62.5
+       },
+       {
+        "naam": "Water stress dabba → Band stomata dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Water stress dabba",
+         "tak": "Band stomata dabba",
+         "lamba": 12.2,
+         "disha": -0.0,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 43.9,
+        "y": 27.5
+       },
+       {
+        "naam": "Water stress dabba → Wilt dabba",
+        "card": "naap.kadi",
+        "maan": {
+         "se": "Water stress dabba",
+         "tak": "Wilt dabba",
+         "lamba": 14.48,
+         "disha": -26.78,
+         "bana": 0,
+         "dikhe": 0
+        },
+        "x": 43.18,
+        "y": 38.88
+       }
+      ]
+     },
+     "Chaar factor": {
+      "tasveer": "neela",
+      "cheezein": [
+       {
+        "naam": "Roshni dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Roshni",
+         "neeche": "",
+         "naam_w": 3.6,
+         "dikhe": 0,
+         "size": 0.833,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 17.0,
+        "y": 44.33
+       },
+       {
+        "naam": "CO₂ dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "CO₂",
+         "neeche": "",
+         "naam_w": 1.88,
+         "dikhe": 0,
+         "size": 0.833,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 39.0,
+        "y": 44.33
+       },
+       {
+        "naam": "Garmi dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Garmi",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 0.833,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 61.0,
+        "y": 44.33
+       },
+       {
+        "naam": "Paani dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Paani",
+         "neeche": "",
+         "dikhe": 0,
+         "size": 0.833,
+         "chaudai": 24,
+         "unchai": 11
+        },
+        "x": 83.0,
+        "y": 44.33
+       },
+       {
+        "naam": "Kadam dabba",
+        "card": "naap.dabba",
+        "maan": {
+         "naam": "Photosynthesis ke kadam",
+         "neeche": "light reaction,",
+         "naam_w": 13.8,
+         "neeche2": "Calvin cycle",
+         "unchai": 11,
+         "chaudai": 41.04,
+         "dikhe": 0,
+         "size": 1
+        },
+        "x": 50.0,
+        "y": 50.0
+       }
+      ]
+     }
+    },
+    "lines": {
+     "27": [
+      {
+       "badlo": "Water stress dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "ek saath jod"
+      }
+     ],
+     "30": [
+      {
+       "badlo": "Photosynthesis kam dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "seedhe reaction ko kam"
+      },
+      {
+       "badlo": "Wilt dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "poore paudhe"
+      },
+      {
+       "badlo": "Band stomata dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "poore paudhe"
+      },
+      {
+       "badlo": "Water stress dabba",
+       "maan": {
+        "roshan": 1
+       },
+       "shabd": "poore paudhe"
+      },
+      {
+       "badlo": "Water stress dabba → Band stomata dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "poore paudhe"
+      },
+      {
+       "badlo": "Water stress dabba → Wilt dabba",
+       "maan": {
+        "dikhe": 1,
+        "bana": 1
+       },
+       "shabd": "poore paudhe"
+      }
+     ],
+     "40": [
+      {
+       "badlo": "Roshni dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "roshni"
+      },
+      {
+       "badlo": "CO₂ dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "CO₂"
+      },
+      {
+       "badlo": "Garmi dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "garmi"
+      },
+      {
+       "badlo": "Paani dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "paani"
+      }
+     ],
+     "41": [
+      {
+       "badlo": "Roshni dabba",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Usse"
+      },
+      {
+       "badlo": "CO₂ dabba",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Usse"
+      },
+      {
+       "badlo": "Garmi dabba",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Usse"
+      },
+      {
+       "badlo": "Paani dabba",
+       "maan": {
+        "dikhe": 0
+       },
+       "shabd": "Usse"
+      },
+      {
+       "badlo": "Kadam dabba",
+       "maan": {
+        "dikhe": 1
+       },
+       "shabd": "saare kadam"
+      }
+     ]
+    }
+   },
+   "bane": [
+    27,
+    40,
+    41
+   ],
+   "baaki": {
+    "30": [
+     "'seedhe reaction ko kam': a teer is asked for and none stands there: list it, with its card"
+    ]
+   },
+   "naapne": 4
+  }
+ }
+}
