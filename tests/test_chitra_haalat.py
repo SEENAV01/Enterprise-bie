@@ -105,6 +105,31 @@ class OnTheLinesOfAFilm(unittest.TestCase):
         self.assertEqual(w.haalat_ka(world, "S1|2")["areas"]["Chhaata"]["poly"][0], [65, 50])
         self.assertEqual(world["at"]["Chhaata"], [30, 30])
         self.assertTrue(w.shots())
+        # what was cut out of the first picture is no more where its cut was (a leaf that had dropped was ringed on the bare wall, an1-i, 2 January 2027)
+        cut = dict(world, parts=[{"id": "chhaata", "name": "Chhaata", "box": [22, 20, 38, 40]}, {"id": "counter", "name": "Counter", "box": [5, 70, 60, 90]}])
+        from bie.brain.chhaya_film import karo_point
+        self.assertEqual((karo_point(w.haalat_ka(cut, "S1|0"), "Chhaata"), karo_point(w.haalat_ka(cut, "S1|2"), "Chhaata")), ([30.0, 30.0], [70, 60]))
+        self.assertEqual([p["id"] for p in w.haalat_ka(cut, "S1|2")["parts"]], ["counter"])
+
+    def test_the_lines_own_form_says_in_which_state_it_is(self):
+        maps = {"worlds": {"Chhaate ki dukaan": {"picture": "g-1", "type": "photo", "at": {"Chhaata": [30, 30]}, "haalat_at": {"g-3": {"at": {"Chhaata": [70, 60]}}}}}}
+        flips = {"lines": {"S1|0": ["g-1.png"], "S1|1": ["g-1.png", "g-3.png"], "S1|2": ["g-3.png"]}}
+        n = next(r["n"] for r in ONE["lines"][2:3])
+        form = dict(ONE, lines=[dict(r, karo=[{"haalat": "g-1", "jhat": 1}, {"chamke": "Chhaata"}]) if r["n"] == n else r for r in ONE["lines"]])
+        w = Writer(form, maps, LINES["f1"], flips)
+        w.shots()
+        self.assertEqual((w.khadi_haalat["S1|1"], w.khadi_haalat["S1|2"]), ("g-3", "g-1"))
+
+    def test_two_pictures_of_one_thing_are_in_one_state(self):
+        """Outside the shop its umbrella was shut on one line, and inside it stood open on the next, where the writer had said nothing."""
+        dukaan = {"naam": ["khula", "aadha", "band"], "hain": [1, 2, 3], "kab": {"f1": {"2": [1, 3], "7": [1]}}, "at": ["Chhaata", "counter"]}
+        andar = {"naam": ["khula", "band", "toota"], "hain": [1, 2, 3], "kab": {"f1": {"9": [3]}}, "at": ["chhaata", "Deewar"]}
+        kamra = {"naam": ["khula", "band"], "hain": [1, 2], "kab": {}, "at": ["Darwaza"]}                 # a door that is shut is no umbrella
+        shots = [{"id": "S1", "world": "Dukaan", "lines": [1, 2, 3]}, {"id": "S2", "world": "Andar", "lines": [4, 5]}, {"id": "S3", "world": "Kamra", "lines": [6]}, {"id": "S4", "world": "dukaan", "lines": [7]}, {"id": "S5", "world": "Andar", "lines": [8, 9, 10]}]
+        ghar = {"Dukaan": dukaan, "Andar": andar, "Kamra": kamra}
+        self.assertEqual(ch.saath_ke(ghar, "f1", shots), {"Andar": {4: [2], 5: [2], 8: [1]}})       # shut with the other, open with it again, and then the writer's own
+        self.assertEqual(ch.saath_ke({**ghar, "Andar": {**andar, "hain": [1, 3]}}, "f1", shots).get("Andar", {}).get(4), None)   # a state that was not drawn is not stood in
+        self.assertEqual(ch.saath_ke(ghar, "f2", shots), {})
 
     def test_nothing_streams_through_what_is_shut(self):
         rows = [("Chhaate ki dukaan", "aana-jaana", "paani", "paani gire"), ("Chhaate ki dukaan", "khulna-band", "band", "paani ruke"), ("Chhaate ki dukaan", "aana-jaana", "paani", "paani phir gire")]
@@ -195,6 +220,11 @@ class TheWriterTellsTheStates(unittest.TestCase):
         self.assertEqual(ch.sach_ke_saath(said, "One leaf cell seen close, on plain ground."), said)
         for hai, hukm in ((plain, "One leaf cell in a strong sugar solution."), ("The red umbrella is limp.", "A shop of umbrellas."), ("The leaf cell stands full.", "One leaf cell seen close.")):
             self.assertEqual(ch.sach_ke_saath(hai, hukm), hai)
+        # a world of cells, whose own "watery solution" is no strong solution round them (an1-i, 2 January 2027: the cell was drawn with its contents gone from its wall)
+        leaf = "Cutaway inside a green leaf, a few plant cells side by side; inside the central cell the clear watery cell solution fills the space."
+        self.assertIn("stay close against the wall", ch.sach_ke_saath("Guard cells stay shut. The central cell has shrunk: its wall pulled inward, the watery solution only half as much.", leaf))
+        slack = "The two guard cells are thinner and slack; the dark pore between them is only a thin slit."              # seen from outside: nothing to say of what is in them
+        self.assertEqual(ch.sach_ke_saath(slack, leaf), slack)
         self.assertTrue(all(r["srot"] and r["sach"] for r in ch.sach()))
 
     def test_a_heading_in_which_nothing_painted_changes_asks_nobody(self):

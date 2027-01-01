@@ -4,9 +4,9 @@
  "rows": [
   {
    "id": "sookhi-koshika",
-   "cheez": "\\b(?:leaf|plant|root|stem|mesophyll)\\s+cell\\b",
+   "cheez": "\\b(?:leaf|plant|root|stem|mesophyll)\\b[\\s\\S]{0,600}?\\bcells?\\b",
    "haalat": "\\b(?:slack|limp|shrunk|shrivel\\w*|sags?|sagged|wilt\\w*|flaccid|collaps\\w*)\\b",
-   "nahi": "\\b(?:solution|plasmolys\\w*|plasmolyz\\w*|guard cells? (?:is|are) the)\\b",
+   "nahi": "\\b(?:(?:strong|strongly|concentrated|hypertonic|salt|salty|sugar|syrup)\\b[^.;]{0,40}\\bsolution|plasmolys\\w*|plasmolyz\\w*|guard cells?\\b[^.;]{0,90}\\b(?:slack|limp|shrunk|sag\\w*|flaccid|collaps\\w*))\\b",
    "sach": "The cell's outer wall and all that is inside it sink in together: the living contents stay close against the wall all round, and no empty gap opens between the wall and them.",
    "srot": "In a tissue that loses water to the air the membrane keeps its connections with the wall and both fold in (cytorrhysis; en.wikipedia.org/wiki/Cytorrhysis, read 1 January 2027); the membrane draws away from a wall that stays as it was only where a strong solution lies round the cell (plasmolysis; Lang et al. 2014, Plasmolysis: Loss of Turgor and Beyond, PMC4844282)."
   }

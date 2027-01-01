@@ -10387,3 +10387,32 @@ Navin asked (1 January, 23:49) whether 3D cannot make real-looking things (displ
 - **Not in BIE.** Both are in the list for later; the samples' code is kept in `docs/roadmap/baad/`. The photo's way comes into stage 1 only if the silent viewer fails on the lines that open and shut.
 
 **Kaam 43 (Limits and Derivatives) prepared.** BIE's check of steps (`kadam.py`) was tried on eight steps of this chapter's kind: of five wrong ones it stopped two (an arithmetic slip, and "4 + 2h" called minor) and said nothing on 0/0 = 0, a wrong cancelling and a product rule done by halves; no right one was blamed. SymPy 1.14's `limit` takes the wrong piece of a function given in pieces (x + 2 below 1, 5 − x from 1: it says 4 on both sides; the left is 3): found while the hidden answers were worked out, and told to Astra.
+
+## 2 January 2027, 01:10: 11.10.4's pictures ordered anew, and the film rehearsed on them (stage 1, works 1.2 to 1.6)
+
+**The run** (`an1-i-poora-11104`, 13.5 minutes, Claude and Codex plans, Rs 0): the heading's form read by today's checks, six worlds ordered anew, seven first pictures and eight states drawn (15), none refused; 1.58 M tokens in, 0.12 M out. No picture holds a painted gauge or a second picture. The turgid cell that goes slack is right now: its wall folds in with what is in it.
+
+**Rehearsed three times on them, each line looked at.** What was wrong, and what code does now (IMPLEMENTED with tests):
+
+| Seen | Why | Now |
+|---|---|---|
+| A leaf had dropped and rolled up, and the ring, the gauge's look and the rays were on the bare wall where it had been (lines 31 to 33) | the state's own place was known (66, 42), but a part cut out of the first picture was asked first, and its box had not moved | what stands elsewhere in a state is no more in the box it was cut from (`haalat_ka`); the names that the camera follows are looked for in the line's state too |
+| From outside the pore was shut, and on the next line from inside it stood open (19, 20) | each picture's states are told by the writer for itself; of the second picture nothing was said for that line | two pictures of one thing (a state of the same name, and a place of the same name in both) stand in one state until the writer says otherwise (`saath_ke`). A door that is shut shuts no leaf |
+| The cell inside the leaf shrank away from its wall, as in a strong solution | the truth of 1 January was not put to the order: "watery solution" had been taken for a solution round the cell, and "central cell" for no leaf's cell | the row says which solution, and holds for a cell in a leaf; of this heading's thirteen states it is put to this one alone. To be drawn again |
+| What a surface area is was explained on the leaf that had rolled itself up: nothing to fill with squares (32) | the line stood in the state that the line before had left | a line that says what a surface is shows it on the thing while it is open; the next line finds it rolled up again |
+
+- **Kept as they are:** an enzyme's outline lights its lower half only (the eyes' grow over its colour); film 11.10.4 b's line 10 strikes its words with a stroke (it is meant).
+- **Rehearsals now cut outlines with SAM as the VM does** (its ONNX copy, outside BIE), so what is seen here is what the VM will make.
+
+### Astra's Kaam 42, the live tutor: its showing passes, its understanding does not (not joined; its demo is not BIE output)
+
+Run by Claude with BIE's code of 1 January. Its 12 tests pass, BIE's 22 connected test files pass with its files laid in (its own test needs the packet's sample films, which are not in this repository), a film comes back as it was, and on a phone's screen it runs. "PC na ho to" sets the true chain beside the one without PC and the electrons are seen to pile up; a ball on the Moon goes to 150 m and on the Earth to 45 m, both right; the stoma shuts. Every number comes from BIE's models.
+
+| | its own 60 questions | Claude's 40, not shown to it |
+|---|---|---|
+| right, or the right one of two buttons | 60 (57 before words were added from that same paper) | 12 (5 from outside the film, 3 that no model answers, 4 answers) |
+| "no checked answer yet", where one could be given | 0 | 27 |
+| wrong and sure | 0 | 1 |
+
+The 40 were on a film, a chain and a throw it had not had; Claude wrote the bindings for them from the film's own list of things. Why it failed: one word that it does not know refuses the whole question; a new film needs a file written by hand; "band na ho to" was taken for "band". Also: "PS I · 2.2 s" is that part's last work before PC was stopped at 9 s, and reads as if it had stopped first. Part 2 of the work went back with these, a new film with its states, and a new paper whose first count alone is to be reckoned (sent at 00:55).
+

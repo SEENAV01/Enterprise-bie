@@ -1479,6 +1479,9 @@ class Writer:
             self.shot_id = sid
             for row in run["rows"]:
                 self.cur_shot = shot
+                for e in row.get("karo") or [] if isinstance(row.get("karo"), list) else []:      # the line's own form says in which state it leaves the picture
+                    if isinstance(e, dict) and e.get("haalat"):
+                        self.khadi_haalat[f"{sid}|{len(shot['sentences'])}"] = tasveer_karo.naam_haalat(e["haalat"])
                 shot["sentences"].append(self.sentence(row, self.haalat_ka(w, f"{sid}|{len(shot['sentences'])}"), d))
                 tasveer_karo.khade(self, shot["sentences"][-1], row)
                 if first and len(shot["sentences"]) == 1 and shot.get("vastu"):
@@ -1500,8 +1503,8 @@ class Writer:
             self.shown_once(shot)
             self.sizes(shot)
             self.words_not_things(shot, w, d)
-            for x in shot["sentences"]:
-                named = self.named_places(w, x["roman"])
+            for k, x in enumerate(shot["sentences"]):
+                named = self.named_places(self.haalat_ka(w, f"{sid}|{k}"), x["roman"])
                 named += [q for q in x.pop("dekho", []) if not any(math.hypot(q["x"] - p["x"], q["y"] - p["y"]) < 6 for p in named)]      # and what the fixed form says is seen on each word
                 if named:
                     x["names"] = named
@@ -5327,7 +5330,9 @@ class Writer:
         row = (w.get("haalat_at") or {}).get(self.khadi_haalat.get(line)) or {}
         if not row:
             return w
-        return dict(w, at={**(w.get("at") or {}), **(row.get("at") or {})}, **({"areas": row["areas"]} if row.get("areas") else {}), **({"ruka": 1} if row.get("ruka") else {}))
+        gaye = {norm(k) for k in row.get("at") or {}}        # what stands elsewhere now is no more in the box it was cut from: a leaf that has dropped was ringed where it had been (an1-i, 2 January 2027)
+        cut = {k: [q for q in w[k] if not {norm(q.get("name")), norm(q.get("id"))} & gaye] for k in ("parts", "hidden") if gaye and w.get(k)}
+        return dict(w, at={**(w.get("at") or {}), **(row.get("at") or {})}, **cut, **({"areas": row["areas"]} if row.get("areas") else {}), **({"ruka": 1} if row.get("ruka") else {}))
 
     def side_words(self, s: dict, row: dict, world: dict, text: str) -> None:
         """The line's own words for the two sides ("ek taraf zyada aur ek taraf kam", "bahut saare H⁺ ... thode-se")
