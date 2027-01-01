@@ -1,0 +1,999 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-patti-ke-prayog",
+   "world": "Patti ke prayog",
+   "prompt": "Photoreal photograph, 16:9, looking straight down on a plain light wooden lab table in soft even daylight. Three leaves lie in one row across the middle, each whole with plain wood all round it: at 25 % across and 45 % down a green-and-white variegated leaf; at 50 % across and 45 % down a green leaf partly covered by a strip of black paper; at 75 % across and 45 % down a green leaf sealed inside a clear glass tube. Above the row, at 50 % across and 18 % down, an empty clear patch of table. Below, at 50 % across and 68 % down, a single whole green leaf with fine veins. The lowest quarter is only plain wood. No text, labels, numbers or logos.",
+   "films": [
+    "h11-2a",
+    "h11-2c"
+   ],
+   "bie_ke": [
+    "Iodine"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Patti",
+     "Teen pattiyan",
+     "Variegated patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Patti": "single veined green leaf, 50 % across 68 % down",
+     "Teen pattiyan": "three leaves in a row across the middle",
+     "Variegated patti": "green-white leaf at left, 25 % across 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-jasoos-ki-file",
+   "world": "Jasoos ki file",
+   "prompt": "Photoreal photograph, 16:9, an old wooden desk seen from slightly above in warm lamp light, a plain cream wall behind. On the wall at 15 % across and 22 % down hangs an old wall calendar with blank white pages and no printing. In the middle at 50 % across and 50 % down lies a worn brown cardboard file folder, closed, whole, with plain desk all round it and nothing on top. At 82 % across and 45 % down a small green mint plant in a clay pot. At 30 % across and 65 % down a round brass-and-glass detective magnifier with a handle lies on the desk. The lowest quarter is plain desk wood. No text, letters, numbers, labels or logos anywhere.",
+   "films": [
+    "h11-2a",
+    "h11-2c",
+    "h11-2d",
+    "h11-2e",
+    "h11-2f",
+    "h11-2g"
+   ],
+   "bie_ke": [
+    "Bell jar",
+    "kam",
+    "kam wali taraf",
+    "zyada",
+    "zyada wali taraf",
+    "Glucose",
+    "roshni",
+    "Starch",
+    "O₂",
+    "Paani",
+    "Ungliyon ke nishaan",
+    "calendar ka aaj ka panna",
+    "dedh sau saal aage ka panna"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Calendar",
+     "Jasoos ki file",
+     "Pudine ka paudha",
+     "Magnifier",
+     "file"
+    ],
+    "parts": [
+     "Jasoos ki file"
+    ],
+    "kahan": {
+     "Calendar": "blank old wall calendar, 15 % across 22 % down",
+     "Jasoos ki file": "closed brown file at the centre of desk",
+     "Pudine ka paudha": "mint in clay pot, right, 82 % across",
+     "Magnifier": "brass magnifier on desk, 30 % across 65 % down",
+     "file": "the same brown file, centre, 50 % across"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "band"
+    },
+    {
+     "naam": "khuli",
+     "hai": "The brown file folder now lies wide open flat on the desk at the same place, its cover turned back to the left, showing five plain blank cream pages side by side and one blank last page."
+    }
+   ],
+   "kab": {
+    "h11-2a": {
+     "4": [
+      1,
+      2
+     ]
+    },
+    "h11-2c": {
+     "1": [
+      2
+     ]
+    },
+    "h11-2d": {
+     "1": [
+      2
+     ]
+    },
+    "h11-2e": {
+     "1": [
+      2
+     ]
+    },
+    "h11-2f": {
+     "22": [
+      2
+     ]
+    },
+    "h11-2g": {
+     "22": [
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "b6803ef416bc"
+  },
+  {
+   "id": "ghar-bell-jar",
+   "world": "Bell jar",
+   "prompt": "Photoreal photograph, 16:9, side view of an 18th-century lab table in soft daylight from a window behind at upper right. A smooth flat grey plate lies across the middle at 50 % across and 66 % down. On it stands a large clear glass bell jar, open below with a round knob on top, whole, filling 30 % to 70 % across and 20 % to 64 % down, its inside faintly filled with a very light bluish haze. Inside: a white lit candle with orange flame at 38 % across and 52 % down, a small live white mouse at 50 % across and 56 % down, a green mint plant in a clay pot at 62 % across and 50 % down, each apart. Sun rays fall from the window at 85 % across and 20 % down. Left and right of the jar is plain table. Lowest quarter plain wood. No text, labels or arrows.",
+   "films": [
+    "h11-2a",
+    "h11-2c",
+    "h11-2g"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "zyada",
+    "zyada wali taraf",
+    "Jasoos ki file",
+    "Oxygen"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bell jar",
+     "Chikni plate",
+     "Chooha",
+     "chooha aur lau",
+     "chooha ki naak",
+     "Hawa",
+     "jar ke andar",
+     "jar ke bahar",
+     "jar ki hawa",
+     "Mombatti",
+     "Pudine ka paudha",
+     "Dhoop",
+     "paudhe ke patte"
+    ],
+    "parts": [
+     "Mombatti",
+     "Bell jar",
+     "Chooha",
+     "Hawa",
+     "Pudine ka paudha",
+     "Dhoop"
+    ],
+    "kahan": {
+     "Bell jar": "clear glass jar on plate, centre 50 % across",
+     "Chikni plate": "flat grey plate under jar, 66 % down",
+     "Chooha": "white mouse inside jar, 50 % across 56 % down",
+     "chooha aur lau": "mouse and candle flame together inside jar",
+     "chooha ki naak": "mouse's nose, inside jar near 48 % across",
+     "Hawa": "faint bluish haze filling the jar",
+     "jar ke andar": "space inside the glass jar, centre",
+     "jar ke bahar": "plain table beside the jar, 15 % across",
+     "jar ki hawa": "the haze inside the jar",
+     "Mombatti": "white lit candle, 38 % across 52 % down",
+     "Pudine ka paudha": "mint in pot inside jar, 62 % across",
+     "Dhoop": "sun rays from window, 85 % across 20 % down",
+     "paudhe ke patte": "mint leaves, 62 % across 46 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "saaf"
+    },
+    {
+     "naam": "bujhi",
+     "hai": "The candle flame is gone: the wick is black and cold, with one thin grey thread of smoke rising straight up from it. Mouse and plant unchanged."
+    },
+    {
+     "naam": "kharab",
+     "hai": "Candle still out with black wick; the white mouse lies collapsed on its side, still; the haze inside the whole jar is now dull grey and murky instead of light blue."
+    }
+   ],
+   "kab": {
+    "h11-2a": {
+     "5": [
+      1,
+      2
+     ],
+     "6": [
+      1
+     ],
+     "28": [
+      1,
+      2
+     ],
+     "33": [
+      2,
+      3
+     ],
+     "35": [
+      1
+     ]
+    },
+    "h11-2c": {
+     "2": [
+      1,
+      2
+     ],
+     "12": [
+      3,
+      1
+     ],
+     "13": [
+      1,
+      2
+     ]
+    },
+    "h11-2g": {
+     "23": [
+      3,
+      1
+     ],
+     "32": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "ffb6bd6c5b2d"
+  },
+  {
+   "id": "ghar-priestley-ki-prayogshala",
+   "world": "Priestley ki prayogshala",
+   "prompt": "Photoreal photograph, 16:9, an English laboratory of 1770 in soft window light: wooden shelves of glassware, brick walls. On the left, from 5 % to 30 % across and 15 % to 60 % down, an empty plain wall space with nothing on it. In the middle a heavy wooden table at 55 % across and 62 % down; on it at 55 % across and 45 % down a green mint plant in a clay pot, whole, with a clear empty patch of table around it. Faint light air over the table. Lowest quarter plain floor boards. No people, no text, labels or numbers.",
+   "films": [
+    "h11-2a"
+   ],
+   "bie_ke": [
+    "Bell jar",
+    "Oxygen",
+    "Joseph Priestley"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Hawa",
+     "mez ki hawa",
+     "paudhe ke patte",
+     "Pudine ka paudha"
+    ],
+    "parts": [
+     "Hawa",
+     "Pudine ka paudha"
+    ],
+    "kahan": {
+     "Hawa": "faint light air above the table, centre",
+     "mez ki hawa": "air over the table at 55 % across",
+     "paudhe ke patte": "mint leaves, 55 % across 40 % down",
+     "Pudine ka paudha": "mint in clay pot on table, 55 % across 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-oxygen-paas-se",
+   "world": "Oxygen paas se",
+   "prompt": "Photoreal close-up, 16:9, soft dark-blue background of clean air with a faint pale-blue mist. On the left at 15 % across and 45 % down the pink nose and whiskers of a white mouse, seen large. On the right at 85 % across and 45 % down the orange flame of a white candle, its wick and top of the candle visible. The middle from 30 % to 70 % across is plain softly lit air, left empty. Lowest quarter plain dark air. No text, symbols or labels.",
+   "films": [
+    "h11-2a"
+   ],
+   "bie_ke": [
+    "Oxygen",
+    "Oxygen atom"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Priestley ki prayogshala",
+    "turn_after": "",
+    "names": [
+     "hawa",
+     "lau"
+    ],
+    "parts": [],
+    "kahan": {
+     "hawa": "pale-blue misty air filling the middle",
+     "lau": "candle flame at right, 85 % across 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-figure-11-1",
+   "world": "Figure 11.1",
+   "prompt": "Clean photoreal 16:9 image on a plain light-grey ground divided into four equal soft panels, two on top and two below, with a wide empty grey band between the rows at 38 % down. Top-left panel centred at 25 % across and 20 % down: a small white mouse beside a lit white candle on a grey plate. Top-right at 75 % across and 20 % down: the same mouse lying still, the candle out. Bottom-left at 25 % across and 58 % down: a white mouse, a lit candle and a green mint plant in a pot on a plate. Bottom-right at 75 % across and 58 % down: the same three, mouse lively, candle burning. No glass jars, no text, letters, labels or arrows. Lowest quarter plain grey.",
+   "films": [
+    "h11-2b"
+   ],
+   "bie_ke": [
+    "Bell jar",
+    "teer paudhe"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "(a)",
+     "(b)",
+     "(c)",
+     "(d)",
+     "Chooha",
+     "dono",
+     "figure ki do line",
+     "Mombatti",
+     "Pudine ka paudha",
+     "split screen"
+    ],
+    "parts": [],
+    "kahan": {
+     "(a)": "top-left panel, 25 % across 20 % down",
+     "(b)": "top-right panel, 75 % across 20 % down",
+     "(c)": "bottom-left panel, 25 % across 58 % down",
+     "(d)": "bottom-right panel, 75 % across 58 % down",
+     "Chooha": "white mouse in each panel",
+     "dono": "both lower panels together, 58 % down",
+     "figure ki do line": "top row and bottom row of panels",
+     "Mombatti": "white candle in each panel",
+     "Pudine ka paudha": "mint plant in the lower panels",
+     "split screen": "the four-panel layout as a whole"
+    }
+   }
+  },
+  {
+   "id": "ghar-band-jar-mein-aag",
+   "world": "Band jar mein aag",
+   "prompt": "Photoreal photograph, 16:9, side view of a lab table under open sky light. A grey plate across the middle at 50 % across and 66 % down; on it the space of a closed jar left clear from 32 % to 68 % across, holding a white unlit candle with black wick at 40 % across and 52 % down, a green mint plant in a pot at 58 % across and 50 % down, a white mouse at 50 % across and 58 % down. A thin grey metal wire reaches the wick and runs out right to a black battery on the table at 85 % across and 60 % down. Above at 50 % across and 10 % down a hand-held glass lens, and golden sun rays with a soft red-orange heat shimmer below it. Clear sky at top right 85 % across 10 % down. Lowest quarter plain wood. No text or labels.",
+   "films": [
+    "h11-2b"
+   ],
+   "bie_ke": [
+    "Bell jar",
+    "Chingari"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Lens aur kaagaz",
+    "names": [
+     "andar ka taar",
+     "bahar ki battery",
+     "Battery",
+     "batti",
+     "Calendar",
+     "Chooha",
+     "Dhoop",
+     "Garam taar",
+     "Garmi",
+     "Hawa",
+     "jar ke andar",
+     "jar ke bahar",
+     "lens",
+     "Mombatti",
+     "Pudine ka paudha"
+    ],
+    "parts": [
+     "Hawa",
+     "Dhoop"
+    ],
+    "kahan": {
+     "andar ka taar": "wire end at the wick, 42 % across",
+     "bahar ki battery": "battery outside the jar, right",
+     "Battery": "black battery, 85 % across 60 % down",
+     "batti": "black wick of candle, 40 % across 48 % down",
+     "Calendar": "plain sky-light space top right 85 % across",
+     "Chooha": "white mouse, 50 % across 58 % down",
+     "Dhoop": "golden sun rays through the lens",
+     "Garam taar": "thin grey wire touching the wick",
+     "Garmi": "red-orange heat shimmer below the lens",
+     "Hawa": "still air around the candle inside",
+     "jar ke andar": "clear space on the plate, centre",
+     "jar ke bahar": "table outside, 85 % across",
+     "lens": "glass lens above, 50 % across 10 % down",
+     "Mombatti": "unlit white candle, 40 % across 52 % down",
+     "Pudine ka paudha": "mint in pot, 58 % across 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-lens-aur-kaagaz",
+   "world": "Lens aur kaagaz",
+   "prompt": "Photoreal photograph, 16:9, outdoors in bright sunshine on plain dry ground. A hand holds a round glass magnifying lens with a handle at 50 % across and 25 % down. Below it on the ground at 50 % across and 62 % down lies a piece of white paper, with a small bright golden spot of focused sunlight on it. Plain ground all around. Lowest quarter plain earth. No text, labels or logos.",
+   "films": [
+    "h11-2b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Kaagaz",
+     "Lens",
+     "lens se jama dhoop"
+    ],
+    "parts": [],
+    "kahan": {
+     "Kaagaz": "white paper on ground, 50 % across 62 % down",
+     "Lens": "hand-held glass lens, 50 % across 25 % down",
+     "lens se jama dhoop": "bright golden spot on the paper"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "chamak"
+    },
+    {
+     "naam": "jalta",
+     "hai": "Where the bright spot was, the white paper now has a round black charred hole with curled brown edges and a small orange flame rising from it."
+    }
+   ],
+   "kab": {
+    "h11-2b": {
+     "26": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "720b17fd6dfb"
+  },
+  {
+   "id": "ghar-ingenhousz-ki-prayogshala",
+   "world": "Ingenhousz ki prayogshala",
+   "prompt": "Photoreal photograph, 16:9, an 18th-century lab room in two halves: the left half dim and shadowed, the right half bright with a sunlit window at 80 % across and 25 % down. A long wooden table runs across the middle at 50 % across and 64 % down. On the dark left end at 30 % across and 50 % down a white candle and a mint plant in a clay pot; on the sunny right end at 70 % across and 50 % down another white lit candle and mint plant, each with clear space around. A brass magnifier lies at 50 % across and 60 % down. Upper left corner at 12 % across and 18 % down is a plain empty wall patch. No people, no text or labels.",
+   "films": [
+    "h11-2c"
+   ],
+   "bie_ke": [
+    "Bell jar",
+    "Jan Ingenhousz"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Dhoop",
+     "dhoop wali khidki",
+     "Magnifier",
+     "mez",
+     "Mombatti",
+     "Pudine ka paudha"
+    ],
+    "parts": [],
+    "kahan": {
+     "Dhoop": "sunbeams from window on right half",
+     "dhoop wali khidki": "sunlit window, 80 % across 25 % down",
+     "Magnifier": "brass magnifier on table, 50 % across",
+     "mez": "long wooden table across middle, 64 % down",
+     "Mombatti": "candles on table, 30 % and 70 % across",
+     "Pudine ka paudha": "mint plants at each table end"
+    }
+   }
+  },
+  {
+   "id": "ghar-paudhe-ki-saans",
+   "world": "Paudhe ki saans",
+   "prompt": "Photoreal photograph, 16:9, a green mint plant in a clay pot standing alone in the middle at 50 % across and 55 % down on a plain table, soft neutral light, surrounded by clear faintly bluish air. Its leaves spread at 50 % across and 42 % down. The top strip from 10 % to 90 % across at 10 % down is plain soft sky. Left at 20 % across and right at 80 % across, 40 % down, plain empty air. Lowest quarter plain table. No sun or moon drawn, no text or labels.",
+   "films": [
+    "h11-2c"
+   ],
+   "bie_ke": [
+    "Galat soch",
+    "kam",
+    "kam wali taraf",
+    "Oxygen",
+    "zyada",
+    "zyada wali taraf",
+    "saans nahi"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "paudhe mein saans ke liye oxygen har pal andar jaati rahe, din ho ya raat",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Hawa",
+     "jar ki hawa",
+     "paudhe ke patte"
+    ],
+    "parts": [],
+    "kahan": {
+     "Hawa": "faint bluish air around the plant",
+     "jar ki hawa": "air around the plant, 20 % across 40 % down",
+     "paudhe ke patte": "mint leaves, 50 % across 42 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "saaf"
+    },
+    {
+     "naam": "dhoosar",
+     "hai": "The air all around the plant is now a dull murky grey haze instead of clear faint blue; the plant itself unchanged."
+    }
+   ],
+   "kab": {
+    "h11-2c": {
+     "20": [
+      2,
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "43ec21618981"
+  },
+  {
+   "id": "ghar-hydrilla-ka-bartan",
+   "world": "Hydrilla ka bartan",
+   "prompt": "Photoreal photograph, 16:9, front view of a clear glass tank of pale-blue water on a table, the tank filling 25 % to 75 % across and 15 % to 70 % down. Water surface at 18 % down. In the middle at 50 % across and 42 % down a submerged Hydrilla plant, whole, small green leaves on a stem, white roots at 50 % across and 64 % down; tiny silver bubbles rise from its green tips. Bright sunlight enters from a window at left, 10 % across and 20 % down. A brass magnifier lies on the table at 85 % across and 60 % down, apart. Lowest quarter plain table. No text or labels.",
+   "films": [
+    "h11-2c",
+    "h11-2g"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "tez dhoop ke samay hare hisson se bulbule upar uthte rahein",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Bubbles",
+     "Dhoop",
+     "Hara padarth",
+     "hare hisse",
+     "Hydrilla",
+     "Magnifier",
+     "Paani ka bartan",
+     "paani ki sataah"
+    ],
+    "parts": [
+     "Dhoop",
+     "Magnifier",
+     "Bubbles",
+     "Hydrilla"
+    ],
+    "kahan": {
+     "Bubbles": "silver bubbles above the leaves, 50 % across 28 % down",
+     "Dhoop": "sunbeam from window, 10 % across 20 % down",
+     "Hara padarth": "green of the leaves, 50 % across 38 % down",
+     "hare hisse": "green leaves of Hydrilla, 50 % across 38 % down",
+     "Hydrilla": "submerged plant, 50 % across 42 % down",
+     "Magnifier": "brass magnifier on table, 85 % across 60 % down",
+     "Paani ka bartan": "glass tank of water, centre",
+     "paani ki sataah": "water surface, 50 % across 18 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-oxygen-ki-jaanch",
+   "world": "Oxygen ki jaanch",
+   "prompt": "Photoreal photograph, 16:9, lab bench in soft light. At 40 % across and 40 % down a clear glass test tube stands upside down over a glass dish of water, its top part holding trapped clear gas above the water line. On the right at 72 % across and 38 % down a hand holds a wooden splint with a glowing red tip, whole, apart from the tube. Plain bench around. Lowest quarter plain bench. No text or labels.",
+   "films": [
+    "h11-2c"
+   ],
+   "bie_ke": [
+    "Oxygen"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Sulagti teeli",
+     "Ulti nali"
+    ],
+    "parts": [],
+    "kahan": {
+     "Sulagti teeli": "glowing wooden splint in hand, 72 % across 38 % down",
+     "Ulti nali": "upside-down test tube, 40 % across 40 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sachs-ka-paudha",
+   "world": "Sachs ka paudha",
+   "prompt": "Photoreal photograph, 16:9, front view of a young green plant growing in dark soil in a pot, soft daylight from upper left. The pot at 50 % across and 66 % down, the stem rising to broad green leaves at 50 % across and 35 % down, one leaf turned toward the viewer, new leaves at the top. A sunbeam falls from upper left at 12 % across and 12 % down. Clear open air left and right of the plant. Lowest quarter plain ground. No text or labels.",
+   "films": [
+    "h11-2d",
+    "h11-2e"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "Oxygen",
+    "Starch",
+    "CO2",
+    "Paani"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Badhta paudha",
+     "Dhoop"
+    ],
+    "parts": [],
+    "kahan": {
+     "Badhta paudha": "young plant in pot, 50 % across 45 % down",
+     "Dhoop": "sunbeam from upper left, 12 % across 12 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-plant-cell",
+   "world": "Plant cell",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, of one plant leaf cell cut half open, matte natural surfaces, soft light, on a plain dark ground. The cell fills 15 % to 85 % across and 10 % to 70 % down: a firm pale-green translucent cell wall at the edge, inside clear pale cytoplasm, and many deep-green lens-shaped chloroplasts spread in it, the largest at 50 % across and 40 % down, cut open to show green grains packed inside. Plain dark ground below. No text or labels.",
+   "films": [
+    "h11-2d",
+    "h11-2g"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "Oxygen",
+    "Starch"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Chloroplast",
+     "Hara padarth",
+     "Plant cell"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chloroplast": "largest green grain inside cell, 50 % across 40 % down",
+     "Hara padarth": "green grains inside the chloroplast, 50 % across 40 % down",
+     "Plant cell": "cut-open cell, 15 to 85 % across"
+    }
+   }
+  },
+  {
+   "id": "ghar-glucose-paas-se",
+   "world": "Glucose paas se",
+   "prompt": "Photoreal molecular close-up, 16:9, soft studio light on a plain deep-blue ground. On the left at 25 % across and 40 % down a single golden glucose molecule: a six-cornered ring with a side group, matte. Beside it at 25 % across and 62 % down a small pale-golden square block alone. The right half from 50 % to 95 % across is plain empty ground. No text or letters.",
+   "films": [
+    "h11-2d",
+    "h11-2e"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Starch",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "Sachs ka paudha",
+    "turn_after": "",
+    "names": [
+     "Glucose",
+     "[CH₂O] ikai"
+    ],
+    "parts": [],
+    "kahan": {
+     "Glucose": "golden ring molecule, 25 % across 40 % down",
+     "[CH₂O] ikai": "small pale-golden block, 25 % across 62 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-engelmann-ka-prayog",
+   "world": "Engelmann ka prayog",
+   "prompt": "Photoreal photograph, 16:9, a dark lab bench. At 8 % across and 35 % down a thin white beam of light enters and strikes a clear glass triangular prism at 22 % across and 35 % down, fanning into a rainbow band of colours from violet-blue to red. On the right a glass microscope slide with a film of water, 45 % to 95 % across at 50 % down, on which lies a long green thread-like alga, lit violet-blue at left, green in the middle and red at right. Tiny pale-grey rod bacteria swim in the water along the alga. Lowest quarter plain dark bench. No text or labels.",
+   "films": [
+    "h11-2d",
+    "h11-2g"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "Oxygen",
+    "Vikaas ki soch",
+    "vikaas wali soch",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": true,
+    "flow": "bacteria paani mein tairte rahein, neeche na baithein",
+    "dive_from": "",
+    "turn_after": "Gud aur cheentiyan",
+    "names": [
+     "Aerobic bacteria",
+     "alga ke hisse",
+     "bacteria",
+     "Cladophora",
+     "neeli roshni wala hissa aur laal roshni wala hissa",
+     "Prism",
+     "Safed roshni",
+     "slide ka paani",
+     "Spectrum"
+    ],
+    "parts": [
+     "Safed roshni",
+     "Spectrum",
+     "Aerobic bacteria"
+    ],
+    "kahan": {
+     "Aerobic bacteria": "grey rods in water, 70 % across 56 % down",
+     "alga ke hisse": "parts of the alga, 55 to 90 % across",
+     "bacteria": "same grey rods along the alga",
+     "Cladophora": "green thread alga along slide, 50 % down",
+     "neeli roshni wala hissa aur laal roshni wala hissa": "blue-lit end 55 % and red-lit end 90 % across",
+     "Prism": "glass prism, 22 % across 35 % down",
+     "Safed roshni": "white beam, 8 % across 35 % down",
+     "slide ka paani": "water film on slide, 70 % across 50 % down",
+     "Spectrum": "rainbow band, 35 % across 40 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-gud-aur-cheentiyan",
+   "world": "Gud aur cheentiyan",
+   "prompt": "Photoreal close-up photograph, 16:9, plain dry earthen ground in soft daylight. In the middle at 50 % across and 45 % down a lump of dark-brown jaggery, whole. Black ants gather around it on all sides, a few walking in from 20 % and 80 % across. Plain ground elsewhere. Lowest quarter plain earth. No text.",
+   "films": [
+    "h11-2d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Cheentiyan",
+     "Gud",
+     "gud ki dali",
+     "zameen"
+    ],
+    "parts": [
+     "Cheentiyan",
+     "Gud"
+    ],
+    "kahan": {
+     "Cheentiyan": "black ants around the jaggery",
+     "Gud": "jaggery lump, 50 % across 45 % down",
+     "gud ki dali": "same jaggery lump, centre",
+     "zameen": "plain earthen ground, 20 % across 60 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-shaq-ka-model",
+   "world": "Shaq ka model",
+   "prompt": "Photoreal molecular illustration, 16:9, soft dreamy light on a plain pale-blue ground. Left: a straight CO2 molecule, black carbon between two blue oxygens, at 18 % across and 35 % down; below it a bent water molecule, red oxygen with two white hydrogens, at 18 % across and 60 % down. The middle and right from 40 % to 95 % across are plain pale air, empty. Matte surfaces. No text or letters.",
+   "films": [
+    "h11-2e",
+    "h11-2f",
+    "h11-2g"
+   ],
+   "bie_ke": [
+    "Carbon atom",
+    "Oxygen atom",
+    "O₂"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "CO2",
+     "hawa",
+     "Paani"
+    ],
+    "parts": [],
+    "kahan": {
+     "CO2": "black-blue straight molecule, 18 % across 35 % down",
+     "hawa": "plain pale air on the right, 80 % across",
+     "Paani": "red-white bent molecule, 18 % across 60 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-van-niel-ki-prayogshala",
+   "world": "Van Niel ki prayogshala",
+   "prompt": "Photoreal photograph, 16:9, a 1930s microbiology lab. A wooden table at 60 % across and 62 % down with a microscope at 80 % across and 50 % down and a glass culture tube at 55 % across and 45 % down under a desk lamp at 55 % across and 18 % down whose warm light shines on it. The tube holds water with tiny purple round-rod bacteria at left and green-yellow rod bacteria at right, seen large. Left, 5 % to 30 % across and 15 % to 60 % down, plain empty wall. No people, no text.",
+   "films": [
+    "h11-2e",
+    "h11-2f"
+   ],
+   "bie_ke": [
+    "Cornelius van Niel"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bacteria ki nali",
+     "Dhoop",
+     "Green bacteria",
+     "lamp",
+     "Purple bacteria"
+    ],
+    "parts": [
+     "Purple bacteria",
+     "Dhoop",
+     "Green bacteria"
+    ],
+    "kahan": {
+     "bacteria ki nali": "glass culture tube, 55 % across 45 % down",
+     "Dhoop": "warm lamp light on the tube",
+     "Green bacteria": "green bacteria in tube, 58 % across 45 % down",
+     "lamp": "desk lamp, 55 % across 18 % down",
+     "Purple bacteria": "purple bacteria in tube, 52 % across 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-hydrogen-ka-len-den",
+   "world": "Hydrogen ka len-den",
+   "prompt": "Photoreal molecular illustration, 16:9, plain deep-blue ground, soft light. Left at 18 % across and 45 % down a molecule of two white hydrogen spheres joined to one plain yellow sphere. Right at 82 % across and 45 % down a straight CO2 molecule, black carbon between two blue oxygens. Middle 35 % to 65 % across empty. Golden sunrays fall from the top at 50 % across and 8 % down. Lower right at 80 % across and 68 % down empty space. No text or letters.",
+   "films": [
+    "h11-2e"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "Hydrogen atom"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "CO2",
+     "Dhoop",
+     "Hydrogen donor"
+    ],
+    "parts": [],
+    "kahan": {
+     "CO2": "black-blue molecule, 82 % across 45 % down",
+     "Dhoop": "golden rays from top, 50 % across 8 % down",
+     "Hydrogen donor": "white-yellow molecule, 18 % across 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-sulphur-bacteria",
+   "world": "Sulphur bacteria",
+   "prompt": "Photoreal microscopic scene, 16:9, pale water lit from above. In the middle at 48 % across and 40 % down purple round-rod bacteria and green-yellow rod bacteria floating, each whole and apart. On the left at 15 % across and 42 % down a molecule of one yellow sulphur sphere and two white hydrogens. Right at 82 % across and 42 % down empty water. Top-right corner at 88 % across and 15 % down a cracked white-yellow egg with a faint green wisp of smell. No text or letters.",
+   "films": [
+    "h11-2f"
+   ],
+   "bie_ke": [
+    "CO2",
+    "Oxygen",
+    "Sulphate",
+    "Sulphur"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "bacteria",
+     "bacteria ke bahar",
+     "Green bacteria",
+     "H2S",
+     "paani",
+     "Purple bacteria",
+     "Sada anda"
+    ],
+    "parts": [],
+    "kahan": {
+     "bacteria": "bacteria group, 48 % across 40 % down",
+     "bacteria ke bahar": "empty water on right, 82 % across",
+     "Green bacteria": "green bacteria, 54 % across 44 % down",
+     "H2S": "yellow-white molecule, 15 % across 42 % down",
+     "paani": "pale water all around",
+     "Purple bacteria": "purple bacteria, 44 % across 38 % down",
+     "Sada anda": "cracked egg with green wisp, 88 % across 15 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-chor-ki-khoj",
+   "world": "Chor ki khoj",
+   "prompt": "Photoreal night photograph, 16:9, an empty Indian lane under a dim street light. On the left at 18 % across and 35 % down a house wall with a broken window, whole. Plain paved ground runs across the middle at 50 % across and 60 % down, empty. On the right at 82 % across and 40 % down the closed wooden door of a small house. No people. No text or signs.",
+   "films": [
+    "h11-2f"
+   ],
+   "bie_ke": [
+    "pairon ka nishaan",
+    "Pairon ke nishaan",
+    "chor",
+    "koi dekh nahi raha"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "chor ka ghar",
+     "khidki"
+    ],
+    "parts": [],
+    "kahan": {
+     "chor ka ghar": "house with wooden door, 82 % across 40 % down",
+     "khidki": "broken window, 18 % across 35 % down"
+    }
+   }
+  }
+ ],
+ "nahi": {
+  "Sachs ki prayogshala": "its only thing is a real licensed portrait, not paintable",
+  "Engelmann ki prayogshala": "its only thing is a real licensed portrait, not paintable"
+ }
+}

@@ -1,0 +1,776 @@
+{
+ "schema": "bie.dhaara-parchi-heading/1",
+ "khel": [
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.2-k13",
+   "naam": "Ek O₂ ke liye kitna paani",
+   "parchi": {
+    "schema": "bie.dhaara-parchi/1",
+    "point": "11.2-k13",
+    "naam": "Ek O₂ ke liye kitna paani",
+    "drishya": "a clean bench seen from the front, left to right: two small dishes each holding one water molecule, two splitting clamps, a small tray for loose oxygen atoms, a joiner, and a glass balloon where O₂ gathers",
+    "cheez": {
+     "H₂O": {
+      "nishan": "",
+      "rang": "cyan",
+      "naam": "paani"
+     },
+     "O": {
+      "nishan": "O",
+      "rang": "red",
+      "naam": "oxygen atom"
+     },
+     "O₂": {
+      "nishan": "",
+      "rang": "red",
+      "naam": "oxygen"
+     },
+     "H⁺": {
+      "nishan": "",
+      "rang": "white",
+      "naam": "hydrogen"
+     },
+     "e⁻": {
+      "nishan": "",
+      "rang": "yellow",
+      "naam": "electron"
+     }
+    },
+    "jagah": {
+     "paani1": {
+      "naam": "Pehla paani",
+      "kahan": "Baayi katori",
+      "roop": "a small clear glass dish",
+      "hai": {
+       "H₂O": 1
+      }
+     },
+     "paani2": {
+      "naam": "Doosra paani",
+      "kahan": "Doosri katori",
+      "roop": "a small clear glass dish",
+      "hai": {
+       "H₂O": 1
+      }
+     },
+     "tray": {
+      "naam": "Atom tray",
+      "kahan": "Atom tray",
+      "roop": "a small flat white tray",
+      "seat": {
+       "O": 2
+      }
+     },
+     "bahar": {
+      "naam": "Gubbara",
+      "kahan": "Gubbara",
+      "roop": "a thin clear glass balloon",
+      "hai": {
+       "O₂": 0
+      }
+     },
+     "ghol": {
+      "naam": "Ghol",
+      "hai": {
+       "H⁺": 0,
+       "e⁻": 0
+      }
+     }
+    },
+    "hisse": [
+     {
+      "naam": "Pehla todne wala",
+      "kahan": "Pehla clamp",
+      "roop": "a small metal clamp over the first dish",
+      "leta": {
+       "H₂O@paani1": 1
+      },
+      "deta": {
+       "O@tray": 1,
+       "H⁺@ghol": 2,
+       "e⁻@ghol": 2
+      },
+      "srot": "11.2-k13 line 9"
+     },
+     {
+      "naam": "Doosra todne wala",
+      "kahan": "Doosra clamp",
+      "roop": "a small metal clamp over the second dish",
+      "leta": {
+       "H₂O@paani2": 1
+      },
+      "deta": {
+       "O@tray": 1,
+       "H⁺@ghol": 2,
+       "e⁻@ghol": 2
+      },
+      "srot": "11.2-k13 line 9"
+     },
+     {
+      "naam": "Jodne wala",
+      "kahan": "Jodne wala",
+      "roop": "a small ring that clips two atoms together",
+      "leta": {
+       "O@tray": 2
+      },
+      "deta": {
+       "O₂@bahar": 1
+      },
+      "srot": "11.2-k13 line 6"
+     }
+    ],
+    "sach": [
+     {
+      "kya": "O₂@bahar",
+      "hota": "badhta",
+      "srot": "kitab: photosynthesis mein paani se O₂ bahar nikalti hai"
+     }
+    ],
+    "ginti": {
+     "do": [
+      "H₂O@paani1",
+      "H₂O@paani2"
+     ],
+     "bane": "O₂@bahar",
+     "kitne": 1,
+     "jawab": 2,
+     "srot": "11.2-k13 line 9"
+    },
+    "bolte": {
+     "Sahi board": null,
+     "Oxygen atom": "O",
+     "Oxygen": "O₂",
+     "baayi taraf ka paani": "paani1",
+     "O₂ ke jode": "Jodne wala",
+     "Paani": "H₂O",
+     "Hydrogen atom": "H⁺",
+     "glucose": null,
+     "CO2": null
+    },
+    "galat": [
+     {
+      "n": 19,
+      "band": "Doosra todne wala"
+     }
+    ]
+   },
+   "hukm": "One picture, 16:9, real-looking, for a lesson: a clean bench seen from the front, left to right: two small dishes each holding one water molecule, two splitting clamps, a small tray for loose oxygen atoms, a joiner, and a glass balloon where O₂ gathers.\nSmall things will be drawn over it by code and will move through it, so it must be a clear stage:\nOPEN PLACES, each one plain and even in its own colour, wide enough for the things in it:\n- Baayi katori: a small clear glass dish (room for about 1 small balls, each as wide as a fiftieth of the picture)\n- Doosri katori: a small clear glass dish (room for about 1 small balls, each as wide as a fiftieth of the picture)\n- Atom tray: a small flat white tray (room for about 2 small balls, each as wide as a fiftieth of the picture)\n- Gubbara: a thin clear glass balloon (room for about 13 small balls, each as wide as a fiftieth of the picture)\nPARTS, each drawn once, whole, with a clear edge, none lying on another, each large enough to be tapped by a finger:\n- Pehla clamp: a small metal clamp over the first dish; it stands between and touches Baayi katori and Atom tray\n- Doosra clamp: a small metal clamp over the second dish; it stands between and touches Doosri katori and Atom tray\n- Jodne wala: a small ring that clips two atoms together; it stands between and touches Atom tray and Gubbara\nDO NOT paint: H₂O, O, O₂, H⁺, e⁻, any beam or glow, any ball, dot, arrow, letter, number, label or light. The scene fills the picture from edge to edge, with only a narrow strip of plain ground over it and under it.",
+   "kadam": [
+    {
+     "kism": "seedhi",
+     "run": "ek",
+     "padaav": [
+      {
+       "f": "f1",
+       "a": 0.0,
+       "b": 2.2,
+       "lena": [
+        [
+         1,
+         "H₂O@paani1"
+        ]
+       ],
+       "maang": "Ise chahiye: paani.",
+       "poochho": "",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe paani chahiye.",
+       "kaho": [
+        {
+         "bol": "Pehle todne wale ne paani liya.",
+         "se": 0.0,
+         "tak": 0.4,
+         "der": 4.2,
+         "dekho": [
+          "f1"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Paani toot gaya. Bane: oxygen atom, 2 hydrogen aur 2 electron.",
+         "se": 0.4,
+         "tak": 0.95,
+         "der": 5.2,
+         "dekho": [
+          "f1"
+         ],
+         "nag": []
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f2",
+       "a": 2.8,
+       "b": 5.0,
+       "lena": [
+        [
+         2,
+         "H₂O@paani2"
+        ]
+       ],
+       "maang": "Ise chahiye: paani.",
+       "poochho": "",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe paani chahiye.",
+       "kaho": [
+        {
+         "bol": "Doosre todne wale ne paani liya.",
+         "se": 2.8,
+         "tak": 3.2,
+         "der": 4.2,
+         "dekho": [
+          "f2"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Paani toot gaya. Bane: oxygen atom, 2 hydrogen aur 2 electron.",
+         "se": 3.2,
+         "tak": 3.75,
+         "der": 5.2,
+         "dekho": [
+          "f2"
+         ],
+         "nag": []
+        }
+       ],
+       "beech": null
+      },
+      {
+       "f": "f3",
+       "a": 5.6,
+       "b": 7.6,
+       "lena": [
+        [
+         3,
+         "O@tray"
+        ],
+        [
+         9,
+         "O@tray"
+        ]
+       ],
+       "maang": "Ise chahiye: 2 oxygen atom.",
+       "poochho": "Ise kya chahiye? Khud laao.",
+       "nahi": "Yeh mere kaam ka nahi. Mujhe 2 oxygen atom chahiye.",
+       "kaho": [
+        {
+         "bol": "Jodne wale ne 2 oxygen atom liye.",
+         "se": 5.6,
+         "tak": 6.2,
+         "der": 4.2,
+         "dekho": [
+          "f3"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "2 oxygen atom jud gaye. Bana: oxygen.",
+         "se": 6.2,
+         "tak": 7.05,
+         "der": 5.2,
+         "dekho": [
+          "f3"
+         ],
+         "nag": []
+        },
+        {
+         "bol": "Oxygen Gubbara mein gaya.",
+         "se": 7.05,
+         "tak": 7.65,
+         "der": 3.0,
+         "dekho": [
+          "f3",
+          "#15"
+         ],
+         "nag": [
+          15
+         ]
+        }
+       ],
+       "beech": null
+      }
+     ],
+     "chalo": [
+      7.6,
+      119.5
+     ]
+    },
+    {
+     "kism": "ginti",
+     "poochho": "1 oxygen banane ke liye kitne paani lagenge?",
+     "cheez": "paani",
+     "bahut": "paani",
+     "vikalp": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "sahi": 2,
+     "kitne": 1,
+     "do": [
+      {
+       "key": "H₂O@paani1",
+       "naam": "Pehla paani"
+      },
+      {
+       "key": "H₂O@paani2",
+       "naam": "Doosra paani"
+      }
+     ],
+     "node": [
+      {
+       "run": "ginti:0",
+       "se": 0.0,
+       "tak": 0.3,
+       "bana": 0,
+       "aage": {
+        "0": {
+         "node": 1
+        },
+        "1": {
+         "node": 1
+        }
+       }
+      },
+      {
+       "run": "ginti:1",
+       "se": 0.0,
+       "tak": 3.1,
+       "bana": 0,
+       "aage": {
+        "0": {
+         "node": 2
+        },
+        "1": {
+         "node": 2
+        }
+       }
+      },
+      {
+       "run": "ginti:2",
+       "se": 2.8,
+       "tak": 7.9,
+       "bana": 1,
+       "aage": {}
+      }
+     ],
+     "ant": [
+      "1 oxygen ke liye Jodne wale ko 2 oxygen atom chahiye.",
+      "Har oxygen atom ke liye 1 paani: 1 Pehla paani.",
+      "Isliye 2 × 1 = 2 paani."
+     ],
+     "bane": "O₂@bahar"
+    },
+    {
+     "kism": "pakdo",
+     "band": "f3",
+     "farq": {
+      "f1": {
+       "jagah": "@tray",
+       "key": "O@tray",
+       "kaha": "Agar Pehla todne wala band hota, to Atom tray mein oxygen atom bachta hi nahi.",
+       "sach": "Asli mein Atom tray mein oxygen atom jam gaye hain.",
+       "poochho": "To oxygen atom kahan atke: Atom tray tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Oxygen atom Atom tray tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat Atom tray mein hi hai, ya usse aage.",
+       "yahan": [
+        "f3"
+       ]
+      },
+      "f2": {
+       "jagah": "@tray",
+       "key": "O@tray",
+       "kaha": "Agar Doosra todne wala band hota, to Atom tray mein oxygen atom bachta hi nahi.",
+       "sach": "Asli mein Atom tray mein oxygen atom jam gaye hain.",
+       "poochho": "To oxygen atom kahan atke: Atom tray tak pahunchne se pehle, ya pahunchne ke baad?",
+       "sahi": "baad",
+       "wajah": "Oxygen atom Atom tray tak to pahunch gaye, par wahan se aage nahi badhe. Matlab rukaawat Atom tray mein hi hai, ya usse aage.",
+       "yahan": [
+        "f3"
+       ]
+      }
+     },
+     "haal": {
+      "f1": [
+       "bhara"
+      ],
+      "f2": [
+       "bhara"
+      ]
+     },
+     "ruka": {
+      "f1": 11.2,
+      "f2": 11.2
+     },
+     "se": {
+      "f1": {
+       "t": 11.25,
+       "g": {}
+      },
+      "f2": {
+       "t": 21.05,
+       "g": {}
+      }
+     },
+     "wajah": {
+      "f1": {
+       "haal": "bhara",
+       "jagah": "@tray",
+       "se": "f3",
+       "kaho": "Pehle todne wale ka kaam ruk gaya.",
+       "dekho": "Atom tray mein jagah nahi bachi."
+      },
+      "f2": {
+       "haal": "bhara",
+       "jagah": "@tray",
+       "se": "f3",
+       "kaho": "Doosre todne wale ka kaam ruk gaya.",
+       "dekho": "Atom tray mein jagah nahi bachi."
+      }
+     },
+     "kahani": {
+      "f1": [
+       {
+        "bol": "Dekho, Atom tray mein ek aur oxygen atom aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 10.7,
+        "tak": 11.2,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         61
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se oxygen atom aage le jaane ka kaam Jodne wale ka hai.",
+        "se": 11.2,
+        "tak": 11.2,
+        "der": 2.6,
+        "dekho": [
+         "@tray",
+         "f3"
+        ],
+        "teer": [
+         "@tray",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Jodne wala band hai.",
+        "se": 11.2,
+        "tak": 11.2,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye oxygen atom Atom tray mein hi reh gaye.",
+        "se": 11.2,
+        "tak": 11.2,
+        "der": 2.6,
+        "dekho": [
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         53,
+         61
+        ]
+       },
+       {
+        "bol": "Ab Pehla todne wala agla oxygen atom kahan rakhe?",
+        "se": 11.25,
+        "tak": 11.25,
+        "der": 3.0,
+        "dekho": [
+         "f1",
+         "@tray"
+        ],
+        "teer": [
+         "f1",
+         "@tray"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ]
+        ],
+        "nag": [
+         53,
+         61
+        ],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Pehle todne wale ka kaam bhi ruk gaya.",
+        "se": 11.25,
+        "tak": 11.25,
+        "der": 2.6,
+        "dekho": [
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ],
+         [
+          "f1",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Jodne wala band na hota.",
+        "se": 23.55,
+        "tak": 23.55,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Atom tray se oxygen atom aage jaate, jagah khaali hoti, aur Pehle todne wale ka kaam chalta rehta.",
+        "se": 23.55,
+        "tak": 28.55,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@tray",
+         "f1"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ],
+      "f2": [
+       {
+        "bol": "Dekho, Atom tray mein ek aur oxygen atom aa gaya. Ab wahan jagah nahi bachi.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": [
+         48
+        ],
+        "khaas": true
+       },
+       {
+        "bol": "Yahan se oxygen atom aage le jaane ka kaam Jodne wale ka hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "@tray",
+         "f3"
+        ],
+        "teer": [
+         "@tray",
+         "f3"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Lekin Jodne wala band hai.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.2,
+        "dekho": [
+         "f3",
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Isliye oxygen atom Atom tray mein hi reh gaya.",
+        "se": 9.0,
+        "tak": 9.0,
+        "der": 2.6,
+        "dekho": [
+         "@tray"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ]
+        ],
+        "nag": []
+       },
+       {
+        "bol": "Ab Doosra todne wala agla oxygen atom kahan rakhe?",
+        "se": 21.05,
+        "tak": 21.05,
+        "der": 3.0,
+        "dekho": [
+         "f2",
+         "@tray"
+        ],
+        "teer": [
+         "f2",
+         "@tray"
+        ],
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ]
+        ],
+        "nag": [],
+        "sawaal": true,
+        "khaas": true
+       },
+       {
+        "bol": "Kahin jagah nahi. Isliye Doosre todne wale ka kaam bhi ruk gaya.",
+        "se": 21.05,
+        "tak": 21.05,
+        "der": 2.6,
+        "dekho": [
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [
+         [
+          "f3",
+          "band"
+         ],
+         [
+          "@tray",
+          "bhara"
+         ],
+         [
+          "f2",
+          "ruka"
+         ]
+        ],
+        "nag": [],
+        "khaas": true
+       },
+       {
+        "bol": "Ab socho Jodne wala band na hota.",
+        "se": 23.55,
+        "tak": 23.55,
+        "der": 2.0,
+        "dekho": [
+         "f3"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       },
+       {
+        "bol": "Atom tray se oxygen atom aage jaate, jagah khaali hoti, aur Doosre todne wale ka kaam chalta rehta.",
+        "se": 23.55,
+        "tak": 28.55,
+        "der": 5.0,
+        "dekho": [
+         "f3",
+         "@tray",
+         "f2"
+        ],
+        "teer": null,
+        "nishan": [],
+        "nag": [],
+        "khula": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

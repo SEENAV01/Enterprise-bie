@@ -1,0 +1,216 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "point": "11.2-k2",
+   "nahi": "chunna",
+   "kyun": "jar mein kya rakhna hai; lines mein koi ginti ya naap nahi"
+  },
+  {
+   "point": "11.2-k3",
+   "nahi": "jodna",
+   "kyun": "chitron ko do line mein lagana aur teer jodna"
+  },
+  {
+   "point": "11.2-k4",
+   "nahi": "chunna",
+   "kyun": "jalane ka tareeka chunna; koi naap nahi"
+  },
+  {
+   "point": "11.2-k5",
+   "nahi": "aur",
+   "kyun": "roshni se hawa sudharna; lines mein koi ginti nahi jo world ko parkhe"
+  },
+  {
+   "point": "11.2-k6",
+   "nahi": "aur",
+   "kyun": "magnifier se bulbulon ka srot dhoondhna"
+  },
+  {
+   "point": "11.2-k7",
+   "nahi": "aur",
+   "kyun": "cell mein khane ki jagah dikhana"
+  },
+  {
+   "point": "11.2-k8",
+   "nahi": "aur",
+   "kyun": "rangon par bacteria ka andaza; lines mein koi naap nahi"
+  },
+  {
+   "point": "11.2-k9",
+   "nahi": "chunna",
+   "kyun": "report ki bina saboot wali line pakadna"
+  },
+  {
+   "point": "11.2-k10",
+   "nahi": "jodna",
+   "kyun": "saanche ke khaane mein donor rakhna"
+  },
+  {
+   "point": "11.2-k11",
+   "nahi": "chunna",
+   "kyun": "donor chun kar bahar nikalne wali cheez ka andaza"
+  },
+  {
+   "point": "11.2-k12",
+   "nahi": "chunna",
+   "kyun": "nishaan paani ya CO₂ ke oxygen par lagana"
+  },
+  {
+   "schema": "bie.dhaara-parchi/1",
+   "point": "11.2-k13",
+   "naam": "Ek O₂ ke liye kitna paani",
+   "drishya": "a clean bench seen from the front, left to right: two small dishes each holding one water molecule, two splitting clamps, a small tray for loose oxygen atoms, a joiner, and a glass balloon where O₂ gathers",
+   "cheez": {
+    "H₂O": {
+     "nishan": "",
+     "rang": "cyan",
+     "naam": "paani"
+    },
+    "O": {
+     "nishan": "O",
+     "rang": "red",
+     "naam": "oxygen atom"
+    },
+    "O₂": {
+     "nishan": "",
+     "rang": "red",
+     "naam": "oxygen"
+    },
+    "H⁺": {
+     "nishan": "",
+     "rang": "white",
+     "naam": "hydrogen"
+    },
+    "e⁻": {
+     "nishan": "",
+     "rang": "yellow",
+     "naam": "electron"
+    }
+   },
+   "jagah": {
+    "paani1": {
+     "naam": "Pehla paani",
+     "kahan": "Baayi katori",
+     "roop": "a small clear glass dish",
+     "hai": {
+      "H₂O": 1
+     }
+    },
+    "paani2": {
+     "naam": "Doosra paani",
+     "kahan": "Doosri katori",
+     "roop": "a small clear glass dish",
+     "hai": {
+      "H₂O": 1
+     }
+    },
+    "tray": {
+     "naam": "Atom tray",
+     "kahan": "Atom tray",
+     "roop": "a small flat white tray",
+     "seat": {
+      "O": 2
+     }
+    },
+    "bahar": {
+     "naam": "Gubbara",
+     "kahan": "Gubbara",
+     "roop": "a thin clear glass balloon",
+     "hai": {
+      "O₂": 0
+     }
+    },
+    "ghol": {
+     "naam": "Ghol",
+     "hai": {
+      "H⁺": 0,
+      "e⁻": 0
+     }
+    }
+   },
+   "hisse": [
+    {
+     "naam": "Pehla todne wala",
+     "kahan": "Pehla clamp",
+     "roop": "a small metal clamp over the first dish",
+     "leta": {
+      "H₂O@paani1": 1
+     },
+     "deta": {
+      "O@tray": 1,
+      "H⁺@ghol": 2,
+      "e⁻@ghol": 2
+     },
+     "srot": "11.2-k13 line 9"
+    },
+    {
+     "naam": "Doosra todne wala",
+     "kahan": "Doosra clamp",
+     "roop": "a small metal clamp over the second dish",
+     "leta": {
+      "H₂O@paani2": 1
+     },
+     "deta": {
+      "O@tray": 1,
+      "H⁺@ghol": 2,
+      "e⁻@ghol": 2
+     },
+     "srot": "11.2-k13 line 9"
+    },
+    {
+     "naam": "Jodne wala",
+     "kahan": "Jodne wala",
+     "roop": "a small ring that clips two atoms together",
+     "leta": {
+      "O@tray": 2
+     },
+     "deta": {
+      "O₂@bahar": 1
+     },
+     "srot": "11.2-k13 line 6"
+    }
+   ],
+   "sach": [
+    {
+     "kya": "O₂@bahar",
+     "hota": "badhta",
+     "srot": "kitab: photosynthesis mein paani se O₂ bahar nikalti hai"
+    }
+   ],
+   "ginti": {
+    "do": [
+     "H₂O@paani1",
+     "H₂O@paani2"
+    ],
+    "bane": "O₂@bahar",
+    "kitne": 1,
+    "jawab": 2,
+    "srot": "11.2-k13 line 9"
+   },
+   "bolte": {
+    "Sahi board": null,
+    "Oxygen atom": "O",
+    "Oxygen": "O₂",
+    "baayi taraf ka paani": "paani1",
+    "O₂ ke jode": "Jodne wala",
+    "Paani": "H₂O",
+    "Hydrogen atom": "H⁺",
+    "glucose": null,
+    "CO2": null
+   },
+   "galat": [
+    {
+     "n": 19,
+     "band": "Doosra todne wala"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.2-k13"
+ ],
+ "problems": [
+  "khel-h11-2g.json 11.2-k13: the film's line 9 ('baarah paani'): no moment of the world fits here"
+ ]
+}
