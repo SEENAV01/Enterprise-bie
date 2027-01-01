@@ -322,7 +322,8 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         if lost:                                                     # a name of a later form
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue
-        states = {int(s["k"]): s for s in there.get("haalat") or []}
+        told = {k: str(s.get("hai") or "") for k, s in enumerate(p.get("haalat") or [], 1)}
+        states = {int(s["k"]): s for s in there.get("haalat") or [] if not chitra_haalat.na_bane(told.get(int(s["k"]), ""), str(p.get("prompt") or ""))}      # one that is not true in this picture is shown by nobody, though an earlier run drew it
         ways, opens = chitra_haalat.flips(p["id"], {film: {**saath.get(world, {}), **{int(n): way for n, way in ((p.get("kab") or {}).get(film) or {}).items()}}}, film, shots, world, states)
         there = {k: v for k, v in there.items() if k != "haalat"}
         if not ways:

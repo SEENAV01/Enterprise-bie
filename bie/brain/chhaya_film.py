@@ -2076,6 +2076,8 @@ class Writer:
                 on_it = now[vastu.named(now, str(what))[0]] if now and vastu.named(now, str(what))[0] else {}
                 wide = 2.0 if on_it and on_it["card"]["id"] in ("naap.bindu", "naap.jeeva") else 2.8 if on_it else 4
                 # 4 took in the mark beside the dot, 2.8 ran through the dot's own name (P₁, 3.86) above it
+                if not now and (gol := tasveer_karo.ghera_gol(world, what)):      # the whole of it stands in the ring ("dono guard cells ek ghere mein")
+                    at, wide = gol
                 s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
@@ -2098,8 +2100,11 @@ class Writer:
                     if e.get("hate"):
                         gaye.append((e["hate"], put[-1]))
                 elif where:
-                    half = .62 * len(str(what)) + 1
-                    s["sketch"].append(sk(sid, "text", [[round(min(max(where[0], 3 + half), 97 - half), 1), _clip(where[1] - 7 if where[1] >= 15 else where[1] + 9, 8, BAND_TOP)]], "ink", on,
+                    half, upar = .62 * len(str(what)) + 1, tasveer_karo.dher_ki_unchai(s, where)
+                    upar = max(7, round(upar + 4, 1)) if upar else 7      # over what stands there, and not on it
+                    if str(what) == "?" and (side := tasveer_karo.dher_ki_bagal(s, where)):      # by its side: a question's own card lies over the top of the picture (11.10.4 b, line 13)
+                        where, upar = [where[0] - side if where[0] > 50 else where[0] + side, where[1]], 0
+                    s["sketch"].append(sk(sid, "text", [[round(min(max(where[0], 3 + half), 97 - half), 1), _clip(where[1] - upar if where[1] >= 8 + upar else where[1] + upar + 2, 8, BAND_TOP)]], "ink", on,
                                           str(what)))
                 elif spoken(text, str(what)):
                     s["pins"].append({"label": str(what), "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
@@ -2121,6 +2126,7 @@ class Writer:
                     # problems were arrows from the working to a table's box): a ring where it would have ended
                     s["sketch"].append(dict(sk(sid, "ring", [[b[0], b[1]], [_clip(b[0] + 4), b[1]]], "gold", on), **waits(what[1])))
                 elif a and b:
+                    b = tasveer_karo.teer_ka_ant(s, a, b) if verb == "teer" and not now else b
                     s["sketch"].append(sk(sid, "arrow" if verb == "teer" else "measure",
                                           [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
                                           "gold", on, str(e.get("likho") or ""), hand=verb == "naap"))

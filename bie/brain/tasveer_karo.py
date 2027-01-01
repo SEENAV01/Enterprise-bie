@@ -42,6 +42,7 @@ EK = 8                                          # so many go at once
 TEZI = 3                                        # how fast a thing comes at the most ("raftaar"); the player has each as so many a second
 KIRAN = 2.6                                     # so far from each other two rays of light run, in percent of the width
 TEER = 6                                        # so many arrows press on a wall
+GOL_BADA = 17.0                 # percent of the width: a ring wider than this holds the picture, and points at nothing
 JAGAH_BADI = re.compile(r"(?i)\b(andar|bahar|hawa|aasmaan|ghol|stroma|lumen|paani|mitti|zameen|deewar|kamra|khet|kheton?|samundar|nadi)\b")      # what is a wide place, and may well have things in it
 GHERE = 28                                      # points of an oval
 CHHOTI = ("anu", "kan")                         # sizes at which a thing is seen as a bead when BIE has no drawing of it
@@ -134,6 +135,40 @@ def ghera_ka(world: dict, naam) -> list:
         if row.get("by") == "grow" and float(row.get("share") or 0) > 12 and len(others) >= 3:
             return []
     return poly if len(poly) >= 3 and at and chhaya_film._solid(poly) >= chhaya_film.RAGGED_SOLID else []      # (a ragged scrap that ran into its neighbour is not the thing: 11.10.4's stoma with half a cell below it)
+
+
+def ghera_gol(world: dict, naam) -> tuple:
+    """(middle, radius in percent of the width) of a ring that holds the whole of a thing whose box is known; () when none is, or a small ring does."""
+    from . import chhaya_film
+    box = (chhaya_film.part_of(world, naam) or {}).get("box") or []
+    if len(box) != 4 or (world.get("apni") or {}).get(chhaya_film.norm(naam)):
+        return ()
+    half = .55 * math.hypot(box[2] - box[0], (box[3] - box[1]) * .5625)
+    return ([round((box[0] + box[2]) / 2, 1), round((box[1] + box[3]) / 2, 1)], round(half, 1)) if 4 < half <= GOL_BADA else ()
+
+
+def dher_ki_unchai(s: dict, at) -> float:
+    """How far up from this place what this line has standing there reaches, in percent of the frame's height; 0.0 for none, or for what has no size of its own."""
+    from . import chhaya_film
+    tall = [chhaya_film.body(d["what"])[1] * float(d.get("size") or 1) / 2 / .5625 for d in s.get("dher") or [] if d.get("kitne") and any(abs(q[0] - at[0]) < 1.5 and abs(q[1] - at[1]) < 1.5 for q in d.get("spots") or [])]
+    return max(tall, default=0.0)
+
+
+def dher_ki_bagal(s: dict, at) -> float:
+    """How far to the side of this place the one large thing that this line has standing there ends; 0.0 for none, for a small one, or for several."""
+    from . import chhaya_film
+    wide = [chhaya_film.body(d["what"])[0] * float(d.get("size") or 1) / 2 for d in s.get("dher") or [] if d.get("kitne") == 1 and any(abs(q[0] - at[0]) < 1.5 and abs(q[1] - at[1]) < 1.5 for q in d.get("spots") or [])]
+    return round(max(wide) + 2.5, 1) if wide and max(wide) > 3 else 0.0
+
+
+def teer_ka_ant(s: dict, a, b) -> list:
+    """Where an arrow to this place ends: before what this line has standing there, and not on it (11.10.4 b, line 6: the arrow's head lay under three drops)."""
+    far = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625)
+    stands = any(d.get("kitne") and any(abs(q[0] - b[0]) < 1.5 and abs(q[1] - b[1]) < 1.5 for q in d.get("spots") or []) for d in s.get("dher") or [])
+    if not stands or far < 10:
+        return list(b)
+    k = 1 - 4.5 / far
+    return [round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1)]
 
 
 # ---- is it written as it can be shown? -------------------------------------------------------------------------------------
@@ -552,7 +587,7 @@ KONA_Y, KONA_NEECHE = 16.5, 22.0                # and how far down (of 56.25), h
 def kone(shots: list) -> None:
     """The gauges of a film's lines put into its shots: each once in its shot ("kona"), there from the line that first speaks of it and gone on the first one that does not, changed on its words ("badlo")."""
     for shot in shots:
-        have, seen = {}, set()
+        have, seen, bhara = {}, set(), {}
         for s in shot.get("sentences") or []:
             now = s.pop("kone", None) or []
             names = {g["naam"] for g in now}
@@ -562,9 +597,11 @@ def kone(shots: list) -> None:
                 if g["naam"] not in have:
                     have[g["naam"]] = {"naam": g["naam"], "card": g["card"], "x": KONA[g["x"]], "y": KONA_NEECHE if g["neeche"] else KONA_Y, "maan": dict(g["maan"], dikhe=0)}
                 if g["naam"] not in seen:
-                    s.setdefault("badlo", []).append({"thing": g["naam"], "maan": {"dikhe": 1}, "on": "", "ms": 400})
+                    pehle = {k: g["maan"][k] for k in g["baad"] if k in g["maan"] and k in bhara.get(g["naam"], {}) and bhara[g["naam"]][k] != g["maan"][k]}      # come again in the same shot, it begins where this line begins it: its needle stood low already, and the line's word moved nothing (11.10.4 b, line 38)
+                    s.setdefault("badlo", []).append({"thing": g["naam"], "maan": {"dikhe": 1, **pehle}, "on": "", "ms": 400})
                     seen.add(g["naam"])
                 s.setdefault("badlo", []).append({"thing": g["naam"], "maan": dict(g["baad"]), "on": g["on"], "ms": g["ms"], "dheere": True})
+                bhara[g["naam"]] = {**g["maan"], **g["baad"]}
             seen = names
         if have:
             sides: dict = {}

@@ -1,6 +1,6 @@
 {
  "schema": "bie.haalat-sach/1",
- "why": "What is true of a thing when it is in a state, for the pictures of a heading's states: put to the order of a state by code (chitra_haalat.sach_ke_saath), so that the one who draws it and the one who looks at it hold to the same. \"cheez\" and \"haalat\" are looked for in the order's own English words, \"nahi\" says where the row does not hold. Each row has its source.",
+ "why": "What is true of a thing when it is in a state, for the pictures of a heading's states: put to the order of a state by code (chitra_haalat.sach_ke_saath), so that the one who draws it and the one who looks at it hold to the same. \"cheez\" and \"haalat\" are looked for in the order's own English words, \"nahi\" says where the row does not hold. Each row has its source. A row with \"chhodo\" in place of \"sach\" says that such a state cannot be drawn truly as an edit of the picture it belongs to: it is ordered and shown by nobody, the state before it stands, and what grows less in it is counted by BIE's own things.",
  "rows": [
   {
    "id": "sookhi-koshika",
@@ -9,6 +9,14 @@
    "nahi": "\\b(?:(?:strong|strongly|concentrated|hypertonic|salt|salty|sugar|syrup)\\b[^.;]{0,40}\\bsolution|plasmolys\\w*|plasmolyz\\w*|guard cells?\\b[^.;]{0,90}\\b(?:slack|limp|shrunk|sag\\w*|flaccid|collaps\\w*))\\b",
    "sach": "The cell's outer wall and all that is inside it sink in together: the living contents stay close against the wall all round, and no empty gap opens between the wall and them.",
    "srot": "In a tissue that loses water to the air the membrane keeps its connections with the wall and both fold in (cytorrhysis; en.wikipedia.org/wiki/Cytorrhysis, read 1 January 2027); the membrane draws away from a wall that stays as it was only where a strong solution lies round the cell (plasmolysis; Lang et al. 2014, Plasmolysis: Loss of Turgor and Beyond, PMC4844282)."
+  },
+  {
+   "id": "koshika-padosiyon-ke-beech",
+   "cheez": "\\bcells?\\b[^.]{0,60}\\b(?:side by side|next to each other|neighbou?r(?:s|ing)?)\\b|\\b(?:side by side|neighbou?ring|rows? of|tissue of)\\b[^.]{0,40}\\bcells?\\b",
+   "haalat": "\\b(?:cells?|it)\\b[^.;]{0,60}\\b(?:shrunk|shrivel\\w*|collaps\\w*|sunk|half its size|smaller)\\b|\\bwalls?\\b[^.;]{0,40}\\b(?:pulled inward|sunk|folds? in)\\b",
+   "nahi": "\\b(?:(?:strong|strongly|concentrated|hypertonic|salt|salty|sugar|syrup)\\b[^.;]{0,40}\\bsolution|plasmolys\\w*|plasmolyz\\w*|guard cells?\\b[^.;]{0,90}\\b(?:slack|limp|shrunk|sag\\w*|flaccid|collaps\\w*))\\b",
+   "chhodo": "A cell among its neighbours has its walls in common with them: shrunk alone inside a picture that stays as it is, it leaves an empty gap between itself and the old outline, and looks like a cell in a strong solution.",
+   "srot": "Seen twice (an1-i and an1-k, 2 January 2027): the second order had the truth of the row above in it, and the wall still stood where it was round a second, wavy one. In a leaf that dries the walls fold in together with what is in them (cytorrhysis, as above); the one cell seen alone shows it truly (\"Tani cell\")."
   }
  ]
 }

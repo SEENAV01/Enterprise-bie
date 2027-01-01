@@ -107,6 +107,13 @@ class HowMuch(unittest.TestCase):
         self.assertEqual([x["maan"] for x in b[2]], [{"dikhe": 0}])
         self.assertNotIn("kone", shots[0]["sentences"][0])
 
+    def test_one_that_comes_again_begins_where_its_line_begins_it(self):
+        """11.10.4 b, line 38: the needle had gone down two lines before; it came again, stood low from the first, and the line's word moved nothing."""
+        g = {"naam": "Diye ka kaam", "card": "naap.meter", "maan": {"maan": .85, "dikhe": 1}, "baad": {"maan": .2}, "on": "dheema", "x": "left", "neeche": False, "ms": 1200}
+        shots = [{"sentences": [{"kone": [dict(g)]}, {}, {"kone": [dict(g)]}]}]
+        tasveer_karo.kone(shots)
+        self.assertEqual([x["maan"] for x in shots[0]["sentences"][2]["badlo"]], [{"dikhe": 1, "maan": .85}, {"maan": .2}])
+
     def test_it_stands_on_the_side_from_which_the_named_things_are_far(self):
         self.assertEqual(tasveer_karo.khaali_kona({"at": {"Tanki": [80, 20]}}), "left")
         self.assertEqual(tasveer_karo.khaali_kona({"at": {"Tanki": [20, 20]}}), "right")

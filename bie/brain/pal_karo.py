@@ -174,6 +174,8 @@ class Likhne:
         self.roshan = ""                                # what this very line has lit last
         self.asar_ka = 0                                # the line whose arrows have said whose effect they are
         self.pichhli = ()                               # (the line, the thing, the place) that code gave a place last
+        self.bade_the = ()                              # (the line, its picture, the big word that stood over it)
+        self.ghola: dict = {}                           # {(world, thing): the place whose liquid it was last shown to be}
         self.soch = ()                                  # the thought that stands over the picture, and where it was told
         self.wahan: dict = {}                           # {(world, thing): where it was last}, and ("", ""): where the last thing of this line went
         self.mool: dict = {}                            # {(world, what it is drawn as): the place from which it came first}
@@ -281,6 +283,16 @@ class Likhne:
     def ghol(self, naam: str, dikhe: str, w: dict) -> bool:
         """Is it the liquid or the air of a place that the moment speaks of ("cell ke andar paani ka ghol chamke")? There are many molecules of it, never one."""
         return self.sukshm(naam) and tasveer_karo.kya(naam, self.kosh, w)[0] not in EK_AKELA and bool(re.search(r"(?i)\b(ghol\w*|maahaul|bhar\w*|hawa)\b", dikhe))
+
+    def ghol_badle(self, p: dict, w: dict, row: dict) -> list:
+        """The liquid of a place grows less, or more, and no state of the picture shows it ("Paani ghate": "ghol ghate"): its molecules, as many as the line before had there, are counted down or up; []."""
+        naam, dikhe = str(p.get("cheez") or ""), str(p.get("dikhe") or "")
+        first = re.split(r"[,;]", dikhe)[0]
+        ghate, badhe = bool(GHATE.search(first) or GHATTI.search(first)), bool(BADHE.search(first))
+        if ghate == badhe or not self.sukshm(naam) or not self.drawn(naam, w) or not self.ghol(naam, dikhe, w) and not re.search(r"(?i)\b(?:parat|satah|star|maatra)\b", first):      # "patti ke andar paani ki parat patli" (line 12)
+            return []
+        par = self.ghola.get((norm(row.get("duniya")), norm(naam))) or kahan_bola(first, w, [naam]) or (naam if tasveer_karo.kahan(w, naam) else "")
+        return [{"ginti": naam, "par": par, "pehle": 5 if ghate else 2, "kitne": 2 if ghate else 5}] if par else []
 
     def sukshm(self, naam: str) -> bool:
         """Is it a thing so small that there are always many of it?"""
@@ -534,6 +546,8 @@ class Likhne:
             here = inside or self.nayi(w, row, naam, self.kona(bare), kahan_bola(spot.group(1), w, [naam]) if spot else "")
             was = self.pichhli == (int(row.get("n") or 0) - 1, norm(naam), norm(here))
             self.pichhli = (int(row.get("n") or 0), norm(naam), norm(here))
+            if self.ghol(naam, bare, w):
+                self.ghola[(norm(row.get("duniya")), norm(naam))] = here
             return [{"ginti": naam, "par": here, "pehle": int(was), "kitne": 3 if tasveer_karo.kya(naam, self.kosh, w)[0] in tasveer_karo.BAHTE else 5 if self.ghol(naam, bare, w) else 1}, *([{"likho": "?", "par": here}] if SAWAAL.search(bare) else []), *({**e, "par": here} if "likho" in e else e for e in out)], ""
         if SAWAAL.search(bare) and (here or kahan_bola(bare, w)):
             out.append({"likho": "?", "par": here or kahan_bola(bare, w)})
@@ -653,6 +667,10 @@ class Likhne:
                 return got, ""
             if not self.sthir(n, p, w) and UTHE.search(str(p.get("dikhe") or "")) and self.kaun(dict(p, cheez=""), w):      # "deewar ka paani bhaap ban kar uthe": what it becomes goes up from there
                 return self.faile(dict(p, cheez="", se=p.get("se") or kahan_bola(p.get("dikhe"), w) or self.nayi(w, row, naam)), w, row)
+            if not self.sthir(n, p, w) and k == "bharna-khaali" and (got := self.ghol_badle(p, w, row)):
+                return got, ""
+            if not self.sthir(n, p, w) and SAWAAL.search(str(p.get("dikhe") or "")) and tasveer_karo.kahan(w, naam):      # what it will do is asked, and not shown: "?" stands by it
+                return [{"likho": "?", "par": naam}], ""
             return ([], "") if self.sthir(n, p, w) else (None, f"{naam}: no drawn state of this picture shows it ({p.get('dikhe')})")
         if k == "ghoomna":
             crowd = self.tez.pop(norm(row.get("duniya")), None) if DHEEMA.search(str(p.get("dikhe") or "")) else None
@@ -733,6 +751,7 @@ class Likhne:
         self.bol = text
         states = self.haalat.get(int(row.get("n") or 0)) or []
         self.abhi, self.roshan = {}, ""
+        was, self.bade_the = self.bade_the, ()
         self.khade = {k: v for k, v in self.khade.items() if self.tab_tak.get(k, 0) >= int(row.get("n") or 0)}
         self.mukhya = next((p for p in pal if p.get("kriya") == row.get("kriya")), None)
         here = norm(row.get("duniya"))
@@ -741,6 +760,9 @@ class Likhne:
         for v in wapas:                                  # what was taken away is spoken of again: it is back
             self.hate.pop((here, norm(v)))
         said = [(p, *self.ek(p, w, row, text)) for p in pal]
+        if was and was[:2] == (int(row.get("n") or 0) - 1, here) and (p0 := next((p for p, got, _ in said if got and re.search(rf"(?<!\w){re.escape(was[2])}(?!\w)", str(p.get("dikhe") or "")) and not BADE.search(str(p.get("dikhe") or ""))), None)):      # the big word of the line before is spoken of again ("REACTANTS ke neeche 'paani' chamke"): it stands over this line too
+            opening = re.match(r"\W*([\w'-]+)", text or "")
+            next(got for p, got, _ in said if p is p0).insert(0, {"bada": was[2], "shabd": opening[1] if opening else ""})
         said = [(p, *(self.naam_bhar(p, w) if got is None else (got, why))) if got is not None or LABEL.search(str(p.get("dikhe") or "")) else (p, got, why) for p, got, why in said]
         word = next((p.get("shabd") for p, got, _ in said if p.get("kriya") in ROOP and got is not None), "") or row.get("shabd")
         poori = str(w.get("picture") or "")
@@ -776,6 +798,7 @@ class Likhne:
             if twin and not e.get("rahe") and not twin.get("rahe"):
                 e["par"] = self.nayi(w, row, f"{e['par']} par {e['ginti']}", paas=twin["par"])
         self.naam_aaya |= {norm(e[k]) for e in seen for k in ("likho", "bada") if k in e}
+        self.bade_the = next(((int(row.get("n") or 0), here, e["bada"]) for e in seen if "bada" in e), ())
         for e in [e for e in seen if "chamke" in e][:2]:                 # what lights for the first time in the film, and is named by the line, has its name by it: a ring alone does not say what it is to one who does not know (a clock or a leaf everyone knows)
             naam = re.sub(r"\s+\d$", "", str(e["chamke"]))
             if str((self.kosh.get(norm(naam)) or {}).get("scale")) in ANJAANI and norm(naam) not in self.naam_aaya and spoken(text, naam) and len(naam) <= LAMBA_LIKHO and not any("likho" in f or "bada" in f for f in seen) and len(seen) < 6 and norm(naam) not in norm(row.get("duniya")):

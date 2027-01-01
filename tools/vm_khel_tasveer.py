@@ -185,6 +185,10 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
             hai, name = state.get("hai"), chitra_haalat.naam(p["id"], k)
             if not hai:
                 continue
+            if chitra_haalat.na_bane(hai, str(p.get("prompt") or "")):      # not true as an edit of this picture, however often it is drawn: the film stays in the state before it
+                with taala:
+                    said.setdefault("na_bane", []).append(f"{world}: {state['naam']}")
+                continue
             sign = hashlib.sha1(f"{worlds[world]['hukm']}|{hai}".encode()).hexdigest()[:12]
             was = next((x for x in before.get(world, {}).get("haalat") or [] if x.get("k") == k and x.get("hukm") == sign), None)
             target, bad = folder / f"{name}.jpg", []
