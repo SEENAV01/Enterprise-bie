@@ -208,6 +208,8 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 Image.open(png).convert("RGB").save(target, "JPEG", quality=JPEG_QUALITY)
                 png.unlink()
                 found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
+                if bad and baar and all(b.startswith("levels:") for b in bad):      # a cracked field has no two levels of water to show, drawn twice or ten times: the picture is right, and what it lacks the film does another way (an1-c, 11.10.4: the one picture of twenty that was thrown away)
+                    said.setdefault("bina", {})[world], bad = "; ".join(bad), []
                 if not bad:
                     with taala:
                         worlds[world] = {**found, "hukm": hukm}

@@ -367,6 +367,21 @@ class DrawnOnce(unittest.TestCase):
             vk.run(types.SimpleNamespace(from_run=str(run), course=""), Slow(), "m", out, summary)
         self.assertEqual((summary["chitra"]["drawn"], summary["chitra"]["baaki"]), (2, {}))
 
+    def test_a_picture_that_lacks_only_two_levels_is_kept_after_a_second_try(self):
+        """Job an1-c: a dry field was ordered with two levels of water, which it cannot have; the picture was right and was thrown away, and the film had to order its own."""
+        need = {"Rasoi": dict(want()["Rasoi"], levels=True)}
+        suchi = cs.parkho({"pictures": [order("Rasoi")]}, need)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            run, out = Path(tmp) / "run", Path(tmp) / "out"
+            run.mkdir()
+            out.mkdir()
+            (run / "chitra.json").write_text(json.dumps(suchi), encoding="utf-8")
+            painter, summary = Painter(), {}
+            vk.run(types.SimpleNamespace(from_run=str(run), course=""), painter, "m", out, summary)
+            maps = json.loads((out / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"]
+        self.assertEqual((len(painter.orders), summary["chitra"]["baaki"], summary["chitra"]["bina"]), (2, {}, {"Rasoi": "levels: two are needed"}))
+        self.assertEqual(maps["Rasoi"]["levels"], {})
+
     def test_a_picture_that_never_comes_right_is_left_to_the_film(self):
         suchi = cs.parkho({"pictures": [order("Rasoi")]}, {"Rasoi": want()["Rasoi"]})[0]
         with tempfile.TemporaryDirectory() as tmp:
