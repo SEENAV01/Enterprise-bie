@@ -9312,7 +9312,7 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
-## 1 January 2027, 12:45 · A small reader that says whether the book says it (research register; a ready model measured, nothing trained)
+## 1 January 2027, 12:24 · A small reader that says whether the book says it (research register; a ready model measured, nothing trained)
 
 1. **Problem.** A wrong line of a script ("the stomata gain K⁺" for "lose") is found today by an AI that reads everything again. Navin, 1 January, 11:18 and 12:12: move that to code as far as it goes; "scuence ke daavo ki jaanch yaani verification ai ke review wala hissa jiski capability code ko dene ki soch rahe the".
 2. **Objective.** Each line of a script set against the book's own sentences, at script time, at no cost; only what it doubts goes to an AI.
