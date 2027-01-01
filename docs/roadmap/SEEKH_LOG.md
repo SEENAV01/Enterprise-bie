@@ -10370,3 +10370,20 @@ one child's words were marked over another child; three voices with one witness 
 - **Played whole by real drags in the browser** at 1480×924 and 844×390, no error. No child has.
 - **The order, tried against another's (Astra's task 24, "Seedhi", 30 December, 14:34; its demo is not BIE output).** Its rule reads the graph: first he whose supplies have been seen. BIE's read the store: first he who can begin. On nine worlds (its five, four written by Claude beforehand and not shown) five orders were the same, two were better by its rule (rain before the canal), two by BIE's (milk before curd). Both rules together: nine of nine in the order one would tell them. Its own most useful line: with one assumption of its toy learner loosened the best order and the reverse taught the same (4.84 against 4.86 of 6), so what helps is one thing at a time, not one certain order. No child was tested.
 - **A low wide screen (a phone laid down)** cut the lumen off at the foot: the child could not find the H⁺ he was asked for, and the step could not be finished. Now the eye goes to the first thing wanted that is not to be seen. Found only because every step was played with a real drag at that size.
+
+## 2 January 2027, 00:22: real-looking 3D, and a photo that moves, without a GPU (Claude's samples, not BIE output)
+
+Navin asked (1 January, 23:49) whether 3D cannot make real-looking things (displacement, clear coat, roughness, sky light, fog, particles), and (2 January, 00:10) why a GPU is needed when ways without one were found, and whether the photoreal picture that Codex draws cannot open, shut and move by code with SAM. Tried on one thing, a stoma, on the two-core workspace without a GPU:
+
+| Way | What it gives | Measured |
+|---|---|---|
+| Ray tracing (Blender Cycles, 960×540, 40 samples) | the most real 3D; he said "Lag to rahi hai asli jaisi" | 104 and 121 s a picture; 5 s of film at 30 a second is about 5 hours |
+| The film's own page (three.js: physical material, clear coat, sky made by code, shadows, vapour) | nearly as real, turned by the finger, opens and shuts by one number | 0.62 s a frame at 960×540 and 1.17 s at 1920×1080 by software; 5 s of film about 3 minutes; live on a device nothing is rendered beforehand. Its speed on his tablet is not measured |
+| Codex's two photos (open, shut) and code between them | the photo itself shuts; nothing looks drawn | 31 frames in 13 s at 1280×720 |
+
+- **Said wrongly before:** "a GPU does not help films", then "5 hours for a shot": the second holds for ray tracing only.
+- **The photo's way.** Optical flow failed twice (DIS and Farneback: the pore closes by some 30 to 50 pixels and its edges were not followed; the middle frames showed two edges at once). Following the thing's outline worked: 25 points on the outlines of the two cells in each state, a thin plate spline between them, each photo carried to the shape between, and one fading into the other. The points were set by hand; in BIE the cutter (SAM 2.1, `picture_parts.py`) would find the outlines, which is not tried. One thing only, so nothing is said of others.
+- **Today's film** lets one state melt into the next in half a second (`studio_player.html`, `.stepimg`); nothing moves.
+- **Not in BIE.** Both are in the list for later; the samples' code is kept in `docs/roadmap/baad/`. The photo's way comes into stage 1 only if the silent viewer fails on the lines that open and shut.
+
+**Kaam 43 (Limits and Derivatives) prepared.** BIE's check of steps (`kadam.py`) was tried on eight steps of this chapter's kind: of five wrong ones it stopped two (an arithmetic slip, and "4 + 2h" called minor) and said nothing on 0/0 = 0, a wrong cancelling and a product rule done by halves; no right one was blamed. SymPy 1.14's `limit` takes the wrong piece of a function given in pieces (x + 2 below 1, 5 − x from 1: it says 4 on both sides; the left is 3): found while the hidden answers were worked out, and told to Astra.
