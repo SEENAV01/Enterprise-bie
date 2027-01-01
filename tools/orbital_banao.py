@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 OUT = ROOT / "bie" / "brain" / "vastu_card" / "tasveer"
 # name: (n, l, the real angular part of x/r, y/r, z/r, how many Bohr radii are seen to each side)
 ORBITAL = {"1s": (1, 0, "1", 5.5), "2s": (2, 0, "1", 14), "3s": (3, 0, "1", 27),
@@ -93,21 +95,14 @@ def tasveer(name: str, side: int = 420):
     return Image.fromarray(np.dstack([rgb, seen * edge * 255]).clip(0, 255).astype("uint8"), "RGBA")
 
 
-def rang(nm: float) -> tuple:
-    """The colour of light of one wavelength on a screen (0 to 255 each): the spectrum's own hue, dimmer at both ends as it is to the eye."""
-    stops = ((380, (.45, 0, .85)), (420, (.34, 0, 1)), (440, (0, .1, 1)), (490, (0, 1, 1)), (510, (0, 1, .1)), (580, (1, 1, 0)), (600, (1, .62, 0)), (645, (1, 0, 0)), (751, (1, 0, 0)))
-    (a, ca), (b, cb) = next((p, q) for p, q in zip(stops, stops[1:]) if p[0] <= nm <= q[0])
-    u = (nm - a) / (b - a)
-    dim = .35 + .65 * min(1, max(0, (nm - 380) / 40)) if nm < 420 else .35 + .65 * min(1, max(0, (750 - nm) / 50)) if nm > 700 else 1
-    return tuple(round(255 * dim * (x + (y - x) * u)) for x, y in zip(ca, cb))
-
-
 def patti():
-    """The strip from 380 to 750 nm, one column a colour."""
+    """The strip from 380 to 750 nm, one column a colour: BIE's own colour of each wavelength (``ghatna_kahani.rang_nm``), the same as a beam of it has in a film."""
     from PIL import Image
+
+    from bie.brain.ghatna_kahani import rang_nm
     im = Image.new("RGB", (740, 72))
     for x in range(740):
-        im.paste(rang(380 + 370 * (x + .5) / 740), (x, 0, x + 1, 72))
+        im.paste(tuple(round(c) for c in rang_nm(380 + 370 * (x + .5) / 740)), (x, 0, x + 1, 72))
     return im
 
 

@@ -3,7 +3,7 @@
 The measuring cards (a graph, a number line, a board) are read by code that knows each of them. A subject has many more: an orbital, the boxes of a subshell, a
 ladder of energies, an arrow on a plane. To teach the reader each would be code for every card. Here the card brings its own words: its ``kahe`` is a list of
 
-    {"shabd": a pattern, "bolo": how the writer may say it, "maan": {a property: its new value}, "pehle": {what is set at once before}, "table": {a word: its number}, "doosre": n}
+    {"shabd": a pattern, "bolo": how the writer may say it, "maan": {a property: its new value}, "pehle": {what is set at once before}, "table": {a word: its number}, "doosre": n, "rang": {a colour: nanometres}}
 
 A value is a number or a sum in the cards' small language over the card's own numbers, with ``m1``, ``m2`` for what the pattern caught (a number, or a word's number in
 ``table``) and, where the rule needs other things of the same kind (``doosre``), ``d_`` and ``e_`` before theirs: "A aur B ka jod" finds A and B by their names. ``ugta`` names
@@ -39,7 +39,7 @@ def padho(card: dict, maan: dict, text: str, doosre=()) -> dict:
         m = re.search(rule["shabd"], text, re.I)
         if not m or len(doosre) < int(rule.get("doosre") or 0):
             continue
-        env = dict(vastu.env_of(card, maan), pi=3.141592653589793)
+        env = dict(vastu.defaults(card), **maan, pi=3.141592653589793)
         for i, g in enumerate(m.groups(), 1):
             g = str(g or "").replace(" ", "")
             table = {saada(k): float(v) for k, v in (rule.get("table") or {}).items()}
@@ -52,6 +52,10 @@ def padho(card: dict, maan: dict, text: str, doosre=()) -> dict:
                     got = float(v) if isinstance(v, (int, float)) else vastu.value(str(v), env)
                     lo, hi = (card["maan"].get(k) or {}).get("min"), (card["maan"].get(k) or {}).get("max")
                     out[key].setdefault(k, round(max(got if lo is None else lo, min(got if hi is None else hi, got)), 6))
+        for k, v in (rule.get("rang") or {}).items():    # a colour that comes of a number: that of light of so many nanometres
+            from .ghatna_kahani import rang_nm
+            nm = vastu.value(str(v), {**env, **out["pehle"], **out["maan"]})
+            out["pehle"][k] = "#%02x%02x%02x" % tuple(round(c) for c in rang_nm(max(380.0, min(750.0, nm)))) if 380 <= nm <= 750 else "white"
         if not rule.get("aur"):                          # a rule that leaves room for others ("aur") lets the next ones read on
             break
     return out
@@ -155,7 +159,7 @@ def ek_duniya(naam: str, things: list, rows: list) -> dict:
                 put(mine, which, {"dikhe": 0}, word)
                 continue
             tak, dikhe = str(p.get("tak") or ""), str(p.get("dikhe") or "")
-            read = lambda text: padho(card, now[which], text, [dict(vastu.env_of(cards[x["card"]], now[x["naam"]], vastu.STAND_IN)) for o in _naamit(text, things, which)[:2] for x in things if x["naam"] == o]) if text.strip() else {"pehle": {}, "maan": {}}
+            read = lambda text: padho(card, now[which], text, [dict(vastu.defaults(cards[x["card"]]), **now[x["naam"]]) for o in _naamit(text, things, which)[:2] for x in things if x["naam"] == o]) if text.strip() else {"pehle": {}, "maan": {}}
             if p.get("se"):
                 start = read(str(p["se"]))
                 if start["maan"]:
@@ -171,7 +175,7 @@ def ek_duniya(naam: str, things: list, rows: list) -> dict:
                         grow = card.get("ugta") if k == which else None
                         if grow and not got["maan"].get(grow):
                             got["maan"][grow] = now[which].get(grow, card["maan"][grow]["default"])
-                        put(mine, k, {"dikhe": 1, **({**got["pehle"], **{g: v for g, v in got["maan"].items() if g != grow and not (card["maan"].get(g) or {}).get("dheere")}, **({grow: 0} if grow else {})} if k == which else {})}, word, k == which and bool(grow))
+                        put(mine, k, {"dikhe": 1, **({**got["pehle"], **{g: v for g, v in got["maan"].items() if g != grow and (grow or not (card["maan"].get(g) or {}).get("dheere"))}, **({grow: 0} if grow else {})} if k == which else {})}, word, k == which and bool(grow))
                 got = {"pehle": {}, "maan": got["maan"]}
             change = {k: v for k, v in got["maan"].items() if now[which].get(k, card["maan"][k]["default"]) != v or got["pehle"]}
             if got["pehle"] and change:
@@ -189,7 +193,7 @@ def ek_duniya(naam: str, things: list, rows: list) -> dict:
             big, label = soch_karo.BIG.search(dikhe), soch_karo.LABEL.search(dikhe)
             if big:
                 mine.append({"bada": big.group(1).strip()[:soch_karo.BADA], "shabd": word})
-            elif label:
+            elif label and saada(label.group(1)).strip() not in (saada(now[which].get("naam")), saada(which)):      # its own name stands by it already
                 mine.append({"likho": label.group(1).strip(), "par": which, "shabd": word})
         if mine:
             out[str(n)] = mine
@@ -212,7 +216,7 @@ def card_problems(card: dict) -> list:
     out = []
     base = vastu.defaults(card)
     for r in card.get("kahe") or []:
-        if set(r) - {"shabd", "bolo", "maan", "pehle", "table", "doosre", "aur"} or not r.get("maan") or not r.get("bolo"):
+        if set(r) - {"shabd", "bolo", "maan", "pehle", "table", "doosre", "aur", "rang"} or not r.get("maan") or not r.get("bolo"):
             out.append(f"kahe: a rule has shabd, bolo and maan: {str(r)[:80]}")
             continue
         unknown = [k for k in {**(r.get("pehle") or {}), **r["maan"]} if k not in card["maan"]]
@@ -221,7 +225,7 @@ def card_problems(card: dict) -> list:
             continue
         try:
             said = re.search(r["shabd"], saada(r["bolo"].split(" (")[0]), re.I)
-            others = [dict(vastu.env_of(card, base, vastu.STAND_IN))] * int(r.get("doosre") or 0)
+            others = [dict(base)] * int(r.get("doosre") or 0)
             if not said:
                 out.append(f"kahe: its own example {r['bolo']!r} is not read by {r['shabd']!r}")
             elif not padho(dict(card, kahe=[r]), base, r["bolo"].split(" (")[0], others)["maan"]:

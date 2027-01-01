@@ -310,5 +310,34 @@
  },
  "vishay": [
   "physics"
+ ],
+ "kad": [
+  "(x_se - x_tak) * ek / 2 - 2",
+  "(y_se - y_tak) * ek / 2 - 4",
+  "(x_tak - x_se) * ek / 2 + 5",
+  "(y_tak - y_se) * ek / 2 + 2"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bdono (?:aksh|axis|axes)",
+   "bolo": "dono aksh chamkein",
+   "maan": {
+    "dhuri": 3
+   }
+  },
+  {
+   "shabd": "\\bx[ -]?(?:aksh|axis)",
+   "bolo": "x axis chamke",
+   "maan": {
+    "dhuri": 1
+   }
+  },
+  {
+   "shabd": "\\by[ -]?(?:aksh|axis)",
+   "bolo": "y axis chamke",
+   "maan": {
+    "dhuri": 2
+   }
+  }
  ]
 }

@@ -196,5 +196,35 @@
  "vishay": [
   "chemistry",
   "physics"
+ ],
+ "kad": [
+  "-19",
+  "-19",
+  "19",
+  "23"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bnucleus (?:mein|ki taraf|par).*\\bgir|\\bspiral|\\bgir.*\\bnucleus",
+   "bolo": "nucleus mein gire (the old physics)",
+   "maan": {
+    "giraav": 1,
+    "kon": "kon + 1440"
+   }
+  },
+  {
+   "shabd": "n\\s*=\\s*(\\d)|\\b(\\d)(?:\\w+)? kaksha",
+   "bolo": "n = 2 (the electron goes to that orbit)",
+   "maan": {
+    "kahan": "max(m1, m2)"
+   }
+  },
+  {
+   "shabd": "\\bghoom|\\bchakkar|\\brevolv",
+   "bolo": "electron ghoome",
+   "maan": {
+    "kon": "kon + 720"
+   }
+  }
  ]
 }

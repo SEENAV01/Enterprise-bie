@@ -223,5 +223,55 @@
  "vishay": [
   "chemistry",
   "physics"
+ ],
+ "kad": [
+  "-2.6 * khaane - 1",
+  "-4",
+  "2.6 * khaane + 1",
+  "6.8"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bkhaali\\b|\\b0 electron",
+   "bolo": "khaali",
+   "maan": {
+    "electron": 0
+   }
+  },
+  {
+   "shabd": "\\b(\\d+)\\s*(?:electron|e-)",
+   "bolo": "4 electron (so many in its boxes)",
+   "maan": {
+    "electron": "m1"
+   }
+  },
+  {
+   "shabd": "\\bek (?:aur |naya )?electron (?:aur )?(?:aaye|jude|aata)|\\bagla electron",
+   "bolo": "ek aur electron aaye",
+   "maan": {
+    "electron": "min(2 * khaane, electron + 1)"
+   }
+  },
+  {
+   "shabd": "\\bek (?:aur )?electron (?:hate|jaaye|nikle|kam)",
+   "bolo": "ek electron nikle",
+   "maan": {
+    "electron": "max(0, electron - 1)"
+   }
+  },
+  {
+   "shabd": "\\baadh[aei]\\s+bhar|half",
+   "bolo": "aadha bhara",
+   "maan": {
+    "electron": "khaane"
+   }
+  },
+  {
+   "shabd": "\\bpoor[aei]\\s+bhar|\\bfull",
+   "bolo": "poora bhara",
+   "maan": {
+    "electron": "2 * khaane"
+   }
+  }
  ]
 }

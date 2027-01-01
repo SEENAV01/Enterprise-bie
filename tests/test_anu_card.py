@@ -70,22 +70,26 @@ class Energies(unittest.TestCase):
 class Light(unittest.TestCase):
     def test_a_line_stands_at_its_wavelength_and_only_its_place_is_bright(self):
         where = lambda nm: -36 + 72 * (nm - 380) / 370
-        dark = [p["at"] for p in drawn("prakash.patti", khula=0, kitni=4) if p["kind"] == "rect" and p.get("bhara") and abs(p["at"][1] + 3.5) < 1e-9]
+        four = {f"h{k}": 1 for k in range(1, 5)}
+        dark = [p["at"] for p in drawn("prakash.patti", khula=0, **four) if p["kind"] == "rect" and p.get("bhara") and abs(p["at"][1] + 3.5) < 1e-9]
         covered = lambda nm: any(x < where(nm) < x + w for x, _, w, _ in dark)
         self.assertEqual([covered(nm) for nm in (410.2, 434.0, 486.1, 656.3)], [False] * 4)
         self.assertTrue(all(covered(nm) for nm in (390, 420, 460, 550, 600, 700, 745)))
-        lines = [p["at"] for p in drawn("prakash.patti", khula=1, sokh=1, kitni=4) if p["kind"] == "rect" and p.get("bhara") and abs(p["at"][2] - .56) < 1e-9]
+        one = [p["at"] for p in drawn("prakash.patti", khula=0, h4=1) if p["kind"] == "rect" and p.get("bhara") and abs(p["at"][1] + 3.5) < 1e-9]
+        seen = lambda nm: not any(x < where(nm) < x + w for x, _, w, _ in one)
+        self.assertEqual([seen(nm) for nm in (410.2, 434.0, 486.1, 656.3)], [False, False, False, True])      # the red line alone, as hydrogen's first step gives it
+        lines = [p["at"] for p in drawn("prakash.patti", khula=1, sokh=1, **four) if p["kind"] == "rect" and p.get("bhara") and abs(p["at"][2] - .56) < 1e-9]
         self.assertEqual([round(x + .28, 6) for x, *_ in lines], [round(where(nm), 6) for nm in (410.2, 434.0, 486.1, 656.3)])
 
     def test_the_colours_go_from_violet_to_red(self):
-        import orbital_banao as ob
-        r, g, b = ob.rang(450)
+        from bie.brain.ghatna_kahani import rang_nm
+        r, g, b = rang_nm(450)
         self.assertGreater(b, max(r, g))
-        r, g, b = ob.rang(530)
+        r, g, b = rang_nm(530)
         self.assertGreater(g, max(r, b))
-        r, g, b = ob.rang(656)
+        r, g, b = rang_nm(656)
         self.assertEqual((g, b), (0, 0))
-        self.assertGreater(ob.rang(656)[0], ob.rang(749)[0])                               # dimmer where the eye sees less
+        self.assertGreater(rang_nm(656)[0], rang_nm(749)[0])                               # dimmer where the eye sees less
 
 
 class Arrows(unittest.TestCase):

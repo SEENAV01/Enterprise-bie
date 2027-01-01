@@ -1,6 +1,6 @@
 # BIE ka mission: 18 kaam, aur BIE taiyaar
 
-Taaza: 1 January 2027, 17:00. Navin ka hukm, 1 January 2027, 16:40: "Clearly goal oriented with mission tasks list banao jisme pata lage usse bie mein kya hoga ... Last task ka seedha matlb hoga ki ab bie ready hai ise kaam par lagao". Page: artifact "BIE ka mission". Navin ko ab sirf yahi ek list dikhani hai; "Vaade aur unka haal", khaka aur Astra ka hisaab ab sirf Claude ke kaam ke hain. Ek kaam "Poora" tabhi, jab uska saboot Navin ne dekha aur haan kaha. Tareekhein andaaza hain; pehla asli naap 6 January ko.
+Taaza: 1 January 2027, 17:40. Navin ka hukm, 1 January 2027, 16:40: "Clearly goal oriented with mission tasks list banao jisme pata lage usse bie mein kya hoga ... Last task ka seedha matlb hoga ki ab bie ready hai ise kaam par lagao". Page: artifact "BIE ka mission". Navin ko ab sirf yahi ek list dikhani hai; "Vaade aur unka haal", khaka aur Astra ka hisaab ab sirf Claude ke kaam ke hain. Ek kaam "Poora" tabhi, jab uska saboot Navin ne dekha aur haan kaha. Tareekhein andaaza hain; pehla asli naap 6 January ko.
 
 ## Kaarkhana (andaaza: 2 se 6 January)
 
@@ -107,3 +107,10 @@ Ab BIE akela. Koi haath nahi lagayega, main bhi nahi.
 - Class 11 ki PDF: Mathematics, Economics, Accountancy, History, Political Science (8 January tak).
 - Roz 10 se 15 minute.
 - Haan: machine khud kaam lagaye (kaam 4); Bharat ke nakshe ki seema (kaam 8).
+
+## Purani lists ke kaam kahan gaye (1 January 2027, 17:40)
+
+Navin, 17:08: "purani lists dekhne ki jarurat nhi iska matlb astra ke bache huye kaam, vaade aur hal, jo kaam karne ke liye tumne apne paas rakhe the ... un kaamo ka kya hoga". Chaaron list ek-ek karke milaayi: 527 khule kaam (kai do-teen list mein), 475 in 18 kaamon ke andar, 52 bahar. Ek-ek kaam ka number: docs/roadmap/kaam_register/mission_milan.json. Koi kaam "Poora" bolne se pehle uski suchi ka hisaab: kitne bane, kitne ki zaroorat nahi padi, kitne aage gaye.
+
+- 18 ke andar: kaam 1: 27, kaam 2: 52, kaam 3: 18, kaam 4: 30, kaam 5: 25, kaam 6: 58, kaam 7: 9, kaam 8: 8, kaam 9: 8, kaam 10: 5, kaam 11: 30, kaam 12: 23, kaam 13: 93, kaam 14: 45, kaam 15: 22, kaam 16: 6, kaam 17: 5, kaam 18: 11.
+- Bahar: suraksha aur pakka backup (kaam 4 se pehle, Navin ki haan); nau ke alawa vishay (23); apna model sikhana (6, Navin ki haan); asli bachchon par jaanch; app (3); poori kitaab ka production; ghar ki safai (17).

@@ -421,5 +421,107 @@
  },
  "vishay": [
   "physics"
+ ],
+ "ugta": "lambai",
+ "kahe": [
+  {
+   "shabd": "\\bka jod|\\bsum\\b|\\bresultant|\\w\\s*\\+\\s*\\w",
+   "bolo": "A aur B ka jod (from A's tail; the other two are named)",
+   "doosre": 2,
+   "maan": {
+    "lambai": "sqrt((d_lambai * cos(d_kon * pi / 180) + e_lambai * cos(e_kon * pi / 180)) * (d_lambai * cos(d_kon * pi / 180) + e_lambai * cos(e_kon * pi / 180)) + (d_lambai * sin(d_kon * pi / 180) + e_lambai * sin(e_kon * pi / 180)) * (d_lambai * sin(d_kon * pi / 180) + e_lambai * sin(e_kon * pi / 180)))",
+    "kon": "atan2(d_lambai * sin(d_kon * pi / 180) + e_lambai * sin(e_kon * pi / 180), d_lambai * cos(d_kon * pi / 180) + e_lambai * cos(e_kon * pi / 180)) * 180 / pi",
+    "x0": "d_x0",
+    "y0": "d_y0"
+   }
+  },
+  {
+   "shabd": "\\bka (?:farq|antar)|\\bdifference|\\w\\s+-\\s+\\w",
+   "bolo": "A aur B ka farq (A - B)",
+   "doosre": 2,
+   "maan": {
+    "lambai": "sqrt((d_lambai * cos(d_kon * pi / 180) - e_lambai * cos(e_kon * pi / 180)) * (d_lambai * cos(d_kon * pi / 180) - e_lambai * cos(e_kon * pi / 180)) + (d_lambai * sin(d_kon * pi / 180) - e_lambai * sin(e_kon * pi / 180)) * (d_lambai * sin(d_kon * pi / 180) - e_lambai * sin(e_kon * pi / 180)))",
+    "kon": "atan2(d_lambai * sin(d_kon * pi / 180) - e_lambai * sin(e_kon * pi / 180), d_lambai * cos(d_kon * pi / 180) - e_lambai * cos(e_kon * pi / 180)) * 180 / pi",
+    "x0": "d_x0",
+    "y0": "d_y0"
+   }
+  },
+  {
+   "shabd": "(?:ki|ke) (?:nok|sire|tip|head)|\\btip par|\\bhead[ -]?to[ -]?tail",
+   "bolo": "A ki nok par (its tail slides to A's tip, without turning)",
+   "doosre": 1,
+   "maan": {
+    "x0": "d_x0 + d_lambai * cos(d_kon * pi / 180)",
+    "y0": "d_y0 + d_lambai * sin(d_kon * pi / 180)"
+   }
+  },
+  {
+   "shabd": "(?:ki|ke) (?:dum|shuru|tail)|\\btail[ -]?se[ -]?tail",
+   "bolo": "A ki dum par (both from one point)",
+   "doosre": 1,
+   "maan": {
+    "x0": "d_x0",
+    "y0": "d_y0"
+   }
+  },
+  {
+   "shabd": "\\borigin|\\bmool",
+   "bolo": "origin par",
+   "maan": {
+    "x0": 0,
+    "y0": 0
+   }
+  },
+  {
+   "shabd": "(-?\\d+(?:\\.\\d+)?)\\s*(?:guna|times)",
+   "bolo": "2 guna (its length so many times; -1.5 guna turns it round too)",
+   "maan": {
+    "lambai": "lambai * m1"
+   }
+  },
+  {
+   "shabd": "\\bulta|\\bpalat|\\bopposite|\\bflip",
+   "bolo": "ulta (it points the other way)",
+   "maan": {
+    "lambai": "0 - lambai"
+   }
+  },
+  {
+   "shabd": "(-?\\d+(?:\\.\\d+)?)\\s*(?:°|degree|deg\\b)",
+   "bolo": "60° (it turns to that angle)",
+   "maan": {
+    "kon": "m1",
+    "kon_dikhe": 1
+   }
+  },
+  {
+   "shabd": "\\bhiss[ae]|\\bcomponent",
+   "bolo": "hisse (its parts along x and y)",
+   "maan": {
+    "hisse": 1,
+    "chhaya": 0
+   }
+  },
+  {
+   "shabd": "\\bparchha|\\bshadow|\\bchhaya",
+   "bolo": "parchhai (its shadow on both axes)",
+   "maan": {
+    "chhaya": 1
+   }
+  },
+  {
+   "shabd": "\\bkon\\b|\\bangle",
+   "bolo": "kon dikhe",
+   "maan": {
+    "kon_dikhe": 1
+   }
+  },
+  {
+   "shabd": "\\blambai|\\bmagnitude|\\blength",
+   "bolo": "lambai likhi aaye",
+   "maan": {
+    "ank": 1
+   }
+  }
  ]
 }

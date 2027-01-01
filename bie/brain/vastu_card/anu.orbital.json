@@ -441,5 +441,83 @@
  "vishay": [
   "chemistry",
   "physics"
+ ],
+ "kad": [
+  "-18 * bada",
+  "-18 * bada",
+  "18 * bada",
+  "21 * bada"
+ ],
+ "kahe": [
+  {
+   "shabd": "(?<!\\w)(1s|2s|3s|2px|2py|2pz|3px|3dxy|3dyz|3dxz|3dx2-?y2|3dz2)(?!\\w).*?(?:\\+|\\baur\\b|\\bsaath\\b|\\bbhi\\b).*?(?<!\\w)(1s|2s|3s|2px|2py|2pz|3px|3dxy|3dyz|3dxz|3dx2-?y2|3dz2)(?!\\w)",
+   "bolo": "2px aur 2pz saath (two clouds of one atom)",
+   "table": {
+    "1s": 1,
+    "2s": 2,
+    "3s": 3,
+    "2px": 4,
+    "2py": 5,
+    "2pz": 6,
+    "3px": 7,
+    "3dxy": 8,
+    "3dyz": 9,
+    "3dxz": 10,
+    "3dx2y2": 11,
+    "3dz2": 12,
+    "3dx2-y2": 11
+   },
+   "pehle": {
+    "roop": "m1",
+    "roop2": "m2",
+    "jagah_le": 0,
+    "mile": 0
+   },
+   "maan": {
+    "mile": 1
+   }
+  },
+  {
+   "shabd": "(?<!\\w)(1s|2s|3s|2px|2py|2pz|3px|3dxy|3dyz|3dxz|3dx2-?y2|3dz2)(?!\\w)",
+   "bolo": "2s (it turns into that orbital)",
+   "table": {
+    "1s": 1,
+    "2s": 2,
+    "3s": 3,
+    "2px": 4,
+    "2py": 5,
+    "2pz": 6,
+    "3px": 7,
+    "3dxy": 8,
+    "3dyz": 9,
+    "3dxz": 10,
+    "3dx2y2": 11,
+    "3dz2": 12,
+    "3dx2-y2": 11
+   },
+   "pehle": {
+    "roop": "agar(mile * jagah_le > 0.5, roop2, roop)",
+    "roop2": "m1",
+    "mile": 0,
+    "jagah_le": 1
+   },
+   "maan": {
+    "mile": 1
+   }
+  },
+  {
+   "shabd": "\\baksh|\\baxis|\\baxes",
+   "bolo": "aksh dikhein (its axes)",
+   "maan": {
+    "aksh": 1
+   }
+  },
+  {
+   "shabd": "\\bnucleus|\\bkendra",
+   "bolo": "nucleus dikhe",
+   "maan": {
+    "kendra": 1
+   }
+  }
  ]
 }

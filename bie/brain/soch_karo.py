@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import aatma, bal_film, ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
+from . import aatma, bal_film, ek_pal, kahe, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -426,7 +426,7 @@ def card_suchi(course: str = "") -> str:
                     said = kya.split(";")[0].strip() if whole else re.split(r"[;(]|, so that|: \"", kya)[0].strip()
                     more = "; " + k[:-1] + "2 and so on" if k[-1] == "1" and k[:-1] + "2" in card["maan"] and CODE_KA.fullmatch(k[:-1] + "2") else ""
                     names.append(k if k in SAB_JAGAH else f"{k} ({said[:150 if whole else 70].rstrip()}{more})")
-            out.append(f"  {card['id']}: {card['kya']}. maan: {', '.join(names)}")
+            out.append(f"  {card['id']}: {card['kya']}. maan: {', '.join(names)}" + (f". In tak: {kahe.bolo(card)}" if card.get("kahe") else ""))
     return "\n".join(out)
 
 
@@ -455,6 +455,19 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     out = [f"saamaan: {w} is missing" for w in used if w not in said]
     for w, things in said.items():
         if w not in used:
+            continue
+        cards = vastu.cards()
+        apne = [x for x in things if isinstance(x, dict) and "kahe" in (cards.get(str(x.get("card") or "")) or {})]
+        if apne:                                         # cards that bring their own words: they stand among themselves (bie/brain/kahe.py)
+            if len(apne) < len(things):
+                out.append(f"saamaan: {w}: {', '.join(str(x.get('naam')) for x in apne)} cannot stand with {', '.join(str(x.get('naam')) for x in things if x not in apne)}: give them a world of their own, with their lines")
+                continue
+            try:
+                got = kahe.ek_duniya(w, things, [r for r in soch_form.get("lines") or [] if where.get(r.get("n")) == w])
+                now = vastu.things(got["vastu"])
+                out += [f"saamaan: {w}: {x} leaves the picture" for x in vastu.outside(now)]
+            except (vastu.VastuError, KeyError, TypeError, ValueError, StopIteration, AttributeError) as exc:
+                out.append(f"saamaan: {w}: {exc}")
             continue
         try:
             from .chhaya_film import off_the_model      # a table's rows and a curve against the heading's own motion
@@ -3780,6 +3793,17 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
             continue
         if not said.get(name):
             baaki.update({int(r["n"]): [f"{name}: its things are not listed (saamaan)"] for r in rows})
+            continue
+        if kahe.apna(said[name]):                        # a subject's own cards, each with the words that change it
+            try:
+                got = kahe.ek_duniya(name, said[name], rows)
+            except Exception as exc:
+                baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
+                continue
+            karo["duniya"][name] = got["vastu"]
+            karo["lines"].update(got["n"])
+            baaki.update(got["baaki"])
+            bane += [int(r["n"]) for r in rows if int(r["n"]) not in got["baaki"]]
             continue
         bina, unki = shaakha.alag(said[name], rows)
         try:

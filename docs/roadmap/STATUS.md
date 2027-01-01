@@ -8,7 +8,8 @@ Updated: 1 January 2027, 17:35 (the atom's own pictures and runs of forces, work
 - **The list:** `docs/roadmap/MISSION.md`, eighteen works in four parts (the line itself; nine subjects; five outputs; the exam). It is the only list shown to him; the older ones (promises, outline, Astra's account, register) are Claude's working papers and their open items lie inside its works. Every report names the work it belongs to and what changed in the list.
 - **The goal's subjects are nine:** Accountancy and Mathematics, History, Polity and Economics beside the four that were read. Their Class 11 books are not with BIE yet (asked of him on 1 January). Class 12 stays held back (`bie/brain/band.py`) for work 18.
 - **In hand:** works 1 (a cheaper script as good as today's), 2 (every film line by code) and 3 (all of Chapter 11 before its films, with its real clock and cost).
-- **Begun while those wait (17:35):** works 6 and 7. One chapter each is being read by BIE (Physics 3, Chemistry 2); orbitals, orbits, energies, light and arrows are worked out by code, and a film's form can ask for a run of forces (TG-236). IMPLEMENTED; no film has used them.
+- **Begun while those wait (17:35):** works 6 and 7. One chapter each is being read by BIE (Physics 3, Chemistry 2); orbitals, orbits, energies, light and arrows are worked out by code, and a film's form can ask for a run of forces, in a real place; a card brings the words that change it (TG-236). IMPLEMENTED; no film has used them.
+- **The older lists were matched item by item (Navin's question, 17:08):** 527 open items, 475 inside the eighteen works, 52 outside by name (K-2). Permanent backup and security stand before work 4 and wait for his yes.
 
 ## Now (1 January 2027, 16:09): what costs time and tokens comes first
 
