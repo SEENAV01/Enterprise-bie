@@ -47,6 +47,24 @@ class WhereTheyStand(unittest.TestCase):
         self.assertEqual(at[B][1], at[M][1])
         self.assertGreater((at[K][1] - at[S][1]) * vastu.HIGH / 100, high)
 
+    NOTES = "Upar tez baarish; baayein shaakh: khet doobe; daayein shaakh: sadak band; dono neeche sabzi mehngi."
+
+    def test_told_from_above_down_it_stands_so(self):
+        """Film b of 11.10.4, 1 January 2027: the notes said "upar ... baayein ... daayein ... neeche" of a picture that stood from left to right."""
+        links = [(B, S), (B, K), (S, M), (K, M)]
+        kram = shaakha.khadi(BOXES, links, ["Kitaab ka jawab: sabzi mehngi.", self.NOTES])
+        self.assertEqual(kram, [B, K, S, M])
+        at, wide, high = shaakha.jagah([B, S, K, M], links, kram)
+        self.assertEqual((at[B][0], at[M][0], at[K][1]), (50, 50, at[S][1]))
+        self.assertLess(at[K][0], at[S][0])                                 # left and right as the notes have them, not as the list has
+        for a, b in ((B, S), (S, M)):
+            self.assertGreater((at[b][1] - at[a][1]) * vastu.HIGH / 100, high + 4)      # an arrow has room
+        self.assertLess(at[M][1] / 100 * vastu.HIGH + high / 2, shaakha.NEECHE * vastu.HIGH + .1)      # the subtitles are below
+        self.assertGreater(at[S][0] - at[K][0], wide)
+        for other in (["Sabzi mehngi kyun? Baarish se."], ["Upar ka hissa dekho."], []):
+            self.assertEqual(shaakha.khadi(BOXES, links, other), [])
+        self.assertEqual(shaakha.khadi(BOXES, [(B, S), (S, K), (K, M)], [self.NOTES]), [])      # four ranks have no room one under another
+
     def test_a_long_chain_and_a_ring_have_room(self):
         names = [f"d{i}" for i in range(6)]
         for links in (list(zip(names, names[1:])), list(zip(names, names[1:])) + [(names[-1], names[0])]):

@@ -132,6 +132,67 @@ class FromTheLineForm(unittest.TestCase):
         self.assertNotIn("@@", page)
 
 
+class WhatCodeDrewInTheFilm(unittest.TestCase):
+    """1 January 2027: the notes of the first Physics film (2.4 g, 46 lines of graphs and boards) stood over one empty dark ground: the page took the ground for the picture."""
+    BOX = lambda naam, **m: {"naam": f"{naam} dabba", "card": "naap.dabba", "x": 50, "y": 50, "par": "", "dx": 0, "dy": 0, "maan": {"naam": naam, "dikhe": 0, **m}}
+    FILM = {"title": "t", "shots": [
+        {"id": "S1", "title": "Gaon", "sentences": [{"roman": "Gaon mein tez baarish hui."}]},
+        {"id": "S2", "title": "Chitra", "vastu": [BOX("Baarish", dikhe=1), BOX("Sadak band"), BOX("Khet doobe"), BOX("Sabzi mehngi")],
+         "sentences": [{"roman": "Baarish se sadak band hui.", "badlo": [{"thing": "Sadak band dabba", "maan": {"dikhe": 1}, "on": "band", "ms": 500}]},
+                       {"roman": "Phir khet doobe, aur sabzi mehngi.", "badlo": [{"thing": "Khet doobe dabba", "maan": {"dikhe": 1}, "on": "khet"}, {"thing": "Sabzi mehngi dabba", "maan": {"dikhe": 1, "roshan": 1}, "on": "mehngi"}]}]}]}
+    SOCH = {"films": {"f": {"baatein": [{"point": "k1", "notes": [{"khaana": "seedhi baat", "kya": "Baarish sabzi ko mehnga karti hai."},
+                                                                 {"khaana": "chitra", "kya": "Upar baarish; baayein: sadak band; daayein: khet doobe; dono neeche sabzi mehngi."}]}]}}}
+    URI = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
+
+    def page(self, **more):
+        html, said = kp.film_ka(self.FILM, self.SOCH, "f", lambda s: self.URI, heading="1 Baarish", code=kachcha_film.player_code(), **more)
+        import json
+        return html, said, json.loads(html.split('id="data">')[1].split("</script>")[0])
+
+    def test_each_line_of_it_is_a_moment_that_is_drawn_again(self):
+        html, said, data = self.page(kate={"mover:ball": self.URI})
+        self.assertEqual([(d["id"], d["kind"], d["ns"]) for d in data["panna"]["drishya"]], [("S1", "tasveer", [1]), ("f:2", "card", [2]), ("f:3", "card", [3])])
+        self.assertEqual([x["badlo"][0]["at"] > 0 for x in data["films"][0]["lines"]], [True, True])
+        self.assertNotIn("on", data["films"][0]["lines"][0]["badlo"][0])
+        self.assertEqual((data["hisse"], list(data["pictures"])), ({"mover:ball": self.URI}, [] if "S1" not in {q["drishya"] for r in data["panna"]["rows"] for q in r["lines"]} else ["S1"]))
+        self.assertIn(kachcha_film.player_code(), html)
+        plain = kp.film_ka(self.FILM, self.SOCH, "f", lambda s: self.URI, heading="1 Baarish")[0]      # one who has not the player's drawing gets the page as it was
+        self.assertNotIn(kachcha_film.player_code(), plain)
+
+    def test_the_box_that_tells_of_a_picture_stands_over_that_picture(self):
+        _, _, data = self.page()
+        row = next(r for r in data["panna"]["rows"] if r["naam"] == "chitra")
+        self.assertEqual([q["drishya"] for q in row["lines"]], ["f:3"] * 4)               # as it is when all of it has come
+        self.assertEqual([q["dabbe"] for q in row["lines"]], [["Baarish dabba"], ["Sadak band dabba"], ["Khet doobe dabba"], ["Sabzi mehngi dabba"]])
+        other = {"films": {"f": {"baatein": [{"point": "k1", "notes": [{"khaana": "chitra", "kya": "Ek kone mein gaon ka naksha; uske paas nadi."}]}]}}}
+        row = next(r for r in __import__("json").loads(kp.film_ka(self.FILM, other, "f", lambda s: self.URI, code=kachcha_film.player_code())[0].split('id="data">')[1].split("</script>")[0])["panna"]["rows"] if r["naam"] == "chitra")
+        self.assertFalse([q for q in row["lines"] if "dabbe" in q])                        # of another picture: nothing is claimed
+
+    def test_in_the_browser_the_named_box_alone_is_lit(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        html, _, data = self.page()
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as play:
+            try:
+                browser = play.chromium.launch()
+            except Exception as exc:
+                raise unittest.SkipTest(f"no browser here: {exc}")
+            path, faults = Path(tmp) / "p.html", []
+            path.write_text("<!doctype html><meta charset=utf-8>" + html, encoding="utf-8")
+            tab = browser.new_page(viewport={"width": 1280, "height": 800})
+            tab.emulate_media(reduced_motion="reduce")
+            tab.on("pageerror", lambda e: faults.append(str(e)))
+            tab.goto(path.as_uri())
+            tab.wait_for_function("() => window.PANNA && document.querySelector('.cam.on')")
+            lit = lambda i: tab.evaluate("i => { PANNA.go(i, true); return Object.values(TH.items).filter(x => (x.tw.roshan ? x.tw.roshan.b : x.now.roshan) === 1).map(x => x.now.naam); }", i)
+            first = next(i for i, q in enumerate(q for r in data["panna"]["rows"] for q in r["lines"]) if q.get("dabbe"))
+            self.assertEqual([lit(first + k) for k in (0, 2, 3)], [["Baarish"], ["Khet doobe"], ["Sabzi mehngi"]])
+            self.assertEqual(faults, [])
+            browser.close()
+
+
 def picture(colour):
     return "data:image/svg+xml;base64," + base64.b64encode(f"<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'><rect width='1600' height='900' fill='{colour}'/></svg>".encode()).decode()
 

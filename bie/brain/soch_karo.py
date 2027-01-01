@@ -3760,7 +3760,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
         zameen.roshni(got["n"], rows, karo["duniya"][name])
         palto(got["n"], rows, got["vastu"]["cheezein"])
-        laid = shaakha.lagao(got["vastu"], got["n"], rows, [x for x in said[name] if x.get("card") == shaakha.KADI])      # boxes that lead to one another stand as one picture, with their arrows
+        laid = shaakha.lagao(got["vastu"], got["n"], rows, [x for x in said[name] if x.get("card") == shaakha.KADI], [x["kya"] for b in soch_form.get("baatein") or [] for x in b.get("notes") or [] if isinstance(x, dict) and x.get("khaana") == "chitra" and x.get("kya")])      # boxes that lead to one another stand as one picture, with their arrows
         for n, word in laid:                             # "2 teer are asked for and none stand there": they stand there now
             left = [w for w in got["baaki"].get(n) or [] if not (w.startswith(f"'{word}'") and "teer" in w)]
             got["baaki"].pop(n, None) if not left else got["baaki"].update({n: left})

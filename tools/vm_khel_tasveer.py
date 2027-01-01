@@ -238,6 +238,8 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
         try:
             if world not in before and phir_se_dekho(source, p["id"], target):      # drawn by an earlier run and not taken then: it is looked at once more before another is drawn (bi7-e and bi7-f: a fine kitchen, turned down for standing a little to the left)
                 found, bad, _ = ek_nazar.ek(client, model, dict(p["need"], turn_after="", air=False), p["prompt"], target)
+                if bad and all(b.startswith("levels:") for b in bad):      # drawn twice then, and for want of two levels alone not taken
+                    said.setdefault("bina", {})[world], bad = "; ".join(bad), []
                 if not bad:
                     with taala:
                         worlds[world] = {**found, "hukm": hukm}

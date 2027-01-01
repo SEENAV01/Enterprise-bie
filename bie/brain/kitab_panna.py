@@ -110,6 +110,63 @@ def drishya_soch(films: list, points: dict | None = None) -> list:
             for i, f in enumerate(films) for j, line in enumerate(f["lines"]) if not line["why"]]
 
 
+def drishya_vastu(film: dict, film_id: str = "film") -> tuple:
+    """(the moments of the lines that code draws from cards, the scenes they are drawn from) of a film stage's own film (``film.json``): each line stands as it has become when it is said, and comes to it as in the film. ([], None) when the film has none.
+    Before this (1 January 2027) such a shot went onto the page as its empty ground: the notes of a film of graphs and boards had one dark picture for all of it."""
+    duniya, lines, out, n = {}, [], [], 0
+    for shot in film.get("shots") or []:
+        said, here = shot.get("sentences") or [], str(shot.get("id"))
+        if shot.get("vastu") and not shot.get("ghatna"):
+            duniya[here] = shot["vastu"]
+            for j, q in enumerate(said, 1):
+                text = str(q.get("roman") or "")
+                badlo = [{**{k: v for k, v in b.items() if k != "on"}, "at": _kab(text, b.get("on"))} for b in q.get("badlo") or []]
+                lines.append({"n": n + j, "text": text, "duniya": here, "badlo": badlo})
+                out.append({"id": f"{film_id}:{n + j}", "kind": "card", "film": 0, "line": len(lines) - 1, "lines": [text], "ns": [n + j], "naam": shot.get("title") or "", "hisse": []})
+        n += len(said)
+    return out, {"film": film_id, "title": "", "duniya": duniya, "lines": lines} if lines else None
+
+
+def _kab(text: str, word) -> float:
+    """How far into a line its word is said, 0 to 1."""
+    from .sawaal import _plain
+    line, said = _plain(text), _plain(word or "")
+    at = line.find(said) if said else -1
+    return round(at / max(1, len(line)), 3) if at >= 0 else 0.0
+
+
+def dabbon_par(rows: list, films: list, known: dict, points: dict | None = None) -> None:
+    """A box that tells how a picture of the chapter is drawn ("Upar water stress; baayein shaakh: band stomata ...") stands over that very picture where the film has drawn it: a board of boxes of which most of its sentences name one. All its sentences
+    stand over the board as it is when all of it has come, each with the boxes it names lit ("dabbe"). In place."""
+    from .shaakha import DABBA, _kaun
+    boards = []
+    for i, f in enumerate(films or []):
+        for world, things in f["duniya"].items():
+            mine = [(j, x) for j, x in enumerate(f["lines"]) if x["duniya"] == world]
+            if not mine:
+                continue
+            naam = {x["naam"]: str((x.get("maan") or {}).get("naam") or "") for x in things if x.get("card") == DABBA}
+            hai = {x["naam"] for x in things if x.get("card") == DABBA and (x.get("maan") or {}).get("dikhe", 1)}
+            for j, x in mine:
+                for b in x["badlo"]:
+                    if b.get("thing") in naam:
+                        naam[b["thing"]] = str((b.get("maan") or {}).get("naam") or naam[b["thing"]])
+                        (hai.discard if (b.get("maan") or {}).get("dikhe") == 0 else hai.add)(b["thing"]) if "dikhe" in (b.get("maan") or {}) else None
+            if len(hai) > 1:
+                boards.append((i, mine[-1][0], [{"naam": k, "maan": {"naam": v}} for k, v in naam.items() if k in hai]))
+    of = {(d["film"], d["line"]): d["id"] for d in known.values() if d["kind"] == "card"}
+    for r in rows:
+        if r["kism"] != "card" or r["naam"] != "chitra":
+            continue
+        best = max(boards, key=lambda b: (sum(bool(_kaun(q["text"], b[2])) for q in r["lines"]), b[1]), default=None)
+        if not best or 2 * sum(bool(_kaun(q["text"], best[2])) for q in r["lines"]) < len(r["lines"]) or len({w for q in r["lines"] for _, _, w in _kaun(q["text"], best[2])}) < 2 or (best[0], best[1]) not in of:
+            continue
+        for q in r["lines"]:
+            for k in ("chal", "aaram"):
+                q.pop(k, None)
+            q.update(drishya=of[best[0], best[1]], hisse=[], kyun="yahi chitra", dabbe=[w for _, _, w in _kaun(q["text"], best[2])])
+
+
 def drishya_ghatna(film: dict, naam: str = "", point: str = "", ank: str = "g") -> list:
     """The moments of a film told on its world (``ghatna_film.banao`` with a ``kahani``): one a line. "aaram": the film's second at which it is read with; "chal": [from, till] of what happens on this line, with a moment before
     and after it, or None where nothing does."""
@@ -410,12 +467,28 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
     return shuru({"schema": SCHEMA, "heading": heading, "rows": rows, "drishya": drishya})
 
 
-def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "") -> tuple:
+def sawaal_ka(lines: list) -> str:
+    """The question a page opens with: the first that the film's lines ask; "" when they ask none. "Stop, think first: who fills this place?": what is asked is the page's own question."""
+    from . import ghatna_kahani as gkh
+    asked = re.split(r"[:;]\s+", next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), ""))[-1].strip()
+    return asked[:1].upper() + asked[1:]
+
+
+def likha(baatein: list, lines: list, *, heading: str = "") -> list:
+    """What will be read on the page of a film, before there is a film: its form's boxes as the page will have them (``panna_soch``), in the order they are read."""
+    if not any(b.get("notes") for b in baatein):
+        return []
+    from .panna_bhasha import texts
+    return texts({"panna": panna_soch(baatein, [{"id": "film", "kind": "tasveer", "src": "film", "lines": lines or [heading or "-"], "ns": list(range(1, len(lines) + 1)), "hisse": []}], heading=heading, sawaal=sawaal_ka(lines) or heading)})
+
+
+def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None) -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
     A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
+    ``code``: the film player's own drawing of the cards (``tools/kachcha_film.player_code``) and ``kate`` the pictures those stand with ({name in the card: its data address}, ``zameen.hisse``): with it, what code drew in the film is drawn here too, line by line.
     ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
-    from . import ghatna_film as gf, ghatna_kahani as gkh
+    from . import ghatna_film as gf
     from .kyun_gehra import lagao
     mine = (soch.get("films") or {}).get(film_id) or {}
     baatein = lagao(mine.get("baatein") or [], mine.get("gehra"), film_id)
@@ -431,12 +504,16 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
         if g:
             row = chains.setdefault(str(shot.get("place") or shot["id"]), {"g": g, "shot": shot, "lines": [], "seekha": g.get("seekha") or {}})
             row["lines"] += [{"point": (g.get("points") or [None] * len(said))[j] or g.get("point"), "n": n + j + 1, "bol": str(q["roman"]), "pal": g["pal"][j]} for j, q in enumerate(said)]
+        elif code and shot.get("vastu"):                          # drawn by code, here as there
+            pass
         elif (uri := tasveer(shot)):
             world = worlds.get(str(shot.get("place") or "")) or {}
             pics[shot["id"]] = name = str(world.get("picture") or shot["id"])
             data[name], hisse[name], order[name] = uri, hisse_of_map(world), min(order.get(name, n + 1), n + 1)
         n += len(said)
     moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse)], None
+    drawn, scenes = drishya_vastu(film, film_id) if code else ([], None)
+    moments += [(d["ns"][0], d) for d in drawn]
     if chains:
         row = max(chains.values(), key=lambda x: len(x["lines"]))
         told = gf.banao(row["g"]["parchi"], row["lines"], seekha=row["seekha"])
@@ -449,12 +526,11 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     if not moments:
         raise PannaError("no picture of this film is known to this page")
     drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
-    lines = [str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]
-    asked = next((x for x in lines if "?" in x and gkh.SAWAAL.search(gkh._aam(x))), "")
-    asked = re.split(r"[:;]\s+", asked)[-1].strip()                  # "Stop, think first: who fills this place?": what is asked is the page's own question
-    p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=asked[:1].upper() + asked[1:] or heading))
+    p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=sawaal_ka([str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]) or heading))
+    if scenes:
+        dabbon_par(p["rows"], [scenes], {d["id"]: d for d in drishya})
     said = {"kyun": [sum(r["kism"] == "kyun" for r in p["rows"]), sum(bool(r.get("aur")) for r in p["rows"])], "vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
-    return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note), said
+    return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note, films=[scenes] if scenes else None, code=code if scenes else "", kate=kate), said
 
 
 def shuru(p: dict) -> dict:
@@ -529,7 +605,7 @@ def ghar(p: dict, banavat: dict, kiska: dict) -> dict:
     return out
 
 
-def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None, ghatna: dict | None = None) -> str:
+def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None, ghatna: dict | None = None, kate: dict | None = None) -> str:
     """The whole page, offline. ``ghatna``: for moments of kind ``ghatna``, {"parchi", "film", "world", "tasveer": the picture's data address}. ``tasveeren``: {picture's name: its data address or file's address}; ``films`` and ``code``
     (``tools/kachcha_film``'s scenes and the film player's drawing) when moments of kind ``card`` are among them.
     ``banavat`` and ``kiska`` (see ``ghar``) let the reader go inside a lit part and come back to the same sentence."""
@@ -563,7 +639,7 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
         stage = gf.code([game["duniya"]])
     else:
         chain, stage = None, ""
-    data = {"ghatna": chain, "ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}}
+    data = {"ghatna": chain, "ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}, "hisse": kate or {}}
     html = (HERE / "kitab_panna.html").read_text(encoding="utf-8")
     fill = {"@@TITLE@@": title, "@@NOTE@@": note, "@@GHATNA@@": stage, "@@CODE@@": code or "let TH=null;function thingsStep(){}function thingsBuild(){}function thingsSet(){}",
             "@@DATA@@": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")}

@@ -403,5 +403,70 @@ class DrawnOnce(unittest.TestCase):
             self.assertEqual((more / "chitra" / "ghar-rasoi.jpg").read_bytes(), (out / "chitra" / "ghar-rasoi.jpg").read_bytes())
 
 
+class WhatTheHeadingHasNot(unittest.TestCase):
+    """Job an1-e, 1 January 2027: one of a film's seven worlds had no picture from its heading, and the planner read BIE's skill and code for 2.09 million tokens to order it."""
+
+    def film(self, run, orders, maps, painter, answers=(), film=ONE):
+        """The film stage's part of it, on film f1: (what heading_pictures says then, what the summary says, the messages the writer got, the work folder's files)."""
+        import vm_claude_film as vf
+        told = []
+        with tempfile.TemporaryDirectory() as tmp:
+            source, work = Path(tmp) / "run", Path(tmp) / "work"
+            (source / "chitra").mkdir(parents=True)
+            work.mkdir()
+            for p in maps:
+                Image.new("RGB", (320, 180), (10, 90, 10)).save(source / "chitra" / f"{maps[p]['picture']}.jpg")
+            put = lambda at, name, x: (at / name).write_text(json.dumps(x), encoding="utf-8")
+            put(source, "chitra.json", {"pictures": orders})
+            put(source, "chitra-maps.json", {"worlds": maps})
+            put(work, "chhaya.json", film)
+            put(work, "shots.json", [{"id": "S1", "world": "Chakki"}, {"id": "S2", "world": "Rasoi"}])
+            put(work, "needs.json", {w: {"names": x["names"], "parts": x["parts"]} for w, x in cs.maang({"f1": (film, LINES["f1"])}).items() if w in ("Chakki", "Rasoi")})
+            got, answers = vf.heading_pictures(work, str(source)), list(answers)
+
+            def baithak(name, task, sitting, effort=""):
+                told.append((name, task, sitting))
+                put(work, "chitra.json", answers.pop(0))
+                return "one"
+            folder, said = vf.ghar_ke_baaki(work, str(source), got["baaki"], {"teacher_lines": LINES["f1"], "heading": {"title": "Chakki"}}, client=painter, model="m", baithak=baithak)
+            after = vf.heading_pictures(work, str(source), folder) if folder else got
+            film_of = json.loads((work / "chitra-film.json").read_text(encoding="utf-8"))
+            return after, said, told, {p.name for p in (work / "pictures").iterdir()}, film_of
+
+    def test_an_order_that_stands_is_drawn_again_and_nobody_is_asked(self):
+        suchi, _ = cs.parkho({"pictures": [order("Chakki"), order("Rasoi")]}, want())
+        mill = {"picture": "ghar-chakki", "type": "photo", "at": {n: [20, 40] for n in want()["Chakki"]["names"]}}
+        after, said, told, files, film_of = self.film(None, suchi["pictures"], {"Chakki": mill}, Painter())
+        self.assertEqual((after, told, said["orders"], said["calls"]), ({"worlds": 2, "baaki": {}}, [], 1, 0))
+        self.assertEqual((files, film_of["shots"]), ({"ghar-chakki.png", "ghar-rasoi.png"}, {"S1": "ghar-chakki", "S2": "ghar-rasoi"}))
+
+    def test_one_that_was_never_ordered_is_asked_for_in_one_short_message(self):
+        mine = cs.maang({"f1": (ONE, LINES["f1"])})
+        suchi, _ = cs.parkho({"pictures": [order("Chakki")]}, {"Chakki": want()["Chakki"]})
+        mill = {"picture": "ghar-chakki", "type": "photo", "at": {n: [20, 40] for n in want()["Chakki"]["names"]}}
+        answer = {"pictures": [dict(order("Rasoi"), kahan={n: "on the shelf" for n in mine["Rasoi"]["names"] if n != "Paani"})]}
+        after, said, told, files, film_of = self.film(None, suchi["pictures"], {"Chakki": mill}, Painter(), [answer])
+        self.assertEqual((after, said["calls"], len(told)), ({"worlds": 2, "baaki": {}}, 1, 1))
+        self.assertIn("Open no other file", told[0][1])
+        self.assertNotIn("Chakki:", told[0][1].split("THE WORLDS:")[1])
+        self.assertLess(len(told[0][1]), 9000)
+        self.assertEqual(film_of["worlds"]["Rasoi"]["picture"], "ghar-rasoi")
+
+    def test_a_thing_the_old_order_did_not_know_is_ordered_anew_under_another_name(self):
+        suchi, _ = cs.parkho({"pictures": [order("Chakki"), order("Rasoi")]}, want())
+        mill = {"picture": "ghar-chakki", "type": "photo", "at": {n: [20, 40] for n in want()["Chakki"]["names"]}}
+        kitchen = {"picture": "ghar-rasoi", "type": "photo", "at": {"matka": [20, 40]}}                       # no glass in it: the form names one now
+        old = json.loads(json.dumps(suchi))
+        old["pictures"][1]["bie_ke"] = []
+        after, said, told, files, film_of = self.film(None, old["pictures"], {"Chakki": mill, "Rasoi": kitchen}, Painter(), [{"pictures": [order("Rasoi")]}])
+        self.assertEqual((after["baaki"], len(told), film_of["worlds"]["Rasoi"]["picture"]), ({}, 1, "ghar-rasoi-b"))
+
+    def test_what_goes_wrong_leaves_it_to_the_planner(self):
+        suchi, _ = cs.parkho({"pictures": [order("Chakki")]}, {"Chakki": want()["Chakki"]})
+        mill = {"picture": "ghar-chakki", "type": "photo", "at": {n: [20, 40] for n in want()["Chakki"]["names"]}}
+        after, said, told, files, film_of = self.film(None, suchi["pictures"], {"Chakki": mill}, Painter(), [{"pictures": []}, {"pictures": []}])
+        self.assertEqual((list(after["baaki"]), len(told)), (["Rasoi"], 2))
+
+
 if __name__ == "__main__":
     unittest.main()

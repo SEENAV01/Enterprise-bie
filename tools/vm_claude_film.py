@@ -438,14 +438,19 @@ def own_english(question: dict, work: Path) -> int:
     return len(own)
 
 
-def heading_pictures(work: Path, source: str) -> dict:
+def heading_pictures(work: Path, source: str, aur: Path | None = None) -> dict:
     """The pictures that the heading had drawn once for all its films (tools/vm_khel_tasveer.py, ``chitra``), put where this film's maker would have had them made: {"worlds": how many, "baaki": {world: why it is still asked
-    for}}; {} when its run has none."""
+    for}}; {} when its run has none. ``aur``: the folder of those that this film had made in the same way (``ghar_ke_baaki``)."""
     import vm_studio
     from bie.brain import chitra_haalat, chitra_suchi
     suchi, maps = vm_studio.maybe_json(source, "chitra.json"), vm_studio.maybe_json(source, "chitra-maps.json")
     if not suchi or not maps:
         return {}
+    if aur:
+        mine, there = (json.loads((aur / name).read_text(encoding="utf-8")) for name in ("chitra.json", "chitra-maps.json"))
+        suchi = {**suchi, "pictures": [*(p for p in suchi.get("pictures") or [] if p["world"] not in {q["world"] for q in mine["pictures"]}), *mine["pictures"]], "nahi": {**(suchi.get("nahi") or {}), **(mine.get("nahi") or {})}}
+        maps = {**maps, "worlds": {**(maps.get("worlds") or {}), **there["worlds"]}}
+    kahan = lambda name: str(aur) if aur and (aur / name).exists() else source
     read = lambda name: json.loads((work / name).read_text(encoding="utf-8"))
     shots = read("shots.json")
     shadow, zinda = (read(n) if (work / n).exists() else {} for n in ("chhaya.json", "zinda.json"))
@@ -456,7 +461,7 @@ def heading_pictures(work: Path, source: str) -> dict:
         if p.get("kori"):
             return chitra_suchi.zameen_ki_tasveer()
         if not p.get("se"):
-            return vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg")
+            return vm_studio.read_bytes(kahan(f"chitra/{p['id']}.jpg"), f"chitra/{p['id']}.jpg")
         here = work / "pictures" / f"{p['se']}.png"      # a living world's own: it lies here where one of its shots stands in this film
         if here.exists():
             return here.read_bytes()
@@ -471,7 +476,7 @@ def heading_pictures(work: Path, source: str) -> dict:
             from PIL import Image
             import io
             for k in p.get("haalat") or [0]:              # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
-                data = bytes_of(p) if k < 2 else vm_studio.read_bytes(source, f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg")
+                data = bytes_of(p) if k < 2 else vm_studio.read_bytes(kahan(n := f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg"), n)
                 Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{chitra_haalat.naam(p['id'], k) if k else p['id']}.png")
         except Exception as exc:                          # not to be had: asked for as before
             world = next(w for w, m in got["worlds"].items() if m.get("picture") in mine)
@@ -482,6 +487,62 @@ def heading_pictures(work: Path, source: str) -> dict:
             got["shots"] = {k: v for k, v in got["shots"].items() if v not in mine}
     (work / "chitra-film.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"worlds": len(got["worlds"]), "baaki": got["baaki"], **({"haalat": sum(len(v) > 1 for v in got["flips"].values())} if got["flips"] else {})}
+
+
+def ghar_ke_baaki(work: Path, source: str, baaki: dict, question: dict, *, client, model: str, course: str = "", baithak=None) -> tuple:
+    """The worlds of this film whose picture its heading has not (``baaki``: heading_pictures'), made the way the heading's are: an order that stands already (its drawing had not come right) is drawn as it stands; the others are written by the writer in one short
+    message (``chitra_suchi.poochho``: it holds all he needs, no skill and no code is read); each is drawn and looked at once (``vm_khel_tasveer.chitra``). (the folder they lie in, or None; what the summary says). What goes wrong here stops nothing: the
+    planner is asked then, as before. (Job an1-e, 1 January 2027: for one picture of its seven the planner read the skill and BIE's own code for 2.09 million tokens, three quarters of what the whole film took.)"""
+    import ek_nazar
+    import vm_khel_tasveer
+    import vm_studio
+    from bie.brain import chitra_suchi
+    from bie.brain.saancha import banavat
+    norm, folder, said = chitra_suchi.norm, work / "ghar-baaki", {"worlds": len(baaki), "orders": 0, "calls": 0}
+    suchi, shadow = vm_studio.maybe_json(source, "chitra.json") or {}, json.loads((work / "chhaya.json").read_text(encoding="utf-8"))
+    film = str(shadow.get("film") or question.get("id") or "film")
+    pal = json.loads((work / "dhaara.json").read_text(encoding="utf-8")).get("pal") or {} if (work / "dhaara.json").exists() else {}      # what goes from hand to hand is BIE's own and is not painted
+    want = {w: x for w, x in chitra_suchi.maang({film: (shadow, question.get("teacher_lines") or [])}, {film: pal}).items() if norm(w) in {norm(b) for b in baaki}}
+    naye = {norm(w) for w, why in baaki.items() if why.startswith("its picture was not asked for")}                 # the form names what that order had not
+    orders, nahi = [p for p in suchi.get("pictures") or [] if norm(p["world"]) in {norm(w) for w in want} - naye], {}
+    (folder / "chitra").mkdir(parents=True, exist_ok=True)
+    for p in orders:                                     # what was drawn then and not taken is looked at once more before another is drawn
+        try:
+            (folder / "chitra" / f"{p['id']}.jpg").write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
+        except Exception:
+            continue
+    left = {w: x for w, x in want.items() if norm(w) not in {norm(p["world"]) for p in orders}}
+    try:
+        if left and baithak:
+            made = banavat.mere(vm_studio.maybe_json(source, "banavat.json"), [dict(d, jagahen=d.get("jagahen") or left[d["naam"]]["names"]) for d in shadow.get("duniya") or [] if d.get("naam") in left])
+            task, sitting = chitra_suchi.poochho(left, shadow.get("vastu_kosh") or [], str((question.get("heading") or {}).get("title") or ""), work, [banavat.bolo(b) for b in made]), ""
+            while task and said["calls"] < 2:
+                (work / "chitra.json").unlink(missing_ok=True) if not said["calls"] else None
+                sitting = baithak("chitra", task, sitting, effort="low")
+                said["calls"] += 1
+                got, bad = chitra_suchi.parkho(json.loads((work / "chitra.json").read_text(encoding="utf-8")), left)
+                task = chitra_suchi.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:40])) if bad else ""
+            taken = {p["id"] for p in suchi.get("pictures") or []}
+            for p in got["pictures"]:                    # one that is ordered anew is another picture than the heading's of the same place
+                p["id"] = p["id"] if p["id"] not in taken else chitra_suchi.pid(p["world"], taken)
+                taken.add(p["id"])
+            orders, nahi = [*orders, *got["pictures"]], got["nahi"]
+        (work / "chitra.json").unlink(missing_ok=True)
+        said["orders"] = len(orders)
+        if not orders and not nahi:
+            return None, said
+        (folder / "chitra.json").write_text(json.dumps({"schema": chitra_suchi.SCHEMA, "pictures": orders, "nahi": nahi}, ensure_ascii=False, indent=1), encoding="utf-8")
+        summary: dict = {}
+        if orders:
+            vm_khel_tasveer.chitra(str(folder), client, model, folder, summary, course)
+        new = json.loads((folder / "chitra-maps.json").read_text(encoding="utf-8"))["worlds"] if orders else {}
+        ghar = {**((vm_studio.maybe_json(source, "chitra-maps.json") or {}).get("worlds") or {}), **new}
+        new = {w: {**m, **ek_nazar.andar_se(w, next(x for k, x in want.items() if norm(k) == norm(w)), ghar)} for w, m in new.items()}       # a closer look into a world of the heading's
+        (folder / "chitra-maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": new}, ensure_ascii=False, indent=1), encoding="utf-8")
+        said.update({k: v for k, v in (summary.get("chitra") or {}).items() if k in ("drawn", "kept", "baaki", "bina", "haalat") and v})
+        return folder, said
+    except (Exception, SystemExit) as exc:
+        return None, {**said, "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
 
 
 def ghar_ke_flips(work: Path, flips) -> dict:
@@ -1732,11 +1793,43 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         head = question.get("heading") or {}
         before = json.loads((work / "pehle.json").read_text(encoding="utf-8")) if (work / "pehle.json").exists() else {}
         shelf = [{**k, "tasveer": "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode()} for k in before.get("khel") or [] if (f := work / "pehle" / f"{k['id']}.png").is_file()]
-        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""))
+        code, kate = "", {}
+        if any(shot.get("vastu") for shot in film.get("shots") or []):      # what code drew in the film it draws on the page too, with the same pictures of the places behind it
+            import kachcha_film
+            from bie.brain import zameen
+            code, kate = kachcha_film.player_code(), zameen.hisse(film, {p.stem: p for p in (work / "pictures").glob("*.png")})[0]
+            zameen.bina(film, kate)
+        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate)
         (out / "panna.html").write_text(html, encoding="utf-8")
         return said
     except Exception as exc:
         return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
+
+
+def panna_parda(page: Path, work: Path, question: dict, baithak) -> dict:
+    """The notes' page put into the screen's language (``bie/brain/panna_bhasha.py``, NIYAM TG-214): what the film's own list does not hold is asked of the writer in one message, and goes into the page as it stands. Nothing that goes wrong here stops a run: a text
+    without its English is read as the form has it, and the summary says which."""
+    from bie.brain import panna_bhasha
+    html, out = page.read_text(encoding="utf-8"), {"asked": 0, "calls": 0}
+    kosh = json.loads((work / PARDA).read_text(encoding="utf-8")) if (work / PARDA).exists() else {}
+    left = [x for x in panna_bhasha.texts(panna_bhasha.padho(html)) if x not in kosh]
+    try:
+        head, sitting = question.get("heading") or {}, ""
+        task = panna_bhasha.poochho(left, " ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), work) if left else ""
+        out["asked"] = len(left)
+        while task and out["calls"] < 2:
+            (work / "parda.json").unlink(missing_ok=True) if not out["calls"] else None
+            sitting = baithak("parda: notes", task, sitting, effort="low")
+            out["calls"] += 1
+            got, bad = panna_bhasha.parkho(json.loads((work / "parda.json").read_text(encoding="utf-8")), left)
+            kosh.update(got)
+            task = panna_bhasha.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:60])) if bad else ""
+    except (Exception, SystemExit) as exc:
+        out["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    (work / PARDA).write_text(json.dumps(kosh, ensure_ascii=False, indent=1), encoding="utf-8")
+    html, said = panna_bhasha.page_par(html, kosh)
+    page.write_text(html, encoding="utf-8")
+    return {**out, "badle": said["badle"], **({"bina": said["bina"][:40]} if said["bina"] else {})}
 
 
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
@@ -2027,6 +2120,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         ghar: dict = {}                                  # the worlds whose picture the heading has had drawn once for all its films, with their maps
         if form == "code" and chhaya_from and not again and not {"plan", "pictures", "place"} & set(done):
             got = heading_pictures(work, chhaya_from)
+            if got and got["baaki"] and client is not None:
+                from bie.model_gateway.live.codex_client import DEFAULT_MODEL as EYES
+                with timed(summary, "the pictures its heading has not"):
+                    folder, summary["ghar_baaki"] = ghar_ke_baaki(work, chhaya_from, got["baaki"], question, client=client, model=EYES, course=getattr(args, "course", "") or "", baithak=baithak if brain == "claude" else None)
+                got = heading_pictures(work, chhaya_from, folder) if folder else got
             if got:
                 summary["ghar"] = got
                 ghar = json.loads((work / "chitra-film.json").read_text(encoding="utf-8"))["worlds"]
@@ -2351,6 +2449,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
                 with timed(summary, "notes page"):
                     summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
+                if brain == "claude" and (out / "panna.html").is_file():
+                    summary["panna_parda"] = panna_parda(out / "panna.html", work, question, baithak)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock
