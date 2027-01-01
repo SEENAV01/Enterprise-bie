@@ -53,6 +53,15 @@ def ank(seen: str) -> list:
     return out
 
 
+def suchi(said: str, rest: str) -> str:
+    """A label that is a list of units goes on after its comma: "SI units: m, s, m/s, m/s²" stood on the board as "SI units: m" (2.4 d line 19)."""
+    for item in str(rest).split(",") if soch.ikai(said.split(":")[-1].strip()) else []:
+        if not item.strip() or soch.ikai(item.strip()) is None:
+            break
+        said = f"{said}, {item.strip()}"
+    return said
+
+
 def likhe(seen: str) -> str:
     """The words a phrase wants written after a colon ("patti: v +, a +"); "" when what follows is something that happens."""
     big = re.search(r"(?i)\bbade\s+shabd\s*:\s*([^,;]+?)\s*(?:[,;]|$)", seen)
@@ -64,7 +73,7 @@ def likhe(seen: str) -> str:
     m = LIKHO.search(seen)
     said = m.group(1).strip(" .'’‘“”\"") if m else ""
     if m and re.match(r"(?i)label", m.group(0)):
-        said = said.split(",")[0].strip()                # "label: t = 0, gend rekha ke 0 par": the label, and then what else is seen
+        said = suchi(*[q.strip() for q in (said.partition(",")[0], said.partition(",")[2])])                # "label: t = 0, gend rekha ke 0 par": the label, and then what else is seen
     return "" if not said or CHALE.search(said) and not said.endswith("?") else said      # "rukne tak doori?" asks; it is no thing that happens
 
 

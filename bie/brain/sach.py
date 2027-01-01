@@ -16,7 +16,8 @@ of those, from data that is settled science, not from an AI:
 - ``roads``: an electron going back along its chain (water → PS II → PQ → b6f → PC → PS I → Fd → FNR → NADP⁺; in
   respiration the first protein to the last and O₂), and H⁺ running from the high side to the low side where no ATP
   synthase lets them;
-- ``names``: a name whose point is far from the thing the picture's areas call by that name.
+- ``names``: a name whose point is far from the thing the picture's areas call by that name;
+- an equation of numbers, said or on a board, that does not come out (``barabar``, 1 January 2027).
 
 Every check is held at zero findings on every film Navin passed (``tests/test_sach.py``); a check that flags a passed
 film is wrong, not the film. The process data is the thylakoid's light reactions and the mitochondrion's chain, the
@@ -29,7 +30,7 @@ from __future__ import annotations
 
 import re
 
-from bie.brain import gyaan
+from bie.brain import barabar, gyaan
 
 # ---- the process data ------------------------------------------------------------------------------------------
 
@@ -261,7 +262,8 @@ def words(film: dict, question: dict | None = None) -> list[str]:
     for shot in film.get("shots") or []:
         for n, s in enumerate(shot.get("sentences") or [], 1):
             roman = str(s.get("roman") or "")
-            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman)
+            shown = [v for b in [*(s.get("badlo") or []), *([] if n > 1 else shot.get("vastu") or [])] for v in (b.get("maan") or {}).values() if isinstance(v, str)] + [str(w.get("text") or "") for w in s.get("words") or []] + [str(w.get("text") or w.get("words") or "") for w in s.get("sketch") or []]
+            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman) + list(dict.fromkeys(f"untrue as it is written: {q}" for t in [roman, *shown] for q in barabar.jhooth(re.sub(r"[⟦⟧⟬⟭⟪⟫⦃⦄]", "", t))))
                     + [f"gyaan {c}" for c in gyaan.claims_in_context(previous, roman)]]
             previous = roman
     out += charges(film)

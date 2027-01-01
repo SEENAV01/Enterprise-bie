@@ -9312,6 +9312,29 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 04:41 · Film 11.6 part c V3 once more, and what a learner without ears asks of it (job bi10-b, 17.6 minutes, ₹0)
+
+- **Run:** the look played this time (1.1 minutes; the trial of 02:03 had stood still, why is still not known). Two small problems on its list: a name for 0.1 s, and one line's thing 36 instead of 40 minutes of arc on an upright phone. No AI drew or planned anything anew: 7 turns for the voice of one line.
+- **Looked at by Claude, all 32 lines, three frames each:** the mended wording is in it (line 10 "is scale par upar hona, yaani zyada negative", line 11 with "kam negative = zyada positive" on the scale). No line shows something else than it says.
+- **Asked by the silent viewer (17 questions):** one of them is a fault for every film with a scale: two nameless orange columns under "yahan electron ke paas zyada energy hoti hai". The column now bears its word (TG-186). Two are the book's own difficulty ("greater" at the end that reads "zyada negative"), which the next line answers. The orange protein on PS I has no name since the line does not say who takes the electron.
+- **Next:** the same film with TG-186 and the MP4 in two halves, with notes V4; then both go to Navin together.
+
+## 1 January 2027, 04:01 · The other seven films of Physics 2.4 looked at line by line, before any of them is made
+
+- **Way:** contact sheets of all lines that code makes alone, films c, d, f, i, j, k and l (about 200 lines), each line's last moment beside its words: is this what the line is explaining, and is what is written true.
+- **What it found (closed, TG-180 to TG-184):** some of it was not only unclear but untrue: "20 m/s = 40 m" over the bar of a car that came at 20 m/s; "g = −9.8 m/s²" under "g gravity ke acceleration ka size hai"; "Kai jagah d = v²/2a likhte hain" lit the line d = −v²/2a, since the comparison dropped the minus; a ball let go at y = 0 fell twenty metres into a photograph's field. And unclear: the height of a triangle written over the whole graph, its area above it; the whole graph lit when the line reads one axis; "dx" to be cancelled, and the whole equation gone; the first number of "1 se 6 tak" opening the 1 of the last column, five lines early; the bar of 40 m gone while 4 + 40 is added.
+- **Measured:** lines that code makes whole on 2.2, 2.3 and 2.4: 153, 256 and 340 before, 153, 256 and 342 after. The other lines whose picture changed (2.2 c, 2.3 c, e to j: axes that glow in the place of rings) are the same rule.
+- **Open, noted:** "teen equations nahi" crosses three lines of which one is only a step, since v = v₀ + at was on another film's board (2.4 f lines 8 and 11); "t_r" is written with its underscore (2.4 l); a ball thrown at a slant has no way that code can read (2.4 l line 43); the table's column of dₛ stays empty although the bars beside it say it (2.4 k lines 21 to 26); an arrow's seat is far from its ball when it stands alone (2.4 i line 12).
+- **What it says of the method:** a check that asks whether each asked thing stands there passed all of these; a look by eye found them. So one of the eye's questions is now code's, for every subject (TG-185, `barabar.py`): is each equation of numbers true as it is written. Tried on 3,459 texts with an equation in BIE's runs kept here (scripts, forms, films, chapter maps): one hit, a right one; none in the outputs that Navin passed.
+
+## 1 January 2027, 03:57 · The answer was right, and its layer went over the name of a book (job bi10-a)
+
+- **Run:** the deeper layer of 11.6 part c's KYUN once more, and what makes each of its four wrong thoughts look true (TG-174, TG-177); Claude plan, ₹0, 3.6 minutes, 10 calls.
+- **Good:** all four half truths came and were judged exact: "Chemistry mein greater reduction potential ka matlab sach mein zyada positive hota hai", "Book khud 'downhill' kehti hai aur figure mein teer dhalaan ki tarah neeche utarte dikhte hain". The third KYUN has its layer (P700⁺ pulls harder than PC). The reader found a clash with cyclic flow in one "sach" and it was mended.
+- **Taught:** the main KYUN ("PS I par doosra dhakka kyun?") lost its layer for the third time. The fourth reader wrote "Jawab aur gehra jawab dono sahi hain" and still said "kachcha", because the source named the wrong section of the book: he had been told to.
+- **Changed in BIE:** the source is judged apart from the statements ("srot" in the reader's form); when a book's name is all he would change, the answer stands and carries the name he gives. The learner's own book named whole is still no source.
+- **Measured:** by tests with writer and reader played (16 in the file). On a heading of BIE: next run of the same part.
+
 ## 1 January 2027, 03:26 · Two clocks on one screen, and an empty board (last look at 2.4 g before its film)
 
 - **Way:** the silent sheets of the whole rehearsal of 2.4 g (46 lines), looked at as a learner without sound.

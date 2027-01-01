@@ -240,7 +240,7 @@
    "kab": "(sirf_naam + badal > 0.5) * (1 - kh)",
    "text": "{naam}",
    "at": [
-    "xt",
+    "agar((tn > 1) * (sirf_naam > 0.5), x0 + (x1 - x0) / tn / 2, xt)",
     "ym - mota / 2 - 1.2"
    ],
    "size": 2.5,

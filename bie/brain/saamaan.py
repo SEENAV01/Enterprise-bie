@@ -88,6 +88,9 @@ def khadi_rekha(things: list, kiska: dict, model: dict | None) -> tuple:
 TARAF = {"upar": (90, 1), "neeche": (90, -1), "daayein": (0, 1), "baayein": (0, -1), "up": (90, 1), "down": (90, -1), "right": (0, 1), "left": (0, -1)}      # an arrow's way in words: the line it lies along, and its sign on it
 
 
+NAAM_ANK = re.compile(r"([+−-]?\d+(?:\.\d+)?)\s*[A-Za-z%°/²³⁻¹·]+")
+
+
 def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
     """One world's list as it was meant: (things, {a name that is gone: the one that stands for it}). What cannot be read is left as
     it is, and the checks say it."""
@@ -114,6 +117,11 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
                 x["maan"]["maan"] = way[1] * abs(x["maan"]["maan"])
         if x.get("card") == "naap.teer" and not {"ikai", "maan"} <= set(x["maan"]) and "ikai" not in x["maan"]:      # an arrow told no unit has no number to write: "F ?" was drawn "F ? = 1 m/s" (2.4d line 26)
             x["maan"].update(ikai="", ank=0)
+        if x.get("card") == "naap.teer" and str(x["maan"].get("naam") or "").strip() == "g":      # g is how much, 9.8 m/s², and has no sign; "a = −g" has: "g = −9.8 m/s²" stood under "g gravity ke acceleration ka size hai" (2.4 j line 18)
+            x["maan"]["bina_sign"] = 1
+        if x.get("card") in ("naap.nishan", "naap.bindu") and "ank" not in x["maan"] and NAAM_ANK.fullmatch(str(x["maan"].get("naam") or "").strip()) and isinstance(x["maan"].get("maan"), (int, float)) \
+                and abs(float(NAAM_ANK.fullmatch(str(x["maan"]["naam"]).strip()).group(1).replace("−", "-")) - float(x["maan"]["maan"])) < 1e-9:      # its name is its number already: "21.0 cm" over "21" (2.4 l line 15)
+            x["maan"]["ank"] = 0
         if x.get("card") == "naap.meter" and not str(x["maan"].get("ikai") or "").strip():      # a meter of no unit measures little and much: "Roshni" read "3 km/h" (11.10.1d, 29 December 2026)
             x["maan"].update(ikai="", ank=0)
         out.append(takhta(x) if x.get("card") == "naap.board" else x)
@@ -123,6 +131,9 @@ def seedha(things: list, kiska: dict, model: dict | None, rang: dict) -> tuple:
     by = {x["naam"]: x for x in out}
     for x in out:
         on = (by.get(x.get("par")) or {}).get("maan") or {}
+        its = re.search(r"\(([^()]{1,6})\)\s*$", str(on.get("naam") or ""))
+        if x.get("card") == "naap.patti" and its and not str(x["maan"].get("ikai") or "").strip() and not re.search(r"[A-Za-z]{3}", its.group(1)):      # a bar on "t (τ)" is so many τ long: "6 × 1" had no unit (2.4 j line 13)
+            x["maan"]["ikai"] = its.group(1)
         if x.get("card") == "naap.nishan" and "ank" in on and not on["ank"]:      # the scale writes no numbers, so its marks have none: "Prayog 2" on the line of a journey (11.10.1a, 29 December 2026)
             x["maan"]["ank"] = 0
         if x.get("card") == "naap.tikona" and on.get("x_naam") and not re.match(r"(?i)\s*(?:t|time|samay)\b", str(on["x_naam"])):      # its card's Δt and Δx are a motion's: on another graph it says nothing it was not told

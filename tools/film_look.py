@@ -159,6 +159,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     from playwright.sync_api import sync_playwright
     from PIL import Image, ImageChops, ImageStat
     import film_faults
+    sys.path.insert(0, str(ROOT))
+    from bie.brain import barabar
     import film_watch
     out = Path(out)
     frames = out / "frames"
@@ -288,6 +290,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         line["sizes"] = film_faults.screen_sizes(here, VIEW["width"])     # each step gives its frame's own width
         # what a told world tells of: is it in the picture, whole, and is its name there? (what the eyes found in film 11.6 V2 with the sound off, and no list had: 31 December 2026)
         line["unseen"] = film_faults.told_unseen([see["gawah"] for see in here if see.get("gawah")], line["text"])
+        line["jhooth"] = list(dict.fromkeys(q for t in dict.fromkeys(str(w[0]) for see in here for w in see.get("words") or []) for q in barabar.jhooth(t)))
         line["jhalak"] = []
         cut = sorted(see.get("kata") or 0 for see in here)
         line["cut"] = cut[len(cut) // 2] if cut else 0
@@ -349,6 +352,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             problems.append(f"{where}: the place name '{word}' sits on a moving thing for {s} s")
         for said in line["unseen"]:
             problems.append(f"{where}: {said}")
+        for said in line["jhooth"]:                      # "20 m/s = 40 m" stood over a car's bar, and every check on its place and its size had passed it (1 January 2027)
+            problems.append(f"{where}: untrue as it is written: {said}")
         for name, long in line["jhalak"]:
             problems.append(f"{where}: '{name}' comes and is gone in {long:g} s: nobody can read it, nor see what it does")
         if line["cut"] >= film_faults.CUT:

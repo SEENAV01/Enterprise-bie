@@ -348,9 +348,15 @@ def dhaage(given, naam: str) -> dict:
 HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
 
 
+NAAP_HAI = re.compile(r"[+\u2212-]?\d+(?:\.\d+)?\s*[A-Za-z%\u00b0/][^\s=]*")      # a name that is itself a quantity: "20 m/s"
+
+
 def words(template: str, env: dict) -> str:
     """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three, "{p1#i}" the
     i-th piece (from 0) of a word whose pieces stand between bars ("2.0 | 3.0 | 5.0": a table's row)."""
+    template = str(template)
+    if template.startswith("{naam} = ") and not str(env.get("naam") or "").strip():      # a level that has no name reads "10 m/s", not "= 10 m/s" (2.4 c line 32)
+        template = template[len("{naam} = "):]
     def fill(m):
         name = m.group(1).strip()
         if "#" in name:
@@ -367,7 +373,13 @@ def words(template: str, env: dict) -> str:
         if m.group(2) and "." in said:
             said = said.rstrip("0").rstrip(".")
         return ("\u2212" if got < 0 and float(said) else "") + said
-    return HOLE.sub(fill, str(template))
+    said_ = HOLE.sub(fill, str(template))
+    twice = re.fullmatch(r"(.+?) = \1", said_) if "} = {" in str(template) else None
+    if twice:                                            # a side of a triangle that is named "1 s": "1 s = 1 s" stood by it (2.4 i line 31)
+        return twice.group(1)
+    if str(template).startswith("{naam} = ") and NAAP_HAI.fullmatch(str(env.get("naam") or "").strip()):      # the bar of the car that came at 20 m/s is 40 m long: "20 m/s = 40 m" is no equation (2.4 k lines 3, 17 and 21)
+        return said_.replace(" = ", ": ", 1)
+    return said_
 
 
 # ---- the cards ----------------------------------------------------------------------------------------------------------
@@ -521,8 +533,8 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
     return env
 
 
-CHINH = {"roshan": "⟦⟧", "halka": "⟬⟭", "padha": "⟪⟫"}      # round one sign of a written line: that sign is lit ("dono equations ka t chamke"), or fades, or is read now (``saath_padho``: lit in its own size, so that the line does not move under the eye)
-CHINH_BINA = re.compile(r"[⟦⟧⟬⟭⟪⟫]")
+CHINH = {"roshan": "⟦⟧", "halka": "⟬⟭", "padha": "⟪⟫", "kata": "⦃⦄"}      # round one sign of a written line: that sign is lit ("dono equations ka t chamke"), or fades, or is read now (``saath_padho``: lit in its own size, so that the line does not move under the eye)
+CHINH_BINA = re.compile(r"[⟦⟧⟬⟭⟪⟫⦃⦄]")
 
 
 def bina_chinh(text) -> str:
@@ -845,18 +857,34 @@ FAINT = 0.3                        # a grid line or a light fill: words may stan
 APART = 0.5                        # the least room a written word keeps from the strokes and words round it
 
 
-def standing_on(world: dict) -> tuple:
+def kshetra_ke_shabd(world: dict, par: str, wide: float, high: float) -> list:
+    """Where a word of an area under a graph may stand, the best first (percent): in its middle, inside beside its height, inside over its
+    base. [] when the word is of no area, or no place of it is said: then it stands over its thing like every word."""
+    naam, tail = named(world, par)
+    how = (world[naam]["card"].get("andar") or {}).get(tail) if naam else None      # the card says which of its places have room inside it
+    if not how:
+        return []
+    x, y = spot(world, par)
+    up = high * 100 / HIGH
+    if how == "beech":
+        return [[x, y], [x, y + up], [x, y - up], [x - 6, y], [x + 6, y]]
+    if how == "daayein":
+        return [[x + wide / 2 + 1.4, y], [x + wide / 2 + 1.4, y + up], [x - wide / 2 - 6, y]]
+    return [[x, y - up * 0.9], [x - 6, y - up * 0.9], [x, y + 8]]
+
+
+def standing_on(world: dict, andar: bool = False) -> tuple:
     """What a word may not stand on, in the world's unit: (the boxes of words, solid shapes and pictures; the strokes, each
     as its short straight pieces). A curve is its own line, not the box round it: a graph's curve has a box as large as the
     graph, so every place in it counted as taken and 17 of 2.2d's 28 first problems were words put on the axis's numbers
-    (job ph24-a, 27 December 2026)."""
+    (job ph24-a, 27 December 2026). ``andar``: a word that belongs in an area under a graph may stand on its fill."""
     solid, strokes = [], []
     for naam, thing in world.items():
         if not thing["maan"].get("dikhe", 1) or thing["card"].get("peeche"):
             continue
         x, y, size, on = _chain(world, thing)
         for g in draw(thing["card"], thing["maan"], on):
-            if g["op"] < FAINT:
+            if g["op"] < FAINT or andar and g["kind"] == "poly" and g.get("bhara") and thing["card"].get("andar"):
                 continue
             a, pad = [(x if i % 2 == 0 else y) + v * size for i, v in enumerate(g["at"])], g.get("mota", 0.0) / 2 * size
             if g["kind"] == "text":
@@ -891,12 +919,12 @@ def _inside(stroke: tuple, box: tuple) -> float:
     return max(0.0, hi - lo) * math.hypot(bx - ax, by - ay)
 
 
-def free_place(world: dict, wide: float, high: float, tries: list, taken: list = (), upar: float = 1.2) -> list:
+def free_place(world: dict, wide: float, high: float, tries: list, taken: list = (), upar: float = 1.2, andar: bool = False) -> list:
     """Where a word of this size stands on nothing: the first of ``tries`` (percent [x, y], its middle) that is clear, else
     the clear place nearest the first of them, looked for over the whole picture; the place that covers least when none is
     clear, and never a word while a stroke would do. ``taken``: boxes of words already put there, in the world's unit;
-    ``upar``: the height, in the same unit, that the top of the picture is kept for (a question line's card)."""
-    solid, strokes = standing_on(world)
+    ``upar``: the height, in the same unit, that the top of the picture is kept for (a question line's card); ``andar``: it stands in an area."""
+    solid, strokes = standing_on(world, andar)
     solid += [tuple(b) for b in taken]
 
     def at(x, y):
