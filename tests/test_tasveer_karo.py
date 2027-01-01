@@ -143,6 +143,8 @@ class TheThingThatIsMeant(unittest.TestCase):
         wrote = {x["id"] for x in s[0]["sketch"] if x["kind"] == "text"}
         self.assertLessEqual(wrote, {u["id"] for x in s[1:2] for u in x["unsketch"]} | {i for i in wrote if not i})
         self.assertTrue(s[1]["likhi"] and s[1]["hush"])
+        self.assertTrue(all({"on", "x", "y"} <= set(q) for x in s for q in x.get("names") or []))
+        self.assertTrue(s[1].get("names"))                                        # where the camera may go while a word is waited for
         self.assertIn(("MITTI", "gone"), [(w["text"], w["do"]) for w in s[3]["words"]])          # a large word of the form's goes with its line, though the next is none of the form's
 
     def test_arrows_say_how_much_goes_that_way_and_words_can_be_struck_out(self):

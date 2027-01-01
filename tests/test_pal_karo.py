@@ -131,10 +131,10 @@ class TheDrawnStates(unittest.TestCase):
         rows = [("Khidki band hoti hai aur O₂ laut jaati hai", {}, pal("band", "Khidki", "khulna-band", "khidki band"), pal("laut", "O₂", "aana-jaana", "O₂ takra kar laute", se="bahar ki gali", tak="Khidki")),
                 ("Khuli khidki dekho", {}, pal("Khuli", "Khidki", "khulna-band", "khidki khuli rahe")), ("Kursi sookh gayi", {}, pal("sookh", "Kursi", "roop badalna", "kursi ka rang ude"))]
         got, all_ = likho(rows, {1: ["kamra-1", "kamra-2"], 2: ["kamra-1"], 3: ["kamra-1"]})
-        self.assertEqual(got["1"][:2], [{"haalat": "kamra-1"}, {"haalat": "kamra-2"}])
+        self.assertEqual(got["1"][:2], [{"haalat": "kamra-1"}, {"haalat": "kamra-2", "kiska": "Khidki"}])      # and whose state it is: the camera looks there while the word is waited for
         self.assertEqual(all_["lines"]["1"][1]["shabd"], "band")
         self.assertEqual(got["1"][2]["phir"], "laute")
-        self.assertEqual(got["2"], [{"haalat": "kamra-1"}])                       # the state that stands is the one the moment names
+        self.assertEqual(got["2"], [{"haalat": "kamra-1", "kiska": "Khidki"}])                       # the state that stands is the one the moment names
         self.assertNotIn("3", got)                                                # the chair's colour is in no state: the line is shown as before, and it is said
         self.assertIn("no drawn state", all_["baaki"][3][0])
 

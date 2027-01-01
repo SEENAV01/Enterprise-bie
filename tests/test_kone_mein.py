@@ -211,6 +211,29 @@ class WhatBurns(unittest.TestCase):
         self.assertEqual(tasveer_karo.lau_kahan(self.WORLD, "Diya")["jagah"], [40.0, 44.6])      # on the upper end of what burns
 
 
+class WhatIsLiftedAndLookedFor(unittest.TestCase):
+    WORLD = {"picture": "mez-1", "at": {"Gamla": [20, 60], "Khidki": [80, 30], "Mez": [60, 60]}, "parts": [{"id": "gamla", "name": "Gamla", "looks": "a clay pot", "box": [14, 50, 26, 70]}]}
+
+    def one(self, text, p):
+        got = pal_karo.likho({"lines": [{"n": 1, "pal": [p]}]}, {"duniya": [{"naam": "Kamra", "scale": "roz"}], "lines": [{"n": 1, "duniya": "Kamra", "kriya": p["kriya"], "shabd": p["shabd"]}]}, [text], {"worlds": {"Kamra": json.loads(json.dumps(self.WORLD))}},
+                             [{"naam": n, "scale": "roz"} for n in ("Gamla", "Khidki", "Magnifier")], {}, [{"id": "S1", "lines": [1]}], {})
+        return [{k: v for k, v in e.items() if k != "shabd"} for e in got["lines"].get("1") or []], got["baaki"]
+
+    def test_the_painted_thing_itself_goes_from_where_it_stands(self):
+        self.assertEqual(self.one("Gamla khidki par rakh do", pal("rakh do", "Gamla", "aana-jaana", "gamla uth kar khidki par rakha jaaye", se="Mez", tak="Khidki"))[0], [{"chale": "Gamla", "tak": "Khidki"}])
+        self.assertEqual(self.one("Gamla apni jagah par", pal("apni jagah", "Gamla", "aana-jaana", "gamla apni jagah par", tak="Gamla"))[0], [])      # it is there already: that is told, and not shown as a going
+
+    def test_a_glass_goes_to_where_something_is_looked_for(self):
+        got, _ = self.one("Mez par kuchh mila?", pal("mila", "Magnifier", "dhoondhna", "sheesha mez par ghoome, '?'"))
+        self.assertEqual([(e.get("chale"), e.get("tak")) for e in got if "chale" in e], [("Magnifier", "Mez")])
+        self.assertIn({"likho": "?", "par": "Mez"}, got)
+
+    def test_bubbles_bacteria_and_a_glass_have_their_looks(self):
+        for naam, what in (("Bulbule", "bubble"), ("Aerobic bacteria", "jeevanu"), ("Magnifier", "lens"), ("Chamakta bindu", "dot")):
+            self.assertEqual(tasveer_karo.kya(naam, {}, {"naap": "roz"})[0], what, naam)
+            self.assertIn(what, studio_film.SPRITES)
+
+
 class WordsOnThings(unittest.TestCase):
     def test_what_is_written_on_a_page_is_written_there_and_what_is_wrong_is_struck_out(self):
         at = {"Copy": [30, 50], "Ghada": [70, 50]}

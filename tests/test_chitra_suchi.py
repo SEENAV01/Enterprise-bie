@@ -73,6 +73,16 @@ class TheList(unittest.TestCase):
         self.assertFalse(got["Jhilli"]["people"])                                   # nobody stands among molecules
         self.assertIn("BIE draws itself, never painted: ", cs.poochho(got, [], "Dukaan", "/w"))
 
+    def test_a_thing_with_a_world_of_its_own_is_painted_where_it_stands_too(self):
+        # 11.2 (1 January 2027): "Bell jar" was a close look of its own, and so the bell jars on Ingenhousz's table were "another world" and not in the order for it
+        rows = [("Ghada", ["Paani"], "aana-jaana", "muh → tala"), ("Rasoi", ["Ghada", "Paani"], "aana-jaana", "mez → khidki"), ("Khet", ["Paani"], "aana-jaana", "nehar → mitti")]
+        pot = form("f4", rows)
+        pot["vastu_kosh"] = [{"naam": "Ghada", "scale": "roz", "asli_shakal": "a clay pot"}, {"naam": "Paani", "scale": "roz", "asli_shakal": "water"}]
+        got = cs.maang({"f4": (pot, [{"roman": "Ghade ke muh se paani tale mein."}, {"roman": "Mez se khidki tak ghada."}, {"roman": "Nehar ka paani."}])})
+        self.assertIn("Ghada", [*got["Rasoi"]["names"], *got["Rasoi"]["parts"]])
+        self.assertNotIn("Ghada", got["Rasoi"]["apna"])
+        self.assertNotIn("Ghada", [*got["Khet"]["names"], *got["Khet"]["parts"]])
+
     def test_the_answer_is_read_against_the_list(self):
         got = want()
         out, bad = cs.parkho({"pictures": [order("Chakki", world="chakki"), order("Rasoi", prompt="a kitchen"), {"world": "Jungle", "prompt": LAMBA}, order("Chakki")]}, got)

@@ -192,6 +192,12 @@ def molecule_size(what) -> tuple:
     return (11.0, 13.0) if str(what or "") in BIG else (3.0, 5.0)
 
 
+def heap_size(d: dict, n: int) -> tuple:
+    """The width and height (percent) of one of a heap's things as it is drawn."""
+    from bie.brain import tasveer_karo
+    return tasveer_karo._naap(str(d.get("what") or ""), float(d.get("size") or 1), n)
+
+
 def mark_box(item: dict):
     """The box of a mark on the screen (a ring, a number, a sparkle, a drawn word or line) in percent of the picture; a
     ring's radius is its second point's distance across (percent of the width, so 16/9 of it down)."""
@@ -225,6 +231,9 @@ def line_things(t: dict, layers: list) -> list:
         out += [near(o.get("to") or [], *molecule_size(o.get("what"))) for o in r.get("outputs") or []]
     for a in t.get("arrows") or []:
         out += [near(q) for q in a.get("points") or []]
+    for d in t.get("dher") or []:                  # what is counted or heaped in this line: three drops put in the free corner were cut by a lean to the plant beside them (11.10.4 b, line 6, 1 January 2027)
+        wide, high = heap_size(d, len(d.get("spots") or []))
+        out += [near(q, wide / 2, high / 2) for q in d.get("spots") or []]
     boxes = {p.get("id"): p.get("box") for p in layers or [] if len(p.get("box") or []) == 4}
     for name in [a.get("part") for a in t.get("acts") or []] + list(t.get("focus") or []):
         if boxes.get(name):

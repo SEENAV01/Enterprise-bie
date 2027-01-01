@@ -296,7 +296,10 @@ class Likhne:
             tak = self.nayi(w, row, naam)
         if not tak:
             return None, f"{naam}: it is not told where it goes, by a name of this picture ({p.get('tak') or dikhe})"
-        if part_of(w, naam) and not p.get("se") and not hai:
+        if part_of(w, naam) and not hai:                 # the painted thing itself is lifted and goes from where it is painted
+            a, b = tasveer_karo.kahan(w, naam), tasveer_karo.kahan(w, tak)
+            if a and b and abs(a[0] - b[0]) + abs(a[1] - b[1]) < 6:
+                return ([{"chamke": naam}], "") if p is not self.mukhya else (None, f"{naam}: it is painted where it is to go ({tak})")
             return [{"chale": naam, "tak": tak}], ""
         if not hai:
             return None, f"{naam}: BIE has no drawing of it that can go"
@@ -552,6 +555,10 @@ class Likhne:
             if DHEEMA.search(str(p.get("dikhe") or "")):      # painted, and no part of its own: that its work slows is read on a needle
                 return [{"paimana": f"{naam} ka kaam"[:24], "roop": "meter", "pehle": .85, "kitne": .2}], ""
             return ([{"ghoome": naam}], "") if part_of(w, naam) and not self.haalat.get(n) and not DHEEMA.search(str(p.get("dikhe") or "")) else (None, f"{naam}: it is no cut part of this picture that can turn, or slow down")
+        if k == "dhoondhna":                             # a glass goes to where it is looked for
+            tak = self.jagah(p.get("tak"), w, row) or kahan_bola(p.get("dikhe"), w, [naam]) or (naam if tasveer_karo.kahan(w, naam) else "")
+            if tak:
+                return [{"chale": "Magnifier", "se": self.nayi(w, row, "khoj", kona=True), "tak": tak, "kitne": 1, "phir": "rahe", "chaal": "dheema"}, *([{"likho": "?", "par": tak}] if SAWAAL.search(str(p.get("dikhe") or "")) else [])], ""
         if k == "naapna" and re.search(r"(?i)\b(ghera|rang|sateh)\b", str(p.get("dikhe") or "")) and tasveer_karo.kahan(w, naam):
             return [{"chamke": naam}], ""
         if k == "tootna" and self.soch and re.search(r"(?i)\bsoch\b", naam + " " + str(p.get("dikhe") or "")):
@@ -604,7 +611,9 @@ class Likhne:
         said = [(p, *(self.naam_bhar(p, w) if got is None else (got, why))) if got is not None or LABEL.search(str(p.get("dikhe") or "")) else (p, got, why) for p, got, why in said]
         word = next((p.get("shabd") for p, got, _ in said if p.get("kriya") in ROOP and got is not None), "") or row.get("shabd")
         if states:
+            kiska = next((p.get("cheez") for p in pal if p.get("kriya") in ROOP and tasveer_karo.kahan(w, p.get("cheez"))), "") or next((p.get("cheez") for p in pal if tasveer_karo.kahan(w, p.get("cheez"))), "")
             out += [{"haalat": states[0], "shabd": pal[0].get("shabd") or ""}] + ([{"haalat": states[-1], "shabd": word}] if states[-1] != states[0] else [])
+            out[-1].update({"kiska": kiska} if kiska else {})      # where the eye is while the word is waited for
         for p, got, why in said:
             if got is None:
                 baaki.append(why)

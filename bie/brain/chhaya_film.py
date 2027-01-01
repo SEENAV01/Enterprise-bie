@@ -543,7 +543,7 @@ KARO_VERBS = {
     "soch_toot": "the cloud breaks on the word that denies it: {\"soch_toot\": 1}",
 }
 LAMBA_LIKHO = 40                                # letters of the words beside a thing that the screen has room for
-KARO_EXTRA = tasveer_karo.SAATH | {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan", "jhat"}      # "hate": the later word of the same line on which these words go; "jhat": 1, the change is there at once, with nothing between
+KARO_EXTRA = tasveer_karo.SAATH | {"tak", "saath", "par", "likho", "shabd", "rahe", "maan", "avastha", "hate", "kshan", "jhat", "kiska"}      # "kiska": whose state a picture goes to (the camera looks there while its word is waited for); "hate": the later word of the same line on which these words go; "jhat": 1, the change is there at once, with nothing between
 
 
 # a unit as a line says it in full
@@ -1502,6 +1502,7 @@ class Writer:
             self.words_not_things(shot, w, d)
             for x in shot["sentences"]:
                 named = self.named_places(w, x["roman"])
+                named += [q for q in x.pop("dekho", []) if not any(math.hypot(q["x"] - p["x"], q["y"] - p["y"]) < 6 for p in named)]      # and what the fixed form says is seen on each word
                 if named:
                     x["names"] = named
             if sid in self.flipped:
@@ -2027,6 +2028,9 @@ class Writer:
         for k, e in enumerate(row.get("karo") or []):
             verb = karo_verb(e)
             what, sid = e.get(verb), f"karo{n}-{k}"
+            there = [] if now else next((p for x in (e.get("kiska"), e.get("par"), e.get("tak"), what) if isinstance(x, str) and (p := karo_point(world, x))), [])
+            if there:                                    # on a painting: where this is seen, and on which word (a pause before it is the camera's: ``studio_film.quiet_turns``)
+                s.setdefault("dekho", []).append({"on": on_word(text, e.get("shabd") or "") or word, "x": round(float(there[0]), 1), "y": round(float(there[1]), 1)})
             if k in changed or verb in ("", "badlo"):
                 continue
             on = on_word(text, e.get("shabd") or "") or word

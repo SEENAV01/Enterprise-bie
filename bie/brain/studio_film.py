@@ -60,7 +60,7 @@ SHOTS = {"long": (5, 12), "short": (2, 5)}
 # haze (Navin, 2 December 2026, a scent seen as a soft mist) is described below and played by the player, but it was
 # missing here, so a maker's form could not ask for it (the VM film of 3 December showed white sparkles instead)
 EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke", "haze")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water", "bhaap", "hawa", "sikka", "gend", "bubble", "jeevanu", "lens")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
@@ -3058,7 +3058,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   question=text.rstrip().endswith("?"))
             if sentence.get("badle") or sentence.get("milao"):   # the whole molecule stays in sight while it changes
                 sentences[-1]["track"] = []
-            if sentence.get("names") and not sentence.get("likhi"):            # (a line that the fixed form has written shows what it says, and no more) the picture's things the voice names: the camera fills a pause with them
+            if sentence.get("names"):            # the picture's things the voice names: the camera fills a pause with them (in a line of the fixed form too, since 1 January 2027: 11.10.4 b stood still for 3.5 s and more on six of its 41 lines, each waiting for one word)
                 sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
                 sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
                                                 key=lambda c: c["at"])
@@ -3452,16 +3452,27 @@ def busy_times(t: dict, dur: float) -> list:
             out.append((at, at + max(0.8, float(m.get("ms") or 2000) / 1000)))
     for b in t.get("badlo") or []:                          # a thing's card changes over its own time
         out.append((float(b.get("at") or 0.3), float(b.get("at") or 0.3) + float(b.get("ms") or 1200) / 1000))
+    for d in (t.get("dher") or []) + (t.get("lau") or []):  # what is counted comes or goes, a flame goes out
+        if d.get("pehle") != d.get("kitne", d.get("kitni")):
+            out.append((float(d.get("at") or 0.3), float(d.get("at") or 0.3) + 1.8))
     for r in t.get("reacts") or []:
         out.append((float(r.get("delay") or 0.3), float(r.get("delay") or 0.3) + 2.6))
     for x in (t.get("grows") or []) + (t.get("fuses") or []) + (t.get("bhaav") or []) + (t.get("cycles") or []):
         out.append((0.3, 2.8))
     for at in t.get("step_at") or []:
         out.append((float(at or 0.4), float(at or 0.4) + 1.0))
-    if (t.get("clip") or {}).get("frames") or t.get("block"):
+    clip = t.get("clip") or {}
+    if clip.get("frames") and clip.get("order"):            # a picture that goes from one drawn state to another is busy as it goes, and stands still before and after (11.10.4 b: 33 of its 41 lines lay on such a picture and were all held to be busy to their end)
+        step, kram = 1 / float(clip.get("fps") or 12), [int(x) for x in clip["order"]]
+        out += [(float(clip.get("at") or 0) + i * step - 0.1, float(clip.get("at") or 0) + i * step + 0.5) for i in range(1, len(kram)) if kram[i] != kram[i - 1]]
+    elif clip.get("frames") or t.get("block"):
         out.append((0.0, dur))
-    for c in t.get("track") or []:
-        out.append((float(c.get("at") or 0), float(c.get("at") or 0) + float(c.get("ms") or 1100) / 1000))
+    kahan = lambda c: (1.0, 50.0, 50.0) if float(c.get("scale") or 1) <= 1.0 else (float(c["scale"]), float(c.get("x") or 50), float(c.get("y") or 50))
+    was = kahan(t.get("zoom") or {})
+    for c in sorted(t.get("track") or [], key=lambda c: float(c.get("at") or 0)):
+        if kahan(c) != was:                                 # a turn to where the camera stands already moves nothing
+            out.append((float(c.get("at") or 0), float(c.get("at") or 0) + float(c.get("ms") or 1100) / 1000))
+        was = kahan(c)
     return sorted((max(0.0, a), min(dur, b)) for a, b in out if a < dur)
 
 
@@ -3778,7 +3789,7 @@ def finish_for_player(data: dict) -> dict:
         film_frame.keep_in_frame(shot, turn)            # no lean cuts what the camera must keep (10 December 2026)
         for k, t in enumerate(shot.get("sentences") or []):
             named = t.pop("named", None)
-            if named:
+            if named and not t.get("likhi"):            # (what the fixed form wants marked it marks itself: a ring stood on the bare skin of a leaf, 11.10.4 b line 13)
                 quiet_marks(t, named, f"{shot.get('id')}-{k}")
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
         if t.get("audio"):
