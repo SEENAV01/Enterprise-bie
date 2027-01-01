@@ -1811,7 +1811,7 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
 
 
-def tutor_parat(work: Path, out: Path, asli: str) -> dict:
+def tutor_parat(work: Path, out: Path, asli: str, film_id: str = "", source: str = "") -> dict:
     """What the tutor knows of this film (``bie/brain/tutor.py``, NIYAM TG-224): out/tutor.json. It is laid over the film's page when it is given to a learner (``python3 -m bie.brain.tutor film.html tutor.json out.html``); the film stays as it is, and is not stored twice. ``asli``: the notes' page as it was before it was put into English. No AI is asked; what stands in its way is said and stops nothing."""
     from bie.brain import panna_bhasha, tutor
     try:
@@ -1819,7 +1819,12 @@ def tutor_parat(work: Path, out: Path, asli: str) -> dict:
         rows = [panna_bhasha.padho(x)["panna"]["rows"] for x in ((out / "panna.html").read_text(encoding="utf-8"), asli)]
         form = read("chhaya.json")
         lines = ((form.get("tags") or form).get("lines")) or []
-        data = tutor.banao(read("film.json"), read("maps.json"), {int(x["n"]): str(x.get("duniya") or "") for x in lines}, rows[0], asli=rows[1], kosh=read(PARDA))
+        soch = read("dhaara.json").get("soch") or {}
+        if not soch and source:
+            import vm_studio
+            soch = vm_studio.maybe_json(source, "soch.json") or {}
+        shak = (((soch.get("films") or {}).get(film_id) or {}).get("shak") or {}).get("sawaal") or []
+        data = tutor.banao(read("film.json"), read("maps.json"), {int(x["n"]): str(x.get("duniya") or "") for x in lines}, rows[0], asli=rows[1], kosh=read(PARDA), shak=shak)
         (out / "tutor.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         return tutor.kitna(data)
     except Exception as exc:
@@ -2473,7 +2478,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 if brain == "claude" and (out / "panna.html").is_file():
                     summary["panna_parda"] = panna_parda(out / "panna.html", work, question, baithak)
                 if asli:
-                    summary["tutor"] = tutor_parat(work, out, asli)
+                    summary["tutor"] = tutor_parat(work, out, asli, args.videos, args.chhaya)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock

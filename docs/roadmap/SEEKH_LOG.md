@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:52 · The doubts ready beforehand (TG-225)
+
+- **Why:** the first layer of the tutor found seven questions for the 41 lines of film b of 11.10.4, and nine of its seventeen things had none.
+- **Built (IMPLEMENTED with tests, branch jaan91):** one message to the writer for all films of a heading, code's checks (line, thing, kind, length, numbers, words, the same again), one mending, then the reader of the KYUN judges each answer without seeing how it was written; what he does not call exactly true is left out and kept on record. In Hinglish for the voice and in English for the screen. A film whose lines are as they were is not asked again.
+- **Expected cost:** some 40 doubts a film; two sittings and the readings, about half a million tokens a heading, a hundredth of the week's plan for a book of a hundred headings. To be measured on its first run.
+
 ## 1 January 2027, 13:48 · The first part of the live tutor: touch a thing in the film and ask (TG-224)
 
 - **Asked by Navin:** the tutor belongs to the first book (1 January, 13:26).

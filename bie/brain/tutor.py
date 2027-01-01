@@ -71,8 +71,8 @@ def sawaal(rows: list, asli: list | None = None, texts: dict | None = None) -> l
     return out
 
 
-def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None = None, kosh: dict | None = None) -> dict:
-    """What the layer knows of one film. ``where``: {line: its world}; ``rows``: the rows of its notes, as they are read; ``asli``: the same as the form has them; ``kosh``: names in the screen's language."""
+def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None = None, kosh: dict | None = None, shak: list = ()) -> dict:
+    """What the layer knows of one film. ``shak``: the doubts that were written and read for it beforehand (``bie.shak/1``), each with its thing and its line. ``where``: {line: its world}; ``rows``: the rows of its notes, as they are read; ``asli``: the same as the form has them; ``kosh``: names in the screen's language."""
     kosh, texts = kosh or {}, {}
     n = 0
     for shot in film.get("shots") or []:
@@ -80,6 +80,8 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
             n += 1
             texts[n] = str(s.get("roman") or s.get("text") or "")
     asked = [q for q in sawaal(rows, asli, texts) if q["n"]]
+    for m in shak:
+        asked.append({"id": f"s{len(asked) + 1}", "kism": str(m.get("kism") or "kyun"), "q": m.get("q_en") or m["q"], "a": [m.get("a_en") or m["a"]], "n": int(m["n"]), "_said": [m["q"]], "_lines": [{"hisse": [m.get("cheez")]}]})
     things, kahan = [], {}
     for key, c in (film.get("cheezein") or {}).items():
         names = [x for x in c.get("names") or [] if str(x).strip()]

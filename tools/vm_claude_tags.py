@@ -53,7 +53,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json", "shak.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
@@ -785,6 +785,40 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
+def shak_kaam(ask, work: Path, title: str, thought: dict, tags: dict, texts: dict, book: str, course: str = "") -> dict:
+    """The doubts a learner will have at the heading's films, with their answers (``bie/brain/shak.py``, NIYAM TG-225): asked once of the writer, read by one who did not write them, and only what he calls exactly true goes into the film's thought ("shak"). A film whose lines are
+    as they were keeps those it has."""
+    import hashlib
+    from bie.brain import kyun_gehra as kg, shak
+    mark = lambda film: hashlib.sha256("\n".join(texts[film]).encode("utf-8")).hexdigest()[:16]
+    films = {f: {"lines": texts[f], "cheezein": shak.cheezein(tags[f], texts[f]), "ready": [e["q"] for e in (thought[f].get("gehra") or {}).values() if e.get("q")] + [str(x.get("soch")) for b in thought[f].get("baatein") or [] for x in b.get("galat") or [] if x.get("soch")]}
+             for f in thought if f in tags and (thought[f].get("shak") or {}).get("lines") != mark(f)}
+    out = {"films": len(films), "kept": len(thought) - len(films), "calls": 0}
+    if not films:
+        return out
+    known, sitting, task, doubts, bad = "\n".join([book, *[x for t in texts.values() for x in t]]), "", shak.poochho(films, title, work, book), {}, []
+    (work / "shak.json").unlink(missing_ok=True)
+    while task and out["calls"] < 2:
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        doubts, bad = shak.parkho(read_json(work / "shak.json", "shak.json")[0], films, known, course)
+        task = shak.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:80])) if bad else ""
+    rows, entries = shak.cards(doubts, films)
+    chhupa, faisle = [work / "shak.json", *work.glob("soch*.json"), *work.glob("film-*")], {}
+    for i in range(0, len(rows), GEHRA_EK_BAAR):
+        some = rows[i:i + GEHRA_EK_BAAR]
+        (work / "gehra-jaanch.json").unlink(missing_ok=True)
+        ask(kg.jaanch_poochho(some, entries, title, work, book), "", chhupa)
+        out["calls"] += 1
+        faisle.update(kg.jaanch_parkho(read_json(work / "gehra-jaanch.json", "gehra-jaanch.json")[0], some)[0])
+    (work / "gehra-jaanch.json").unlink(missing_ok=True)
+    good, gone = shak.pakke(doubts, faisle)
+    for f, mine in good.items():
+        thought[f]["shak"] = {"lines": mark(f), "sawaal": mine}
+    (work / "shak.json").write_text(json.dumps({"schema": shak.SCHEMA, "heading": title, "films": good, "giraye": gone}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "likhe": len(rows), "pakke": sum(map(len, good.values())), **({"giraye": [f"{g['film']} {g['n']}: {g['faisla']}: {g['kya'][:160]}" for g in gone[:30]]} if gone else {}), **({"baaki": bad[:30]} if bad else {})}
+
+
 def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script: dict, course: str, before: dict, source: str = "") -> dict:
     """chitra.json: the pictures of the heading, ordered once for all its films (bie/brain/chitra_suchi.py). The lines are first put where the film stage will put them: a thin space in its close-up, a scene of the photo look and a
     chain's lines in their own worlds, which need no picture from here. ``before``: the orders of an earlier run of this form; a world that needs nothing new keeps its own.
@@ -1114,6 +1148,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 summary["panna"] = panna_kaam(ask, work, fill["title"], str(heading.get("section") or ""), [q for q in questions if q["id"] in tags_by_film], thought, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
             except (Exception, SystemExit) as exc:
                 summary["panna"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            try:                                          # and the doubts a learner will have at these films, answered before he has them
+                summary["shak"] = shak_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, tags_by_film, texts, fill["book"], args.course or "")
+                (work / "soch.json").write_text(json.dumps({**(read_json(work / "soch.json", "soch.json")[0] or {}), "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
+            except (Exception, SystemExit) as exc:
+                summary["shak"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
         if thought and not problems and not bas_kyun and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
