@@ -1,0 +1,171 @@
+{
+ "schema": "bie.karo/1",
+ "duniya": {
+  "Do shaakhon ka chitra": {
+   "tasveer": "neela",
+   "cheezein": [
+    {
+     "naam": "Water stress dabba",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "Water stress",
+      "neeche": "paani zaroorat se kam",
+      "naam_w": 7.2,
+      "dikhe": 0,
+      "size": 0.833,
+      "chaudai": 24,
+      "unchai": 11
+     },
+     "x": 17.0,
+     "y": 44.33
+    },
+    {
+     "naam": "Band stomata dabba",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "Band stomata",
+      "neeche": "CO₂ kam",
+      "naam_w": 7.2,
+      "dikhe": 0,
+      "size": 1,
+      "chaudai": 24,
+      "unchai": 11
+     },
+     "x": 50.0,
+     "y": 27.19
+    },
+    {
+     "naam": "Wilt dabba",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "Wilt",
+      "neeche": "sateh aur metabolic",
+      "neeche2": "activity kam",
+      "unchai": 13,
+      "dikhe": 0,
+      "size": 0.833,
+      "chaudai": 24
+     },
+     "x": 61.0,
+     "y": 44.33
+    },
+    {
+     "naam": "Photosynthesis kam dabba",
+     "card": "naap.dabba",
+     "maan": {
+      "naam": "Photosynthesis kam",
+      "neeche": "",
+      "naam_w": 10.8,
+      "chaudai": 32.64,
+      "dikhe": 0,
+      "size": 1,
+      "unchai": 11
+     },
+     "x": 50.0,
+     "y": 61.48
+    }
+   ]
+  }
+ },
+ "lines": {
+  "24": [
+   {
+    "badlo": "Band stomata dabba",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "CO₂ ke raaste"
+   },
+   {
+    "badlo": "Photosynthesis kam dabba",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "roka"
+   }
+  ],
+  "25": [
+   {
+    "badlo": "Band stomata dabba",
+    "maan": {
+     "hat_x": -11.0,
+     "hat_y": 9.641,
+     "size": 0.833
+    },
+    "shabd": "Par"
+   },
+   {
+    "badlo": "Photosynthesis kam dabba",
+    "maan": {
+     "hat_x": 33.0,
+     "hat_y": -9.647,
+     "chaudai": 24
+    },
+    "shabd": "Par"
+   },
+   {
+    "badlo": "Wilt dabba",
+    "maan": {
+     "naam": "",
+     "neeche": "",
+     "neeche2": ""
+    },
+    "shabd": "Par"
+   },
+   {
+    "badlo": "Wilt dabba",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "doosra raasta"
+   },
+   {
+    "likho": "?",
+    "par": "Wilt dabba",
+    "shabd": "doosra raasta"
+   }
+  ],
+  "40": [
+   {
+    "badlo": "Water stress dabba",
+    "maan": {
+     "dikhe": 1
+    },
+    "shabd": "do raaston"
+   }
+  ],
+  "41": [
+   {
+    "badlo": "Water stress dabba",
+    "maan": {
+     "dikhe": 0
+    },
+    "shabd": "Band"
+   },
+   {
+    "badlo": "Band stomata dabba",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "Band stomata"
+   },
+   {
+    "badlo": "Photosynthesis kam dabba",
+    "maan": {
+     "roshan": 1
+    },
+    "shabd": "kam"
+   },
+   {
+    "badlo": "Wilt dabba",
+    "maan": {
+     "naam": "Wilt",
+     "neeche": "sateh aur metabolic",
+     "neeche2": "activity kam",
+     "roshan": 1
+    },
+    "shabd": "murjhaayi patti"
+   }
+  ]
+ }
+}

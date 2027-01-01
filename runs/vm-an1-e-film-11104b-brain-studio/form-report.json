@@ -1,0 +1,69 @@
+{
+ "gaps": [
+  "line 9: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 10: mitna, but its badlaav names none of ['Mitti', 'Tanaav ka chehra']",
+  "line 23: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 27: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 28: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 29: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 14,
+ "lines": 41,
+ "jagah": [
+  "L16: the name 'stoma = muh' keeps off the picture's parts ([12.9, 44.5] -> [12.9, 41.5])",
+  "L38: H2O ends apart ([39.6, 34.9] -> [46.6, 33.3])",
+  "L38: H2O ends apart ([43.1, 34.9] -> [38.6, 27.3])",
+  "L38: two H2O set off side by side, not one on the other"
+ ],
+ "fixed": [
+  "S12 sentence 2: part 'patti': open needs a place to go and has none; it glows"
+ ],
+ "karo": [
+  24,
+  25,
+  40,
+  41
+ ],
+ "banavat": {
+  "dekha": 3,
+  "shak": []
+ },
+ "raftaar": {
+  "drishya_second": 17.1,
+  "sabse_lamba": 55.3
+ },
+ "raah": {
+  "raaste": 13,
+  "andekha": 9
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S13 sentence 3: part 'Enzymes' spins here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 3: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 9: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S9 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S10 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "science": [
+   "S13 sentence 4: H2O: the same road in this picture is gone the other way in S13 sentence 5"
+  ]
+ },
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L1: PS II lights as a whole — PS II not lit",
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L12: H2O gathers in patti ke andar — 0 of 1 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L23: Guard cells lights as a whole — Guard cells not lit",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ }
+}
