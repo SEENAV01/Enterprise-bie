@@ -9312,6 +9312,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 07:50 · What was still left to a maker in all of 2.2, 2.3 and 2.4: 20 lines of 831, now 13
+
+- **Looked at:** every measuring line that code could not show, by the form's own words (`soch_karo.adhoori`). Job ph35-a had paid 30 minutes and 187 thousand tokens for 22 such lines; the kind of thing that is missing decides what is built next, not the one film.
+- **Built (branch jaan82, IMPLEMENTED with tests, no film of BIE has them yet):** a corner that becomes round and a step that becomes a slope (TG-196), a piece cut out of an area and laid in the empty place of another (TG-197), an axis drawn in (TG-198), an arrow's whole name when it is said (TG-199). Each is a property or a card that any subject's form may use: nothing in it knows of cars or balls.
+- **Measured:** lines whole by code: 2.2 153 → 154, 2.3 258 → 262, 2.4 342 → 344. Lines that changed: 11, all of them looked at; no other line of the 29 films changed.
+- **One of them had been untrue and was counted whole:** the triangle "10 ke upar, line ke neeche" of 2.4 c stood over the line. A count of lines that code calls whole does not find such a thing; looking does.
+- **In the notes of 11.6 part c:** a scale's second name ran out of its narrow panel (TG-200).
+- **Still left:** things no card shows (a hand, a gesture), a wrong thought shown as it is thought (an arrow that shrinks to nothing), a throw at a slant, two things that need a scale each, a curve of another shape than the one listed.
+
 ## 1 January 2027, 06:56 · A film made without its own world (job bi10-d, 33 minutes, ₹0)
 
 - **Run:** film 11.6 part c, meant as V3 with its notes V4. **Not shown to Navin:** 11 of its 12 shots had no picture. The notes page of the same run was whole.

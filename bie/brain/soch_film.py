@@ -238,8 +238,19 @@ def seedhe(cheezein: list, model: dict | None) -> list:
 
 
 def _kone(maan: dict) -> list:
-    """The corners of a line of straight pieces: [(along, up)]."""
-    return [(float(maan[f"x{i}"]), float(maan[f"y{i}"])) for i in range(1, int(maan.get("kone") or 4) + 1) if f"x{i}" in maan and f"y{i}" in maan]
+    """The corners of a line of straight pieces: [(along, up)]; with its corners rounded (``gol``, the half width along), the points it goes through: a step is a slope, a corner a bend."""
+    sharp = [(float(maan[f"x{i}"]), float(maan[f"y{i}"])) for i in range(1, int(maan.get("kone") or 4) + 1) if f"x{i}" in maan and f"y{i}" in maan]
+    gol = float(maan.get("gol") or 0)
+    if gol <= 0 or len(sharp) < 3:
+        return sharp
+    out = [sharp[0]]
+    for p, k, q in zip(sharp, sharp[1:], sharp[2:]):
+        if k[0] == p[0] or q[0] == k[0]:                 # a step: where its slope begins, or ends
+            out.append((k[0] + gol, k[1]) if k[0] == p[0] else (k[0] - gol, k[1]))
+            continue
+        ml, mr = (k[1] - p[1]) / (k[0] - p[0]), (q[1] - k[1]) / (q[0] - k[0])
+        out += [(k[0] + d, k[1] + ml * d + (mr - ml) * (d + gol) ** 2 / (4 * gol)) for d in (gol * i / 4 for i in range(-4, 5))]
+    return [*out, sharp[-1]]
 
 
 def _seedha(points: list, t: float) -> list:
@@ -590,7 +601,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                 at = float(axes["maan"]["x_se"]) if at is None else at
                 span = lambda e: f"({{{par}.{e}_tak}} - {{{par}.{e}_se}})"
                 maan["disha"] = 90
-                jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
+                jod.update(hat_x=f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} * {{{par}.khinch}} - {{{par}.chaudai}} * {{{par}.khinch}} / 2", hat_y=f"{{{par}.unchai}} / 2 + {{{par}.y_se}} / {span('y')} * {{{par}.unchai}}",
                            per=f"{{{par}.unchai}} / {span('y')}")
                 maan["ank"] = 0 if maan.get("naam") else 1
                 if isinstance(line_, Dhaaga) and "kahan" in one:      # it stands at its own place on the curve, not on the axis under it ("girte hisse par neeche ki or teer", 11.10.1e)
@@ -602,7 +613,7 @@ def duniya(cheezein: list, model: dict | None = None, rows: list = (), tasveer: 
                     jod["hat_y"] = f"{{{par}.unchai}} / 2 - ({_n(high_)} - {{{par}.y_se}}) / {span('y')} * {{{par}.unchai}}"
                     at = next((t for t in _kahan(line_, kone.get(par), high_ + float(maan.get("maan", 0)), axes["maan"])), None) if "kahan" not in one else at
                     if at is not None:
-                        jod["hat_x"] = f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} - {{{par}.chaudai}} / 2"
+                        jod["hat_x"] = f"({_n(at)} - {{{par}.x_se}}) / {span('x')} * {{{par}.chaudai}} * {{{par}.khinch}} - {{{par}.chaudai}} * {{{par}.khinch}} / 2"
         if one["card"] == "naap.leti":
             maan.setdefault("naam", "")               # a level with no name says none: "average" stood over the most a plant can do
         if one["card"] == "naap.leti" and "ikai" not in maan:      # a level on a v–t graph is written in that axis's unit, not in the card's
