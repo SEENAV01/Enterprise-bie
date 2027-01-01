@@ -1,0 +1,501 @@
+{
+ "schema": "bie.mook/1",
+ "dekha": {
+  "1": {
+   "dekha": "A dark picture lights up into a sky with a building on the left and a y (m) scale from 0 to 50.",
+   "naam": {
+    "y (m)": "the vertical scale"
+   },
+   "sawaal": []
+  },
+  "2": {
+   "dekha": "The scale gets lit and the word 'zameen' comes near its foot.",
+   "naam": {
+    "zameen": "the ground at 0 on the scale"
+   },
+   "sawaal": []
+  },
+  "3": {
+   "dekha": "'zameen' changes into 'origin' and '+ upar' comes at the top.",
+   "naam": {
+    "origin": "the 0 of the scale at the ground",
+    "+ upar": "the upward side of the scale"
+   },
+   "sawaal": [
+    "6.5 s: 'zameen' and 'origin' lie over each other as 'zorigin' for a moment; are they the same point?"
+   ]
+  },
+  "4": {
+   "dekha": "A green bar grows from 0 up to 25 beside the scale, marked 25 m, and 'chhat' comes.",
+   "naam": {
+    "chhat": "the top of the green bar at 25 m, the roof",
+    "25 m": "the green bar's height"
+   },
+   "sawaal": [
+    "16.5 s: 'chhat' stands by the green bar, not by the building; is the bar the building's height?"
+   ]
+  },
+  "5": {
+   "dekha": "Mark A at 25 comes on the scale, the green bar and 'chhat' fade, and a red ball appears on the building's roof level with A.",
+   "naam": {
+    "A 25": "the ball's place on the roof at 25 m"
+   },
+   "sawaal": []
+  },
+  "6": {
+   "dekha": "The ball rises from the roof to 45 and mark B comes at 45.",
+   "naam": {
+    "B": "the highest point of the ball at 45 m"
+   },
+   "sawaal": []
+  },
+  "7": {
+   "dekha": "The ball stands at B, then moves a little to the right.",
+   "naam": {},
+   "sawaal": [
+    "30.0 s: why does the ball slide sideways at the top?"
+   ]
+  },
+  "8": {
+   "dekha": "The ball is back at A, goes up to B, and an arrow y − y₀ comes from A to B.",
+   "naam": {
+    "y − y₀": "the arrow from A (25) up to B (45)"
+   },
+   "sawaal": []
+  },
+  "9": {
+   "dekha": "The ball comes down past A to the ground, mark C comes at 0, and a yellow dot 'aate hue' stays at 25.",
+   "naam": {
+    "aate hue": "the dot at 25 m on the way down",
+    "C": "the ground point at 0"
+   },
+   "sawaal": []
+  },
+  "10": {
+   "dekha": "The whole up-and-down path is lit and a second dot 'jaate hue' comes at 25 on the way up.",
+   "naam": {
+    "jaate hue": "the dot at 25 m on the way up",
+    "aate hue": "the dot at 25 m on the way down"
+   },
+   "sawaal": []
+  },
+  "11": {
+   "dekha": "Both dots at 25 are lit and 'usi height' comes over them.",
+   "naam": {
+    "usi height": "the same height 25 m of both dots"
+   },
+   "sawaal": []
+  },
+  "12": {
+   "dekha": "The ball is back at the roof, the scale is lit, and a green bar 25 m with 'y' appears far on the right.",
+   "naam": {
+    "y": "the green 25 m bar on the right"
+   },
+   "sawaal": [
+    "60.5 s: the green bar 'y' stands far from the building; what does it stand for and why there?"
+   ]
+  },
+  "13": {
+   "dekha": "The y − y₀ arrow and the green bar go and a downward arrow a = −10 m/s² comes at the ball.",
+   "naam": {
+    "a = −10 m/s²": "the downward arrow at the ball"
+   },
+   "sawaal": []
+  },
+  "14": {
+   "dekha": "The question 'a minus kyon hai?' comes at the top; nothing else moves.",
+   "naam": {
+    "a minus kyon hai?": "the a = −10 m/s² arrow"
+   },
+   "sawaal": []
+  },
+  "15": {
+   "dekha": "The question goes and the scale is lit again.",
+   "naam": {},
+   "sawaal": []
+  },
+  "16": {
+   "dekha": "A 'Signs' card comes with v₀ = +20 m/s and the arrow at the ball turns into an upward arrow v = 20 m/s.",
+   "naam": {
+    "Signs": "the card on the right",
+    "v₀ = +20 m/s": "the upward arrow at the ball"
+   },
+   "sawaal": []
+  },
+  "17": {
+   "dekha": "'a = −g = −10 m/s²' and 'g = 10 m/s² (size)' come, the ball rises to B with the down arrow, and 'sabse upar v = 0' is added.",
+   "naam": {
+    "g = 10 m/s² (size)": "the size of the down arrow",
+    "sabse upar v = 0": "the ball at B"
+   },
+   "sawaal": []
+  },
+  "18": {
+   "dekha": "The question 'Sabse upar, yaani turning point par, v zero kyon?' comes, and 'v = ?' and 'turning point' come at the ball at B.",
+   "naam": {
+    "turning point": "the ball at B"
+   },
+   "sawaal": []
+  },
+  "19": {
+   "dekha": "At B the ball's speed label goes from small plus values through −0.22 m/s to −5 m/s while it barely moves.",
+   "naam": {
+    "v = −5 m/s": "the ball just after B"
+   },
+   "sawaal": [
+    "103.0 s: the number by the ball is hard to read (0.?7 m/s)."
+   ]
+  },
+  "20": {
+   "dekha": "The v label goes and the down arrow a = −10 m/s² comes back at the ball at B.",
+   "naam": {
+    "a = −10 m/s²": "the arrow at the ball at B"
+   },
+   "sawaal": []
+  },
+  "21": {
+   "dekha": "The arrow at the ball shrinks from a = −5 m/s² to a = 0 m/s².",
+   "naam": {
+    "a = 0 m/s²": "the ball at B"
+   },
+   "sawaal": [
+    "124.5 s: why does a become 0 at the top when the card still says a = −10 m/s²?"
+   ]
+  },
+  "22": {
+   "dekha": "The arrow grows back through a = −1.35 m/s² to a = −10 m/s² and 'chuna hua plus' comes over the scale.",
+   "naam": {
+    "chuna hua plus": "the upward + side of the scale"
+   },
+   "sawaal": [
+    "125.5 s: what does the −1.35 m/s² arrow mean, is a changing?"
+   ]
+  },
+  "23": {
+   "dekha": "The ball goes back to the roof, a new card line 'v₀ = −20 m/s, a = +10 m/s²' comes, and the ball's path down to the ground shows.",
+   "naam": {
+    "v₀ = −20 m/s, a = +10 m/s²": "the card's new last line"
+   },
+   "sawaal": [
+    "135.0 s: which direction is plus for this new line? It is not shown on the picture."
+   ]
+  },
+  "24": {
+   "dekha": "The question 'Ball kitni oonchi jaayegi?' comes, the card, B, C and the dots fade, and the ball rises to about 45 with a '?' by the y − y₀ arrow.",
+   "naam": {
+    "Ball kitni oonchi jaayegi?": "the ball going up",
+    "?": "the length of the y − y₀ arrow"
+   },
+   "sawaal": []
+  },
+  "25": {
+   "dekha": "The sky goes and a box 'y − y₀ oonchai' and a crossed-out box 'time' come.",
+   "naam": {
+    "y − y₀ oonchai": "the asked height",
+    "time": "the crossed box, not asked"
+   },
+   "sawaal": []
+  },
+  "26": {
+   "dekha": "The sky with the ball at 45 and mark A comes back and the scale is lit.",
+   "naam": {},
+   "sawaal": []
+  },
+  "27": {
+   "dekha": "The dark card 'Kitni oonchi?' comes with v² = v₀² + 2a(y − y₀) and the words 't nahi'.",
+   "naam": {
+    "t nahi": "the equation has no t",
+    "Kitni oonchi?": "the card"
+   },
+   "sawaal": []
+  },
+  "28": {
+   "dekha": "Lines fill in: 0 = (20)² + 2 × (−10) × (y − y₀), then 0 = 400 − 20(y − y₀), parts lit one by one.",
+   "naam": {
+    "400": "(20)²",
+    "20": "2 × (−10)"
+   },
+   "sawaal": [
+    "172.5 s: only y₀ is lit in the second line; why only it?"
+   ]
+  },
+  "29": {
+   "dekha": "The y − y₀ arrow grows from A upward through 8.9 m, 11.62 m to 20 m while the ball stays at 45.",
+   "naam": {
+    "y − y₀ = 20 m": "the arrow from A to the ball"
+   },
+   "sawaal": []
+  },
+  "30": {
+   "dekha": "The scale is lit and '✕ 20 m nahi' comes.",
+   "naam": {
+    "20 m nahi": "the 20 m arrow is not the answer"
+   },
+   "sawaal": [
+    "187.0 s: '20 m nahi' is said of what, the arrow or the height from the ground?"
+   ]
+  },
+  "31": {
+   "dekha": "The ball goes to the roof and up again while the arrow grows 0 → 15 → 20 m and two green bars 25 m and 45 m grow, with '20 m (A se)'.",
+   "naam": {
+    "20 m (A se)": "the arrow from A",
+    "45 m": "the tall green bar",
+    "25 m": "the short green bar"
+   },
+   "sawaal": []
+  },
+  "32": {
+   "dekha": "The question 'Kya 20 m ka jawab theek lagta hai?' comes, the 45 m bar goes and then the 25 m bar goes.",
+   "naam": {},
+   "sawaal": []
+  },
+  "33": {
+   "dekha": "A stopwatch comes, the ball goes from the roof with v = 20 m/s up to B, where v = 0 m/s at t = 2 s.",
+   "naam": {
+    "t = 2 s": "the time the ball takes to reach B"
+   },
+   "sawaal": []
+  },
+  "34": {
+   "dekha": "A card 'Kitni oonchi?' fills with (20 + 0)/2 = 10 m/s and 10 m/s × 2 s = 20 m.",
+   "naam": {
+    "10 m/s": "the average of 20 and 0",
+    "20 m": "the height risen"
+   },
+   "sawaal": []
+  },
+  "35": {
+   "dekha": "The question changes to 'Ball zameen tak kitni der mein pahunchegi?', A goes, and the stopwatch at t = 2 s comes with C at the ground.",
+   "naam": {
+    "Ball zameen tak kitni der mein pahunchegi?": "the ball going to C"
+   },
+   "sawaal": []
+  },
+  "36": {
+   "dekha": "The stopwatch fades and the ball falls from B to near the ground along its path.",
+   "naam": {},
+   "sawaal": []
+  },
+  "37": {
+   "dekha": "The ball reaches the ground and its up-and-down path is lit.",
+   "naam": {},
+   "sawaal": []
+  },
+  "38": {
+   "dekha": "The lit path fades to a dashed one and 'first method' comes over its top.",
+   "naam": {
+    "first method": "the whole path from roof to ground"
+   },
+   "sawaal": [
+    "241.0 s: no second method is shown; what is the first method?"
+   ]
+  },
+  "39": {
+   "dekha": "A cyan bar t₁ and an orange bar t₂ come while the ball falls from the top to the ground.",
+   "naam": {
+    "t₁": "the cyan bar from 45 to 25, the going up",
+    "t₂": "the orange bar from 45 to 0, the falling"
+   },
+   "sawaal": [
+    "243.5 s: t₁ is drawn from 25 to 45 but the ball is falling; which part of the path is t₁?"
+   ]
+  },
+  "40": {
+   "dekha": "A card 'Kitni der?' fills with v = v₀ + at, 0 = 20 − 10t₁, t₁ = 2 s.",
+   "naam": {
+    "t₁": "the time from roof up to B"
+   },
+   "sawaal": []
+  },
+  "41": {
+   "dekha": "The stopwatch runs from 1.3 s to 2 s while the ball stays at B.",
+   "naam": {},
+   "sawaal": [
+    "261.5 s: the clock runs but the ball does not move; where is it during this time?"
+   ]
+  },
+  "42": {
+   "dekha": "The ball falls from B to the ground while v goes −13.85, −19.62 to −30 m/s and the clock goes 2.23 s to 5 s.",
+   "naam": {
+    "v = −30 m/s": "the ball at the ground",
+    "a = −10 m/s²": "the down arrow"
+   },
+   "sawaal": []
+  },
+  "43": {
+   "dekha": "A new card 'Kitni der?' comes with y = y₀ + v₀t + ½at².",
+   "naam": {},
+   "sawaal": []
+  },
+  "44": {
+   "dekha": "The ball stands at B with v = 0 m/s, and y₀ = 45 m, v₀ = 0 and y = 0 come by the scale.",
+   "naam": {
+    "y₀ = 45 m": "the ball at B",
+    "y = 0": "the ground C",
+    "v₀ = 0": "the ball at B"
+   },
+   "sawaal": []
+  },
+  "45": {
+   "dekha": "The card fills with 0 = 45 − 5t₂², t₂² = 9, t₂ = 3 s.",
+   "naam": {
+    "t₂": "the fall time from B to C"
+   },
+   "sawaal": []
+  },
+  "46": {
+   "dekha": "t₁ + t₂ = 2 s + 3 s = 5 s comes and the stopwatch runs 2 s to 5 s while the ball falls from B to the ground.",
+   "naam": {
+    "t₁ + t₂": "the total time of the ball"
+   },
+   "sawaal": [
+    "308.0 s: the clock shows 2.12 s but the ball has not yet left B; why does it wait?"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "n": 3,
+   "haal": "ulta",
+   "kab": 6.5,
+   "kyun": "'zameen' and 'origin' lay over each other as 'zorigin', so I asked whether they were the same point; the line only speaks of the origin.",
+   "dekha": "'zameen' changes into 'origin' and '+ upar' comes at the top."
+  },
+  {
+   "n": 4,
+   "haal": "ulta",
+   "kab": 16.5,
+   "kyun": "I took 'chhat' for the top of a green bar growing beside the scale, not a mark on the left by the building, because the bar and the word stood at the scale.",
+   "dekha": "A green bar grows from 0 up to 25 beside the scale, marked 25 m, and 'chhat' comes."
+  },
+  {
+   "n": 7,
+   "haal": "ulta",
+   "kab": 30.0,
+   "kyun": "The ball slid sideways at the top, so I asked why; the line speaks only of B as the highest point where it turns down.",
+   "dekha": "The ball stands at B, then moves a little to the right."
+  },
+  {
+   "n": 12,
+   "haal": "ulta",
+   "kab": 60.5,
+   "kyun": "I took 'y' to name a separate green 25 m bar far to the right, because the word stood beside that bar and not beside the long vertical scale.",
+   "dekha": "The ball is back at the roof, the scale is lit, and a green bar 25 m with 'y' appears far on the right."
+  },
+  {
+   "n": 21,
+   "haal": "ulta",
+   "kab": 124.5,
+   "kyun": "The arrow label actually went to a = 0 m/s² at the top, so I took it that a becomes zero there, while the line only imagines it and says the ball would then hang still.",
+   "dekha": "The arrow at the ball shrinks from a = −5 m/s² to a = 0 m/s²."
+  },
+  {
+   "n": 22,
+   "haal": "ulta",
+   "kab": 125.5,
+   "kyun": "An arrow a = −1.35 m/s² appeared, so I took a to be changing; the line speaks only of direction by sign and a chosen axis.",
+   "dekha": "The arrow grows back through a = −1.35 m/s² to a = −10 m/s² and 'chuna hua plus' comes over the scale."
+  },
+  {
+   "n": 23,
+   "haal": "adhoora",
+   "kab": 135.0,
+   "kyun": "Only a card line 'v₀ = −20 m/s, a = +10 m/s²' came; the downward-plus axis itself was never shown.",
+   "dekha": "The ball goes back to the roof, a new card line 'v₀ = −20 m/s, a = +10 m/s²' comes, and the ball's path down to the ground shows."
+  },
+  {
+   "n": 30,
+   "haal": "adhoora",
+   "kab": 187.0,
+   "kyun": "'✕ 20 m nahi' came with nothing showing that it is the height from the ground that 20 m is not.",
+   "dekha": "The scale is lit and '✕ 20 m nahi' comes."
+  },
+  {
+   "n": 38,
+   "haal": "adhoora",
+   "kab": 241.0,
+   "kyun": "'first method' stood over the whole path; nothing showed the path broken into two parts.",
+   "dekha": "The lit path fades to a dashed one and 'first method' comes over its top."
+  },
+  {
+   "n": 39,
+   "haal": "ulta",
+   "kab": 243.5,
+   "kyun": "The t₁ bar stood from 25 to 45 while the ball was falling, so I could not tell t₁ was the going up from A to B.",
+   "dekha": "A cyan bar t₁ and an orange bar t₂ come while the ball falls from the top to the ground."
+  },
+  {
+   "n": 41,
+   "haal": "ulta",
+   "kab": 261.5,
+   "kyun": "The clock ran 1.3 s to 2 s while the ball stood still at B, so I asked where it was; the line says this is the time from A to B.",
+   "dekha": "The stopwatch runs from 1.3 s to 2 s while the ball stays at B."
+  },
+  {
+   "n": 46,
+   "haal": "ulta",
+   "kab": 308.0,
+   "kyun": "The clock showed 2.12 s with the ball still at B, so I asked why it waited; the line speaks only of the total 5 s.",
+   "dekha": "t₁ + t₂ = 2 s + 3 s = 5 s comes and the stopwatch runs 2 s to 5 s while the ball falls from B to the ground."
+  }
+ ],
+ "sawaal": [
+  {
+   "n": 3,
+   "kya": "6.5 s: 'zameen' and 'origin' lie over each other as 'zorigin' for a moment; are they the same point?"
+  },
+  {
+   "n": 4,
+   "kya": "16.5 s: 'chhat' stands by the green bar, not by the building; is the bar the building's height?"
+  },
+  {
+   "n": 7,
+   "kya": "30.0 s: why does the ball slide sideways at the top?"
+  },
+  {
+   "n": 12,
+   "kya": "60.5 s: the green bar 'y' stands far from the building; what does it stand for and why there?"
+  },
+  {
+   "n": 19,
+   "kya": "103.0 s: the number by the ball is hard to read (0.?7 m/s)."
+  },
+  {
+   "n": 21,
+   "kya": "124.5 s: why does a become 0 at the top when the card still says a = −10 m/s²?"
+  },
+  {
+   "n": 22,
+   "kya": "125.5 s: what does the −1.35 m/s² arrow mean, is a changing?"
+  },
+  {
+   "n": 23,
+   "kya": "135.0 s: which direction is plus for this new line? It is not shown on the picture."
+  },
+  {
+   "n": 28,
+   "kya": "172.5 s: only y₀ is lit in the second line; why only it?"
+  },
+  {
+   "n": 30,
+   "kya": "187.0 s: '20 m nahi' is said of what, the arrow or the height from the ground?"
+  },
+  {
+   "n": 38,
+   "kya": "241.0 s: no second method is shown; what is the first method?"
+  },
+  {
+   "n": 39,
+   "kya": "243.5 s: t₁ is drawn from 25 to 45 but the ball is falling; which part of the path is t₁?"
+  },
+  {
+   "n": 41,
+   "kya": "261.5 s: the clock runs but the ball does not move; where is it during this time?"
+  },
+  {
+   "n": 46,
+   "kya": "308.0 s: the clock shows 2.12 s but the ball has not yet left B; why does it wait?"
+  }
+ ],
+ "bina": []
+}
