@@ -622,6 +622,38 @@ class OneWordInOnePlace(unittest.TestCase):
                                 "b c e"])                 # and one that goes after the other has come leaves at once
 
 
+class TheSubtitleBesideThePath(unittest.TestCase):
+    """Film 2.4 g, 1 January 2027: the place's name stands at the foot's left and the subtitle had kept as much clear at its right; a long one went to three lines and lay on the scale's nought and the ground."""
+
+    def test_a_long_one_takes_the_width_that_is_there_and_a_short_one_stays_in_the_middle(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "film.html"
+            path.write_text(studio_film.html({"shots": [shot()]}, PLAYER), encoding="utf-8")
+            try:
+                with sync_playwright() as play:
+                    browser = play.chromium.launch()
+                    tab = browser.new_page(viewport={"width": 1280, "height": 720})
+                    tab.goto(path.as_uri() + "#cinema")
+                    seen = tab.evaluate("""() => {
+                        const st = $('stage'); st.querySelectorAll('.path').forEach(p => p.remove());
+                        const p = el('div', 'path'); p.textContent = 'Gaon ki chakki'; st.appendChild(p);
+                        const box = text => { $('sub').textContent = text; pathClear(); const r = $('sub').getBoundingClientRect(), q = p.getBoundingClientRect(), em = parseFloat(getComputedStyle($('sub')).fontSize);
+                          return {left: r.left, right: r.right, lines: Math.round((r.height - .5 * em) / (1.35 * em)), clear: q.right < r.left || q.bottom < r.top}; };
+                        return [box('The water turns the wheel.'), box('The wheel turns slower because there is less water in the canal now, and so the stone above it grinds fewer grains in an hour than it did before the summer.'), box('The water turns the wheel.')]; }""")
+                    browser.close()
+            except Exception as exc:                      # no browser here
+                self.skipTest(f"no browser: {type(exc).__name__}")
+        short, long, again = seen
+        self.assertEqual((short["lines"], long["lines"]), (1, 2))
+        self.assertTrue(short["clear"] and long["clear"] and long["right"] < 1280, seen)
+        self.assertAlmostEqual((short["left"] + short["right"]) / 2, 640, delta=3)
+        self.assertEqual(short, again)                    # what the long one took is given back
+
+
 if __name__ == "__main__":
     unittest.main()
 

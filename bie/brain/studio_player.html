@@ -255,7 +255,7 @@ canvas.deep,canvas.clipc,canvas.mstage{position:absolute;inset:0;width:100%;heig
 .view-whole .stage,.view-close .stage{--rk:1.78}
 .lookmark{fill:none;stroke:var(--gold);stroke-width:.45;stroke-dasharray:1.4 .8;opacity:.95;transition:opacity .4s}
 .film.cinema .band{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;pointer-events:none;z-index:9;background:none;border:0}
-.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:3.4vh;line-height:1.35;color:#fff}.film.cinema .sub:empty{visibility:hidden}
+.film.cinema .sub{display:inline-block;min-height:0;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:3.4vh;line-height:1.35;color:#fff}.film.cinema .sub:empty{visibility:hidden}
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
@@ -1974,7 +1974,7 @@ function build(i){const s=F.shots[i];$('stage').classList.toggle('napi',!!(s.vas
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 // the place name never runs under the subtitle (job k17: "Mitochondria (cutaway) › Mitochondria (cutaway) paas se" sat
 // under a long subtitle on L10-L12): it first shows only the place we are at, then stands above the subtitle
-function pathClear(){const p=$('stage').querySelector('.path'),s=$('sub');if(s)s.style.maxWidth='';if(!p||!s)return;p.classList.remove('short');p.style.bottom='';p.style.visibility='';
+function pathClear(){const p=$('stage').querySelector('.path'),s=$('sub');if(s)s.style.maxWidth=s.style.position=s.style.left='';if(!p||!s)return;p.classList.remove('short');p.style.bottom='';p.style.visibility='';
   pathSub(p,s);
   // a card's own number under the place's name (2.2c: "Position-time graph" stood on the axis's 2): the number stays
   const a=p.getBoundingClientRect();if([...document.querySelectorAll('#stage text.vtx')].some(e=>{if(!e.textContent.trim()||+(e.style.opacity||1)<.3)return false;const r=e.getBoundingClientRect();
@@ -1986,7 +1986,11 @@ function pathSub(p,s){
   // the phone's larger subtitle (part 6) narrows to leave the path its corner, before the path goes up onto the picture
   // (b6c's L13: "pH ki patti" stood on the scale's 0)
   const st=$('stage').getBoundingClientRect(),room=st.width-2*(p.getBoundingClientRect().right-st.left+10);
-  if(room>=st.width*.56){s.style.maxWidth=room.toFixed(0)+'px';if(!hit())return;s.style.maxWidth='';}
+  const em=parseFloat(getComputedStyle(s).fontSize)||16,tall=()=>s.getBoundingClientRect().height>3.9*em;
+  if(room>=st.width*.56){s.style.maxWidth=room.toFixed(0)+'px';if(!hit()){if(!tall())return;
+    // three lines of it stood on the scale's nought and the ground (2.4 g line 19): it takes all the width that is left beside the path, and stands in the middle of that
+    const from=p.getBoundingClientRect().right-st.left+10,to=st.width*.97;s.style.maxWidth=(to-from).toFixed(0)+'px';s.style.position='relative';s.style.left=((from+to)/2-st.width/2).toFixed(0)+'px';
+    if(!hit()&&!tall())return;s.style.position=s.style.left='';s.style.maxWidth=room.toFixed(0)+'px';return;}s.style.maxWidth='';}
   const b=s.getBoundingClientRect();p.style.bottom=((st.bottom-b.top+6)/(st.height||1)*100).toFixed(2)+'%';}
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
   const p=s.path.length>4?['\u2026',...s.path.slice(-3)]:s.path;   // the last three places, after a long way in
