@@ -1026,6 +1026,38 @@ class ThePage(unittest.TestCase):
                 tab.close()
             browser.close()
 
+    def test_both_names_of_an_end_are_read_on_a_narrow_panel(self):
+        """Notes of 11.6 c, 1 January 2027: "redox potential kam negative = zyada positive" ran out of the panel of the notes' page, and what was cut was the very word the lesson had been mended for."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        slip = json.loads(json.dumps(PARCHI))
+        slip["star"].update(naam="taar potential scale", upar_bhi="taar potential zyada negative", neeche_bhi="taar potential kam negative")
+        ask = ("taar potential scale", "dikhna", None, None, "scale par nishaan")
+        film = gf.banao(slip, [*LINES[:4], line(5, "Yahan upar hona, yaani zyada negative.", ("Yahan", *ask)), line(6, "Par doosri kitaab mein ulta hai: zyada positive.", ("Par", *ask))])
+        end = film["star"]["sire"][-1]
+        plain = BytesIO()
+        Image.new("RGB", (160, 90), (120, 140, 130)).save(plain, "PNG")
+        lines_of = {}
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+            gf.page(slip, film, NAKSHA, "data:image/png;base64," + base64.b64encode(plain.getvalue()).decode(), Path(tmp) / "f.html")
+            try:
+                browser = pw.chromium.launch()
+            except Exception as exc:                                              # no browser on this machine
+                self.skipTest(str(exc)[:80])
+            for wide, high in ((1280, 720), (880, 760), (390, 330)):
+                tab = browser.new_page(viewport={"width": wide, "height": high})
+                tab.goto((Path(tmp) / "f.html").as_uri())
+                tab.evaluate("x => { FILM.jao(x); }", end[1] - 0.3)
+                got = [q for q in tab.evaluate("FILM.starNaam().sire") if q[0] == "neeche_bhi"]
+                self.assertEqual(" ".join(q[1] for q in got), "taar potential kam negative = zyada positive")
+                self.assertTrue(all(q[2] < q[3] for q in got), (wide, got))
+                lines_of[wide] = len(got)
+                tab.close()
+            browser.close()
+        self.assertEqual((lines_of[1280], lines_of[390]), (1, 2))
+
     def test_more_energy_up_here_is_seen_as_more(self):
         """11.6 V2, line 11, "so here the electron has more energy": it was a yellow mark on the axis and two words. How much stands under each height is a column now, tall for the one, lower and pale for the one it was held against."""
         try:

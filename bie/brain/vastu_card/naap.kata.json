@@ -1,0 +1,301 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.kata",
+ "naam": "Kata hua hissa",
+ "kya": "a piece cut out of an area on a graph (3 or 4 corners), or the empty place that waits for it; it turns half round or is moved, and sits in the other place when the two are alike (ghoom, khiska)",
+ "shabd": [
+  "kata hissa",
+  "triangle",
+  "tukda",
+  "khaali triangle",
+  "khaali jagah",
+  "parallelogram"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "x1": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 1, its value along"
+  },
+  "y1": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 1, its value up"
+  },
+  "x2": {
+   "type": "number",
+   "default": 4,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 2, its value along"
+  },
+  "y2": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 2, its value up"
+  },
+  "x3": {
+   "type": "number",
+   "default": 4,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 3, its value along"
+  },
+  "y3": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 3, its value up"
+  },
+  "x4": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 4, its value along"
+  },
+  "y4": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 4, its value up"
+  },
+  "kone": {
+   "type": "number",
+   "default": 3,
+   "min": 3,
+   "max": 4,
+   "kya": "how many corners it has"
+  },
+  "khaali": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "an empty place for a piece: its edge alone, broken (1), or a filled piece (0)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, in its middle"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  },
+  "ghoom": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how much of a half turn it has made round (gx, gy)"
+  },
+  "gx": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the point it turns round, along"
+  },
+  "gy": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the point it turns round, up"
+  },
+  "khiska": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how much of its way (jx, jy) it has gone"
+  },
+  "jx": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far it is moved in all, along"
+  },
+  "jy": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far it is moved in all, up"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows while it is spoken of (1) or not (0)"
+  }
+ },
+ "hisaab": {
+  "cx": "X(gx)",
+  "cy": "Y(gy)",
+  "gc": "cos(3.14159265359 * ghoom)",
+  "gs": "sin(3.14159265359 * ghoom)",
+  "sx": "(X(jx) - X(0)) * khiska",
+  "sy": "(Y(jy) - Y(0)) * khiska",
+  "a1": "cx + gc * (X(x1) - cx) - gs * (Y(y1) - cy) + sx",
+  "b1": "cy + gs * (X(x1) - cx) + gc * (Y(y1) - cy) + sy",
+  "a2": "cx + gc * (X(x2) - cx) - gs * (Y(y2) - cy) + sx",
+  "b2": "cy + gs * (X(x2) - cx) + gc * (Y(y2) - cy) + sy",
+  "a3": "cx + gc * (X(x3) - cx) - gs * (Y(y3) - cy) + sx",
+  "b3": "cy + gs * (X(x3) - cx) + gc * (Y(y3) - cy) + sy",
+  "a4": "cx + gc * (X(x4) - cx) - gs * (Y(y4) - cy) + sx",
+  "b4": "cy + gs * (X(x4) - cx) + gc * (Y(y4) - cy) + sy",
+  "a5": "agar(kone > 3.5, a4, a3)",
+  "b5": "agar(kone > 3.5, b4, b3)",
+  "mx": "(a1 + a2 + a3 + agar(kone > 3.5, a4, 0)) / agar(kone > 3.5, 4, 3)",
+  "my": "(b1 + b2 + b3 + agar(kone > 3.5, b4, 0)) / agar(kone > 3.5, 4, 3)"
+ },
+ "banao": [
+  {
+   "kab": "1 - khaali",
+   "op": 0.5,
+   "poly": [
+    [
+     "a1",
+     "b1"
+    ],
+    [
+     "a2",
+     "b2"
+    ],
+    [
+     "a3",
+     "b3"
+    ],
+    [
+     "a5",
+     "b5"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "khaali * roshan",
+   "op": 0.16,
+   "poly": [
+    [
+     "a1",
+     "b1"
+    ],
+    [
+     "a2",
+     "b2"
+    ],
+    [
+     "a3",
+     "b3"
+    ],
+    [
+     "a5",
+     "b5"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "kab": "(1 - khaali) * roshan",
+   "op": 0.3,
+   "poly": [
+    [
+     "a1",
+     "b1"
+    ],
+    [
+     "a2",
+     "b2"
+    ],
+    [
+     "a3",
+     "b3"
+    ],
+    [
+     "a5",
+     "b5"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "gold"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "round(kone)"
+   },
+   "kab": "1 - khaali",
+   "mano": {
+    "ax": "agar(i == 0, a1, agar(i == 1, a2, agar(i == 2, a3, a4)))",
+    "ay": "agar(i == 0, b1, agar(i == 1, b2, agar(i == 2, b3, b4)))",
+    "bx": "agar(i == 0, a2, agar(i == 1, a3, agar((i == 2) * (kone > 3.5), a4, a1)))",
+    "by": "agar(i == 0, b2, agar(i == 1, b3, agar((i == 2) * (kone > 3.5), b4, b1)))"
+   },
+   "line": [
+    "ax",
+    "ay",
+    "bx",
+    "by"
+   ],
+   "mota": 0.45,
+   "rang": "rang",
+   "chamak": 0.5
+  },
+  {
+   "dohrao": {
+    "i": "q",
+    "n": "9 * round(kone)"
+   },
+   "kab": "khaali",
+   "mano": {
+    "k": "floor(q / 9)",
+    "u": "(q - 9 * floor(q / 9)) / 9",
+    "ax": "agar(k == 0, a1, agar(k == 1, a2, agar(k == 2, a3, a4)))",
+    "ay": "agar(k == 0, b1, agar(k == 1, b2, agar(k == 2, b3, b4)))",
+    "bx": "agar(k == 0, a2, agar(k == 1, a3, agar((k == 2) * (kone > 3.5), a4, a1)))",
+    "by": "agar(k == 0, b2, agar(k == 1, b3, agar((k == 2) * (kone > 3.5), b4, b1)))"
+   },
+   "line": [
+    "ax + (bx - ax) * u",
+    "ay + (by - ay) * u",
+    "ax + (bx - ax) * (u + 0.065)",
+    "ay + (by - ay) * (u + 0.065)"
+   ],
+   "mota": 0.45,
+   "rang": "white"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "mx",
+    "my + 0.7"
+   ],
+   "size": 2.1,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "mx",
+   "my"
+  ]
+ }
+}

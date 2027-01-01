@@ -9322,6 +9322,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A word on its way out makes room** for the one that comes in its place (`ekJagah` in the player): "zameen" and "origin" had stood on each other for a second as "zorigin", and the silent viewer had read it so.
 - **What was wrong in the search before:** on 1 January at 06:13 a step of the loop that fails was taken for the likely cause, and a guard was built for it. The guard is right to have and was not the cause.
 
+## 1 January 2027, 07:50 · What was still left to a maker in all of 2.2, 2.3 and 2.4: 20 lines of 831, now 13
+
+- **Looked at:** every measuring line that code could not show, by the form's own words (`soch_karo.adhoori`). Job ph35-a had paid 30 minutes and 187 thousand tokens for 22 such lines; the kind of thing that is missing decides what is built next, not the one film.
+- **Built (branch jaan82, IMPLEMENTED with tests, no film of BIE has them yet):** a corner that becomes round and a step that becomes a slope (TG-196), a piece cut out of an area and laid in the empty place of another (TG-197), an axis drawn in (TG-198), an arrow's whole name when it is said (TG-199). Each is a property or a card that any subject's form may use: nothing in it knows of cars or balls.
+- **Measured:** lines whole by code: 2.2 153 → 154, 2.3 258 → 262, 2.4 342 → 344. Lines that changed: 11, all of them looked at; no other line of the 29 films changed.
+- **One of them had been untrue and was counted whole:** the triangle "10 ke upar, line ke neeche" of 2.4 c stood over the line. A count of lines that code calls whole does not find such a thing; looking does.
+- **In the notes of 11.6 part c:** a scale's second name ran out of its narrow panel (TG-200).
+- **Still left:** things no card shows (a hand, a gesture), a wrong thought shown as it is thought (an arrow that shrinks to nothing), a throw at a slant, two things that need a scale each, a curve of another shape than the one listed.
+
 ## 1 January 2027, 07:30 · Film 11.6 part c V3 and its notes V4 made whole (job bi10-f, 12.2 minutes, ₹0)
 
 - **Run:** the same film as bi10-d, with its world found (the run chain made shorter, job bi10-e), rehearsed on the workspace first. All 32 lines were looked at: the mended wording of "greater redox potential" is said and seen both ways. Sent to Navin; no verdict yet.
