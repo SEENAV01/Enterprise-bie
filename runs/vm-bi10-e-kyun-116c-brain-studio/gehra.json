@@ -1,0 +1,127 @@
+{
+ "schema": "bie.gehra/1",
+ "heading": "THE ELECTRON TRANSPORT",
+ "films": {
+  "h11-6c": {
+   "h11-6c.k5.k1": {
+    "pehle": "Har carrier electron ko agle ko dete hue thodi energy kho deta hai, isliye kadi ke aakhir tak electron ki energy kam ho jaati hai.",
+    "q": "PS II se kadi ke raaste aaye electron ko PS I par doosra light dhakka kyun chahiye?",
+    "baat": "Kadi ka har agla carrier zyada positive redox potential ka hai; har kadam par electron ki energy nikalti hai, isliye PS I tak itni energy nahi bachti ki NADP⁺ ko reduce kare.",
+    "aur": {
+     "q": "Kadi mein electron se jo energy nikalti hai, woh jaati kahan hai?",
+     "a": "Kadi ke beech cytochrome b6f complex is energy se H⁺ ions ko thylakoid membrane ke paar lumen mein pahunchata hai. Lumen mein H⁺ zyada ho jaate hain; yeh gradient ATP synthase se H⁺ ko wapas bahar bhejta hai, aur usi se ADP + iP se ATP banta hai.",
+     "tal": "proton gradient aur ATP"
+    },
+    "srot": "Taiz & Zeiger, Plant Physiology and Development, ch. 7 (Photosynthesis: The Light Reactions) — cytochrome b6f, Q-cycle, ATP synthase",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.k2": {
+    "pehle": "Zyada negative potential wala acceptor electron ko dheela pakadta hai, isliye woh aasaani se aage jaata hai.",
+    "q": "PS I ke acceptor se electron itni aasaani se aage kyun chala jaata hai?",
+    "baat": "PS I ka acceptor bahut negative redox potential ka hai: wahan electron ki energy zyada hai aur pakad dheeli, isliye woh agle, kam negative carrier ki taraf aasaani se chala jaata hai.",
+    "aur": {
+     "q": "Kam negative (zyada positive) carrier ki taraf electron apne aap kyun jaata hai?",
+     "a": "Zyada positive potential wala carrier electron ko zyada zor se kheenchta hai, wahan electron ki energy kam hoti hai. Zyada energy se kam energy ki taraf jaana apne aap hota hai, jaise paani dhalaan se neeche; potential ka jitna farak, utni energy free hoti hai (ΔG = −nFΔE).",
+     "tal": "potential farak se free energy"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.k3": {
+    "pehle": "PS II ka electron PC ke zariye P700 tak aata hai, isliye wahi khaali jagah bharta hai.",
+    "q": "Roshni se electron chhodne ke baad P700 ki khaali jagah kaun bharta hai, aur kyun wahi?",
+    "baat": "PS II se nikla electron kadi (plastoquinone, cytochrome b6f) se hote hue PC (plastocyanin) tak aata hai, aur PC use P700⁺ ko de deta hai; isliye wahi khaali jagah bharta hai.",
+    "aur": {
+     "q": "PC apna electron P700⁺ ko hi kyun deta hai, ulta kyun nahi?",
+     "a": "Electron kho kar P700⁺ ek positive charge wala, bahut zor se electron kheenchne wala molecule ban jaata hai: uska redox potential PC se zyada positive hai. Isliye electron PC ke copper (Cu⁺ → Cu²⁺) se P700⁺ ki taraf, neeche ki energy ki taraf, jaata hai.",
+     "tal": "P700⁺ ka positive potential"
+    },
+    "srot": "Lehninger, Principles of Biochemistry, chapter: Photosynthesis (light-driven electron flow)",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g1": {
+    "pehle": "Book ki scale par greater wala acceptor upar hai, jahan potential zyada negative hai.",
+    "lagta": "Chemistry mein greater reduction potential sach mein zyada positive hota hai, aur \"greater\" shabd sunkar bada number hi yaad aata hai.",
+    "sach": "Kitaab ka 'greater' Z scheme mein oopar hone ka arth deta hai, jahan zyada negative potential hai. Acceptor ka potential P700 se zyada negative hai: standard chemistry mein yeh kam redox potential hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g2": {
+    "pehle": "Kadi alag-alag molecules hai; electron ek se doosre par koodta hai.",
+    "lagta": "Book khud \"downhill\" likhti hai, aur figure mein teer ek dhalaan ki tarah upar se neeche utarte dikhte hain.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g3": {
+    "pehle": "PC lumen mein tair kar khud PS I tak jaata hai.",
+    "lagta": "Figure mein ek hi rectangle aur lagataar teer dikhte hain, aur ghar ki bijli bhi wire mein behte electrons se hi chalti hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.g4": {
+    "pehle": "PS II ka electron use har baar phir poora kar deta hai.",
+    "lagta": "P700 sach mein apna electron acceptor ko de deta hai, aur dene ke baad ek pal ke liye uske paas ek electron kam hota hai.",
+    "sach": "Non-cyclic flow mein PS II ka electron use phir poora kar deta hai; cyclic flow mein uska apna electron laut aata hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n1": {
+    "pehle": "700 nm roshni se P700 excite hokar electron PS I ke andar ke acceptor ko deta hai; yeh acceptor redox scale par PS II acceptor se upar hai.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n2": {
+    "pehle": "Redox potential: electron par pakad; zyada positive zor se pakde, zyada negative aasaani se chhode. Figure par greater = upar = zyada negative; Chemistry mein greater = zyada positive.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n3": {
+    "pehle": "P700 electron deta hai → khaali jagah → PS II ka electron kadi se PC tak → PC P700 tak → jagah bhari; yeh baar-baar.",
+    "faisla": "sahi"
+   },
+   "h11-6c.k5.n4": {
+    "pehle": "Kadi se aaye electron mein energy kyun kam hai? Har carrier ko dete hue thodi energy nikal jaati hai.",
+    "faisla": "sahi"
+   }
+  }
+ },
+ "pehli_nazar": {
+  "h11-6c.k5.k1": {
+   "faisla": "kachcha",
+   "kya": "Main answer and deeper answer are true: b6f does move H+ into the lumen, and that H+ gradient runs ATP synthase. But 'zor se kheenchta (zyada positive)' says nothing of the book's own words, where the PS I acceptor has a 'greater redox potential' and sits higher on the scale (more negative). The answer also never says why the lower energy matters: it is too little to reduce NADP+.",
+   "theek": "Kadi ka har agla carrier zyada positive redox potential ka hai (book ka 'greater' upar wala, zyada negative hai); har kadam par energy nikalti hai, isliye PS I tak itni energy nahi bachti ki NADP⁺ ko reduce kare.",
+   "srot": "Taiz & Zeiger, Plant Physiology, ch. 7 (Photosynthesis: The Light Reactions), cytochrome b6f and the proton gradient; NCERT 11.9 does not name cytochrome b6f"
+  },
+  "h11-6c.k5.g1": {
+   "faisla": "kachcha",
+   "kya": "The 'lagta' is true. The 'sach' hides one fact: in standard chemistry the thought is right, since a greater redox potential is more positive. It is the book that uses 'greater' in the other sense (more reducing, more negative), and the 'sach' does not say so.",
+   "theek": "sach: Book yahan 'greater' ka matlab zyada reducing leti hai: uska acceptor scale par upar hai, jahan potential zyada negative hai (chemistry ke aam arth se ulta)."
+  },
+  "h11-6c.k5.g4": {
+   "faisla": "kachcha",
+   "kya": "'har baar' promises too much. In cyclic flow (book 11.8) P700 gets its electron back through its own cycle, not from PS II.",
+   "theek": "sach: Non-cyclic flow mein PS II ka electron use phir poora kar deta hai; cyclic mein uska apna electron laut aata hai."
+  }
+ },
+ "rakha": {},
+ "ginti": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 6,
+  "calls": 9,
+  "dastakhat": {
+   "h11-6c.k5.g1": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "lagta sahi hai. sach mein 'Book greater ko zyada reducing ke arth mein leti hai' kitaab nahi kehti; kitaab bas Z scheme mein acceptor ko oopar (uphill) rakhti hai, jahan scale ka oopar zyada negative hai. Acceptor (A0/Fd) ka potential P700 (~+0.5 V) se zyada negative (~-1 V) hai aur standard chemistry mein yeh kam redox potential hai, yeh sach hai.",
+     "theek": "Book ka 'greater' Z scheme mein oopar hone ka arth deta hai, jahan scale ka oopar zyada negative hai: acceptor ka potential P700 se zyada negative hai, jo standard chemistry mein kam redox potential hai.",
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. 7 (Photosynthesis: The Light Reactions), Z scheme on the redox scale"
+    },
+    "ab": "sahi"
+   }
+  },
+  "gehre": 3,
+  "pehli_nazar": {
+   "sahi": 2,
+   "kachcha": 3,
+   "galat": 0
+  },
+  "badle": 3,
+  "vivaad": [],
+  "giraye": 0
+ }
+}

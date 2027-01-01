@@ -1,0 +1,113 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "film": "h11-6c,kyun",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-bi9-b-kyun-116c-brain-studio",
+  "problems": 0,
+  "found": []
+ },
+ "soch": {
+  "h11-6c": {
+   "lines": 32,
+   "ankahi": 21,
+   "pal": 70,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 1,
+   "notes": 4
+  }
+ },
+ "karo": {
+  "h11-6c": {
+   "naapne": 7,
+   "bane": 7,
+   "baaki": {}
+  }
+ },
+ "jaan": {
+  "lines": 32,
+  "happening": 20,
+  "happening_percent": 62.5,
+  "still": 12,
+  "trips": 17,
+  "changes": 3,
+  "worlds": 4,
+  "worlds_flowing": 1,
+  "asks": 2,
+  "asks_by_action": 2,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 10,
+   "dikhna": 5,
+   "bas dikhana": 4,
+   "chamakna": 4,
+   "ginna": 3,
+   "bharna-khaali": 2,
+   "le jaana": 2,
+   "mitna": 1,
+   "roop badalna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 0,
+ "lines": 32,
+ "films": [
+  "h11-6c"
+ ],
+ "gehra": {
+  "cards": 11,
+  "kyun": 3,
+  "kept": 6,
+  "calls": 9,
+  "dastakhat": {
+   "h11-6c.k5.g1": {
+    "pehle_kaha": {
+     "faisla": "kachcha",
+     "kya": "lagta sahi hai. sach mein 'Book greater ko zyada reducing ke arth mein leti hai' kitaab nahi kehti; kitaab bas Z scheme mein acceptor ko oopar (uphill) rakhti hai, jahan scale ka oopar zyada negative hai. Acceptor (A0/Fd) ka potential P700 (~+0.5 V) se zyada negative (~-1 V) hai aur standard chemistry mein yeh kam redox potential hai, yeh sach hai.",
+     "theek": "Book ka 'greater' Z scheme mein oopar hone ka arth deta hai, jahan scale ka oopar zyada negative hai: acceptor ka potential P700 se zyada negative hai, jo standard chemistry mein kam redox potential hai.",
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. 7 (Photosynthesis: The Light Reactions), Z scheme on the redox scale"
+    },
+    "ab": "sahi"
+   }
+  },
+  "gehre": 3,
+  "pehli_nazar": {
+   "sahi": 2,
+   "kachcha": 3,
+   "galat": 0
+  },
+  "badle": 3,
+  "vivaad": [],
+  "giraye": 0
+ },
+ "usage": {
+  "input_tokens": 737408,
+  "output_tokens": 13162
+ },
+ "minutes": 2.6,
+ "kachcha": {
+  "h11-6c": [
+   7,
+   7
+  ]
+ }
+}
