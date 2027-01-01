@@ -1,0 +1,73 @@
+{
+ "gaps": [
+  "line 9: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 10: mitna, but its badlaav names none of ['Mitti', 'Tanaav ka chehra']",
+  "line 23: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 27: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 28: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 29: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 14,
+ "lines": 41,
+ "jagah": [
+  "L21: CO2 ends apart ([49.0, 47.0] -> [52.4, 50.4])",
+  "L30: the name '= wilt = murjhaana' keeps off the picture's parts ([50.0, 74.0] -> [53.0, 74.0])",
+  "L38: H2O ends apart ([63.5, 36.3] -> [60.1, 36.3])"
+ ],
+ "fixed": [
+  "S12 sentence 2: part 'patti': open needs a place to go and has none; it glows"
+ ],
+ "karo": [
+  24,
+  25,
+  40,
+  41
+ ],
+ "banavat": {
+  "dekha": 5,
+  "shak": []
+ },
+ "raftaar": {
+  "drishya_second": 17.1,
+  "sabse_lamba": 55.3
+ },
+ "raah": {
+  "raaste": 15,
+  "andekha": 11
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S4: the image_prompt asks for a crowd of molecules or ions (\"...and x 84 y 72, and many tiny dissolved molecules as s...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S3 sentence 3: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 4: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 9: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S9 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S10 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 5 dekhna: \"soch ke badal mein teer: paani kam → kachcha maal kam → photosynthesis kam; 'nahi' par teer laal ✕ se toote\" -> \"soch ke badal mein: 'paani kam → kachcha maal kam'; nahi par laal ✕ se toote\"",
+  "line 11 raasta: 'patti ke andar → bahar ki hawa' -> 'patti ke andar → Stomatal pore → bahar ki hawa'",
+  "line 21 raasta: 'patti ke andar → Stomatal pore' -> 'patti ke andar → Stomatal pore; bahar ki hawa → Stomatal pore'",
+  "line 33 raasta: 'dhoop (upar) → pattiyan → zameen' -> 'dhoop (upar) → pattiyan; dhoop (upar) → zameen'",
+  "line 33 dekhna: 'sirf chhota hissa dhoop mein chamke; kiranein sirf us hisse par, baaki patti ke paar zameen par' -> 'sirf chhota hissa dhoop mein chamke; kuch kiranein us chhote hisse par, baaki latki patti ke bagal se seedhe zameen par'"
+ ],
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L11: a question waits (its flow pauses, or nothing new sets off) — H2O sets off on a question",
+   "L12: H2O gathers in patti ke andar — 0 of 1 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L23: Guard cells lights as a whole — Guard cells not lit",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "page": "/var/lib/bie/runs/an1-d-film-11104b/work/built/film.html",
+ "tall": "/var/lib/bie/runs/an1-d-film-11104b/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S4: the image_prompt asks for a crowd of molecules or ions (\"...and x 84 y 72, and many tiny dissolved molecules as s...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [
+  "S13: part enzyme spins but is drawn at an angle (its outline is 0.78 as wide as it is long): a turning part is drawn face-on, its axle toward the camera, or it turns wrongly; ask for it face-on, or let it not spin"
+ ],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 2,
+  "cut": 2,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 13,
+ "jumps": {
+  "paudha-1|paudha-2": {
+   "jump": 3.76,
+   "face": null,
+   "how": "film"
+  },
+  "paudha-2|paudha-3": {
+   "jump": 5.3,
+   "face": null,
+   "how": "film"
+  },
+  "paudha-3|paudha-4": {
+   "jump": 4.98,
+   "face": null,
+   "how": "film"
+  },
+  "sateh-1|sateh-2": {
+   "jump": 4.83,
+   "face": null,
+   "how": "film"
+  },
+  "sateh-2|sateh-3": {
+   "jump": 5.67,
+   "face": null,
+   "how": "film"
+  },
+  "sateh-3|sateh-4": {
+   "jump": 4.74,
+   "face": null,
+   "how": "film"
+  },
+  "gamla-1|gamla-2": {
+   "jump": 5.78,
+   "face": null,
+   "how": "film"
+  },
+  "gamla-2|gamla-3": {
+   "jump": 7.77,
+   "face": null,
+   "how": "film"
+  },
+  "gamla-3|gamla-4": {
+   "jump": 6.28,
+   "face": null,
+   "how": "film"
+  },
+  "cell-1|cell-2": {
+   "jump": 3.38,
+   "face": null,
+   "how": "film"
+  },
+  "cell-2|cell-3": {
+   "jump": 3.7,
+   "face": null,
+   "how": "film"
+  },
+  "cell-3|cell-4": {
+   "jump": 5.06,
+   "face": null,
+   "how": "film"
+  },
+  "tyre-1|tyre-2": {
+   "jump": 2.64,
+   "face": null,
+   "how": "film"
+  },
+  "tyre-2|tyre-3": {
+   "jump": 3.07,
+   "face": null,
+   "how": "film"
+  },
+  "tyre-3|tyre-4": {
+   "jump": 2.45,
+   "face": null,
+   "how": "film"
+  }
+ },
+ "cuts": [],
+ "bina_awaaz": {},
+ "minutes": 3.7,
+ "page_mb": 9.3
+}

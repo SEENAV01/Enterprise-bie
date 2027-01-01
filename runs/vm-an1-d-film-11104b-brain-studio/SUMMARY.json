@@ -1,0 +1,676 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "e ek haalat se doosri haalat dikhate hain. Chhaya ki 4 lines galat thin, jo fixes.json mein theek ki hain: L5 ke soch ke badal mein galat soch ki jagah sirf \"nahi\" likha aata, L11 ki bhaap pore ko chhod kar patti ki chamdi se nikal rahi thi, L21 mein CO₂ band darwaze tak nahi ja rahi thi, aur L33 ki roshni patti ke aar-paar zameen tak ja rahi thi. PS II wali duniya mein insaan nahi ban sakta, yeh baat plan.md mein note kar di hai; english.json aur voices.json mein saari 41 lines pehle se thin, unhe nahi chheda; JSON check nahi chal paya, kyunki is mode mein python chalane ki ijaazat nahi mili.",
+   "turns": 65,
+   "usage": {
+    "input_tokens": 9919842,
+    "output_tokens": 98556
+   },
+   "turn_log": {
+    "calls": 51,
+    "tools": {
+     "Read": 31,
+     "Grep": 23,
+     "Bash": 5,
+     "Write": 3,
+     "Edit": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 13,
+     "tools/vm_claude_film.py": 4,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     "work/english.json": 1,
+     "work/voices.json": 1,
+     "work/pal.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     "tools/film_build.py": 1
+    },
+    "writes": {
+     "Write work/fixes.json": 1,
+     "Write work/plan.md": 1,
+     "Write work/pictures.json": 1,
+     "Edit work/plan.md": 1,
+     "Edit work/pictures.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "fixes\\.json|needs\\.json|pictures\\.json|\"states\"|\"depth\"|turn @ tools/vm_claude_film.py": 1,
+     "zyada wali taraf|kam wali taraf|def apply_fixes|def needs @ bie/brain": 1,
+     "\\[\"people\"\\]\\s*=|want\\[\"people\"\\]|\"people\": True|people.*Tru @ bie/brain/chhaya_film.py": 1,
+     "people @ bie/brain/chhaya_film.py": 1,
+     "soch ke badal|badal mein @ bie/brain/chhaya_film.py": 1,
+     "self\\.cloud\\(|self\\.thought\\(|def galat|galatfahmi @ bie/brain/chhaya_film.py": 1,
+     "^def quoted|^QUOTED\\s*= @ bie/brain/chhaya_film.py": 1,
+     "^LIKHO|^KAHO @ bie/brain/chhaya_film.py": 1,
+     "need\\(\"levels\"\\)|need\\(\"parts\"|need\\(\"air\"\\)|need\\(\"flow\"|de @ bie/brain/chhaya_film.py": 1,
+     "bharna-khaali|def filling|def fill @ bie/brain/chhaya_film.py": 1,
+     "pal\\.json|\"pal\" @ tools/vm_claude_film.py": 1,
+     "^def apply|\"\"\" @ bie/brain/khep.py": 1,
+     "states @ bie/brain/chhaya_film.py": 1,
+     "\\[\"to_step\"\\]\\s*=|to_step= @ bie/brain/chhaya_film.py": 1,
+     "roop badalna @ bie/brain/chhaya_film.py": 1,
+     "agli haalat|haalat @ bie/brain": 1,
+     "banavat @ tools/vm_claude_film.py": 1,
+     "same_as @ tools/film_build.py": 1,
+     "meter @ bie/brain/chhaya_film.py": 1,
+     "needs\\.json|names.*prompt|prompt.*names @ tools/film_check.py": 1,
+     "def .*prompt|in prompt|prompt\\.lower|names_in|says where @ tools/vm_claude_film.py": 1,
+     "thylakoid|stroma|lumen|PS II|enzyme|guard|chloroplast|cell w @ bie/brain/rang_kunji.py": 1,
+     "[^\\\\]\"[^,:}\\]\\n ]\" @ work/pictures.json": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 13,
+     "tools/vm_claude_film.py": 4,
+     "tools/film_build.py": 1
+    },
+    "context": {
+     "first": 35012,
+     "last": 305359,
+     "max": 305359,
+     "per_call": [
+      35012,
+      48983,
+      59954,
+      60339,
+      75702,
+      87563,
+      88357,
+      111008,
+      121218,
+      138073,
+      142228,
+      148728,
+      152092,
+      157831,
+      166642,
+      167948,
+      170914,
+      172081,
+      175192,
+      179305,
+      181786,
+      182311,
+      191866,
+      192889,
+      200796,
+      201565,
+      204589,
+      206316,
+      208469,
+      210334,
+      210932,
+      211738,
+      214752,
+      219635,
+      225523,
+      228479,
+      243121,
+      244295,
+      254937,
+      256055,
+      260519,
+      275871,
+      276267,
+      277969,
+      278507,
+      293036,
+      294882,
+      301165,
+      301620,
+      305089,
+      305359
+     ]
+    }
+   },
+   "notional_usd": 6.232709400000002,
+   "split": {
+    "input_tokens": 102,
+    "cache_read_input_tokens": 9627787,
+    "cache_creation_input_tokens": 291953,
+    "output_tokens": 98556
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Maine 7 duniya ke maps aur 13 lines ke flips likh diye hain; cell aur tyre dobara banwane ke liye redraw.json mein bheje hain — dono poori tasveer bhar rahe the aur tyre ka daba hua hissa subtitle ke neeche chhup raha tha, isliye maps mein in dono ke points abhi purani tasveer se hain, nayi tasveer aane par dobara likhunga. Patti ki sateh se bhaap ka flow jaan-bujh kar nikala hai, warna band pore se bhi bhaap nikalti dikhti; gamla-2|gamla-3 jodi (7.77, sirf patte hilte hain) par trust kiya hai.",
+   "turns": 30,
+   "usage": {
+    "input_tokens": 4363539,
+    "output_tokens": 24482
+   },
+   "turn_log": {
+    "calls": 13,
+    "tools": {
+     "Read": 23,
+     "Write": 3,
+     "Grep": 2,
+     "Glob": 1
+    },
+    "reads": {
+     "bie/brain/namuna_film/11.6.3a/maps.json": 4,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/ps2.jpg": 1,
+     "work/pictures/ruled/sateh-1.jpg": 1,
+     "work/pictures/ruled/sateh-4.jpg": 1,
+     "work/pictures/ruled/andar.jpg": 1,
+     "work/pictures/ruled/paudha-1.jpg": 1,
+     "work/pictures/ruled/paudha-4.jpg": 1,
+     "work/pictures/ruled/gamla-1.jpg": 1,
+     "work/pictures/ruled/gamla-4.jpg": 1,
+     "work/pictures/ruled/cell-1.jpg": 1,
+     "work/pictures/ruled/cell-4.jpg": 1,
+     "work/pictures/ruled/tyre-1.jpg": 1,
+     "work/pictures/ruled/tyre-4.jpg": 1,
+     "work/pictures/ruled/cell-2.jpg": 1,
+     "work/pictures/ruled/cell-3.jpg": 1,
+     "work/pictures/ruled/sateh-3.jpg": 1,
+     "work/pictures/ruled/paudha-3.jpg": 1,
+     "work/pictures/ruled/gamla-2.jpg": 1,
+     "work/pictures/ruled/gamla-3.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "\"look\"|\"picture\"|\"parts\"|\"levels\"|\"flow\"|\"from\"|\"painted\"|\"c @ bie/brain/namuna_film/11.6.3a/maps.json": 1,
+     "def counting @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/namuna_film/11.6.3a/maps.json": 4
+    },
+    "context": {
+     "first": 307210,
+     "last": 362327,
+     "max": 362327,
+     "per_call": [
+      307210,
+      310709,
+      315569,
+      320782,
+      327599,
+      333633,
+      339019,
+      341022,
+      342783,
+      347564,
+      355927,
+      359395,
+      362327
+     ]
+    }
+   },
+   "notional_usd": 8.0395064,
+   "split": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 4306545,
+    "cache_creation_input_tokens": 56968,
+    "output_tokens": 24482
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Nayi cell tasveer ab frame ke andar hai, lekin tyre ka neeche wala hissa ab bhi y 89 tak hai, isliye uska daba hua hissa thoda subtitle ke neeche rahega (dobara redraw nahi ho sakta); maps.json mein Tani cell aur Cycle ki tyre ke points nayi tasveeron se badal diye, aur flips.json waisa hi hai (sab frame jumps ab 7.5 se kam, trust sirf gamla-2|gamla-3 par).",
+   "turns": 9,
+   "usage": {
+    "input_tokens": 1492748,
+    "output_tokens": 2085
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 6,
+     "Edit": 2
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/maps.json": 1,
+     "work/pictures/ruled/cell-1.jpg": 1,
+     "work/pictures/ruled/cell-4.jpg": 1,
+     "work/pictures/ruled/tyre-1.jpg": 1,
+     "work/pictures/ruled/tyre-4.jpg": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 2
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 363616,
+     "last": 379128,
+     "max": 379128,
+     "per_call": [
+      363616,
+      372303,
+      377701,
+      379128
+     ]
+    }
+   },
+   "notional_usd": 8.510834200000001,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1475939,
+    "cache_creation_input_tokens": 16801,
+    "output_tokens": 2085
+   }
+  },
+  {
+   "step": "mook: dekhna",
+   "reply": "t bean-shaped cell, while \"stoma = muh\" in part 16 rings the gap between the two cells. So I can't tell if the word names the cell or the gap.\n- **Part 22 (130.5s):** CO2 and H2O meet at the closed stoma and fade. I can't see whether they stop there or go through.\n- **Part 39 (239.0s):** the glucose moves from the orange blob to the chloroplast, so I can't tell which of the two makes it.\n- **Labels that point at nothing:** \"kam\" and \"zyada\" in parts 6–9 stand in empty air. The \"wilt = murjhaana\" ring in part 30 is on the pot, and the \"Patti\" ring in part 31 is on the air beside the leaf.\n\nDONE",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 387382,
+    "output_tokens": 5494
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 16,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-15.jpg": 1,
+     "/var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/patra-16.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26081,
+     "last": 92259,
+     "max": 92259,
+     "per_call": [
+      26081,
+      44540,
+      60193,
+      75846,
+      88463,
+      92259
+     ]
+    }
+   },
+   "notional_usd": 0.7865433999999999,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 310557,
+    "cache_creation_input_tokens": 76813,
+    "output_tokens": 5494
+   }
+  },
+  {
+   "step": "mook: milana",
+   "reply": "\n- **Part 38 (232.5s):** more water came to the orange blob while the line says water goes down.\n- **Part 39 (239.0s):** the glucose moved into the chloroplast, which did not show reactions slowing.\n\n**Where the CO2 path could not be seen (parts 19–23):** the line says closed stomata let less CO2 in. I saw no CO2 at all until part 22, and there it faded at the shut stoma. In part 23 only water floated in the cell.\n\n**Where the line names something nothing showed (parts 33–37):** the \"metabolic activity\" parts show a still cell block. Nothing lit, nothing moving, and nothing slowing down.\n\nDONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 196462,
+    "output_tokens": 3443
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-d-film-11104b/mook-ehlwpyet/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 95396,
+     "last": 101066,
+     "max": 101066,
+     "per_call": [
+      95396,
+      101066
+     ]
+    }
+   },
+   "notional_usd": 0.9634055999999999,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 187651,
+    "cache_creation_input_tokens": 8807,
+    "output_tokens": 3443
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-b-slip-11104-brain-studio",
+  "lines": 41,
+  "worlds": 8,
+  "things": 26
+ },
+ "form": {
+  "by": "code",
+  "shots": 14,
+  "worlds": 7,
+  "gaps": 6,
+  "missing_voices": 0,
+  "checks": 10,
+  "unshown": [
+   "line 9: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 10: mitna, but its badlaav names none of ['Mitti', 'Tanaav ka chehra']",
+   "line 23: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 27: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 28: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 29: bharna-khaali, but nothing of the kit fills and no water rises"
+  ]
+ },
+ "banavat": {
+  "cheezein": [
+   "Patti ka cell",
+   "Thylakoid membrane"
+  ],
+  "dekha": 5,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "own_voices": {
+  "lines": 41,
+  "english": 41,
+  "of": 41,
+  "words": []
+ },
+ "times": {
+  "claude: plan": 16.65,
+  "codex: pictures": 5.96,
+  "pairs measured": 0.05,
+  "codex: place": 0.5,
+  "claude: place": 4.46,
+  "codex: pictures again": 1.62,
+  "claude: place again": 0.47,
+  "eyes": 0.55,
+  "code: form": 0.01,
+  "in-between frames 1": 17.27,
+  "build 1": 1.49,
+  "look 1": 1.48,
+  "claude: mook: dekhna": 1.08,
+  "claude: mook: milana": 0.69,
+  "notes page": 0.01,
+  "render mp4": 7.14,
+  "mp4": 0.45
+ },
+ "notional_usd": 24.5329,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 7,
+  "made": 7,
+  "failed": [],
+  "redrawn": 2
+ },
+ "jagah": {
+  "worlds": 2,
+  "baaki": {
+   "Water stress wala paudha": "frames of a grid",
+   "Patti ki sateh": "frames of a grid",
+   "Sookha gamla": "frames of a grid",
+   "Tani cell": "it is turned to line up with an analogy",
+   "Cycle ki tyre": "frames of a grid"
+  },
+  "usage": {
+   "input_tokens": 11897,
+   "output_tokens": 1055
+  }
+ },
+ "karo": {
+  "problems": 0,
+  "by_code": 2,
+  "asked": 0,
+  "kachche": {
+   "24": [
+    "'roka': a teer is asked for and none stands there: list it, with its card"
+   ],
+   "41": [
+    "'kam': 2 teer are asked for and none stand there: list each as a thing of its own"
+   ]
+  }
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 7,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "things": {
+  "worlds": {
+   "Do shaakhon ka chitra": 4
+  }
+ },
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L11: a question waits (its flow pauses, or nothing new sets off) — H2O sets off on a question",
+   "L12: H2O gathers in patti ke andar — 0 of 1 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L23: Guard cells lights as a whole — Guard cells not lit",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ },
+ "first_build": {
+  "problems": [
+   "S4: the image_prompt asks for a crowd of molecules or ions (\"...and x 84 y 72, and many tiny dissolved molecules as s...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "S13: part enzyme spins but is drawn at an angle (its outline is 0.78 as wide as it is long): a turning part is drawn face-on, its axle toward the camera, or it turns wrongly; ask for it face-on, or let it not spin"
+  ],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.7
+ },
+ "first_look": {
+  "problems": 4
+ },
+ "mook": {
+  "ulta": [
+   2,
+   3,
+   6,
+   8,
+   10,
+   15,
+   17,
+   19,
+   22,
+   23,
+   26,
+   30,
+   31,
+   32,
+   38,
+   39,
+   41
+  ],
+  "adhoora": [
+   7,
+   20,
+   21,
+   27,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "sawaal": 20
+ },
+ "session_steps": 5,
+ "panna": {
+  "kyun": [
+   3,
+   3
+  ],
+  "vaakya": 25,
+  "chhune": 0,
+  "kadam": 0,
+  "kami": [
+   "pictures of the film that no sentence is read with: vastu-do-shaakhon-ka-chitra, gamla-4, tyre-4"
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": "5",
+  "seam": 8.82,
+  "redone": true,
+  "minutes": [
+   3.56,
+   2.64
+  ],
+  "seam_after": 5.94
+ },
+ "mp4_frame": {
+  "apne_frame": true,
+  "minutes": 7.14,
+  "frames": 6248
+ },
+ "problems": [
+  "S4: the image_prompt asks for a crowd of molecules or ions (\"...and x 84 y 72, and many tiny dissolved molecules as s...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S13: part enzyme spins but is drawn at an angle (its outline is 0.78 as wide as it is long): a turning part is drawn face-on, its axle toward the camera, or it turns wrongly; ask for it face-on, or let it not spin",
+  "line 5 (S1): text outside the frame: paani kam → kachcha maal kam",
+  "line 37 (S13): the screen stays still for 4.0 s",
+  "line 38 (S13): the screen stays still for 4.5 s",
+  "on a phone held upright the line's thing is under 40' on 2 of 15 lines: line 23 34.1', line 38 38.4'"
+ ],
+ "film": "h11-10-4b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 6,
+  "problems": 9
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "andar",
+   "cell-1",
+   "cell-2",
+   "cell-3",
+   "cell-4",
+   "gamla-1",
+   "gamla-2",
+   "gamla-3",
+   "gamla-4",
+   "paudha-1",
+   "paudha-2",
+   "paudha-3",
+   "paudha-4",
+   "ps2",
+   "sateh-1",
+   "sateh-2",
+   "sateh-3",
+   "sateh-4",
+   "tyre-1",
+   "tyre-2",
+   "tyre-3",
+   "tyre-4",
+   "vastu-do-shaakhon-ka-chitra"
+  ],
+  "ids": {
+   "andar": "f136f90cf3732dd3b7350609f6a4111a388abaaf",
+   "cell-1": "c9119a0393cb20045818079dc6a0f0baddfd80f5",
+   "cell-2": "e07169eb7e7bcc3d0bbd3f30cd849bc22a371f1c",
+   "cell-3": "e9fce58597c1e8684b1930c54142ef71326f4ebc",
+   "cell-4": "77585d8d9ff8d196c1982025fbf72dfe24d44b73",
+   "gamla-1": "0bad782eea0d74ddef757084d5802e6019728d76",
+   "gamla-2": "0bf34c7391d3238e0627f79f69db9a23c7a56118",
+   "gamla-3": "ffe03d4bf19908836dcc326870e27dec37310e9c",
+   "gamla-4": "79fb29524dd7b318d7336b5e7d156543bf1cb433",
+   "paudha-1": "421614ed835195f561350217cd6846c42879b259",
+   "paudha-2": "2e8b43e62031b0245cfa871f8e10bccfd4f8308d",
+   "paudha-3": "5ca1646a45cbf1495f9c084c28bb9fb03eb2d6e9",
+   "paudha-4": "4df60be8fb8c85a9255d164f833b9e900ca96973",
+   "ps2": "a3f5674116b4dfee26db9d4d6fa18225a78cd394",
+   "sateh-1": "6f963691849553a58e7e9e080f81fce38e5f7f90",
+   "sateh-2": "17d7b71e4ef7f79a4d87bada8c03902dc0c50ffb",
+   "sateh-3": "8c4bb298d6f0471f3609aad8633a16e7547c355b",
+   "sateh-4": "397ab748902a6e84c0859d1962fbbf01a9398146",
+   "tyre-1": "85413d428235ab71e8a401e2431215e76aac9502",
+   "tyre-2": "4eae06b07c178e286af86da9847216b4e30ed271",
+   "tyre-3": "2b8c7740ac6594236c0409ac90d602a3cd0fb72e",
+   "tyre-4": "3db2b757e73cfc37ed52bc6962bc11a19380bd40",
+   "vastu-do-shaakhon-ka-chitra": "3755753eec2c4f4d9d57f9dd235b0b87b067583a"
+  }
+ },
+ "usage": {
+  "input_tokens": 16359973,
+  "output_tokens": 134060
+ },
+ "minutes": 60.4
+}

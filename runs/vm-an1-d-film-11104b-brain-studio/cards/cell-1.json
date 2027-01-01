@@ -1,0 +1,507 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c9119a0393cb20045818079dc6a0f0baddfd80f5",
+ "picture": "cell-1",
+ "world": "Tani cell",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway, as in a university biology textbook's illustration, matte natural biological textures (soft, slightly irregular, faintly translucent), gentle natural light, on a plain soft pale background, divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film a moment apart. All four panels: the SAME cell and the SAME small plant from the SAME fixed camera position and framing, the same light; between panels only the cell's fullness and the small plant's leaves change, a LITTLE each time; nothing appears or disappears. In percent of each panel: one green leaf cell, large, seen from the front and a little from above, cut open along its front so its inside shows (x 14 to 62, y 10 to 80, its middle at x 38 y 44): its cell wall a pale translucent green layer around the whole cell; just inside the wall a thin layer of cytoplasm holding green lens-shaped chloroplasts; filling the middle a large central vacuole of watery sap, faintly clear blue, the sap held inside the wall (the open middle of the vacuole, x 28 to 48, y 30 to 60, kept clear of chloroplasts). Separately, in the lower right corner on the same plain ground, a small terracotta pot with a young broad-leaved plant like a sunflower seedling (x 72 to 92, y 46 to 80, its middle at x 82 y 66). Panel 1: the cell plump and tight: the vacuole swollen, pressing the cytoplasm flat against the wall, the wall smooth and taut, bulging slightly outward; the small plant upright, its leaves spread. Panel 2: the vacuole a little smaller, the cell a little less plump; the small plant's leaves sagging slightly. Panel 3: the vacuole smaller still, the wall no longer taut, gently sagging; the small plant's leaves drooping. Panel 4: the cell slack and limp, its wall soft, slightly caved in and wavy, the vacuole much smaller; the cell membrane and cytoplasm still lining the wall all round, with no gap between them; the small plant's leaves hanging limp. The bottom 15 % of each panel plain pale background. No loose molecules, no people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      79.7,
+      25.0
+     ],
+     "box": [
+      62.5,
+      19.4,
+      96.9,
+      30.6
+     ],
+     "busy": 0.112
+    },
+    {
+     "at": [
+      34.4,
+      50.0
+     ],
+     "box": [
+      17.2,
+      44.4,
+      51.6,
+      55.6
+     ],
+     "busy": 0.229
+    },
+    {
+     "at": [
+      34.4,
+      36.1
+     ],
+     "box": [
+      17.2,
+      30.6,
+      51.6,
+      41.7
+     ],
+     "busy": 0.408
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      87.5,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      95.3,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      71.9,
+      9.7
+     ],
+     "box": [
+      64.1,
+      5.6,
+      79.7,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      84.4,
+      20.8
+     ],
+     "box": [
+      76.6,
+      16.7,
+      92.2,
+      25.0
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      10.9,
+      9.7
+     ],
+     "box": [
+      3.1,
+      5.6,
+      18.8,
+      13.9
+     ],
+     "busy": 0.033
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      72.7,
+      9.7
+     ],
+     "box": [
+      68.8,
+      5.6,
+      76.6,
+      13.9
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      91.4,
+      12.5
+     ],
+     "box": [
+      87.5,
+      8.3,
+      95.3,
+      16.7
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      82.0,
+      20.8
+     ],
+     "box": [
+      78.1,
+      16.7,
+      85.9,
+      25.0
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      83.6,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      87.5,
+      13.9
+     ],
+     "busy": 0.023
+    }
+   ]
+  },
+  "at": {
+   "Patti ka cell": [
+    33,
+    46
+   ],
+   "Gamle ka paudha": [
+    76,
+    58
+   ]
+  },
+  "levels": {
+   "bhara cell": 21,
+   "pichka cell": 33
+  },
+  "type": "cutaway",
+  "areas": {
+   "Patti ka cell": {
+    "poly": [
+     [
+      35.8,
+      73.6
+     ],
+     [
+      33.0,
+      73.9
+     ],
+     [
+      30.2,
+      73.6
+     ],
+     [
+      27.3,
+      72.5
+     ],
+     [
+      24.8,
+      70.8
+     ],
+     [
+      22.5,
+      68.6
+     ],
+     [
+      20.5,
+      65.8
+     ],
+     [
+      18.8,
+      62.5
+     ],
+     [
+      17.3,
+      58.9
+     ],
+     [
+      16.4,
+      55.0
+     ],
+     [
+      15.9,
+      50.8
+     ],
+     [
+      15.9,
+      46.7
+     ],
+     [
+      16.4,
+      42.5
+     ],
+     [
+      17.2,
+      38.6
+     ],
+     [
+      18.4,
+      34.7
+     ],
+     [
+      20.2,
+      31.1
+     ],
+     [
+      22.2,
+      28.1
+     ],
+     [
+      24.5,
+      25.6
+     ],
+     [
+      27.0,
+      23.3
+     ],
+     [
+      29.7,
+      21.9
+     ],
+     [
+      32.5,
+      21.1
+     ],
+     [
+      35.5,
+      20.8
+     ],
+     [
+      38.3,
+      21.1
+     ],
+     [
+      40.9,
+      22.2
+     ],
+     [
+      43.6,
+      23.9
+     ],
+     [
+      45.9,
+      26.1
+     ],
+     [
+      48.0,
+      28.9
+     ],
+     [
+      49.7,
+      32.2
+     ],
+     [
+      50.9,
+      35.8
+     ],
+     [
+      51.9,
+      39.7
+     ],
+     [
+      52.3,
+      43.9
+     ],
+     [
+      52.3,
+      48.1
+     ],
+     [
+      52.0,
+      52.2
+     ],
+     [
+      51.1,
+      56.1
+     ],
+     [
+      49.8,
+      60.0
+     ],
+     [
+      48.1,
+      63.6
+     ],
+     [
+      46.2,
+      66.7
+     ],
+     [
+      43.9,
+      69.2
+     ],
+     [
+      41.4,
+      71.4
+     ],
+     [
+      38.6,
+      72.8
+     ]
+    ],
+    "box": [
+     15.9,
+     20.8,
+     52.3,
+     73.9
+    ],
+    "share": 14.9,
+    "by": "grow"
+   },
+   "Gamle ka paudha": {
+    "poly": [
+     [
+      62.0,
+      41.7
+     ],
+     [
+      65.8,
+      45.0
+     ],
+     [
+      68.4,
+      45.8
+     ],
+     [
+      73.9,
+      45.3
+     ],
+     [
+      75.8,
+      50.3
+     ],
+     [
+      75.9,
+      59.7
+     ],
+     [
+      76.9,
+      59.4
+     ],
+     [
+      77.2,
+      51.7
+     ],
+     [
+      79.5,
+      46.9
+     ],
+     [
+      85.5,
+      47.5
+     ],
+     [
+      90.8,
+      45.6
+     ],
+     [
+      88.0,
+      40.8
+     ],
+     [
+      84.4,
+      40.3
+     ],
+     [
+      81.4,
+      41.9
+     ],
+     [
+      77.3,
+      47.5
+     ],
+     [
+      77.5,
+      44.2
+     ],
+     [
+      81.4,
+      36.9
+     ],
+     [
+      85.0,
+      35.0
+     ],
+     [
+      82.0,
+      31.7
+     ],
+     [
+      78.1,
+      32.8
+     ],
+     [
+      75.9,
+      35.6
+     ],
+     [
+      72.7,
+      31.4
+     ],
+     [
+      69.4,
+      31.9
+     ],
+     [
+      74.1,
+      38.6
+     ],
+     [
+      75.0,
+      42.2
+     ],
+     [
+      74.4,
+      43.9
+     ],
+     [
+      71.9,
+      38.9
+     ],
+     [
+      69.1,
+      36.9
+     ],
+     [
+      65.5,
+      37.2
+     ]
+    ],
+    "box": [
+     62.0,
+     31.4,
+     90.8,
+     59.7
+    ],
+    "share": 2.7,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/cell-1.jpg"
+}

@@ -1,0 +1,982 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "79fb29524dd7b318d7336b5e7d156543bf1cb433",
+ "picture": "gamla-4",
+ "world": "Sookha gamla",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 real photograph divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of a time-lapse taken a while apart. All four panels: the SAME place from the SAME fixed camera position and framing, the SAME pot, plant and light; between panels only the plant's leaves change, a LITTLE each time; the pot, the base of the stem, the ledge and the background stay exactly where they are; nothing appears or disappears. Natural colour, everything sharp. The place: a hot, bright summer afternoon on an Indian rooftop, harsh sunlight from high above; the bright hazy sky across the top of the picture (x 6 to 94, y 2 to 22), the sun's glare at the upper left at x 22 y 8. On a pale concrete ledge (its sunlit top surface across the picture from y 72 to y 84, a sunny part at x 22 y 78 and a part in the leaves' shade at x 74 y 76; its plain front face below) stands one terracotta clay pot (x 42 to 58, y 54 to 80, its middle at x 50 y 67) of dry, cracked soil with one young broad-leaved plant like a sunflower seedling: one green stem and about eight broad, thin, soft green leaves on long stalks, the whole plant from x 30 to x 70, y 14 to 56; the top of the plant, where the sunlight falls, at x 50 y 24; the middle of the leaves at x 46 y 40; one big leaf on the right side, on its own with open sky and the plain wall behind it, at x 64 y 40. Behind the plant only plain sky and a plain pale wall; nothing stands in front of any leaf. Open, empty places: the bright sky at x 80 y 14 and at x 66 y 12; the shade beside the pot at x 32 y 56. Panel 1: the leaves fresh, firm and spread out flat, facing up to the sun. Panel 2: the leaves starting to sag a little. Panel 3: the leaves hanging down limp from their stalks. Panel 4: the leaves hanging down limp, their edges curled and rolled inward; the big right leaf now hanging at x 64 y 46. The bottom 15 % of each panel the ledge's plain front face. No people, no hands, no watering can. No text, no letters, no numbers, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      13.9
+     ],
+     "box": [
+      62.5,
+      8.3,
+      96.9,
+      19.4
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      21.9,
+      16.7
+     ],
+     "box": [
+      4.7,
+      11.1,
+      39.1,
+      22.2
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      18.8,
+      72.2
+     ],
+     "box": [
+      1.6,
+      66.7,
+      35.9,
+      77.8
+     ],
+     "busy": 0.1
+    },
+    {
+     "at": [
+      18.8,
+      61.1
+     ],
+     "box": [
+      1.6,
+      55.6,
+      35.9,
+      66.7
+     ],
+     "busy": 0.186
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      81.2,
+      18.1
+     ],
+     "box": [
+      73.4,
+      13.9,
+      89.1,
+      22.2
+     ],
+     "busy": 0.036
+    },
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.038
+    },
+    {
+     "at": [
+      68.8,
+      9.7
+     ],
+     "box": [
+      60.9,
+      5.6,
+      76.6,
+      13.9
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      37.5,
+      9.7
+     ],
+     "box": [
+      29.7,
+      5.6,
+      45.3,
+      13.9
+     ],
+     "busy": 0.04
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      78.9,
+      18.1
+     ],
+     "box": [
+      75.0,
+      13.9,
+      82.8,
+      22.2
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      93.0,
+      9.7
+     ],
+     "box": [
+      89.1,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      66.4,
+      18.1
+     ],
+     "box": [
+      62.5,
+      13.9,
+      70.3,
+      22.2
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      39.8,
+      9.7
+     ],
+     "box": [
+      35.9,
+      5.6,
+      43.8,
+      13.9
+     ],
+     "busy": 0.035
+    }
+   ]
+  },
+  "at": {
+   "dhoop (upar)": [
+    16,
+    6
+   ],
+   "Roshni": [
+    30,
+    14
+   ],
+   "pattiyan": [
+    50,
+    38
+   ],
+   "Patti": [
+    65,
+    52
+   ],
+   "Gamle ka paudha": [
+    50,
+    74
+   ],
+   "zameen": [
+    22,
+    83
+   ],
+   "zyada wali taraf": [
+    82,
+    12
+   ],
+   "zyada": [
+    68,
+    8
+   ],
+   "kam wali taraf": [
+    78,
+    83
+   ],
+   "kam": [
+    24,
+    52
+   ]
+  },
+  "parts": [
+   {
+    "id": "patti",
+    "name": "Patti",
+    "seen": "side",
+    "looks": "the big wilted leaf hanging down on the right of the plant from its long stalk (60-70 x, 32-71 y)",
+    "box": [
+     60,
+     32,
+     70,
+     71
+    ],
+    "inside": [
+     [
+      65,
+      52
+     ],
+     [
+      64,
+      40
+     ],
+     [
+      66,
+      63
+     ]
+    ],
+    "outside": [
+     [
+      72,
+      50
+     ],
+     [
+      58,
+      52
+     ],
+     [
+      65,
+      76
+     ],
+     [
+      74,
+      30
+     ]
+    ]
+   }
+  ],
+  "levels": {
+   "patti ka upar": 34,
+   "patti ka neeche": 70
+  },
+  "type": "photo",
+  "areas": {
+   "dhoop (upar)": {
+    "poly": [
+     [
+      25.2,
+      5.3
+     ],
+     [
+      21.9,
+      11.9
+     ],
+     [
+      19.4,
+      13.3
+     ],
+     [
+      16.7,
+      13.6
+     ],
+     [
+      12.0,
+      12.2
+     ],
+     [
+      10.5,
+      10.8
+     ],
+     [
+      8.1,
+      7.5
+     ],
+     [
+      7.2,
+      0.0
+     ],
+     [
+      24.8,
+      0.0
+     ]
+    ],
+    "box": [
+     7.2,
+     0.0,
+     25.2,
+     13.6
+    ],
+    "share": 2.0,
+    "by": "grow"
+   },
+   "Roshni": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      26.7
+     ],
+     [
+      37.5,
+      26.9
+     ],
+     [
+      42.5,
+      22.8
+     ],
+     [
+      44.4,
+      16.7
+     ],
+     [
+      47.0,
+      16.4
+     ],
+     [
+      50.6,
+      21.9
+     ],
+     [
+      53.4,
+      17.5
+     ],
+     [
+      56.9,
+      18.6
+     ],
+     [
+      60.6,
+      26.9
+     ],
+     [
+      99.8,
+      27.2
+     ],
+     [
+      99.8,
+      0.0
+     ],
+     [
+      21.7,
+      0.0
+     ],
+     [
+      19.4,
+      6.9
+     ],
+     [
+      16.4,
+      8.3
+     ],
+     [
+      11.4,
+      5.6
+     ],
+     [
+      9.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     27.2
+    ],
+    "share": 24.8,
+    "by": "grow"
+   },
+   "Patti": {
+    "poly": [
+     [
+      62.8,
+      36.7
+     ],
+     [
+      63.1,
+      37.8
+     ],
+     [
+      62.8,
+      43.9
+     ],
+     [
+      61.7,
+      47.2
+     ],
+     [
+      61.7,
+      49.7
+     ],
+     [
+      63.7,
+      54.2
+     ],
+     [
+      65.3,
+      61.7
+     ],
+     [
+      65.2,
+      63.1
+     ],
+     [
+      65.5,
+      67.5
+     ],
+     [
+      66.2,
+      69.4
+     ],
+     [
+      66.7,
+      69.4
+     ],
+     [
+      67.0,
+      68.6
+     ],
+     [
+      67.0,
+      61.1
+     ],
+     [
+      67.8,
+      58.1
+     ],
+     [
+      67.7,
+      53.3
+     ],
+     [
+      66.7,
+      48.1
+     ],
+     [
+      64.5,
+      39.4
+     ],
+     [
+      63.1,
+      36.7
+     ]
+    ],
+    "box": [
+     61.7,
+     36.7,
+     67.8,
+     69.4
+    ],
+    "share": 1.0,
+    "by": "sam"
+   },
+   "Gamle ka paudha": {
+    "poly": [
+     [
+      62.7,
+      61.7
+     ],
+     [
+      60.9,
+      64.2
+     ],
+     [
+      55.3,
+      66.1
+     ],
+     [
+      43.9,
+      67.8
+     ],
+     [
+      39.1,
+      66.7
+     ],
+     [
+      40.2,
+      71.7
+     ],
+     [
+      43.1,
+      75.6
+     ],
+     [
+      45.2,
+      80.3
+     ],
+     [
+      44.4,
+      83.3
+     ],
+     [
+      45.2,
+      88.6
+     ],
+     [
+      46.2,
+      90.3
+     ],
+     [
+      44.4,
+      91.4
+     ],
+     [
+      47.3,
+      95.6
+     ],
+     [
+      50.8,
+      96.1
+     ],
+     [
+      51.9,
+      94.7
+     ],
+     [
+      53.8,
+      95.0
+     ],
+     [
+      54.5,
+      93.6
+     ],
+     [
+      55.2,
+      94.2
+     ],
+     [
+      56.2,
+      93.3
+     ],
+     [
+      58.0,
+      94.2
+     ],
+     [
+      57.8,
+      92.5
+     ],
+     [
+      55.8,
+      92.8
+     ],
+     [
+      55.0,
+      91.1
+     ],
+     [
+      58.3,
+      87.2
+     ],
+     [
+      61.1,
+      67.8
+     ],
+     [
+      62.5,
+      64.7
+     ]
+    ],
+    "box": [
+     39.1,
+     61.7,
+     62.7,
+     96.1
+    ],
+    "share": 4.4,
+    "by": "grow"
+   },
+   "zameen": {
+    "poly": [
+     [
+      43.6,
+      91.7
+     ],
+     [
+      0.0,
+      91.7
+     ],
+     [
+      0.0,
+      81.7
+     ],
+     [
+      40.8,
+      81.7
+     ]
+    ],
+    "box": [
+     0.0,
+     81.7,
+     43.6,
+     91.7
+    ],
+    "share": 4.3,
+    "by": "grow"
+   },
+   "zyada wali taraf": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      26.4
+     ],
+     [
+      37.8,
+      26.7
+     ],
+     [
+      42.3,
+      22.8
+     ],
+     [
+      45.5,
+      16.1
+     ],
+     [
+      48.9,
+      17.2
+     ],
+     [
+      50.6,
+      21.7
+     ],
+     [
+      53.4,
+      17.5
+     ],
+     [
+      56.6,
+      18.3
+     ],
+     [
+      60.2,
+      23.1
+     ],
+     [
+      60.6,
+      26.9
+     ],
+     [
+      99.8,
+      26.9
+     ],
+     [
+      99.8,
+      0.0
+     ],
+     [
+      24.7,
+      0.0
+     ],
+     [
+      24.7,
+      5.3
+     ],
+     [
+      18.8,
+      13.3
+     ],
+     [
+      11.1,
+      11.1
+     ],
+     [
+      8.4,
+      6.9
+     ],
+     [
+      7.3,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.9
+    ],
+    "share": 23.5,
+    "by": "grow"
+   },
+   "zyada": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      26.4
+     ],
+     [
+      37.7,
+      26.7
+     ],
+     [
+      42.5,
+      22.5
+     ],
+     [
+      45.6,
+      16.1
+     ],
+     [
+      48.9,
+      17.2
+     ],
+     [
+      50.6,
+      21.7
+     ],
+     [
+      53.3,
+      17.5
+     ],
+     [
+      57.0,
+      18.6
+     ],
+     [
+      60.6,
+      26.7
+     ],
+     [
+      99.8,
+      26.9
+     ],
+     [
+      99.8,
+      0.0
+     ],
+     [
+      24.2,
+      0.0
+     ],
+     [
+      24.2,
+      5.0
+     ],
+     [
+      21.1,
+      10.6
+     ],
+     [
+      16.1,
+      12.8
+     ],
+     [
+      11.1,
+      10.3
+     ],
+     [
+      7.7,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.9
+    ],
+    "share": 23.7,
+    "by": "grow"
+   },
+   "kam wali taraf": {
+    "poly": [
+     [
+      64.5,
+      91.9
+     ],
+     [
+      99.8,
+      91.7
+     ],
+     [
+      99.8,
+      81.1
+     ],
+     [
+      72.2,
+      81.4
+     ],
+     [
+      75.8,
+      82.5
+     ],
+     [
+      75.8,
+      84.2
+     ],
+     [
+      73.6,
+      84.7
+     ],
+     [
+      77.5,
+      85.6
+     ],
+     [
+      78.1,
+      86.7
+     ],
+     [
+      77.7,
+      88.6
+     ],
+     [
+      75.2,
+      91.1
+     ],
+     [
+      73.1,
+      91.1
+     ],
+     [
+      70.8,
+      89.2
+     ],
+     [
+      72.7,
+      86.4
+     ],
+     [
+      69.2,
+      86.1
+     ],
+     [
+      68.3,
+      89.7
+     ]
+    ],
+    "box": [
+     64.5,
+     81.1,
+     99.8,
+     91.9
+    ],
+    "share": 2.8,
+    "by": "grow"
+   },
+   "kam": {
+    "poly": [
+     [
+      49.4,
+      30.3
+     ],
+     [
+      47.0,
+      25.8
+     ],
+     [
+      45.2,
+      34.7
+     ],
+     [
+      42.8,
+      24.4
+     ],
+     [
+      42.2,
+      27.2
+     ],
+     [
+      41.2,
+      25.3
+     ],
+     [
+      40.9,
+      34.7
+     ],
+     [
+      35.8,
+      50.6
+     ],
+     [
+      35.0,
+      36.7
+     ],
+     [
+      37.8,
+      27.2
+     ],
+     [
+      0.2,
+      26.7
+     ],
+     [
+      0.0,
+      81.4
+     ],
+     [
+      40.8,
+      81.4
+     ],
+     [
+      38.8,
+      66.9
+     ],
+     [
+      36.7,
+      65.6
+     ],
+     [
+      35.6,
+      58.3
+     ],
+     [
+      39.2,
+      44.2
+     ],
+     [
+      42.5,
+      38.6
+     ],
+     [
+      45.9,
+      35.8
+     ],
+     [
+      49.7,
+      37.5
+     ]
+    ],
+    "box": [
+     0.0,
+     24.4,
+     49.7,
+     81.4
+    ],
+    "share": 21.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/gamla-4.jpg"
+}

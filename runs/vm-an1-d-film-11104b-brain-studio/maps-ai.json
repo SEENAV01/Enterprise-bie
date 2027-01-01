@@ -1,0 +1,553 @@
+{
+ "schema": "bie.world-map/1",
+ "made_by": "Claude, step 2 of job an1-d-film-11104b, read off the ruled copies. Patti ki sateh has no flow on purpose: the chhaya's 'pore khula ho to bhaap nikalti rahe' would keep vapour streaming through the shut pore on lines 14-22 (BIE's flow has a start line, no condition); lines 11, 12 and 21 carry the vapour themselves. PS II paas se has no people: a person cannot stand in a structural-biology close-up of the membrane; the thought cloud of L5 takes the empty upper-right stroma.",
+ "look": "One look: thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green with its dark-purple manganese cluster on the lumen face, PQ amber; leaf cells fresh green with faintly translucent walls, guard cells deep green, the cell's watery solution and sap faint clear blue, enzymes soft orange, dissolved molecules small pale beads; the plant a young sunflower-like seedling with broad soft leaves in every world; the leaf and the membrane as matte structural-biology cutaways, the soil block and the bicycle wheel as museum-model cutaways, the terracotta pot on a sunny rooftop ledge as a real photograph.",
+ "worlds": {
+  "PS II paas se": {
+   "picture": "ps2",
+   "type": "cutaway",
+   "at": {
+    "stroma (upar)": [
+     28,
+     14
+    ],
+    "lumen (neeche)": [
+     62,
+     80
+    ],
+    "Thylakoid membrane": [
+     14,
+     47
+    ],
+    "PS II": [
+     50,
+     45
+    ],
+    "PQ": [
+     77,
+     49
+    ],
+    "Electron": [
+     52,
+     40
+    ],
+    "Paani": [
+     44,
+     77
+    ],
+    "O₂": [
+     28,
+     76
+    ],
+    "zyada wali taraf": [
+     14,
+     70
+    ],
+    "zyada": [
+     82,
+     72
+    ],
+    "kam wali taraf": [
+     14,
+     22
+    ],
+    "kam": [
+     48,
+     10
+    ],
+    "purani soch": [
+     80,
+     12
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     80,
+     12
+    ],
+    [
+     24,
+     12
+    ],
+    [
+     76,
+     78
+    ]
+   ]
+  },
+  "Patti ke andar": {
+   "picture": "andar",
+   "type": "cutaway",
+   "at": {
+    "Guard cells": [
+     29,
+     22
+    ],
+    "Patti ki sateh": [
+     66,
+     18
+    ],
+    "CO₂": [
+     29,
+     37
+    ],
+    "kam wali taraf": [
+     40,
+     53
+    ],
+    "kam": [
+     24,
+     68
+    ],
+    "zyada wali taraf": [
+     50,
+     6
+    ],
+    "zyada": [
+     78,
+     6
+    ],
+    "CO₂ ka meter": [
+     7,
+     30
+    ],
+    "Enzymes": [
+     66,
+     51
+    ],
+    "cell ke andar ka ghol": [
+     74,
+     64
+    ],
+    "Paani": [
+     54,
+     56
+    ],
+    "Ghuli cheezein": [
+     78,
+     58
+    ],
+    "Sugar": [
+     77,
+     34
+    ]
+   },
+   "parts": [
+    {
+     "id": "enzyme",
+     "name": "Enzymes",
+     "seen": "",
+     "looks": "the large soft-orange enzyme protein floating in the big cell's watery solution (57-74 x, 38-63 y)",
+     "box": [
+      57,
+      38,
+      74,
+      63
+     ],
+     "inside": [
+      [
+       66,
+       51
+      ],
+      [
+       62,
+       46
+      ],
+      [
+       70,
+       56
+      ]
+     ],
+     "outside": [
+      [
+       54,
+       56
+      ],
+      [
+       78,
+       58
+      ],
+      [
+       66,
+       35
+      ],
+      [
+       66,
+       67
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      54,
+      48
+     ],
+     [
+      55,
+      66
+     ],
+     [
+      68,
+      77
+     ],
+     [
+      80,
+      64
+     ],
+     [
+      88,
+      54
+     ],
+     [
+      76,
+      44
+     ],
+     [
+      62,
+      35
+     ]
+    ]
+   },
+   "from": {
+    "world": "Sookha gamla",
+    "at": [
+     65,
+     52
+    ]
+   },
+   "clear": [
+    [
+     7,
+     30
+    ],
+    [
+     7,
+     62
+    ],
+    [
+     40,
+     5
+    ]
+   ]
+  },
+  "Water stress wala paudha": {
+   "picture": "paudha-1",
+   "type": "cutaway",
+   "at": {
+    "Paudha": [
+     50,
+     30
+    ],
+    "Patti": [
+     59,
+     14
+    ],
+    "Mitti": [
+     50,
+     76
+    ],
+    "Paani": [
+     12,
+     18
+    ],
+    "kam": [
+     24,
+     10
+    ],
+    "kam wali taraf": [
+     12,
+     32
+    ],
+    "zyada": [
+     26,
+     46
+    ],
+    "zyada wali taraf": [
+     76,
+     44
+    ],
+    "Sugar": [
+     78,
+     22
+    ],
+    "Tanaav ka chehra": [
+     88,
+     10
+    ]
+   },
+   "levels": {
+    "mitti ki sateh": 55,
+    "geeli mitti": 70
+   },
+   "clear": [
+    [
+     12,
+     18
+    ],
+    [
+     88,
+     10
+    ],
+    [
+     82,
+     62
+    ]
+   ]
+  },
+  "Patti ki sateh": {
+   "picture": "sateh-4",
+   "type": "cutaway",
+   "at": {
+    "bahar ki hawa": [
+     50,
+     10
+    ],
+    "zyada wali taraf": [
+     22,
+     10
+    ],
+    "zyada": [
+     78,
+     10
+    ],
+    "CO₂": [
+     38,
+     12
+    ],
+    "Stomatal pore": [
+     49,
+     47
+    ],
+    "Guard cells": [
+     45,
+     47
+    ],
+    "Stomata": [
+     49,
+     47
+    ],
+    "Patti": [
+     22,
+     46
+    ],
+    "patti ke andar": [
+     49,
+     67
+    ],
+    "Bhaap": [
+     49,
+     60
+    ],
+    "Paani": [
+     37,
+     66
+    ],
+    "Sugar": [
+     83,
+     72
+    ],
+    "kam wali taraf": [
+     25,
+     76
+    ],
+    "kam": [
+     66,
+     76
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     88,
+     8
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     62,
+     5
+    ]
+   ]
+  },
+  "Sookha gamla": {
+   "picture": "gamla-4",
+   "type": "photo",
+   "at": {
+    "dhoop (upar)": [
+     16,
+     6
+    ],
+    "Roshni": [
+     30,
+     14
+    ],
+    "pattiyan": [
+     50,
+     38
+    ],
+    "Patti": [
+     65,
+     52
+    ],
+    "Gamle ka paudha": [
+     50,
+     74
+    ],
+    "zameen": [
+     22,
+     83
+    ],
+    "zyada wali taraf": [
+     82,
+     12
+    ],
+    "zyada": [
+     68,
+     8
+    ],
+    "kam wali taraf": [
+     78,
+     83
+    ],
+    "kam": [
+     24,
+     52
+    ]
+   },
+   "parts": [
+    {
+     "id": "patti",
+     "name": "Patti",
+     "seen": "side",
+     "looks": "the big wilted leaf hanging down on the right of the plant from its long stalk (60-70 x, 32-71 y)",
+     "box": [
+      60,
+      32,
+      70,
+      71
+     ],
+     "inside": [
+      [
+       65,
+       52
+      ],
+      [
+       64,
+       40
+      ],
+      [
+       66,
+       63
+      ]
+     ],
+     "outside": [
+      [
+       72,
+       50
+      ],
+      [
+       58,
+       52
+      ],
+      [
+       65,
+       76
+      ],
+      [
+       74,
+       30
+      ]
+     ]
+    }
+   ],
+   "levels": {
+    "patti ka upar": 34,
+    "patti ka neeche": 70
+   },
+   "clear": [
+    [
+     84,
+     32
+    ],
+    [
+     16,
+     40
+    ],
+    [
+     86,
+     60
+    ]
+   ]
+  },
+  "Tani cell": {
+   "picture": "cell-1",
+   "type": "cutaway",
+   "at": {
+    "Patti ka cell": [
+     33,
+     46
+    ],
+    "Gamle ka paudha": [
+     76,
+     58
+    ]
+   },
+   "levels": {
+    "bhara cell": 21,
+    "pichka cell": 33
+   },
+   "clear": [
+    [
+     84,
+     14
+    ],
+    [
+     62,
+     14
+    ],
+    [
+     92,
+     74
+    ]
+   ]
+  },
+  "Cycle ki tyre": {
+   "picture": "tyre-4",
+   "type": "cutaway",
+   "at": {
+    "Cycle ki tyre": [
+     18,
+     52
+    ],
+    "tyre ki hawa": [
+     51,
+     24
+    ],
+    "tani tyre": [
+     58,
+     72
+    ]
+   },
+   "clear": [
+    [
+     84,
+     8
+    ],
+    [
+     92,
+     50
+    ],
+    [
+     68,
+     50
+    ]
+   ]
+  }
+ }
+}

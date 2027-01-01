@@ -1,0 +1,129 @@
+{
+ "made": {
+  "ps2": [
+   "ps2.png"
+  ],
+  "paudha": [
+   "paudha-1.png",
+   "paudha-2.png",
+   "paudha-3.png",
+   "paudha-4.png"
+  ],
+  "sateh": [
+   "sateh-1.png",
+   "sateh-2.png",
+   "sateh-3.png",
+   "sateh-4.png"
+  ],
+  "andar": [
+   "andar.png"
+  ],
+  "gamla": [
+   "gamla-1.png",
+   "gamla-2.png",
+   "gamla-3.png",
+   "gamla-4.png"
+  ],
+  "cell": [
+   "cell-1.png",
+   "cell-2.png",
+   "cell-3.png",
+   "cell-4.png"
+  ],
+  "tyre": [
+   "tyre-1.png",
+   "tyre-2.png",
+   "tyre-3.png",
+   "tyre-4.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "paudha-1|paudha-2": {
+   "jump": 3.76,
+   "face": null
+  },
+  "paudha-2|paudha-3": {
+   "jump": 5.3,
+   "face": null
+  },
+  "paudha-3|paudha-4": {
+   "jump": 4.98,
+   "face": null
+  },
+  "sateh-1|sateh-2": {
+   "jump": 4.83,
+   "face": null
+  },
+  "sateh-2|sateh-3": {
+   "jump": 5.67,
+   "face": null
+  },
+  "sateh-3|sateh-4": {
+   "jump": 4.74,
+   "face": null
+  },
+  "gamla-1|gamla-2": {
+   "jump": 5.78,
+   "face": null
+  },
+  "gamla-2|gamla-3": {
+   "jump": 7.77,
+   "face": null
+  },
+  "gamla-3|gamla-4": {
+   "jump": 6.28,
+   "face": null
+  },
+  "cell-1|cell-2": {
+   "jump": 3.38,
+   "face": null
+  },
+  "cell-2|cell-3": {
+   "jump": 3.7,
+   "face": null
+  },
+  "cell-3|cell-4": {
+   "jump": 5.06,
+   "face": null
+  },
+  "tyre-1|tyre-2": {
+   "jump": 2.64,
+   "face": null
+  },
+  "tyre-2|tyre-3": {
+   "jump": 3.07,
+   "face": null
+  },
+  "tyre-3|tyre-4": {
+   "jump": 2.45,
+   "face": null
+  }
+ },
+ "room": {
+  "paudha-1.png": [
+   "left",
+   "top",
+   "bottom"
+  ],
+  "paudha-2.png": [
+   "left",
+   "top",
+   "bottom"
+  ],
+  "paudha-3.png": [
+   "left",
+   "top",
+   "bottom"
+  ],
+  "paudha-4.png": [
+   "left",
+   "top",
+   "bottom"
+  ],
+  "andar.png": [
+   "right",
+   "bottom"
+  ]
+ }
+}
