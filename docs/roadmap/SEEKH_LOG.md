@@ -9312,6 +9312,26 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 11:40 · A heading BIE had never met, made by BIE alone; and the lines that told nothing shown anew (`sudhaar`, `tasveer_karo`)
+
+- **The question.** Everything of the last week was built on headings that had been looked at line by line. What does BIE do alone with one it has never met? Heading 11.10.4 "Water" (Biology 11, 150 lines, four films), each step laid as BIE's own list names it, nothing mended on the way. One film of it (part b, 41 lines).
+- **The steps:** what is to be seen on each word 16.4 minutes; the slip 6.3; twenty pictures for all four films 18.0 (22 drawn, 19 taken, looked at: good); the film. It was made twice, the first time through a mistake of Claude's (laid before the pictures were there, so that it had its own drawn):
+
+  | | own pictures, each in four states | the heading's pictures, one state each |
+  | --- | --- | --- |
+  | minutes | 60.4 | 15.9 |
+  | tokens, million | 16.5 | 2.8 |
+  | lines understood with the sound off (of 41) | 15 | 7 |
+
+- **Read:** to prepare a heading's pictures once makes its film four times as fast and six times as cheap; and it took from it what it needs most. A pore that is always open cannot shut on its word. The states of a thing have to be ordered with the heading (next entry).
+- **The same eyes on other kinds of film:** a told chain (11.7.2 b) 20 of 31 lines, a numerical by the measuring worlds (2.4 g) 34 of 46. The painted film is the weakest of BIE's by far.
+- **What was wrong in it, by kinds (41 lines looked at):** the wrong thing lit, or a scrap of it; "less" and "stopped" shown as a thing that comes; words that stand in the air or outlive their line; a length where an area is meant; a change that comes on no word. Code had guessed each from free words.
+- **Experiment.** Problem: the guesses. Baseline: 15 of 41. Hypothesis: one who did not understand says best what was missing; given his sentence, the maker writes the line in a few exact words and code does just that. What the form lacked for a painting was built first (a number of things that changes, what becomes of a thing that goes, things that become others, the drawn states, what presses on its wall, a place that no map has). Related work: a repair that is told where a film failed mends 78 % in one try (OmniManim, arXiv 2605.15585, its own measure); a model that judges its own answer is not to be trusted (survey, arXiv 2603.04445), so the one who looks is not the one who made it.
+- **Tried in the workspace** with a form written by Claude for 22 of the 26 lines ("Claude's sample, not BIE output"): each new word of the form does on the page what it says. Not measured yet: BIE's own maker, and the same eyes before and after. That is the next job (the same film gone on from), and the number decides.
+- **Cost of the step, expected:** one message of 24 thousand letters in place of thirteen readings of BIE's own code (the plan of the first film: 9.9 million tokens).
+- **Also in this change:** a picture is looked at while the next is drawn; a picture that lacks only its two levels of water is kept after the second try; a long line under the film takes the width beside the place's name. The MP4's mended clock is proven on the studio machine: 7.1 and 4.0 minutes, no empty stretch.
+- **Maturity:** IMPLEMENTED, with tests. No run of BIE's has used it yet.
+
 ## 1 January 2027, 09:00 · The first Physics film seen whole, and what its eye asks (film 2.4 g, 46 lines), and the cloud of a wrong thought
 
 - **Seen:** all 46 lines of film 2.4 g in its own place, from the MP4 rendered with the mended clock (branch jaan83). The sum is right, each number comes when it is said, and the ball, the scale and the board say the same. It went to Navin as a test film (08:45); no verdict yet.
