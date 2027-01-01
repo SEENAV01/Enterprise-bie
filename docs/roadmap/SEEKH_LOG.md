@@ -9312,6 +9312,12 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:41 · A curve by its law, with the book as its witness (TG-223)
+
+- **Why:** 96 of the 1,187 ideas ask for a curve (Biology 14, Physics 27, Chemistry 36, Geography 19). BIE drew any curve, but by points, and in job an1-a the writer made the points of both his curves up ("srot": "shakl").
+- **Built (IMPLEMENTED with tests, branch jaan91):** seven laws, no subject named. Code sets a point where a straight line would be farthest from the law: the line drawn is within about a hundredth of its height of the law for all seven (test), with at most 48 points. A law with the book's numbers needs a reading of the book's own; the oxygen curve with its half at 26.6 mm Hg and n = 2.7 gives 75 at 40 and 97 at 104, as the khaka of Biology 14 asks; with a half at 60 it is refused.
+- **Next:** a run of BIE in which its writer uses it.
+
 ## 1 January 2027, 13:38 · The first way that was missing whole: sizes from an atom to a man (TG-222)
 
 - **Why this one:** in the list of what Biology needs (`taiyaari.book`) three ways were missing altogether. This one stands in 11 ideas of 4 chapters, and comes back in Chemistry (atoms) and Physics (orders of magnitude).

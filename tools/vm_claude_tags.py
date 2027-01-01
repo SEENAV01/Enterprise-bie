@@ -247,13 +247,17 @@ another thing's motion there: add yours to the soch file, beside "kiska": "gati_
 
 BINDU_CURVE = "A curve is given by its points (below);"
 BINDU_SHAPE = """A CURVE OF THIS HEADING IS GIVEN BY ITS POINTS (it has no motion model). In the soch file, beside
-"baatein": "gati_aur": {"rate": {"naam": "kaam ki raftaar roshni ke saath", "points": [[0, 0], [10, 7], [20, 10], [30, 10]], "srot": "shakl"}}, its key in
-small letters, 3 to 24 points [along, up] from left to right, at most eight curves; and "kiska": {"Rate ki curve": "rate", "B": "rate"} says which of
+"baatein": "gati_aur": {{"rate": {{"naam": "kaam ki raftaar roshni ke saath", "points": [[0, 0], [10, 7], [20, 10], [30, 10]], "srot": "shakl"}}}}, its key in
+small letters, 3 to 24 points [along, up] from left to right, at most eight curves; and "kiska": {{"Rate ki curve": "rate", "B": "rate"}} says which of
 them each curve is, and each dot that stands on it. "srot": "kitab" when the points are the book's or the script's own numbers; "shakl" when only the
 shape is known: then give a graph from 0 to 10 or so, and BIE writes no number along its axes. BIE joins the points smoothly and never above them, so put a
 point at every turn, and two level ones where it stays level. A graph the lines draw by parts ("B tak") is one curve, drawn up to there by its tak ("12", "3 hafte":
 in the axis's own words). Several curves on one graph are several things, each with its own points. A tangent stands at one place of such a curve; no area under it is drawn. A year's
-rain, a price, a class's marks, a dose are given so."""
+rain, a price, a class's marks, a dose are given so.
+WHERE THE CURVE HAS A LAW, say the law in the place of "points" and make up no point: "kanoon": {{"kya": "hill", "had": 100, "aadha": 5, "se": 0, "tak": 40,
+"gawah": [[10, 67]]}} (how much a medicine helps, against its dose). "gawah" is what the book itself reads off the curve; "srot": "kitab" needs one at least, and BIE refuses a law that does not
+go there. The laws:
+{laws}"""
 
 LIKHA_NAHI = """BIE's code drew the measuring worlds from your form in {work}. These lines it could not draw as you mean them; the reason stands
 after each:
@@ -390,7 +394,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
     from bie.brain import patra, sawaal, soch_karo
-    from bie.brain.saancha import gati
+    from bie.brain.saancha import gati, kanoon
     path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
     rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
     example = "(none)"
@@ -403,7 +407,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=(SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "") + SOCH_NAAP.format(
-                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE))
+                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())))
 
 
 def banavat_task() -> str:
