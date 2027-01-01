@@ -82,6 +82,18 @@ class WhatIsNotSoYet(unittest.TestCase):
         lines, _, _ = film(rows, [KHADI, GEND])
         self.assertEqual([e["likho"] for n in ("1", "2") for e in lines[n] if "likho" in e], ["“bhaari = tez” ?", "dono saath"])
 
+    def test_how_much_an_area_is_waits_for_the_line_that_finds_it(self):
+        axes = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 6, "y_se": 0, "y_tak": 8, "x_naam": "t (s)", "y_naam": "v (m/s)"}}
+        box = {"naam": "Dabba", "card": "naap.kshetra", "par": "Axes", "maan": {"y0": 5, "m": 0, "se": 0, "tak": 4}}
+        fill, found = ("Line ke neeche ek dabba bharta hai, oonchai 5 aur chaudai 4", pal("dabba bharta", "Dabba", "bharna-khaali", "0 se 4 s tak bhare", "4 s")), ("Toh area 5 into 4, yaani 20 hua", pal("5 into 4", "Dabba", "naapna", "area naapo"))
+        for naam, prop, hid, shown in (("area = b × h = bh", "naam", "", "area = b × h = bh"), ("+20 m", "ank", 0, 1)):
+            last = found if prop == "ank" else ("Toh area b into h, yaani bh hai", pal("b into h", "Dabba", "chamakna", "dabba chamke"))
+            lines, _, after = film([fill, last], [axes, dict(box, maan=dict(box["maan"], naam=naam))], {})
+            self.assertEqual([after[i]["Dabba"]["maan"][prop] for i in (1, 2)], [hid, shown], naam)
+            self.assertEqual([e["shabd"] for e in lines["2"] if prop in (e.get("maan") or {})], ["20" if prop == "ank" else "bh"])
+        _, _, alone = film([fill, ("Yahan kuchh aur", pal("aur", "Dabba", "chamakna", "dabba chamke"))], [axes, dict(box, maan=dict(box["maan"], naam="area = b × h = bh"))], {})
+        self.assertEqual(alone[1]["Dabba"]["maan"]["naam"], "area = b × h = bh")      # no line says it: it stands there from the start
+
     def test_a_straight_line_is_drawn_as_far_as_it_is_straight(self):
         axes = {"naam": "Axes", "card": "naap.graph", "maan": {"x_se": 0, "x_tak": 6, "y_se": 0, "y_tak": 20, "x_naam": "t (s)", "y_naam": "x (m)"}}
         line = {"naam": "Lakeer", "card": "naap.tukde", "par": "Axes", "maan": {"x1": 0, "y1": 0, "x2": 4, "y2": 12, "x3": 6, "y3": 8, "kone": 3, "tak": 6}}

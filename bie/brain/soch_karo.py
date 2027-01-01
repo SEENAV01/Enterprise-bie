@@ -476,6 +476,19 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     return out
 
 
+def _jawab(naam) -> str:
+    """What the words on an area find: the number of "+12 m", the "uT" of "area = u × T = uT"; "" when they find nothing ("pattiyan", "4.5 m?")."""
+    naam = str(naam or "").strip()
+    m = re.search(r"(?<![\w.])[+−-]?(\d+(?:\.\d+)?)\s*[a-zA-Z²³⁻¹ /]*$", naam)
+    return m.group(1) if m else naam.rsplit("=", 1)[1].strip() if "=" in naam and "?" not in naam else ""
+
+
+def _bola_kab(key: str, text: str) -> str | None:
+    """The words of the line by which it says what was found, None when it does not."""
+    m = re.search(rf"(?<![\w.]){re.escape(key)}(?![\w²³]|\.\d)", text)
+    return m.group(0) if m else None
+
+
 SOCHTE = re.compile(r"(?i)\b(?:aksar|log|hum|kai)\b[^.;]*\b(?:sochte|samajhte|samajh\s+lete|maan\s+lete)\b")
 SEEDHI = re.compile(r"(?i)\bseedhi\s+(?:\S+\s+)?(?:line|lakeer|rekha)\b")
 SPEED, VELOCITY = re.compile(r"(?i)\b(?:speed|chaal|raftaar)\b"), re.compile(r"(?i)\bvelocit|\bveg\b")
@@ -1964,7 +1977,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             next(x for x in spec["cheezein"] if x["naam"] == k)["maan"]["naam"] = ""
     baaki: dict = {}
     ready, hatao, gaye, soye, dekhe, abhi = [], {}, set(), {}, set(), {}
-    ank_tha, asli_naam, v0_tha = {}, {}, {}
+    ank_tha, asli_naam, v0_tha, ruka_naam = {}, {}, {}, {}
     poora_tak = {}                                       # how far each curve can be drawn: as far as its thing's motion goes
     for x in cheezein:
         if x.get("card") in kiski.VAKRA and x["naam"] in world:
@@ -2609,6 +2622,29 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
             elif c in asli_naam and (VELOCITY.search(texts[n - 1]) or to is not None and float(to) < 0):
                 p["tak"] = dict(p.get("tak") or {}, naam=asli_naam.pop(c))
                 vastu.change(world, c, {"naam": p["tak"]["naam"]})
+        for c, x in world.items():                       # how much an area is stands in it when the voice has found it, not as it is filled: "+12 m" over "height 3 aur width 4" (2.3 h lines 11 and 25; TG-170)
+            if x["card"]["id"] not in ("naap.kshetra", "naap.tikona") or not x["maan"].get("dikhe"):
+                continue
+            if c in ruka_naam:
+                band_, khule_, key = ruka_naam[c]
+            elif float(x["maan"].get("ank") or 0):       # its number worked out by the card itself
+                likha_ = next((g["text"] for g in vastu.draw(x["card"], dict(x["maan"], dikhe=1), vastu._chain(world, x)[3]) if g["kind"] == "text" and re.search(r"\d", g["text"])), "")
+                band_, khule_, key = {"ank": 0}, {"ank": x["maan"]["ank"]}, _jawab(likha_)
+            else:
+                band_, khule_, key = {"naam": ""}, {"naam": str(x["maan"].get("naam") or "")}, _jawab(x["maan"].get("naam"))
+            if not key:
+                continue
+            at_, mine_ = _bola_kab(key, texts[n - 1]), [p for p in moments if p["cheez"] == c and p["kriya"] != "mitna"]
+            if c not in ruka_naam and c not in the_ and mine_ and at_ is None and any(_bola_kab(key, t) is not None for t in texts[n:n + 2]):
+                ruka_naam[c] = (band_, khule_, key)
+                mine_[0]["tak"] = dict(mine_[0].get("tak") or {}, **band_)
+                vastu.change(world, c, band_)
+            elif c in ruka_naam and at_ is not None:
+                del ruka_naam[c]
+                for p in mine_:                          # "3 into 4" is measured, and "12 hua" is two words later
+                    p["tak"], p["bina_ank"] = {k: v for k, v in (p.get("tak") or {}).items() if k not in khule_}, 1
+                moments.append({"shabd": at_, "cheez": c, "kriya": "dikhna", "tak": khule_})
+                vastu.change(world, c, khule_)
         ank_tha = {c: float(x["maan"]["maan"]) for c, x in world.items() if x["card"]["id"] in ("naap.ank", "naap.meter", "naap.bindu", "naap.nishan")}
         moments.sort(key=lambda p: soch_film.soch_place(texts[n - 1], p.get("shabd")))      # as the words are said: a curve that comes on a later word brings its graph then, and the point before it brought its own
         ready.append({"n": n, "hatao": hatao[n], "pal": moments, "maan": row.get("maan") or [], "aam": aam, "kahe": kahe, "jagah": seats.get(n) or {}})
@@ -3574,7 +3610,7 @@ def aaj_ka(stored: dict | None, soch_run: dict | None, chhaya_run: dict | None, 
     return dict(stored, films=dict(stored.get("films") or {}, **{film: new})) if new["karo"]["duniya"] else stored
 
 
-JHOOTHI = re.compile(r"asked for and the one drawn|spoken of and it has none|spoken of and on the line drawn|no moment of this motion|two values at once|par pucha hai")
+JHOOTHI = re.compile(r"asked for and the one drawn|spoken of and it has none|spoken of and on the line drawn|no moment of this motion|two values at once|par pucha hai|code cannot read how far")
 
 
 def adhoori(coded: dict) -> dict:

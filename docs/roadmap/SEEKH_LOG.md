@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 06:22 · Two more films of 2.3 looked at blind (h and j), and the "why" of 11.6 (job bi10-c, 2.8 minutes, ₹0)
+
+- **2.3 h and j, 58 lines that code makes:** of those it called whole, one untrue ("badlav hamesha lagaataar hota hai" over a graph with a step) and two that told an answer a line early (TG-195). With the four films before: 204 lines, 7 untrue, 5 early.
+- **Changed besides:** a line that asks for a change which code cannot read ("corner gol ho jaaye") now goes to a maker; before, the corner would have stood there under the word SMOOTH.
+- **Open:** a corner that becomes round is no picture of code yet (7 lines of 2.3 j); a board with one line on it is mostly empty; a name may lie on another name at the end of a line.
+- **11.6 part c, its three questions of "why":** all three have a deeper layer now (two of three before): the one that fell over the name of its source came back whole, as #715 meant it to.
+
 ## 1 January 2027, 06:13 · The Physics slice was made by old code, and the page's loop can die (job ph35-a, 66 minutes, ₹0)
 
 - **Run:** film 2.4 g (46 lines), its first time on the studio machine. **It is not shown to Navin:** it is not the film that was rehearsed. It stands on a dark ground with small dots, not in its place with the building.
