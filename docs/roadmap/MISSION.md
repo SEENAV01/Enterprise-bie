@@ -1,443 +1,463 @@
-# BIE ka mission: 23 charan, ek raasta, BIE taiyaar
+# BIE ka mission: 23 stage, ek raasta, BIE taiyaar
 
-Taaza: 1 January 2027, 19:03. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". Yeh 18 kaam wali list ki jagah hai. Ek samay ek hi charan khula; kram sirf Navin ki haan se badle. Abhi khula: charan 0. Navin ki haan is list par (F1) abhi baaki.
+Taaza: 1 January 2027, 20:19. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Yeh 18 kaam wali list ki jagah hai. Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 0. Navin ki haan is list par (F1) abhi baaki.
 
-## Kram par taala
+## Order par lock
 
 1. Ek samay ek hi kaam khula. Uska goal poora hone tak agla nahi.
-2. Koi naya vichaar aaye to baad ke dabbe mein likha jaayega. Us par kaam nahi.
-3. Kram sirf aapki haan se badlega.
-4. Kisi charan mein do koshish fail ho to main rukunga aur aapse baat karunga.
-5. Har tareeka aisa bane jo doosri heading aur doosre vishay mein bhi chale. Isliye charan 6 mein anjaan heading hai.
-6. Report mein sirf teen baatein: kaunsa kaam, goal mila ya nahi, saboot kya hai.
+2. Koi naya idea aaye to baad ki list mein likha jaayega. Us par kaam nahi.
+3. Order sirf aapki haan se badlega.
+4. Kisi stage mein do koshish fail ho to main rukunga aur aapse baat karunga.
+5. Har tareeka aisa bane jo doosri heading aur doosre subject mein bhi chale. Isliye stage 6 mein unseen heading hai.
+6. Research, course aur naye AI ki khabar sirf us kaam ke liye padhi jaayegi jo khula hai aur atka hai.
+7. Report mein sirf teen baatein: kaunsa kaam, goal mila ya nahi, proof kya hai.
 
 ## Ek heading, paanchon output
 
-Ek hi heading par sab kuchh poora karna. Yahin BIE ka asli namuna banega.
+Ek hi heading par sab kuchh poora karna. Yahin BIE ka asli sample banega.
 
-### Charan 0: Mez saaf, kram par taala
+### Stage 0: Mez saaf, order par lock
 
-- Goal: Koi adhoora code khula na ho, aur kram aapki haan ke bina badal na sake.
-- Navin dekhenge: Yahi list. Aur ek saboot: galat number ka code BIE mein judne se ruk gaya.
+- Goal: Koi adhoora code khula na ho, aur order aapki haan ke bina badal na sake.
+- Navin dekhenge: Yahi list. Aur ek proof: galat number ka code BIE mein judne se ruk gaya.
 - Faisle: F1
 - Purani lists ke 4 kaam isi mein.
 
-0.1 GitHub par ruke hue do code hisse BIE mein jodna. Poora tab: dono jud gaye (1 January, 18:52). [Ho gaya]
-0.2 Aaj bane Chemistry, Physics aur History ke auzaar jaanch karake jodna, phir un par kaam band. Poora tab: GitHub ki jaanch paas ho aur code jud jaaye. [Kuchh bana hai]
-0.3 Studio ki machine par pehle se lage kaamon ka natija sambhaal kar rakhna, naya kaam na lagana. Poora tab: chaaron natije rakh liye, kisi par aage kaam nahi. [Kuchh bana hai]
-0.4 Kram ka taala: ek file mein khule kaam ka number; jis code par woh number na ho, woh na jude. Poora tab: jaanbujhkar galat number diya aur BIE ne roka. [Abhi nahi bana]
-0.5 Baad ka dabba: naya vichaar, mera ho ya aapka, wahan likha jaaye; us par kaam nahi. Poora tab: dabba list ke saath dikhe. [Abhi nahi bana]
-0.6 Purani saari lists ko isi list mein milana. Poora tab: har khule purane kaam par yahan ka number ho. [Ho gaya]
+0.1 GitHub par ruke hue do code hisse BIE mein jodna. Poora tab: dono jud gaye (1 January, 18:52). [Ho gaya; Chala hua raasta] Kaise: jaanch paas thi, seedha joda
+0.2 Aaj bane Chemistry, Physics aur History ke tools jodna, phir un par kaam band. Poora tab: jud gaye (1 January, 20:18); un par kaam band. [Ho gaya; Chala hua raasta] Kaise: GitHub ki saari jaanch paas thi
+0.3 Studio ki machine par pehle se lage kaamon ka result rakhna, naya kaam na lagana. Poora tab: saare results rakh liye, kisi par aage kaam nahi. [Kuchh bana hai; Chala hua raasta] Kaise: result aate hi utaar kar sambhaal kar rakhna
+0.4 Order ka lock. Poora tab: jaanbujhkar galat number diya aur BIE ne roka. [Abhi nahi bana; Raasta pata hai] Kaise: ek file mein khule kaam ka number; code jodne wala program us file se milaye, na mile to ruk jaaye
+0.5 Baad ki list. Poora tab: naya idea dabbe mein dikhe, kaam mein nahi. [Abhi nahi bana; Raasta pata hai] Kaise: ek file; mera ya aapka naya idea tareekh ke saath wahin likha jaaye
+0.6 Purani lists, vision, aapki baatein aur khule niyam is list se milana. Poora tab: har khuli cheez yahan mile. [Ho gaya; Chala hua raasta] Kaise: vision file, 3 November ka samjhauta, roadmap ke faisle, poori chat ka naksha, kitaab aur script par aapki baatein padhi; lagbhag 20 chhooti cheezein jodi
 
-### Charan 1: Ek film jo bina awaaz samajh aaye
+### Stage 1: Ek film jo bina awaaz samajh aaye
 
 - Goal: Heading 11.10.4 (paani ki kami) ke doosre hisse ki film, 41 lines. Bina awaaz dekhne wala kam se kam 37 samjhe.
 - Navin dekhenge: Yeh film, chahe pehli koshish achhi ho ya kharab. Saath mein kaunsi line samajh aayi, kaunsi nahi.
 - Purani lists ke 50 kaam isi mein.
 
-1.1 Pichhli do koshishon ki har line ka kaaran likhna: 41 mein 15, phir 7 hi kyun samajh aayi. Poora tab: 41 lines ke aage ek-ek kaaran. [Kuchh bana hai]
-1.2 Film ka form aaj ki jaanch se dobara guzaarna: har line par kaun, kya, kis shabd par. Poora tab: code koi kami na bataye. [Kuchh bana hai]
-1.3 Tasveeron ki maang theek karna: har cheez ki jagah, jo uthti hai woh alag, aur haalat (stomata khula ya band, patti tani ya latki). Poora tab: 41 lines ki koi cheez bina jagah ke na ho. [Kuchh bana hai]
-1.4 Tasveerein banana aur unke hisse pehchaanna. Poora tab: har naam apne hi hisse par lage. [Kuchh bana hai]
-1.5 Abhyaas: film yahin bina kharch chalana aur main har line khud dekhun. Poora tab: main har line ke aage likh sakun ki kya hota dikh raha hai. [Kuchh bana hai]
-1.6 Jo line abhyaas mein na dikhe, uska tareeka theek karna, sirf woh line nahi. Poora tab: wahi kami kisi doosri heading ke abhyaas mein bhi na aaye. [Abhi nahi bana]
-1.7 Asli film studio ki machine par banana. Poora tab: film aur MP4 dono poore, kahin khaali screen nahi, har kaam apne shabd par. [Abhi nahi bana]
-1.8 Bina awaaz dekhne wale ki jaanch; jo line na samjhe, sirf wahi ek baar dobara bane. Poora tab: 41 mein 37 ya zyada. [Abhi nahi bana]
-1.9 Science ki jaanch main khud kitaab ke saath karun. Poora tab: ek bhi galat line ya galat drishya nahi. [Abhi nahi bana]
-1.10 Do koshish mein 37 na aaye to rukna aur aapse baat karna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Abhi nahi bana]
+1.1 Pichhli do koshishon ki har line ka reason likhna. Poora tab: 41 lines ke aage ek-ek reason. [Kuchh bana hai; Chala hua raasta] Kaise: dono filmon ki jaanch ka record hai; line, kya dikha, kya samjha gaya, teenon saath rakh kar
+1.2 Form dobara jaanchna: har line par kaun, kya, kis shabd par. Poora tab: code koi kami na bataye. [Kuchh bana hai; Chala hua raasta] Kaise: wahi form, aaj ki jaanch se; writer sirf woh line badle jo code pakde
+1.3 Tasveeron ki order list: har cheez ki jagah, uthne wali cheez alag, aur state (stomata khula ya band, patti tani ya latki). Poora tab: kisi line ki cheez bina jagah ke na ho. [Kuchh bana hai; Raasta pata hai] Kaise: naya code aaj bana hai jo order list mein jagah aur state khud likhta hai; pehli baar isi par chalega
+1.4 Tasveerein banana, hisse pehchaanna. Poora tab: har naam apne hi hisse par lage. [Kuchh bana hai; Chala hua raasta] Kaise: Codex banaye, code har hisse ki boundary nikaale, galat ho to wahi tasveer dobara
+1.5 Rehearsal: film yahin bina kharch chalana, main har line dekhun. Poora tab: main har line ke aage likh sakun ki kya hota dikh raha hai. [Kuchh bana hai; Chala hua raasta] Kaise: asli form aur asli tasveer par film yahan banti hai, studio se pehle
+1.6 Jo line na dikhe, uska tareeka theek karna. Poora tab: wahi kami doosri heading ke rehearsal mein bhi na aaye. [Abhi nahi bana; Raasta pata hai] Kaise: reason ke hisaab se code badalna, phir 11.2 aur 11.5 ke bane form par bhi chala kar dekhna
+1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Abhi nahi bana; Chala hua raasta] Kaise: yeh raasta 16 minute mein chal chuka hai
+1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Abhi nahi bana; Raasta khojna hai] Kaise: sabse bada sawaal yahi hai: tasveer wali lines pehle 68 mein 11 samajh aayi. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
+1.9 Science ki jaanch kitaab ke saath. Poora tab: ek bhi galat line ya scene nahi. [Abhi nahi bana; Chala hua raasta] Kaise: main khud line-dar-line; doosra AI alag se
+1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: film dono baar aapko dikhegi, main chupchaap teesri koshish nahi karunga
 
-### Charan 2: Ek heading poori: film, khel, notes
+### Stage 2: Ek heading poori: film, game, jeeti jaagti kitaab
 
-- Goal: 11.10.4 ki chaaron filmein, uska khel aur uske notes, teenon ek hi vigyan model se.
-- Navin dekhenge: Ek hi page: chaar filmein, khel, notes. Tablet aur phone dono par.
+- Goal: 11.10.4 ki chaaron filmein, uska game aur uske notes, teenon ek hi science model se.
+- Navin dekhenge: Ek hi page: chaar filmein, game, notes. Tablet aur phone dono par.
 - Faisle: F2, F3, F5, F10
 - Purani lists ke 48 kaam isi mein.
 
-2.1 Baaki teen filmein usi raaste se. Poora tab: har film mein 10 mein 9 lines bina awaaz samajh aayein. [Abhi nahi bana]
-2.2 Chaaron filmon ko jodna: wahi paudha, wahi rang, wahi naam. Poora tab: chaaron lagataar dekhne par koi cheez bina kaaran na badle. [Abhi nahi bana]
-2.3 Khel BIE khud likhe aur banaye, film wali hi duniya par. Poora tab: bachcha kuchh badle, anjaam dekhe, galat par duniya bigde, aur naye haal par dobara poochha jaaye. [Kuchh bana hai]
-2.4 Khel ki jaanch: sirf screen padhkar ya andaaze se koi paas na ho. Poora tab: main shuru se ant tak khelun; andaaze wala khiladi fail ho. [Kuchh bana hai]
-2.5 Khel mein kaun sa hissa chhupa hai aur kaun kya kar sakta hai, yeh do khaane jodna. Poora tab: kam se kam ek sawaal ka jawab dekhne se nahi, sochne se mile. [Abhi nahi bana]
-2.6 Notes: har vaakya ke paas uska apna drishya, chhuo to chale. Poora tab: koi vaakya bina drishya ke nahi, koi drishya galat vaakya par nahi. [Kuchh bana hai]
-2.7 Notes mein har KYUN ke neeche ek aur gehri parat, aur har galat soch chal kar toote. Poora tab: dono doosre reader se paas hon. [Kuchh bana hai]
-2.8 Notes akele kaafi hon. Poora tab: sirf notes padhkar ek kamzor reader 10 mein 9 sawaal sahi kare. [Abhi nahi bana]
-2.9 Teenon ko ek page par lana, phone aur tablet par chala kar dekhna. Poora tab: kahin line kate nahi, atke nahi. [Abhi nahi bana]
-2.10 Aapki jaanch. Pass hone par is heading ko namuna bana kar taala. Poora tab: aapki haan; aage har badlaav is namune se milaya jaaye. [Abhi nahi bana]
+2.1 Baaki teen filmein usi raaste se. Poora tab: har film mein 10 mein 9 lines. [Abhi nahi bana; Raasta pata hai] Kaise: stage 1 ka tareeka bina badle
+2.2 Chaaron filmon ko jodna. Poora tab: wahi paudha, wahi rang, wahi naam chaaron mein. [Abhi nahi bana; Raasta pata hai] Kaise: heading ki tasveerein ek baar; code chaaron filmon ke naam aur rang milaye
+2.3 Game BIE khud likhe aur banaye, film wali duniya par. Poora tab: bachcha kuchh badle, anjaam dekhe; galat par duniya bigde; naye haal par dobara poochha jaaye. [Kuchh bana hai; Chala hua raasta] Kaise: 11.6 aur 11.6.2 ke game isi raaste se bane
+2.4 Pehle andaaza, phir chalao, phir kyun: bachcha vaigyanik ki tarah. Poora tab: kam se kam do sawaal jinka jawab chalaye bina na mile. [Kuchh bana hai; Raasta pata hai] Kaise: model mein shart badalna chalta hai; andaaza pehle likhwana jodna hai
+2.5 Koi sirf screen padhkar ya andaaze se paas na ho. Poora tab: andaaze wala player fail ho, samajhne wala paas. [Kuchh bana hai; Raasta pata hai] Kaise: do nakli player: ek andaaza lagaye, ek samajh kar khele
+2.6 Kuchh chhupa ho, aur har cheez ka kaam tay ho. Poora tab: kam se kam ek sawaal sochne se hi khule. [Abhi nahi bana; Raasta pata hai] Kaise: game ke form mein do khaane: kya chhupa hai, kaun kya kar sakta hai
+2.7 Notes: har sentence ka apna scene, aur kitaab khud aage badhaye. Poora tab: har sentence par scene; bachcha shuru se ant tak bina bhatke pahunche. [Kuchh bana hai; Chala hua raasta] Kaise: 11.6 ke ek hisse par chala; chhuo to chale bana hai, khud aage badhna jodna hai
+2.8 Notes ki gehraai: kitaab ki baat, uska kyun, uski hadd, aur jo us par khada hai. Poora tab: har badi baat par chaar layer. [Kuchh bana hai; Raasta pata hai] Kaise: do layer bani hain; baaki do ke liye writer alag se likhe, doosra reader jaanche
+2.9 Andar jao: cheez ko chhuo, uske andar jao, wapas usi pal. Poora tab: is heading ki do cheezein (stomata, patti ki cell). [Abhi nahi bana; Raasta pata hai] Kaise: PS II aur hydrogen atom ka sample bana tha; wahi tareeka BIE mein
+2.10 Mushkil shabd bolkar aur dikhakar, asli duniya ki baat source ke saath, galat option par "yeh kyun galat". Poora tab: teenon is heading mein hon. [Kuchh bana hai; Raasta pata hai] Kaise: shabd aur galat soch ka hissa bana hai; asli duniya ki baat ke liye source wali suchi
+2.11 Notes se akele samajh aaye. Poora tab: sirf notes padhkar kamzor reader 10 mein 9 sawaal sahi kare. [Abhi nahi bana; Raasta pata hai] Kaise: aisa AI reader jise film nahi dikhayi gayi
+2.12 Notes ki PDF, aur saste phone par chalna. Poora tab: teenon cheezein ek saste phone ke naap par bina atke. [Abhi nahi bana; Raasta pata hai] Kaise: bhaari 3D ki jagah halki tasveer apne aap aaye
+2.13 Aapki jaanch, phir lock: yeh heading sample. Poora tab: aapki haan; aage har code badlaav se pehle yeh sample dobara chale. [Abhi nahi bana; Chala hua raasta] Kaise: pehle bhi chaar filmein aise hi lock hui hain
 
-### Charan 3: Galat science bahar na jaaye
+### Stage 3: Galat science bahar na jaaye
 
-- Goal: Har line ke do gawah hon. Jahan gawah na mile, line ruk jaaye.
-- Navin dekhenge: Main jaanbujhkar galat lines daalunga. Aap dekhenge ki BIE ne kitni pakdi aur kitni sahi line par jhootha ilzaam lagaya.
+- Goal: Har line ke do source hon. Jahan source na mile, line ruk jaaye.
+- Navin dekhenge: Main jaanbujhkar galat lines daalunga. Aap dekhenge kitni pakdi, aur kitni sahi line par jhootha ilzaam laga.
 - Faisle: F12
 - Purani lists ke 32 kaam isi mein.
 
-3.1 Har line ko chhote daavon mein todna: kaun, kise, kya, kis shart par. Poora tab: 11.10.4 ki har line ke daave likhe hon. [Kuchh bana hai]
-3.2 Pehla gawah kitaab: line, table, aur figure ke andar likhi baat bhi. Poora tab: har daave ke aage kitaab ki jagah, ya 'kitaab mein nahi'. [Kuchh bana hai]
-3.3 Doosra gawah: har vishay ke liye bharosemand jagahon ki suchi, licence ke saath. Poora tab: jo daava kitaab mein nahi, uska doosra gawah mile ya line ruke. [Abhi nahi bana]
-3.4 Likhne wala aur jaanchne wala alag-alag bina dekhe bharein, code dono milaye. Poora tab: jahan dono alag hon wahi line saamne aaye. [Abhi nahi bana]
-3.5 Film ke drishya ki science: disha, ginti, charge, atom, kiske baad kya. Poora tab: galat disha ya galat ginti wala drishya code khud roke. [Kuchh bana hai]
-3.6 'Hamesha', 'sirf', 'kabhi nahi' jaisi shart aur badle hue naam pakadna. Poora tab: aisi har line alag se jaanchi jaaye. [Abhi nahi bana]
-3.7 Sach ki almaari: ek baar jaancha daava agli film aur agli kitaab mein dobara jaanchna na pade. Poora tab: wahi daava doosri heading mein bina kharch paas ho. [Abhi nahi bana]
-3.8 Parakh: galat aur sahi lines ki bank par chalana. Aaj 56 galat mein 48 pakdi, par 30 sahi mein 15 par jhootha ilzaam. Poora tab: 10 mein 9 galat pakde, aur 10 sahi mein 1 se zyada par ilzaam nahi. [Kuchh bana hai]
-3.9 Yahi pehra 11.10.4 ki film, khel aur notes par chalana. Poora tab: jo mile woh theek, aur dobara chalane par kuchh na mile. [Abhi nahi bana]
+3.1 Har line ko chhote claims mein todna: kaun, kise, kya, kis shart par. Poora tab: 11.10.4 ki har line ke claims likhe hon. [Kuchh bana hai; Raasta pata hai] Kaise: form mein kaun-kya pehle se hai; shart ka khaana jodna
+3.2 Pehla source kitaab: line, table, aur figure ke andar likhi baat bhi. Poora tab: har claims ke aage kitaab ki jagah, ya "kitaab mein nahi". [Kuchh bana hai; Raasta pata hai] Kaise: kitaab ke sentence se milaan chalta hai; figure ke shabd jodne hain
+3.3 Doosra source: har subject ki bharosemand jagahon ki suchi. Poora tab: jo kitaab mein nahi, uska source mile ya line ruke. [Abhi nahi bana; Raasta khojna hai] Kaise: raasta: khuli science ki jagahein, doosri NCERT kitaabein, hisaab. Plan B: aisi line ko main khud jaanchun, ya hata dun
+3.4 Likhne wala aur jaanchne wala alag-alag bina dekhe bharein, code milaye. Poora tab: jahan alag hon wahi line saamne aaye. [Abhi nahi bana; Raasta khojna hai] Kaise: idea hai, aazmaya nahi. Plan B: do alag company ke AI, dono ki asehmati par line ruke
+3.5 Film ke scene ki science: disha, ginti, charge, atom, order. Poora tab: galat disha ya ginti wala scene code roke. [Kuchh bana hai; Chala hua raasta] Kaise: atom, charge aur ginti par chalta hai; disha ka hissa badhana hai
+3.6 "Hamesha", "sirf", "kabhi nahi", badla hua naam, aur misaal jo science se takraaye. Poora tab: aisi har line alag se jaanchi jaaye. [Abhi nahi bana; Raasta pata hai] Kaise: code in shabdon par line alag rakhe, AI sirf unhe dekhe
+3.7 Kitaab ki apni galti: sahi padhao, exam ka shabd bhi batao. Poora tab: 11.10.4 mein aisi har jagah dono baatein. [Kuchh bana hai; Chala hua raasta] Kaise: niyam aur galtiyon ka register bana hai
+3.8 Sach ki library aur samjhane ki library. Poora tab: ek baar jaancha claim aur paas hui misaal doosri heading mein bina kharch mile. [Abhi nahi bana; Raasta pata hai] Kaise: ek file: claim, source, tareekh; milta-julta mile to wahi kaam aaye
+3.9 Test: aaj 56 galat mein 48 pakdi, par 30 sahi mein 15 par jhootha ilzaam. Poora tab: 10 mein 9 galat pakde, 10 sahi mein 1 se zyada par ilzaam nahi. [Kuchh bana hai; Raasta khojna hai] Kaise: upar ke kaam jodkar dobara naap. Plan B: aapka faisla F12, tab tak har heading ki science main padhun
+3.10 Yahi check 11.10.4 ki film, game aur notes par. Poora tab: dobara chalane par kuchh na mile. [Abhi nahi bana; Raasta pata hai] Kaise: wahi code teenon output par
 
-### Charan 4: Live tutor aur test
+### Stage 4: Live tutor aur test
 
-- Goal: Bachcha kahin bhi roke, apne shabdon mein poochhe, usi jagah jawab dekhe. Phir jo bhool raha ho, wahi test mein wapas aaye.
+- Goal: Bachcha kahin bhi roke, apne shabdon mein poochhe, usi jagah jawab dekhe. Jo bhool raha ho, wahi test mein wapas aaye.
 - Navin dekhenge: Aap khud 11.10.4 ki film rok kar ulte-seedhe sawaal poochhenge, phir test denge.
 - Faisle: F11
 - Purani lists ke 47 kaam isi mein.
 
-4.1 Film roko, cheez chhuo, sawaal chuno, jawab usi film mein dekho: asli film ke saath chalana. Poora tab: 11.10.4 ki chaaron filmon mein chale. [Kuchh bana hai]
-4.2 Bachche ke shak pehle se likhna aur doosre reader se jaanchna. Poora tab: har line ke kam se kam ek shak ka pakka jawab. [Kuchh bana hai]
-4.3 Apne shabdon mein sawaal: pehle likhe hue jawabon mein dhoondhna. Poora tab: 20 tarah se poochhe sawaalon mein 18 sahi jawab tak pahunchein. [Kuchh bana hai]
-4.4 Jo wahan na mile, uska jawab AI sirf kitaab aur model se de; na pata ho to saaf bole. Poora tab: model ke bahar ka koi jawab na bane. [Abhi nahi bana]
-4.5 Doubt saaf na ho to ulta sawaal; jawab kadam dar kadam; phir film wahin se. Poora tab: galat soch ka naam pakda jaaye, sirf 'galat' na bole. [Abhi nahi bana]
-4.6 Wahi tutor khel aur notes mein. Poora tab: teenon jagah ek hi sawaal ka ek hi jawab. [Abhi nahi bana]
-4.7 Test ke sawaal: MCQ, assertion-reason, case, diagram, numerical, lambe jawab, purane exam ke. Poora tab: har galat option ke peeche ek asli galat soch; har number code se. [Kuchh bana hai]
-4.8 Bachche ka haal number mein: pata hai, bhool raha hai, galat samjha. Poora tab: ek nakli bachche ke jawabon se haal sahi badhe aur ghate. [Abhi nahi bana]
-4.9 Jo bhool raha ho woh kuchh din baad, naye roop mein wapas aaye. Poora tab: nakli calendar par sahi din sahi sawaal aaye. [Abhi nahi bana]
-4.10 Alag star ke nakli bachche sawaal poochhein aur test dein. Poora tab: galat jawab ek bhi nahi; jahan pata nahi wahan saaf bola. [Abhi nahi bana]
+4.1 Film roko, cheez chhuo, sawaal chuno, jawab usi film mein. Poora tab: chaaron filmon mein chale. [Kuchh bana hai; Raasta pata hai] Kaise: code ban gaya, asli film ke saath pehli baar
+4.2 Bachche ke shak pehle se likhna aur jaanchna. Poora tab: har line ke kam se kam ek shak ka pakka jawab. [Kuchh bana hai; Chala hua raasta] Kaise: 11.6.1 par 76 shak likhe gaye, 70 pakke nikle
+4.3 Apne shabdon mein sawaal: likhe jawabon mein dhoondhna. Poora tab: 20 tarah se poochhe sawaalon mein 18 sahi jagah pahunchein. [Kuchh bana hai; Raasta pata hai] Kaise: code bana hai, asli heading par naapna hai
+4.4 Jo na mile uska jawab AI sirf kitaab aur model se de. Poora tab: model ke bahar ka jawab ek bhi nahi; na pata ho to saaf bole. [Abhi nahi bana; Raasta pata hai] Kaise: AI ko sirf us pal ki jaankari mile; jawab bhi stage 3 ke check se guzre
+4.5 Ulta sawaal, aur kadam dar kadam jawab; phir film wahin se. Poora tab: galat soch ka naam pakda jaaye. [Abhi nahi bana; Raasta pata hai] Kaise: galat soch ki suchi form mein hai; usi se sawaal chune
+4.6 Jawab mein duniya ka badlaav dikhe, sirf shabd nahi. Poora tab: poochhe gaye 10 sawaalon mein 8 ka jawab dikhe. [Abhi nahi bana; Raasta pata hai] Kaise: model mein shart badal kar wahi scene chalana
+4.7 Bol kar poochhna, aur bachcha teacher ko samjhaye. Poora tab: dono ek-ek baar sahi chalein. [Abhi nahi bana; Raasta khojna hai] Kaise: tablet ke browser mein mic ki seema hai. Plan B: likh kar poochhna hamesha chale
+4.8 Doosre subject ka chhota hissa usi jagah khule, aur agle sawaalon ka raasta. Poora tab: is heading ke do jod (osmosis, pressure). [Abhi nahi bana; Raasta pata hai] Kaise: concept ka map: kaunsi baat kis par tiki hai
+4.9 Wahi tutor game aur notes mein. Poora tab: teenon jagah ek sawaal ka ek hi jawab. [Abhi nahi bana; Raasta pata hai] Kaise: teenon ek hi model aur ek hi naam se chalte hain
+4.10 Tutor BIE ke andar ki baat kabhi na bataye, aur syllabus se na bhatke. Poora tab: 20 koshishon mein 0 baar. [Abhi nahi bana; Raasta pata hai] Kaise: use andar ki cheez di hi na jaaye
+4.11 Test: MCQ, assertion-reason, case, diagram, numerical, lambe jawab, purane exam ke. Poora tab: har galat option ke peeche asli galat soch; har number code se. [Kuchh bana hai; Raasta pata hai] Kaise: PYQ ka tukda November mein bana tha; sawaal heading ke form se banenge
+4.12 Bachche ka haal number mein, aur bhooli baat kuchh din baad naye roop mein. Poora tab: nakli bachche par haal sahi badhe-ghate, sahi din sawaal aaye. [Abhi nahi bana; Raasta pata hai] Kaise: formula tay hai, jo galat jawab par ghatta bhi hai
+4.13 Alag star ke nakli bachche sawaal poochhein aur test dein. Poora tab: galat jawab ek bhi nahi. [Abhi nahi bana; Raasta pata hai] Kaise: teen AI bachche: kamzor, theek, tez
 
-### Charan 5: Aapki awaaz, English screen, jeevit chehre
+### Stage 5: Aapki awaaz, English screen, live faces
 
-- Goal: 11.10.4 ki ek film aapki awaaz mein, screen par English, aur chehre sirf wahan jahan kaam ke hon.
+- Goal: 11.10.4 ki ek film aapki awaaz mein, screen par English, aur face sirf wahan jahan kaam ke hon.
 - Navin dekhenge: Woh film, poori aawaaz ke saath.
 - Faisle: F7, F8, F9
 - Purani lists ke 25 kaam isi mein.
 
-5.1 Awaaz ka engine tay karna aapke namune se. Poora tab: aapki haan ek namune par. [Kuchh bana hai]
-5.2 Awaaz ki raftaar: aaj 7 second ki awaaz mein 14 se 18 minute lagte hain. Poora tab: ek film ki awaaz us film ke banne ke samay ke andar ban jaaye. [Abhi nahi bana]
-5.3 Science ke shabd, sutra aur number sahi bolna. Poora tab: 11.10.4 ke har shabd ka uchchaaran sunkar paas. [Kuchh bana hai]
-5.4 Nayi awaaz se har shabd ka second nikaalna, taaki kaam apne shabd par ho. Poora tab: film ka har kaam nayi awaaz ke saath bhi apne shabd par. [Abhi nahi bana]
-5.5 Film, khel aur notes par likha English. Poora tab: screen par Hinglish ka ek bhi shabd na bache. [Kuchh bana hai]
-5.6 Chehre: palak, nazar, honth awaaz ke saath, muskaan, uljhan, hairaani. Poora tab: aap dekh kar bata sakein ki woh kya mehsoos kar raha hai. [Kuchh bana hai]
-5.7 Saathi (Asha aur Dev) sirf wahan jahan bachche ka sawaal ya galat soch ho. Poora tab: aapke faisle ke hisaab se; na ho to yeh kaam hat jaaye. [Kuchh bana hai]
-5.8 Ghatna ki awaaz aur halka sangeet. Poora tab: jo hota hai usi ki awaaz, teacher ke upar nahi. [Kuchh bana hai]
-5.9 Ab 11.10.4 ke paanchon output ek saath dekhna. Poora tab: aapki haan. Yeh BIE ka pehla poora namuna. [Abhi nahi bana]
+5.1 Awaaz ka engine tay karna. Poora tab: aapko lage: meri hi awaaz, studio jaisi saaf, thodi refined. [Kuchh bana hai; Raasta pata hai] Kaise: aapki awaaz ke 20 se 30 saaf minute par model ko ek baar sikhana, phir shor hatana; pehla sample bina sikhaye bana tha
+5.2 Awaaz muft ho aur samay na khaye: aaj 7 second ki awaaz mein 14 se 18 minute. Poora tab: 6 minute ki film ki awaaz 6 minute ya kam mein, Rs 0. [Abhi nahi bana; Raasta khojna hai] Kaise: raasta: bade model se aapki awaaz ek baar banwana, usse ek chhota tez model sikhana jo saadharan computer par chale (Hindi ke liye aisa khula model hai, Hinglish par aazmana baaki). Plan B: filmein abhi wali awaaz mein banti rahein, aapki awaaz baad mein chadhe
+5.3 Science ke shabd, sutra, number sahi bolna. Poora tab: 11.10.4 ka har shabd paas. [Kuchh bana hai; Chala hua raasta] Kaise: pronunciation dictionary har heading ke saath banta hai
+5.4 Nayi awaaz se har shabd ka second. Poora tab: film ka har kaam nayi awaaz mein bhi apne shabd par. [Abhi nahi bana; Raasta pata hai] Kaise: awaaz se shabd ka samay nikaalne wala program pehle se hai
+5.5 Film, game aur notes par likha English. Poora tab: screen par Hinglish ka ek bhi shabd na bache. [Kuchh bana hai; Raasta pata hai] Kaise: code bana, teen purani filmon par chala
+5.6 Face: palak, nazar, honth, muskaan, uljhan. Poora tab: dekhne wala bata sake ki woh kya mehsoos kar raha hai. [Kuchh bana hai; Raasta khojna hai] Kaise: ek sample bana. Plan B: face sirf 3-4 state ki tasveer, honth nahi
+5.7 Asha aur Dev sirf sawaal ya galat soch par. Poora tab: aapke faisle F9 ke hisaab se; na ho to yeh kaam hat jaaye. [Kuchh bana hai; Raasta pata hai] Kaise: script mein jahan sawaal hai wahin
+5.8 Ghatna ki awaaz aur halka sangeet. Poora tab: jo hota hai usi ki awaaz, teacher ke upar nahi. [Kuchh bana hai; Chala hua raasta] Kaise: passed filmon mein chala
+5.9 Paanchon output ek saath. Poora tab: aapki haan. BIE ka pehla poora sample. [Abhi nahi bana; Raasta pata hai] Kaise: ek page par sab
 
 ## Bina haath, phir poora chapter
 
-Wahi kaam BIE akela kare, pehle anjaan heading par, phir poore Chapter 11 par.
+Wahi kaam BIE akela kare, pehle unseen heading par, phir poore Chapter 11 par.
 
-### Charan 6: Anjaan heading, bina mere haath
+### Stage 6: Unseen heading, bina mere haath
 
 - Goal: Jo 11.10.4 par chala, woh nayi heading par apne aap chale. Ek order, paanch output.
 - Navin dekhenge: 11.9 (photorespiration) ke paanchon output, aur ek ginti: mera haath kitni baar laga.
 - Purani lists ke 4 kaam isi mein.
 
-6.1 11.9 ko tab tak band rakhna; uski lines dekh kar kuchh na banana. Poora tab: ab tak nahi kholi gayi. [Ho gaya]
-6.2 Ek hi order se form, tasveer, filmein, khel, notes, tutor, test. Poora tab: beech mein koi doosra order na lagana pade. [Kuchh bana hai]
-6.3 Naapna: kitni lines samajh aayi, science ki galti, kitni jagah ruka. Poora tab: sab kuchh ek patti mein likha ho. [Kuchh bana hai]
-6.4 Jo na chale uska kaaran aur tareeka theek karna, us heading ko haath se nahi. Poora tab: theek hone ke baad 11.10.4 ka namuna bhi waisa hi rahe. [Abhi nahi bana]
-6.5 Doosri anjaan heading 11.4 par wahi. Poora tab: pehli koshish mein 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
-6.6 11.4 mein na ho to teesri anjaan heading; jab tak ek bina haath paas na ho, aage nahi. Poora tab: ek anjaan heading pehli koshish mein paas. [Abhi nahi bana]
+6.1 11.9 ko band rakhna; uski lines dekh kar kuchh na banana. Poora tab: ab tak film ke liye nahi kholi gayi. [Ho gaya; Chala hua raasta] Kaise: rok likhi hui hai
+6.2 Ek hi order se sab. Poora tab: beech mein doosra order na lage. [Kuchh bana hai; Raasta pata hai] Kaise: form, game aur tasveer ek order mein jud chuke; film, tutor, test jodne hain
+6.3 Naapna: samajh, science, kahan ruka. Poora tab: sab ek patti mein. [Kuchh bana hai; Chala hua raasta] Kaise: har kaam apna record likhta hai
+6.4 Jo na chale uska tareeka theek, heading ko haath se nahi. Poora tab: theek hone ke baad 11.10.4 ka sample waisa hi rahe. [Abhi nahi bana; Raasta pata hai] Kaise: sample har badlaav ke baad dobara chale
+6.5 Doosri unseen heading 11.4. Poora tab: pehli koshish mein 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: BIE ne yeh aaj tak nahi kiya. Plan B: agli unseen heading, jab tak ek bina haath paas na ho
 
-### Charan 7: Sasti script, utni hi achhi
+### Stage 7: Sasti script, utni hi achhi
 
 - Goal: Nayi kitaabon ke liye script ka kharcha girana, quality bilkul na girana.
 - Navin dekhenge: Ek hi heading ki do script, bina naam ke. Aap batayenge ki kaunsi behtar hai.
 - Faisle: F13
 - Purani lists ke 27 kaam isi mein.
 
-7.1 Naye tareeke se do headings likhna: 2.3 aur 11.8. Poora tab: dono script aa jaayein (abhi studio ki machine par). [Kuchh bana hai]
-7.2 Main dono ko purani passed script ke saath line-dar-line padhun. Poora tab: har kami likhi ho. [Abhi nahi bana]
-7.3 Do alag reader: kamzor bachcha aur exam ka teacher. Poora tab: dono ki baat script mein aa chuki ho. [Kuchh bana hai]
-7.4 Script ke zaroori khaane: pehle kya aana chahiye, misaal, kyun ki zanjeer, galatfahmi, exam ka jaal, NCERT ka shabd. Poora tab: har heading mein sab bhare hon. [Kuchh bana hai]
-7.5 Kharcha aur samay purane tareeke se milana. Poora tab: kharcha aaj ke paanchve hisse tak aaye. [Abhi nahi bana]
-7.6 Aapki blind jaanch. Poora tab: nayi jeeti ya barabar to chalegi; haari to purana writer hi likhega. [Abhi nahi bana]
+7.1 Naye tareeke se do headings: 2.3 aur 11.8. Poora tab: dono aa gayi (1 January, 19:04). [Ho gaya; Chala hua raasta] Kaise: 55 aur 56 minute lage, aaj ke tareeke se zyada; kharcha 91 aur 33 lakh token, aaj ke 1.4 se 2.5 crore se kam
+7.2 Dono ko passed script ke saath line-dar-line padhna. Poora tab: har kami likhi ho. [Abhi nahi bana; Chala hua raasta] Kaise: main khud
+7.3 Samay ghatana. Poora tab: 15 minute ke andar. [Abhi nahi bana; Raasta khojna hai] Kaise: likhna hi dheema hai. Plan B: samay wahi rahe par kai heading saath likhi jaayein
+7.4 Do alag reader: kamzor bachcha, exam ka teacher. Poora tab: dono ki baat script mein aa chuki ho. [Kuchh bana hai; Chala hua raasta] Kaise: dono reader is baar chale
+7.5 Script ke khaane: pehle kya aana chahiye, misaal, kyun ki zanjeer, galatfahmi, exam ka map, NEET aur JEE ki gehraai, NCERT ka shabd. Poora tab: har heading mein sab bhare. [Kuchh bana hai; Raasta pata hai] Kaise: gold sample mein sab hai; code khaali khaana pakde
+7.6 Kharcha. Poora tab: aaj ke paanchve hisse tak. [Kuchh bana hai; Raasta khojna hai] Kaise: 11.8 mein hua, 2.3 mein nahi. Plan B: aaj ka writer, kharcha zyada
+7.7 Aapki blind jaanch. Poora tab: nayi jeeti ya barabar to chalegi. [Abhi nahi bana; Chala hua raasta] Kaise: pehle bhi teen baar aise hi hui
 
-### Charan 8: Poora Chapter 11
+### Stage 8: Poora Chapter 11
 
-- Goal: 21 headings, 119 filmein, aur har heading ke khel, notes, tutor aur test. Pehla poora chapter.
-- Navin dekhenge: Poora chapter ek packet mein. Aap apni pasand ki koi bhi do headings khol kar jaanchenge. Saath mein asli samay aur asli kharcha.
+- Goal: 21 headings, 119 filmein, aur har heading ke game, notes, tutor aur test. Pehla poora chapter.
+- Navin dekhenge: Poora chapter ek packet mein. Aap koi bhi do headings khol kar jaanchenge. Saath mein asli samay aur asli kharcha.
 - Faisle: F14, F15, F16
 - Purani lists ke 38 kaam isi mein.
 
-8.1 Baaki headings ki taiyaari. Paanch ka form ban chuka hai (11.1, 11.2, 11.3, 11.5, 11.6.1). Poora tab: 21 headings ka form aur tasveerein poori. [Kuchh bana hai]
-8.2 Chapter ki tasveer almaari: wahi cell, wahi patti har heading mein; agli kitaab mein bhi kaam aaye. Poora tab: ek hi jagah do baar na bane. [Abhi nahi bana]
-8.3 Tasveerein banane ka samay: aaj ek heading mein lagbhag 21 tasveerein, ek ke baad ek. Poora tab: ek heading ki tasveerein uski likhai ke saath hi poori hon. [Abhi nahi bana]
-8.4 Ek film ka samay aur kharcha girana: aaj 16 minute, lakshya 3 se 4 minute aur 2 se 3 lakh token. Poora tab: das filmon par naapa gaya. [Abhi nahi bana]
-8.5 Kitaab ki apni figure BIE ke roop mein, sahi jagah par. Poora tab: har figure wali line par woh figure. [Kuchh bana hai]
-8.6 119 filmein, heading ke kram mein. Ek heading paas ho tabhi agli. Poora tab: har heading 10 mein 9 lines, science galti 0. [Abhi nahi bana]
-8.7 Har heading ka khel, alag-alag tarah ke: dhoondho, jodo, kam-zyada, galti pakdo, kram lagao. Poora tab: ek hi tarah ka khel lagataar teen heading mein na aaye. [Kuchh bana hai]
-8.8 Chapter ke notes: naksha, shabdkosh, sutra ka panna, tulna, aam galtiyan, ek panne ka saar. Poora tab: sab ek jagah, har cheez apne drishya se judi. [Abhi nahi bana]
-8.9 Chapter ki shuruaat, Summary, aur NCERT ke abhyaas prashn ke hal. Poora tab: kitaab ka har prashn hal ho. [Abhi nahi bana]
-8.10 Poore chapter ka test aur purane exam ke sawaal, source ke saath. Poora tab: har sawaal ka jawab aur wajah. [Abhi nahi bana]
-8.11 Ek packet jo bina internet phone aur tablet par khule. Poora tab: dono par shuru se ant tak chale. [Abhi nahi bana]
-8.12 Asli ghadi aur asli kharcha likhna; usse poori kitaab ka hisaab. Poora tab: naapa hua number, andaaza nahi. [Abhi nahi bana]
+8.1 Baaki headings ki taiyaari. Paanch ka form ban chuka (11.1, 11.2, 11.3, 11.5, 11.6.1). Poora tab: 21 headings ka form aur tasveerein. [Kuchh bana hai; Chala hua raasta] Kaise: ek heading ki taiyaari 31 se 50 minute, chal chuki
+8.2 Chapter ki tasveer library, agli kitaab ke liye bhi. Poora tab: ek hi jagah do baar na bane. [Abhi nahi bana; Raasta pata hai] Kaise: nayi order list pehle library se milaye; wahi jagah ho to wahi tasveer
+8.3 Tasveer ka samay: ek heading mein lagbhag 21, ek ke baad ek. Poora tab: heading ki tasveerein uski likhai ke saath poori. [Abhi nahi bana; Raasta pata hai] Kaise: do-teen saath banana, aapki haan par (F15)
+8.4 Ek film 3 se 4 minute mein, 2 se 3 lakh token. Poora tab: das filmon par naapa. [Abhi nahi bana; Raasta khojna hai] Kaise: aaj 16 minute, 27 lakh token. Raasta: film poori code likhe, AI sirf dekhe. Plan B: 8 minute, kai film saath
+8.5 Kitaab ki figure BIE ke roop mein. Poora tab: har figure wali line par. [Kuchh bana hai; Chala hua raasta] Kaise: passed filmon mein chala
+8.6 119 filmein, order mein; ek heading paas ho tabhi agli. Poora tab: har heading 10 mein 9, science galti 0. [Abhi nahi bana; Raasta khojna hai] Kaise: pehla bada exam. Plan B: jo heading ruke us par stage 1 wala tareeka
+8.7 Har heading ka game, alag tarah ka; sab milkar chapter ki ek duniya. Poora tab: ek tarah ka game lagataar teen baar nahi. [Kuchh bana hai; Raasta pata hai] Kaise: form heading ki baat dekh kar game chune: dhoondho, jodo, kam-zyada, galti pakdo, order
+8.8 Chapter ke notes: naksha, shabdkosh, sutra ka panna, tulna, aam galtiyan, ek panne ka saar; teen gehraai. Poora tab: har cheez apne scene se judi. [Abhi nahi bana; Raasta pata hai] Kaise: har heading ke notes se code chune
+8.9 Kitaab ke baad kya naya: tareekh aur source ke saath. Poora tab: chapter mein kam se kam teen. [Abhi nahi bana; Raasta pata hai] Kaise: stage 3 ki bharosemand suchi se
+8.10 Chapter ki shuruaat, Summary, NCERT ke prashn ke hal. Poora tab: kitaab ka har prashn hal. [Abhi nahi bana; Raasta pata hai] Kaise: prashn kitaab ki padhai mein hain; hal usi model se
+8.11 Poore chapter ka test aur purane exam ke sawaal. Poora tab: har sawaal ka jawab, wajah, source. [Abhi nahi bana; Raasta pata hai] Kaise: stage 4 ka tareeka
+8.12 Ek packet, bina internet, phone aur tablet par. Poora tab: shuru se ant tak chale. [Abhi nahi bana; Raasta pata hai] Kaise: har film ek file hai; unhe ek index mein
+8.13 Asli ghadi, asli kharcha. Poora tab: naapa hua, andaaza nahi. [Kuchh bana hai; Chala hua raasta] Kaise: har kaam ka record jodna
 
 ## Biology poori, aur ek button
 
 Biology ka koi tareeka baaki na rahe, aur kitaab dene par kaam khud chale.
 
-### Charan 9: Biology ke baaki saare tareeke
+### Stage 9: Biology ke baaki saare tareeke
 
-- Goal: Class 11 Biology ki 270 dikhane layak baatein. Har tareeka kisi asli line par chale aur bina awaaz samajh aaye.
-- Navin dekhenge: Har naye tareeke ka ek chhota tukda asli line par. Aur ginti: 270 mein se kitni poori.
+- Goal: Class 11 Biology ki 270 dikhane layak baatein 23 tareekon se banti hain. Har tareeka do alag headings ki line par bina awaaz samajh aaye.
+- Navin dekhenge: Har tareeke ka ek chhota tukda. Aur ginti: 270 mein se kitni poori.
 - Faisle: F22
 - Purani lists ke 51 kaam isi mein.
 
-9.1 Pehle chaar tareeke ginna: tasveer ka hissa (76 baatein), badalna (65), raasta (50), ginti (18). Poora tab: chaaron 10 mein 9 par; yeh Chapter 11 mein hi pakke hone chahiye. [Kuchh bana hai]
-9.2 3D cheez: ghoome, khule, kate (15). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.3 Curve apne niyam se (14), bar aur pie chart (5). Poora tab: kitaab ke padhe number se mile. [Kuchh bana hai]
-9.4 Vargikaran ka ped, tasveeron ke saath (13). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.5 Meter aur gauge (13), asli naap ki seedhi metre se nanometre (11). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.6 Chakra aur feedback ka gola: life cycle, hormone (11). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.7 Molecule judna aur tootna (9), bahut saari cheezein ek saath (8). Poora tab: atom ki ginti code se mile. [Kuchh bana hai]
-9.8 Bolte kirdaar (8), roz ki misaal science ke saath hissa-dar-hissa (4). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.9 Jeev ki apni chaal (5), asli niyam se bahav: khoon, gurda, diffusion (5). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.10 Lab ke prayog (4), lehar: naadi ka sandesh, ECG (4), phool ka formula (2). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.11 Teer aur dhakka (3), samay ki rekha (2), jo paar na kar sake woh rukta dikhe (1). Poora tab: ek asli line par paas. [Kuchh bana hai]
-9.12 Cell division, maaspeshi ka sikudna, khoon ka chakkar, ugna. Poora tab: ek-ek asli line par paas. [Abhi nahi bana]
-9.13 Slow motion, aur cheez ke hisse phailakar dikhana. Poora tab: ek asli line par paas. [Abhi nahi bana]
-9.14 Biology ke khel aur notes ke baaki roop: virtual prayog, ghumane wala 3D, naksha, apni prayogshala. Poora tab: har roop ek asli heading par. [Kuchh bana hai]
-9.15 Class 12 ke topic ke auzaar, kitaab khole bina: DNA ki nakal, protein banna, vansh, prajanan (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-9.16 Poori ginti dobara. Poora tab: 270 mein 270 poori. [Abhi nahi bana]
+9.1 Tasveer ka hissa (76), badalna (65), raasta (50), ginti (18). Poora tab: Chapter 11 mein hi 10 mein 9. [Kuchh bana hai; Raasta pata hai] Kaise: stage 1 se 8 ka result yahan gina jaayega
+9.2 3D cheez: ghoome, khule, kate (15). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: protein asli data bank se seconds mein banta hai; baaki ke liye khuli licence wale 3D model
+9.3 Curve apne niyam se (14), bar aur pie chart (5). Poora tab: kitaab ke padhe number se mile. [Kuchh bana hai; Raasta pata hai] Kaise: niyam aur padhe number dono code mein
+9.4 Vargikaran ka ped tasveeron ke saath (13). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: shaakha bani hai, tasveer jodni hai
+9.5 Gauge (13), naap ki seedhi metre se nanometre (11). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: card bane hain
+9.6 Life cycle aur hormone ka gola (11). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: gol raasta notes mein hai, film mein lana
+9.7 Molecule judna-tootna (9), bahut saari cheezein (8). Poora tab: atom ki ginti mile. [Kuchh bana hai; Chala hua raasta] Kaise: 11.7.2 ki film mein chala
+9.8 Bolte kirdaar (8), roz ki misaal (4). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: dukaan wali film ka tareeka
+9.9 Jeev ki chaal (5), niyam se bahav: khoon, gurda (5). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: game mein chalta hai, film mein lana
+9.10 Lab (4), naadi ka sandesh aur ECG (4), phool ka formula (2), teer (3), samay rekha (2), rukna (1). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: sab ke card bane hain
+9.11 Cell division, maaspeshi, ugna. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: state wali tasveer aur code ki chaal milakar
+9.12 Slow motion, hisse phailakar dikhana. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: state aur hisse alag karne ka code hai
+9.13 Jeev ki asli photo aur sahi naam. Poora tab: har jeev ki photo sahi, licence saath. [Kuchh bana hai; Raasta pata hai] Kaise: 95 vaigyanik naam jaanche hue; photo khuli jagah se
+9.14 Biology ke game aur notes ke baaki roop: virtual prayog, apni prayogshala, ghumane wala 3D. Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: wahi model, naya roop
+9.15 Class 12 ke topic ke tools, kitaab khole bina: DNA ki nakal, protein banna, vansh (F22 par). Poora tab: apne banaye sample par. [Abhi nahi bana; Raasta pata hai] Kaise: upar ke hi tareeke jodkar
+9.16 Ginti dobara. Poora tab: 270 mein 270. [Abhi nahi bana; Chala hua raasta] Kaise: code ginta hai
 
-### Charan 10: Ek button: kaam khud chale
+### Stage 10: Ek button: kaam khud chale
 
 - Goal: Kitaab do, aur BIE agla kaam khud lagaye, ruke to wahin se chale, galti ho to khud theek kare.
-- Navin dekhenge: Raat ko ek heading ka order. Subah paanchon output, aur ek page jismein likha ho ki raat bhar kya hua.
-- Faisle: F17, F18
+- Navin dekhenge: Raat ko ek heading ka order. Subah paanchon output, aur ek page: raat bhar kya hua.
+- Faisle: F17, F18, F25
 - Purani lists ke 44 kaam isi mein.
 
-10.1 Pakka backup: code, filmein, aapke verdict, awaaz, tasveerein. Poora tab: ek nakli haadse ke baad sab wapas aa jaaye. [Abhi nahi bana]
-10.2 Suraksha ki suchi: kaun kya khol sakta hai, chaabiyan kahan, repo public hone ka asar. Poora tab: suchi ka har khaana aapki haan ke saath band. [Abhi nahi bana]
-10.3 Kitaab se poori kaam-suchi khud banna, aur agla kaam khud lagna. Poora tab: ek heading ke saare kaam bina mere lage. [Kuchh bana hai]
-10.4 Ruka kaam wahin se shuru ho. Poora tab: beech mein band karke chalaya, dobara shuru se nahi chala. [Kuchh bana hai]
-10.5 Kai kaam saath: ek heading ki film bane tab tak agli ki taiyaari. Poora tab: machine khaali na baithe. [Kuchh bana hai]
-10.6 Ek AI ki limit khatam ho to doosra wahi kaam usi star par kare. Poora tab: ek hi kaam dono se karaya, farak na dikhe. [Kuchh bana hai]
-10.7 Sirf badla hua hissa dobara bane, MP4 mein bhi. Poora tab: ek line badli to ek line ka hi kaam hua. [Abhi nahi bana]
-10.8 Har kaam ke baad khud dekhna, wajah likhna, aur wahi galti agli baar na ho. Poora tab: wahi galti doosri baar code pakde. [Kuchh bana hai]
-10.9 Limit ka pehra: hafte ki limit ka kitna hissa gaya, kahan rukna hai. Poora tab: tay seema par khud ruke aur bataye. [Kuchh bana hai]
-10.10 Aapka ek page tablet par: kaunsi kitaab kahan, kya aapke paas ruka hai. Poora tab: bina mujhse poochhe sab dikhe. [Abhi nahi bana]
-10.11 Purana code jo koi nahi bulata: hatana ya rakhna. Poora tab: har hisse par ek faisla likha. [Abhi nahi bana]
-10.12 AI ka naya model aaye to pehle parakh, phir kaam. Poora tab: namune wali heading par barabar utre. [Abhi nahi bana]
+10.1 Pakka backup: code, filmein, verdict, awaaz, tasveerein. Poora tab: nakli haadse ke baad sab wapas. [Abhi nahi bana; Raasta pata hai] Kaise: tayyar tareeka hai, aapke HOLD par ruka; jagah aap chunenge
+10.2 Suraksha: kaun kya khol sakta hai, chaabiyan kahan, repo public hone ka asar. Poora tab: har khaana aapki haan se band. [Abhi nahi bana; Raasta pata hai] Kaise: December ki jaanch ki suchi se
+10.3 Kitaab se kaam-suchi, aur agla kaam khud lagna. Poora tab: ek heading ke saare kaam bina mere. [Kuchh bana hai; Raasta pata hai] Kaise: BIE agla kaam bata deta hai; lagane ki ijaazat chahiye
+10.4 Ruka kaam wahin se. Poora tab: beech mein band kiya, dobara shuru se nahi chala. [Kuchh bana hai; Chala hua raasta] Kaise: film ke kaam mein chalta hai
+10.5 Kai kaam saath. Poora tab: machine khaali na baithe. [Kuchh bana hai; Raasta pata hai] Kaise: do line chalti hain; unhe bharna
+10.6 Ek AI ki limit khatam to doosra wahi kaam. Poora tab: dono ke kaam mein farak na dikhe. [Kuchh bana hai; Raasta khojna hai] Kaise: Codex ne film mein kamzor kaam kiya tha. Plan B: doosra AI sirf jaanch aur tasveer kare, likhna ruk kar chale
+10.7 Sirf badla hissa dobara bane, MP4 mein bhi. Poora tab: ek line badli to ek line ka kaam. [Abhi nahi bana; Raasta pata hai] Kaise: har line ki apni pehchaan; MP4 tukdon mein
+10.8 Galti khud pakde, khud theek kare. Poora tab: wahi galti doosri baar code pakde. [Kuchh bana hai; Chala hua raasta] Kaise: har galti jaanch ban jaati hai
+10.9 Sample har badlaav par dobara; rehearsal, sample aur unseen heading alag. Poora tab: kharab ho to badlaav ruk jaaye. [Kuchh bana hai; Chala hua raasta] Kaise: teen set likhe hain
+10.10 Aapka haan ya na, reason ke saath machine mein. Poora tab: har faisla niyam ban kar dikhe. [Kuchh bana hai; Raasta pata hai] Kaise: ek page jahan se verdict seedha record mein
+10.11 Har kaam ka saaf record: kya mila, kya bana, jaanch, verdict. Poora tab: ek hi roop mein. [Kuchh bana hai; Raasta pata hai] Kaise: kal apna model banana ho to yahi data hoga
+10.12 Limit ka check. Poora tab: tay seema par ruke aur bataye. [Kuchh bana hai; Chala hua raasta] Kaise: paise ka check chalta hai; hafte ki limit jodni hai
+10.13 Studio machine ka sign-in khatam hone se pehle yaad dilaye. Poora tab: kaam beech mein na ruke. [Abhi nahi bana; Raasta pata hai] Kaise: tareekh record mein; 5 din pehle sandesh
+10.14 Aapka ek page: kaunsi kitaab kahan, kya aapke paas ruka hai. Poora tab: bina mujhse poochhe sab dikhe. [Abhi nahi bana; Raasta pata hai] Kaise: kaam-suchi se khud bane
+10.15 AI ka naya model aaye to pehle test. Poora tab: sample wali heading par barabar utre. [Abhi nahi bana; Chala hua raasta] Kaise: wahi sample, wahi naap
+10.16 Purana code jo koi nahi bulata. Poora tab: har hisse par likha faisla. [Abhi nahi bana; Chala hua raasta] Kaise: suchi bani hui hai
 
-### Charan 11: Biology ka naya chapter, PDF se, akela
+### Stage 11: Biology ka naya chapter, PDF se, akela
 
 - Goal: Pehli baar poora safar: PDF daali, paanchon output nikle, kisi ka haath nahi.
-- Navin dekhenge: Class 11 Biology ka ek aisa chapter jo BIE ne nahi banaya. Aap do headings apni pasand se jaanchenge.
+- Navin dekhenge: Class 11 Biology ka ek aisa chapter jo BIE ne nahi banaya. Aap do headings jaanchenge.
 - Purani lists ke 10 kaam isi mein.
 
-11.1 Kitaab padhna: text aur tasveer dono aankhon se, har page. Poora tab: jahan dono alag padhein wahan jhanda. [Kuchh bana hai]
-11.2 Figure, table aur equation ka arth nikaalna. Poora tab: har figure ke naam aur teer likhe hon. [Kuchh bana hai]
-11.3 Kuchh chhoota to nahi: har mota shabd, heading, figure. Poora tab: chhooti cheez 0. [Kuchh bana hai]
-11.4 Har concept alag likhna, aur kisse pehle kya aana chahiye. Poora tab: koi shabd samjhane se pehle kaam mein na aaye. [Kuchh bana hai]
-11.5 Shuru se pehle suchi: is chapter ko kaunse tareeke chahiye, kaunsa BIE ke paas nahi. Poora tab: 'nahi' wali suchi khaali. [Kuchh bana hai]
-11.6 Sasti script, phir chapter ke saare output ek button se. Poora tab: haath 0. [Abhi nahi bana]
-11.7 Naap: samajh, science, samay, kharcha. Poora tab: 10 mein 9 lines pehli koshish mein, science galti 0. [Abhi nahi bana]
-11.8 Na ho to tareeka theek, phir ek aur naya chapter. Poora tab: ek naya chapter pehli koshish mein paas. [Abhi nahi bana]
+11.1 Kitaab padhna: text aur tasveer dono aankhon se. Poora tab: jahan alag padhein wahan jhanda. [Kuchh bana hai; Raasta pata hai] Kaise: text wali aankh aur page ki tasveer wali aankh dono hain; milaan jodna
+11.2 Figure, table, equation ka arth. Poora tab: har figure ke naam aur teer likhe. [Kuchh bana hai; Raasta pata hai] Kaise: Codex figure dekh kar likhe, code shabd milaye
+11.3 Kuchh chhoota to nahi. Poora tab: har mota shabd, heading, figure; chhooti cheez 0. [Kuchh bana hai; Chala hua raasta] Kaise: Chapter 11 par 878 cheezon mein 0 chhooti
+11.4 Har concept, aur usse pehle kya aana chahiye. Poora tab: koi shabd samjhane se pehle kaam mein na aaye. [Kuchh bana hai; Chala hua raasta] Kaise: naksha yahi karta hai
+11.5 Shuru se pehle: kaunse tareeke chahiye, kaunsa nahi hai. Poora tab: "nahi" wali suchi khaali. [Kuchh bana hai; Chala hua raasta] Kaise: aaj bana, chaar kitaabon par chala
+11.6 Chapter ki apni cheezein khud laana: molecule, jeev, 3D, pronunciation, licence. Poora tab: koi cheez haath se na jode. [Abhi nahi bana; Raasta pata hai] Kaise: naam do, khuli jagah se aaye, licence likha jaaye
+11.7 Sasti script, phir sab ek button se. Poora tab: haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 7 aur 10 jud kar. Plan B: jahan ruke wahin ka tareeka theek, chapter dobara
+11.8 Naap. Poora tab: 10 mein 9 lines pehli koshish mein, science galti 0. [Abhi nahi bana; Raasta khojna hai] Kaise: wahi naap jo stage 8 mein. Plan B: ek aur naya chapter, jab tak ek paas na ho
 
-## Baaki aath vishay, ek-ek karke
+## Baaki aath subject, ek-ek karke
 
-Har vishay ek hi raaste se: apne tareeke, ek namuna heading, phir ek anjaan chapter.
+Har subject ek hi raaste se: apne tareeke, ek sample heading, phir ek unseen chapter.
 
-### Charan 12: Physics
+### Stage 12: Physics
 
 - Goal: 315 baatein. Har chaal aur har number asli niyam se nikle, haath se nahi.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F4, F6
 - Purani lists ke 71 kaam isi mein.
 
-12.1 Bal aur unke teer (114 baatein): kaun kis par, kitna; teer wahin se jahan zor lagta hai. Poora tab: ek asli line par bina awaaz samajh aaye. [Kuchh bana hai]
-12.2 Bahav, dabav, tairna (67). Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.3 Ank ka hal apni asli duniya mein, line-dar-line (34). Poora tab: ek poora numerical; har number model se. [Kuchh bana hai]
-12.4 Graph aur chalti cheez saath (29), kone mein asli drishya. Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.5 Vector plane par: sarakna, jodna, todna (20). Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.6 Lehar, awaaz, pendulum (20). Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.7 Garmi aur gas ke kan (10); pighalna, ubalna, failna. Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.8 Sahi jyamiti (11), yantra padhna: vernier, meniscus. Poora tab: naap code se mile. [Abhi nahi bana]
-12.9 Takkar, tootna, mudna, chheente, ludhakna, rukna. Poora tab: ek-ek asli line par paas. [Kuchh bana hai]
-12.10 Ek hi chaal alag nazar se: train ke andar se, sadak se. Poora tab: ek asli line par paas. [Kuchh bana hai]
-12.11 Physics ke khel: graph kheencho, do handle wala numerical, brake, pul. Poora tab: har ek ek heading par. [Kuchh bana hai]
-12.12 Chhote auzaar: bar chart, meter, strobe, dhalaan, sadak aur gaadi (32). Poora tab: har ek ek asli line par. [Kuchh bana hai]
-12.13 Biology ke pakke tareeke Physics ki lines par: tasveer ka hissa (32), raasta, misaal, 3D. Poora tab: ek-ek asli line par paas. [Kuchh bana hai]
-12.14 Class 12 ke topic ke auzaar, kitaab khole bina: electric aur magnetic field, circuit, lens aur roshni, atom (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-12.15 Ginti dobara. Poora tab: 315 mein 315 poori. [Abhi nahi bana]
-12.16 Physics ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-12.17 Physics ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+12.1 Script ka dhang: zero se pro, misaal, line-dar-line numerical. Poora tab: ek heading ki script par aapki haan. [Kuchh bana hai; Chala hua raasta] Kaise: 2.1 ki script aapne pass ki
+12.2 Kitaab padhne ki dikkatein: symbol, root, power, table. Poora tab: do chapter bina galti ke padhe. [Kuchh bana hai; Raasta pata hai] Kaise: pattern 9 December ki suchi mein hain
+12.3 Physics ki galti pakadna: unit, sign, disha, hisaab. Poora tab: badle number mein 10 mein 9 pakde. [Kuchh bana hai; Chala hua raasta] Kaise: 356 mein 343 pakad chuka
+12.4 Bal aur unke teer (114 baatein). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: bal ka model game mein chalta hai; film ka hissa aaj bana
+12.5 Bahav, dabav, tairna (67). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: game ka model, film mein lana
+12.6 Ank ka hal apni asli duniya mein (34). Poora tab: har number model se. [Kuchh bana hai; Chala hua raasta] Kaise: 2.4 ki film: 46 mein 44 lines samajh aayi
+12.7 Graph aur chalti cheez saath (29), kone mein asli scene. Poora tab: do headings par paas. [Kuchh bana hai; Chala hua raasta] Kaise: 2.2 aur 2.4 mein chala
+12.8 Vector (20), lehar, awaaz, pendulum (20). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: card aur model bane
+12.9 Garmi, gas ke kan (10); pighalna, ubalna, failna. Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: kan ka model game mein hai
+12.10 Sahi jyamiti (11), yantra padhna. Poora tab: naap code se mile. [Abhi nahi bana; Raasta pata hai] Kaise: jyamiti ki library se
+12.11 Chhote tools: bar chart, meter, strobe, dhalaan, sadak (32). Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: card bane, film mein nahi chale
+12.12 Takkar, tootna, mudna, chheente, ludhakna. Poora tab: do headings par paas. [Kuchh bana hai; Raasta khojna hai] Kaise: asli tootna aur paani bhaari hisaab hai. Plan B: pehle se bani chaal, sahi number ke saath
+12.13 Ek chaal do nazar se: train ke andar, sadak se. Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: wahi model, kendra badal kar
+12.14 Biology ke pakke tareeke Physics ki lines par (40). Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: sirf chala kar dekhna
+12.15 Physics ke game: graph kheencho, do handle, brake, pul. Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: graph kheencho code mein
+12.16 Class 12 ke topic ke tools, kitaab khole bina: electric aur magnetic field, circuit, lens, atom (F22 par). Poora tab: apne banaye sample par. [Abhi nahi bana; Raasta pata hai] Kaise: sab ke niyam jaane hue hain
+12.17 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: stage 2 se 5 ka raasta
+12.18 Ek unseen Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: fail ka tareeka theek, doosra chapter
 
-### Charan 13: Chemistry
+### Stage 13: Chemistry
 
 - Goal: 299 baatein. Atom aur charge ki ginti har kadam par code se mile.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Purani lists ke 10 kaam isi mein.
 
-13.1 Bond ki banawat: orbital ka milna, hybrid, molecule ka 3D aakaar (39). Poora tab: ek asli line par paas. [Abhi nahi bana]
-13.2 Electron kahan, kis energy par (20). Poora tab: ek asli line par paas. [Kuchh bana hai]
-13.3 Electron-dot structure kadam dar kadam (12). Poora tab: ek asli line par paas. [Kuchh bana hai]
-13.4 Electron ke mude teer: reaction kaise hua. Poora tab: har kadam par electron ki ginti mile. [Abhi nahi bana]
-13.5 Periodic table aur uske badlaav, asli data se (11). Poora tab: ek asli line par paas. [Abhi nahi bana]
-13.6 Lab: rang badalna, gas nikalna, precipitate, crystal (16). Poora tab: ek asli line par paas. [Kuchh bana hai]
-13.7 Ank ka hal: mole, titration, equilibrium (18). Poora tab: har number code se. [Kuchh bana hai]
-13.8 Energy ke curve aur bar (50), 3D cheez (18). Poora tab: ek asli line par paas. [Kuchh bana hai]
-13.9 Chemistry ke khel aur notes ke apne roop. Poora tab: ek asli heading par. [Abhi nahi bana]
-13.10 Pehle ke pakke tareeke Chemistry ki lines par: tasveer ka hissa (60), misaal (19), teer (19), bahav (13), meter (11). Poora tab: ek-ek asli line par paas. [Kuchh bana hai]
-13.11 Class 12 ke topic ke auzaar, kitaab khole bina: electrochemistry, polymer, coordination compound (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-13.12 Ginti dobara. Poora tab: 299 mein 299 poori. [Abhi nahi bana]
-13.13 Chemistry ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-13.14 Chemistry ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+13.1 Script ka dhang. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: gold sample se, Chemistry ki misaal
+13.2 Kitaab padhne ki dikkatein: sutra, charge, structure ki tasveer. Poora tab: do chapter bina galti ke. [Kuchh bana hai; Raasta pata hai] Kaise: charge aur naam ka code bana hai; structure ki tasveer padhna baaki
+13.3 Chemistry ki galti pakadna: atom, charge, naam, hisaab. Poora tab: galat equation 10 mein 9 pakde. [Kuchh bana hai; Chala hua raasta] Kaise: naam 278 mein 270 sahi padhe; equation balance chalta hai
+13.4 Bond: orbital ka milna, hybrid, 3D aakaar (39). Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: orbital ki tasveer code se ban gayi; milna dikhana baaki
+13.5 Electron kahan, kis energy par (20); electron-dot structure (12). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: dono aaj bane
+13.6 Electron ke mude teer: reaction kaise hua. Poora tab: har kadam electron ki ginti mile. [Abhi nahi bana; Raasta khojna hai] Kaise: har reaction ka kadam likhna AI se, jaanch code se. Plan B: pehle 20 aam reaction haath se jaanche
+13.7 Periodic table aur badlaav (11). Poora tab: asli data se. [Abhi nahi bana; Raasta pata hai] Kaise: data khula hai
+13.8 Lab: rang, gas, precipitate, crystal (16). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: beaker bana hai
+13.9 Ank ka hal (18), curve aur bar (50), 3D (18). Poora tab: har number code se. [Kuchh bana hai; Raasta pata hai] Kaise: board aur curve ke card
+13.10 Pehle ke tareeke Chemistry ki lines par (122). Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: sirf chala kar dekhna
+13.11 Chemistry ke game aur notes ke roop. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: wahi model, naya roop
+13.12 Class 12 ke topic ke tools: electrochemistry, polymer, coordination compound (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: molecule ka code wahi
+13.13 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+13.14 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 14: Geography
+### Stage 14: Geography
 
 - Goal: 303 baatein. Naksha sahi aur kanooni, dharti aur hawa asli niyam se.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F19
 - Purani lists ke 8 kaam isi mein.
 
-14.1 Bharat ka naksha (61): seema pehle aap dekhenge. Poora tab: Survey of India ke nakshe se milaya, aapki haan. [Abhi nahi bana]
-14.2 Duniya ka naksha aur globe (25). Poora tab: ek asli line par paas. [Kuchh bana hai]
-14.3 Dharti ka badalna: nadi, glacier, plate, pahaad (33). Poora tab: ek asli line par paas. [Abhi nahi bana]
-14.4 Hawa, dabav, baadal, samudri dhaara (29). Poora tab: ek asli line par paas. [Abhi nahi bana]
-14.5 Zameen ki parat aur andar ki banawat (68). Poora tab: ek asli line par paas. [Kuchh bana hai]
-14.6 Curve, bar chart aur aankde naksha par (32). Poora tab: aankde ka source saath. [Kuchh bana hai]
-14.7 Geography ke khel aur notes ke apne roop. Poora tab: ek asli heading par. [Abhi nahi bana]
-14.8 Pehle ke pakke tareeke Geography ki lines par: teer (17), bahav (14), lehar (6), chakra (5), garmi (4). Poora tab: ek-ek asli line par paas. [Kuchh bana hai]
-14.9 Ginti dobara. Poora tab: 303 mein 303 poori. [Abhi nahi bana]
-14.10 Class 12 ke topic ke auzaar, kitaab khole bina: aabaadi, udyog, yaatayaat ke naqshe (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-14.11 Geography ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-14.12 Geography ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+14.1 Script ka dhang. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: gold sample se, jagah ki kahani
+14.2 Kitaab padhne ki dikkatein: naksha, do column, table. Poora tab: do chapter bina galti ke. [Kuchh bana hai; Raasta pata hai] Kaise: do column theek; naksha ke shabd baaki
+14.3 Geography ki galti pakadna: disha, jagah, tareekh, aankde. Poora tab: 10 mein 9 pakde. [Kuchh bana hai; Raasta pata hai] Kaise: jagah ka naam aur aankda khule data se
+14.4 Bharat ka naksha (61). Poora tab: Survey of India se milaya, aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: aapne October mein shart ke saath haan kaha tha; saath-saath dikhana baaki
+14.5 Duniya ka naksha, globe (25). Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: purana code hai, film mein lana
+14.6 Dharti ka badalna: nadi, glacier, plate, pahaad (33). Poora tab: do headings par paas. [Abhi nahi bana; Raasta khojna hai] Kaise: asli oonchai ke data par state badalna. Plan B: state wali tasveer
+14.7 Hawa, baadal, samudri dhaara (29). Poora tab: do headings par paas. [Abhi nahi bana; Raasta khojna hai] Kaise: asli hawa ka data ya saada niyam. Plan B: teer aur rang wala naksha
+14.8 Andar ki banawat (68), curve aur aankde naksha par (32). Poora tab: source saath. [Kuchh bana hai; Raasta pata hai] Kaise: pehle ke tareeke
+14.9 Pehle ke tareeke Geography ki lines par (46). Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: sirf chala kar dekhna
+14.10 Geography ke game aur notes ke roop. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: naksha par kaam
+14.11 Class 12 ke topic ke tools: aabaadi, udyog, yaatayaat (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: naksha aur aankde
+14.12 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+14.13 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 15: Mathematics
+### Stage 15: Mathematics
 
-- Goal: Ek bhi kadam galat nahi. Har hal aur har saboot code se jaancha hua.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Goal: Ek bhi kadam galat nahi. Har hal aur har proof code se jaancha hua.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F20
 - Purani lists ke 8 kaam isi mein.
 
-15.1 Class 11 Mathematics ki kitaab padh kar suchi: kya-kya dikhana hai, kaunsa tareeka chahiye. Poora tab: har chapter ki har baat ke aage tareeke ka naam. [Abhi nahi bana]
-15.2 Sahi jyamiti: cone ko kaato, circle, line, doori. Poora tab: har naap code se. [Abhi nahi bana]
-15.3 Graph jo formula se bane aur haath se badle. Poora tab: kisi bhi input par sahi. [Kuchh bana hai]
-15.4 Hal aur saboot kadam dar kadam, likhai ki tarah; mitaya hua kadam wapas. Poora tab: har kadam code se sahi sabit. [Kuchh bana hai]
-15.5 Ek number ki har likhaai: bhinn, dashamlav, root. Poora tab: teenon jagah ek hi number. [Abhi nahi bana]
-15.6 Set, sambhavna, kram: cheezon se dikhana. Poora tab: ek asli line par paas. [Abhi nahi bana]
-15.7 Maths ke khel aur notes: galat kadam dhoondho. Poora tab: ek asli heading par. [Abhi nahi bana]
-15.8 Class 12 ke topic ke auzaar, kitaab khole bina: matrix, calculus, 3D jyamiti (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-15.9 Mathematics ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-15.10 Mathematics ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+15.1 Class 11 ki kitaab padh kar suchi: kya dikhana hai, kaunsa tareeka. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
+15.2 Script ka dhang: sawaal se shuru, har kadam ka kyun. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: gold sample se; aapke pasand ke teacher video ho to unse bhi
+15.3 Hisaab aur proof ki jaanch. Poora tab: galat kadam 10 mein 9 pakde. [Kuchh bana hai; Raasta khojna hai] Kaise: hisaab aur algebra code se pakka; lamba proof code akela nahi jaanch sakta. Plan B: proof ko chhote kadam, har kadam alag
+15.4 Sahi jyamiti: cone, circle, line, doori. Poora tab: har naap code se. [Abhi nahi bana; Raasta pata hai] Kaise: jyamiti ki library
+15.5 Graph jo formula se bane aur haath se badle. Poora tab: kisi bhi input par sahi. [Kuchh bana hai; Raasta pata hai] Kaise: curve ka code
+15.6 Hal kadam dar kadam, likhai ki tarah. Poora tab: har kadam jaancha. [Kuchh bana hai; Raasta pata hai] Kaise: board ka card hai, likhai jodni hai
+15.7 Ek number ki har likhaai; set; sambhavna; order. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: cheezon se dikhana
+15.8 Game: galat kadam dhoondho; notes. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: galat kadam code khud banaye
+15.9 Class 12 ke topic ke tools: matrix, calculus, 3D (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: wahi library
+15.10 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+15.11 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 16: Economics
+### Stage 16: Economics
 
-- Goal: Bazaar, log aur aankde: kaaran se nateeje tak.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Goal: Bazaar, log aur aankde: reason se results tak.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F20
 - Purani lists ke 5 kaam isi mein.
 
-16.1 Class 11 Economics ki kitaab padh kar suchi: kya-kya dikhana hai, kaunsa tareeka chahiye. Poora tab: har chapter ki har baat ke aage tareeke ka naam. [Abhi nahi bana]
-16.2 Demand aur supply ka graph, log aur dukaan ke saath chalta hua. Poora tab: ek hi model dono ko chalaye. [Kuchh bana hai]
-16.3 Len-den ki zanjeer: kaun kisko kya deta hai (Anaj aur Doodh wale khel ka tareeka). Poora tab: ek asli line par paas. [Kuchh bana hai]
-16.4 Bar, pie, table, aur Statistics ke kadam. Poora tab: har number code se. [Kuchh bana hai]
-16.5 Aankdon ka source aur saal; jo nahi nikala woh khaali dikhe, 0 nahi. Poora tab: koi aankda bina source nahi. [Abhi nahi bana]
-16.6 Economics ke khel aur notes ke apne roop. Poora tab: ek asli heading par. [Abhi nahi bana]
-16.7 Class 12 ke topic ke auzaar, kitaab khole bina: rashtriya aay, bank, budget (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-16.8 Economics ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-16.9 Economics ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+16.1 Class 11 ki kitaab padh kar suchi. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
+16.2 Script ka dhang: pehle dukaan ki kahani, phir shabd. Poora tab: ek heading ki script par aapki haan. [Kuchh bana hai; Chala hua raasta] Kaise: aapka niyam October se likha hai; mera Money wala sample aapko achha laga tha
+16.3 Aankdon ki jaanch aur source. Poora tab: koi aankda bina source nahi; jo nahi nikala woh khaali, 0 nahi. [Abhi nahi bana; Raasta pata hai] Kaise: sarkari khule aankde
+16.4 Demand-supply ka graph, dukaan ke saath chalta. Poora tab: ek model dono ko chalaye. [Kuchh bana hai; Raasta pata hai] Kaise: November ka economics graph ka code hai, naye raaste mein lana
+16.5 Len-den ki zanjeer. Poora tab: do headings par paas. [Kuchh bana hai; Chala hua raasta] Kaise: Anaj aur Doodh ka game aapne pass kiya
+16.6 Bar, pie, table, Statistics ke kadam. Poora tab: har number code se. [Kuchh bana hai; Raasta pata hai] Kaise: chart ke card
+16.7 Economics ke game aur notes ke roop. Poora tab: do headings par. [Kuchh bana hai; Raasta pata hai] Kaise: bazaar chalao
+16.8 Class 12 ke topic ke tools: rashtriya aay, bank, budget (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: bahav ka model
+16.9 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+16.10 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 17: Accountancy
+### Stage 17: Accountancy
 
 - Goal: Ek len-den journal se balance sheet tak jaaye, aur dono taraf ka jod har kadam par mile.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F20
 - Purani lists ke 1 kaam isi mein.
 
-17.1 Class 11 Accountancy ki kitaab padh kar suchi: kya-kya dikhana hai, kaunsa tareeka chahiye. Poora tab: har chapter ki har baat ke aage tareeke ka naam. [Abhi nahi bana]
-17.2 Journal, ledger, trial balance, final accounts: ek hi len-den chal kar jaaye. Poora tab: dono taraf ka jod code se barabar. [Abhi nahi bana]
-17.3 Asli dukaan ka drishya saath: bill, cash, maal. Poora tab: ek asli line par paas. [Abhi nahi bana]
-17.4 Bahi khate ka roop sahi: khaane, rekhayein, khaali jagah. Poora tab: kitaab ke roop se mile. [Abhi nahi bana]
-17.5 Khel: galat entry dhoondho. Poora tab: ek asli heading par. [Abhi nahi bana]
-17.6 Class 12 ke topic ke auzaar, kitaab khole bina: saajhedari, company ke khaate, cash flow (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-17.7 Accountancy ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-17.8 Accountancy ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+17.1 Class 11 ki kitaab padh kar suchi. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
+17.2 Script ka dhang: ek hi dukaan poore chapter mein. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: gold sample se
+17.3 Khate ki jaanch. Poora tab: galat entry 10 mein 10 pakde. [Abhi nahi bana; Raasta pata hai] Kaise: debit aur credit ka jod; niyam pakke hain
+17.4 Journal, ledger, trial balance, final accounts: ek len-den chal kar jaaye. Poora tab: dono taraf barabar. [Abhi nahi bana; Raasta pata hai] Kaise: ek model, chaar panne
+17.5 Asli dukaan ka scene; bahi khate ka sahi roop. Poora tab: kitaab ke roop se mile. [Abhi nahi bana; Raasta pata hai] Kaise: table ka card badhana
+17.6 Game: galat entry dhoondho; notes. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: galat entry code banaye
+17.7 Class 12 ke topic ke tools: saajhedari, company, cash flow (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: wahi model
+17.8 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+17.9 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 18: History
+### Stage 18: History
 
 - Goal: Kya hua, kab hua, aur kaise pata: teenon alag-alag dikhein.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F20
 - Purani lists ke 27 kaam isi mein.
 
-18.1 Class 11 History ki kitaab padh kar suchi: kya-kya dikhana hai, kaunsa tareeka chahiye. Poora tab: har chapter ki har baat ke aage tareeke ka naam. [Abhi nahi bana]
-18.2 Samay ki rekha: saal, BCE, beech ka antar. Poora tab: ek asli line par paas. [Kuchh bana hai]
-18.3 Naksha samay ke saath badle. Poora tab: ek asli line par paas. [Abhi nahi bana]
-18.4 Log aur unki kahani; asli chehra sirf licence wali tasveer se, bolta hua kabhi nahi. Poora tab: ek asli line par paas. [Kuchh bana hai]
-18.5 Saboot padhna: sikka, shilalekh, khudai, kitaab; kisne kaha aur kab. Poora tab: har daave par likha ho: mila, likha mila, andaaza, ya pata nahi. [Abhi nahi bana]
-18.6 Purani imarat aur shehar ka drishya. Poora tab: ek asli line par paas. [Abhi nahi bana]
-18.7 Vivaad wali baat par dono paksh barabar. Poora tab: doosra reader jhukaav na paaye. [Abhi nahi bana]
-18.8 Khel: do saboot milao, kram lagao. Poora tab: ek asli heading par. [Abhi nahi bana]
-18.9 Class 12 ke topic ke auzaar, kitaab khole bina: khudai ke star, purane granth, azaadi ka daur (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-18.10 History ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-18.11 History ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+18.1 Class 11 ki kitaab padh kar suchi. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
+18.2 Script ka dhang: kahani, aur kaise pata chala. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: 11.6.3 mein vaigyanik ki kahani ka tareeka aapne pass kiya
+18.3 Tareekh, naam aur claims ki jaanch. Poora tab: har claims par: mila, likha mila, andaaza, ya pata nahi. [Abhi nahi bana; Raasta khojna hai] Kaise: har baat ka doosra source milna mushkil. Plan B: kitaab ka naam aur "itihaaskaar maante hain" saaf
+18.4 Samay ki rekha. Poora tab: do headings par paas. [Kuchh bana hai; Raasta pata hai] Kaise: aaj bani
+18.5 Naksha samay ke saath badle. Poora tab: do headings par paas. [Abhi nahi bana; Raasta khojna hai] Kaise: purani seemaon ka khula data kam hai. Plan B: sheher aur raaste, seema dhundhli
+18.6 Log aur kahani; asli face sirf licence wali tasveer se, bolta kabhi nahi. Poora tab: do headings par paas. [Kuchh bana hai; Chala hua raasta] Kaise: golden film ka tareeka
+18.7 Proof padhna: sikka, shilalekh, khudai. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: khuli museum tasveerein, licence saath
+18.8 Purani imarat aur sheher. Poora tab: do headings par paas. [Abhi nahi bana; Raasta khojna hai] Kaise: sahi roop ka proof chahiye. Plan B: bache hue hisse ki photo, baaki rekha mein
+18.9 Vivaad par dono paksh. Poora tab: doosra reader jhukaav na paaye. [Abhi nahi bana; Raasta pata hai] Kaise: do alag AI reader
+18.10 Game: do proof milao, order lagao; notes. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: rekha aur proof se
+18.11 Class 12 ke topic ke tools: khudai ke star, granth, azaadi (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: upar ke tareeke
+18.12 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+18.13 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-### Charan 19: Political Science
+### Stage 19: Political Science
 
 - Goal: Sanstha kaise kaam karti hai, yeh chal kar dikhe.
-- Navin dekhenge: Ek namuna heading, phir ek anjaan chapter ke paanchon output.
+- Navin dekhenge: Ek sample heading, phir ek unseen chapter ke paanchon output.
 - Faisle: F20
 - Purani lists ke 8 kaam isi mein.
 
-19.1 Class 11 Political Science ki kitaab padh kar suchi: kya-kya dikhana hai, kaunsa tareeka chahiye. Poora tab: har chapter ki har baat ke aage tareeke ka naam. [Abhi nahi bana]
-19.2 Kanoon ka raasta: bill kahan jaata hai, kaun rok sakta hai, kitni der. Poora tab: ek asli line par paas. [Abhi nahi bana]
-19.3 Chunav aur bahumat ki ginti. Poora tab: seema khud hile: kiska aadha, kiska do tihai. [Abhi nahi bana]
-19.4 Adhikar aur adaalat: ek aadmi ki kahani ke saath. Poora tab: ek asli line par paas. [Abhi nahi bana]
-19.5 Samvidhan ki line uske asli shabdon aur anuchhed number se jaanchna. Poora tab: har anuchhed ka source. [Abhi nahi bana]
-19.6 Zinda neta ya party par koi raay nahi; dono paksh barabar. Poora tab: doosra reader jhukaav na paaye. [Abhi nahi bana]
-19.7 Khel: bill ko kanoon banao, galat darwaza kholo to ruke. Poora tab: ek asli heading par. [Abhi nahi bana]
-19.8 Class 12 ke topic ke auzaar, kitaab khole bina: duniya ki rajneeti, sangathan, aandolan (aapke faisle F22 par). Poora tab: har ek apne banaye namune par chale. [Abhi nahi bana]
-19.9 Political Science ki ek namuna heading: paanchon output. Poora tab: aapki haan, phir taala. [Abhi nahi bana]
-19.10 Political Science ka ek anjaan Class 11 chapter PDF se akela. Poora tab: 10 mein 9 lines, science galti 0, haath 0. [Abhi nahi bana]
+19.1 Class 11 ki kitaab padh kar suchi. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
+19.2 Script ka dhang: ek aadmi ki kahani se sanstha tak. Poora tab: ek heading ki script par aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: gold sample se
+19.3 Samvidhan ki line aur anuchhed number ki jaanch. Poora tab: har anuchhed ka source. [Abhi nahi bana; Raasta pata hai] Kaise: sarkari samvidhan ka text khula hai
+19.4 Kanoon ka raasta: bill kahan jaata hai, kaun rok sakta hai. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: zanjeer ka model, darwaze ke saath
+19.5 Chunav aur bahumat ki ginti. Poora tab: seema khud hile. [Abhi nahi bana; Raasta pata hai] Kaise: ginti ka code
+19.6 Adhikar aur adaalat, ek kahani ke saath. Poora tab: do headings par paas. [Abhi nahi bana; Raasta pata hai] Kaise: kirdaar aur zanjeer
+19.7 Zinda neta ya party par koi raay nahi. Poora tab: doosra reader jhukaav na paaye. [Abhi nahi bana; Raasta pata hai] Kaise: do alag AI reader
+19.8 Game: bill ko kanoon banao; notes. Poora tab: do headings par. [Abhi nahi bana; Raasta pata hai] Kaise: zanjeer wala game
+19.9 Class 12 ke topic ke tools: duniya ki rajneeti, aandolan (F22 par). Poora tab: apne sample par. [Abhi nahi bana; Raasta pata hai] Kaise: naksha aur samay rekha
+19.10 Ek sample heading: paanchon output. Poora tab: aapki haan, phir lock. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+19.11 Ek unseen Class 11 chapter akela. Poora tab: 10 mein 9, galti 0, haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 11 ka raasta. Plan B: jo fail ho uska tareeka theek, phir doosra chapter
 
-## Bhasha, poori kitaab, antim imtihaan
+## Language, poori kitaab, antim exam
 
-Aakhri teen parakh. Inke baad BIE kaam par.
+Aakhri teen test. Inke baad BIE kaam par.
 
-### Charan 20: Chhah bhashaein
+### Stage 20: Chhah languages
 
 - Goal: Tasveer wahi rahe. Sirf awaaz, shabd aur unki ghadi badle.
-- Navin dekhenge: 11.10.4 ke paanchon output chhah bhashaon mein: Hinglish, Hindi, English, Tamil, Marathi, Spanish.
+- Navin dekhenge: 11.10.4 ke paanchon output chhah languages mein: Hinglish, Hindi, English, Tamil, Marathi, Spanish.
 - Faisle: F21
 - Purani lists ke 8 kaam isi mein.
 
-20.1 Script ka roopantar, shabd-dar-shabd anuvaad nahi. Poora tab: us bhasha ka teacher padhe to bani-banayi lage. [Kuchh bana hai]
-20.2 Har bhasha ki awaaz aur uchchaaran. Poora tab: sunne wala paas kare. [Abhi nahi bana]
-20.3 Nayi awaaz ki ghadi se film ka har kaam. Poora tab: har kaam apne shabd par. [Abhi nahi bana]
-20.4 Lipi, font, number aur sutra. Poora tab: koi shabd kate nahi, koi sutra toote nahi. [Abhi nahi bana]
-20.5 Khel, notes, tutor aur test bhi usi bhasha mein. Poora tab: ek bhi jagah purani bhasha na bache. [Abhi nahi bana]
-20.6 Har bhasha ka ek jaankaar padhe aur sune. Poora tab: uski haan. [Abhi nahi bana]
-20.7 Kharcha naapna. Poora tab: nayi bhasha par koi nayi tasveer nahi. [Abhi nahi bana]
+20.1 Script ka roopantar, shabd-dar-shabd anuvaad nahi. Poora tab: us language ka teacher padhe to apni lage. [Kuchh bana hai; Raasta pata hai] Kaise: November mein paanch language ki dubbing bani thi; roopantar ka niyam jodna
+20.2 Har language ki awaaz. Poora tab: sunne wala paas kare. [Abhi nahi bana; Raasta khojna hai] Kaise: aaj wala engine Hindi, English aur Spanish bolta hai; Tamil aur Marathi uski suchi mein nahi hain. Plan B: un do languages mein doosri achhi awaaz
+20.3 Nayi awaaz ki ghadi se film ka har kaam. Poora tab: har kaam apne shabd par. [Abhi nahi bana; Raasta pata hai] Kaise: stage 5 ka tareeka
+20.4 Lipi, font, number, sutra. Poora tab: koi shabd kate nahi. [Abhi nahi bana; Raasta pata hai] Kaise: screen ki jagah code naapta hai
+20.5 Game, notes, tutor, test usi language mein. Poora tab: purani language kahin na bache. [Abhi nahi bana; Raasta pata hai] Kaise: likhe shabdon ki ek hi suchi hai
+20.6 Har language ka jaankaar padhe aur sune. Poora tab: uski haan. [Abhi nahi bana; Chala hua raasta] Kaise: insaan aap laayenge (F21)
+20.7 Kharcha. Poora tab: koi nayi tasveer nahi. [Abhi nahi bana; Raasta pata hai] Kaise: naap
 
-### Charan 21: Ek poori kitaab, raftaar ke saath
+### Stage 21: Ek poori kitaab, speed ke saath
 
 - Goal: Class 11 Biology ki poori kitaab, PDF se, ek button se.
 - Navin dekhenge: Poori kitaab, aur ek panna: kitne din, hafte ki limit ka kitna hissa, kitni baar ruka.
 - Faisle: F23
 - Purani lists ke 6 kaam isi mein.
 
-21.1 Ginti pehle: kitni headings, kitni filmein, kitna samay. Poora tab: aapki haan ke saath shuru. [Abhi nahi bana]
-21.2 Poori kitaab chalana, bina haath. Poora tab: 3 se 5 din mein poori. [Abhi nahi bana]
-21.3 Kharcha. Poora tab: hafte ki limit ke aadhe se kam. [Abhi nahi bana]
-21.4 Har chapter se do headings ki jaanch: ek aap, ek main. Poora tab: science galti 0; 10 mein 9 lines. [Abhi nahi bana]
-21.5 Jo ruka uska tareeka theek karna, phir wahi chapter dobara. Poora tab: ruka hua 0. [Abhi nahi bana]
-21.6 Yahi aapki pehli bikne layak kitaab bane. Poora tab: aapki haan. [Abhi nahi bana]
+21.1 Ginti pehle: headings, filmein, samay. Poora tab: aapki haan ke saath shuru. [Abhi nahi bana; Chala hua raasta] Kaise: stage 8 ke asli number se
+21.2 Poori kitaab bina haath. Poora tab: 3 se 5 din. [Abhi nahi bana; Raasta khojna hai] Kaise: aaj ke hisaab se 19 se 28 din. Raasta: film 4 guna halki aur kai kaam saath. Plan B: doosri machine (paisa, aapka faisla)
+21.3 Kharcha. Poora tab: hafte ki limit ke aadhe se kam. [Abhi nahi bana; Raasta khojna hai] Kaise: aaj 1 se 2 hafte ki limit. Plan B: kitaab do hafte mein
+21.4 Har chapter se do headings ki jaanch. Poora tab: science galti 0; 10 mein 9. [Abhi nahi bana; Raasta pata hai] Kaise: ek aap, ek main
+21.5 Jo ruka uska tareeka theek, chapter dobara. Poora tab: ruka hua 0. [Abhi nahi bana; Raasta pata hai] Kaise: wahi raasta
+21.6 Aapki pehli bikne layak kitaab. Poora tab: aapki haan. [Abhi nahi bana; Raasta pata hai] Kaise: packet poori kitaab ka
 
-### Charan 22: Antim imtihaan: Class 12
+### Stage 22: Antim exam: Class 12
 
-- Goal: Nau vishay, nau chapter, jo BIE ne kabhi nahi dekhe. Koi haath nahi.
+- Goal: Nau subject, nau chapter, jo BIE ne kabhi nahi dekhe. Koi haath nahi.
 - Navin dekhenge: Nau chapter ke paanchon output, aur har ek ka samay, kharcha aur galtiyan.
 - Faisle: F24
 - Purani lists ke 1 kaam isi mein.
 
-22.1 Imtihaan ke niyam pehle likhna; baad mein badle na jaayein. Poora tab: aapki haan. [Abhi nahi bana]
-22.2 Chapter aap chunein; main pehle se na jaanun. Poora tab: nau chapter ki parchi. [Abhi nahi bana]
-22.3 Nau ke nau ek button se. Poora tab: haath 0. [Abhi nahi bana]
-22.4 Har chapter ki jaanch: bina awaaz samajh, science, khel, notes, tutor, test. Poora tab: 10 mein 9 lines pehli koshish mein; jaani hui science galti 0. [Abhi nahi bana]
-22.5 Jo vishay fail ho: tareeka theek, phir usi vishay ka doosra band chapter. Poora tab: har vishay ek baar pehli koshish mein paas. [Abhi nahi bana]
-22.6 Aakhri baithak: main apni taraf se haan kahun, aap apni taraf se. Poora tab: dono ki haan: BIE taiyaar hai, ise kaam par lagao. [Abhi nahi bana]
+22.1 Exam ke niyam pehle likhna. Poora tab: baad mein badle na jaayein. [Abhi nahi bana; Chala hua raasta] Kaise: naap wahi jo is list mein hai
+22.2 Chapter aap chunein. Poora tab: main pehle se na jaanun. [Abhi nahi bana; Chala hua raasta] Kaise: parchi aapke paas
+22.3 Nau ke nau ek button se. Poora tab: haath 0. [Abhi nahi bana; Raasta khojna hai] Kaise: stage 21 wala button. Plan B: jahan ruke woh fail likha jaaye, chhupaya nahi
+22.4 Jaanch: samajh, science, game, notes, tutor, test. Poora tab: 10 mein 9 lines pehli koshish mein; science galti 0. [Abhi nahi bana; Raasta khojna hai] Kaise: wahi naap jo har stage mein. Plan B: fail ka tareeka theek, phir usi subject ka doosra band chapter
+22.5 Aakhri baithak. Poora tab: dono ki haan: BIE taiyaar hai, ise kaam par lagao. [Abhi nahi bana; Chala hua raasta] Kaise: main apni taraf se tabhi haan kahunga jab upar ka har kaam poora ho
 
 ## BIE taiyaar maana jaayega jab
 
-- Nau ke nau vishay ka Class 12 ka anjaan chapter PDF se paanchon output tak akela pahuncha.
+- Nau ke nau subject ka Class 12 ka unseen chapter PDF se paanchon output tak akela pahuncha.
 - Bina awaaz dekhne wala 10 mein 9 lines pehli koshish mein samjha.
 - Koi jaani hui science ki galti bahar nahi gayi.
 - 300 panne ki kitaab 3 se 5 din mein, hafte ki limit ke aadhe se kam mein bani.
@@ -445,31 +465,31 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ## Navin ke faisle
 
-### F1: Yahi list, isi kram mein
+### F1: Yahi list, isi order mein
 
 - Kab: Abhi. Iske bina kuchh shuru nahi hoga
-- Sawaal: Kya hum isi kram par chalein, ek baar mein ek kaam?
-- Maqsad: Kram ek rahe aur beech mein disha na badle.
+- Sawaal: Kya hum isi order par chalein, ek baar mein ek kaam?
+- End goal: Order ek rahe aur beech mein disha na badle.
 - File: Yahi page
-- Haan: Charan 0 band karke main sirf charan 1 ki film par lagunga. Uske paas hone tak kuchh aur nahi chhuunga.
-- Na: Kuchh shuru nahi hoga. Aap batayenge kaunsa charan aage ya peeche ho, main list badal kar phir poochhunga.
+- Haan: Stage 0 band karke main sirf stage 1 ki film par lagunga. Uske paas hone tak kuchh aur nahi chhuunga.
+- Na: Kuchh shuru nahi hoga. Aap batayenge kaunsa stage aage ya peeche ho, main list badal kar phir poochhunga.
 - Claude ki salah: Haan
 
-### F2: Zanjeer wali film aur uske notes
+### F2: Zanjeer wali film
 
-- Kab: Jab fursat ho; charan 2 se pehle
-- Sawaal: Kya yeh film aur notes aapki taraf se pass hain?
-- Maqsad: Tay ho jaaye ki 'kaun kisko deta hai' wali baat film aur notes mein aise hi dikhegi.
+- Kab: Jab fursat ho; stage 2 se pehle
+- Sawaal: Kya yeh film aapki taraf se pass hai?
+- End goal: Tay ho jaaye ki 'kaun kisko deta hai' wali baat film mein aise hi dikhegi. Notes sirf dekhne ke liye hain; unka design lock nahi hoga.
 - File: Chat mein: BIE film 11.6 c V3.mp4 aur BIE notes 11.6 c V4.html
-- Haan: Dono namuna ban jaayenge aur un par taala lagega. Aage ki har aisi film inse milayi jaayegi.
-- Na: Jahan uljhan hui, us tareeke ko badlunga. Film abhi dobara nahi banegi, charan 8 mein apni baari par banegi.
+- Haan: Film sample ban jaayegi. Aage ki har aisi film isse milayi jaayegi.
+- Na: Jahan uljhan hui, us tareeke ko badlunga. Film abhi dobara nahi banegi, stage 8 mein apni baari par banegi.
 - Claude ki salah: Dekh kar boliye
 
-### F3: Molecule wali film aur uske notes
+### F3: Molecule wali film
 
-- Kab: Jab fursat ho; charan 2 se pehle
+- Kab: Jab fursat ho; stage 2 se pehle
 - Sawaal: Aapne teen jagah uljhan batayi thi. Kya ab teenon saaf hain?
-- Maqsad: Tay ho ki molecule ka judna aur tootna aise hi dikhega.
+- End goal: Tay ho ki molecule ka judna aur tootna aise hi dikhega.
 - File: Chat mein: BIE film 11.7.2 b V2.mp4 aur BIE notes 11.7.2 b.html
 - Haan: Molecule dikhane ka yeh tareeka pakka. Chemistry mein bhi yahi chalega.
 - Na: Jo jagah abhi bhi saaf nahi, uska niyam badlega, aur wahi niyam Chemistry se pehle theek hoga.
@@ -477,49 +497,49 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F4: Physics ka numerical, film mein
 
-- Kab: Charan 12 (Physics) se pehle
+- Kab: Stage 12 (Physics) se pehle
 - Sawaal: Kya ek kamzor bachcha is film se sawaal khud hal kar paayega?
-- Maqsad: Tay ho ki Physics ka sawaal apni asli duniya mein line-dar-line aise hi hal hoga.
+- End goal: Tay ho ki Physics ka sawaal apni asli duniya mein line-dar-line aise hi hal hoga.
 - File: Chat mein: BIE film Physics 2.4 g V2.mp4
-- Haan: Yeh Physics ka pehla namuna banega.
-- Na: Jahan atka, us tareeke ko Physics ke charan mein pehle theek karunga.
+- Haan: Yeh Physics ka pehla sample banega.
+- Na: Jahan atka, us tareeke ko Physics ke stage mein pehle theek karunga.
 - Claude ki salah: Dekh kar boliye
 
-### F5: BIE ke banaye do khel
+### F5: BIE ke banaye do game
 
-- Kab: Charan 2 mein khel banne se pehle
-- Sawaal: Kya 11.10.4 ka khel isi dhang se banaun?
-- Maqsad: Tay ho ki har heading ka khel isi dhang ka ho.
-- File: Page: BIE ka khel 11.6: https://claude.ai/artifact/6sPEFqvKdwWSUxG2zQpFcp
-- Haan: Isi dhang par 11.10.4 ka khel banega.
-- Na: Aap batayenge kya khatka; 11.10.4 ka khel us badlaav ke saath banega. Yeh do khel dobara nahi banenge.
+- Kab: Stage 2 mein game banne se pehle
+- Sawaal: Kya 11.10.4 ka game isi dhang se banaun?
+- End goal: Tay ho ki har heading ka game isi dhang ka ho.
+- File: Page: BIE ka game 11.6: https://claude.ai/artifact/6sPEFqvKdwWSUxG2zQpFcp
+- Haan: Isi dhang par 11.10.4 ka game banega.
+- Na: Aap batayenge kya khatka; 11.10.4 ka game us badlaav ke saath banega. Yeh do game dobara nahi banenge.
 - Claude ki salah: Haan, ek-ek hissa kholne wale sudhaar ke saath
 
 ### F6: Graph kheencho
 
-- Kab: Charan 12 (Physics) se pehle
-- Sawaal: Kya yeh Physics ke khel ka ek pakka roop bane?
-- Maqsad: Tay ho ki Physics mein bachcha graph khud kheench kar seekhega.
+- Kab: Stage 12 (Physics) se pehle
+- Sawaal: Kya yeh Physics ke game ka ek pakka roop bane?
+- End goal: Tay ho ki Physics mein bachcha graph khud kheench kar seekhega.
 - File: Chat mein: Graph kheencho v2.html
-- Haan: Jis heading mein graph ho, wahan yeh khel apne aap banega.
-- Na: Yeh roop hat jaayega; Physics ke khel doosre roop se banenge.
+- Haan: Jis heading mein graph ho, wahan yeh game apne aap banega.
+- Na: Yeh roop hat jaayega; Physics ke game doosre roop se banenge.
 - Claude ki salah: Haan
 
-### F7: Aapki awaaz ka namuna
+### F7: Aapki awaaz ka sample
 
-- Kab: Charan 5 se pehle
+- Kab: Stage 5 se pehle
 - Sawaal: Kya yeh aawaaz aapki lagti hai aur kaan ko achhi lagti hai?
-- Maqsad: Ek awaaz engine tay ho.
-- File: Chat mein: Aapki awaaz namuna VoxCPM2.mp3 (sirf aapke liye)
-- Haan: Yahi engine rahega. Agla kaam sirf uski raftaar badhana.
+- End goal: Ek awaaz engine tay ho.
+- File: Chat mein: Aapki awaaz sample VoxCPM2.mp3 (sirf aapke liye)
+- Haan: Yahi engine rahega. Agla kaam sirf uski speed badhana.
 - Na: Is engine ko chhod kar doosra aazmaunga. Tab tak filmein purani awaaz mein banengi, kaam nahi rukega.
 - Claude ki salah: Sun kar boliye
 
 ### F8: Aapki awaaz bachchon tak jaaye?
 
-- Kab: Charan 5 mein
+- Kab: Stage 5 mein
 - Sawaal: Kya aapki awaaz wali film bachchon ko di ja sakti hai?
-- Maqsad: Aaj aapka niyam hai ki aapki awaaz sirf studio ki machine par private rahe. Bikne wali film mein woh bahar jaayegi.
+- End goal: Aaj aapka niyam hai ki aapki awaaz sirf studio ki machine par private rahe. Bikne wali film mein woh bahar jaayegi.
 - File: Koi file nahi
 - Haan: Teacher aapki awaaz mein bolega. Aapki asli recording phir bhi private hi rahegi.
 - Na: Bachchon wali film mein doosri awaaz hogi. Aapki awaaz sirf aapke paas.
@@ -527,39 +547,39 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F9: Asha aur Dev
 
-- Kab: Charan 5 mein
+- Kab: Stage 5 mein
 - Sawaal: Kya do saathi film mein kabhi-kabhi aayein, sirf galat soch ya bade sawaal par?
-- Maqsad: Tay ho ki bachche ki taraf se poochhne wala koi film mein ho ya nahi.
-- File: Page: Asha Dev namuna (mera namuna, BIE ka output nahi): https://claude.ai/artifact/1V68dTG3rq4qx2ju7Cu1sV
+- End goal: Tay ho ki bachche ki taraf se poochhne wala koi film mein ho ya nahi.
+- File: Page: Asha Dev sample (mera sample, BIE ka output nahi): https://claude.ai/artifact/1V68dTG3rq4qx2ju7Cu1sV
 - Haan: Har film mein ek-do baar aayenge, aur tutor mein bhi wahi dikhenge.
-- Na: Filmon mein sirf teacher ki awaaz. Chehre tabhi jab line mein koi insaan ho.
+- Na: Filmon mein sirf teacher ki awaaz. Face tabhi jab line mein koi insaan ho.
 - Claude ki salah: Haan, par kam
 
 ### F10: Ek heading ki chaaron filmein
 
-- Kab: Charan 1 paas hone ke baad
+- Kab: Stage 1 paas hone ke baad
 - Sawaal: Kya 11.10.4 ki baaki teen filmein banaun?
-- Maqsad: 27 December se niyam hai ki sirf chhote tukde banein, poori heading nahi. Use ek heading ke liye kholna hai.
-- File: Charan 1 ki film hi iski file hogi
-- Haan: Charan 2 shuru hoga. Baaki chapter par rok bani rahegi.
-- Na: Charan 1 ki film ko aur sudharunga, aage nahi badhunga.
-- Claude ki salah: Charan 1 dekh kar
+- End goal: 27 December se niyam hai ki sirf chhote tukde banein, poori heading nahi. Use ek heading ke liye kholna hai.
+- File: Stage 1 ki film hi iski file hogi
+- Haan: Stage 2 shuru hoga. Baaki chapter par rok bani rahegi.
+- Na: Stage 1 ki film ko aur sudharunga, aage nahi badhunga.
+- Claude ki salah: Stage 1 dekh kar
 
 ### F11: Tutor mein AI ka kharcha
 
-- Kab: Charan 4 mein, ek sawaal ka kharcha naap kar
+- Kab: Stage 4 mein, ek sawaal ka kharcha naap kar
 - Sawaal: Kya bilkul naye sawaal par AI jawab de?
-- Maqsad: Likhe hue jawab muft hain. Bilkul naye sawaal par AI lagega, aur bachche badhenge to har sawaal ka paisa lagega.
-- File: Us waqt bhejunga: 20 sawaalon ka namuna aur kharcha
+- End goal: Likhe hue jawab muft hain. Bilkul naye sawaal par AI lagega, aur bachche badhenge to har sawaal ka paisa lagega.
+- File: Us waqt bhejunga: 20 sawaalon ka sample aur kharcha
 - Haan: Naye sawaal par AI, ek tay seema ke andar.
 - Na: Tutor sirf pehle se likhe aur jaanche jawab dega. Kharcha zero.
 - Claude ki salah: Pehle muft wala, AI baad mein
 
 ### F12: Apna chhota jaanchne wala model
 
-- Kab: Charan 3 mein, sirf tab jab code se goal na mile
+- Kab: Stage 3 mein, sirf tab jab code se goal na mile
 - Sawaal: Kya hum apna chhota model sikhayein?
-- Maqsad: Galat science pakadne ka aakhri raasta.
+- End goal: Galat science pakadne ka aakhri raasta.
 - File: Us waqt bhejunga: kitni galtiyan pakdi, kitni chhooti
 - Haan: Sirf galti pakadne ke liye, sirf apne banaye data par. Kharcha pehle bataunga.
 - Na: Jahan shak ho wahan line rukegi aur main khud padhunga. Dheema, par surakshit.
@@ -567,9 +587,9 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F13: Sasti script
 
-- Kab: Charan 7 mein
+- Kab: Stage 7 mein
 - Sawaal: Kya nayi script purani jitni achhi, ya usse behtar hai?
-- Maqsad: Script ka kharcha paanchva hissa ho, quality wahi.
+- End goal: Script ka kharcha paanchva hissa ho, quality wahi.
 - File: Us waqt bhejunga: ek heading ki do script, bina naam ke
 - Haan: Aage ki saari script naye tareeke se.
 - Na: Purana writer hi likhega. Quality wahi, par kitaab mehngi rahegi.
@@ -577,19 +597,19 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F14: Poora Chapter 11 banana
 
-- Kab: Charan 8 se pehle
+- Kab: Stage 8 se pehle
 - Sawaal: Kya ab 119 filmein banana shuru karun?
-- Maqsad: Pehla poora chapter.
-- File: Charan 6 ki bina-haath wali heading iska saboot hogi
-- Haan: Heading ke kram mein banengi; ek paas ho tabhi agli.
-- Na: Ek aur anjaan heading par parakh hogi.
-- Claude ki salah: Charan 6 dekh kar
+- End goal: Pehla poora chapter.
+- File: Stage 6 ki bina-haath wali heading iska proof hogi
+- Haan: Heading ke order mein banengi; ek paas ho tabhi agli.
+- Na: Ek aur unseen heading par test hogi.
+- Claude ki salah: Stage 6 dekh kar
 
 ### F15: Kai tasveer aur kai kaam ek saath
 
-- Kab: Charan 8 mein, number ke saath
+- Kab: Stage 8 mein, number ke saath
 - Sawaal: Kya machine par do se zyada kaam aur ek se zyada tasveer saath chalaun?
-- Maqsad: Ek kitaab 3 se 5 din mein tabhi banegi jab kaam saath chalein.
+- End goal: Ek kitaab 3 se 5 din mein tabhi banegi jab kaam saath chalein.
 - File: Us waqt bhejunga: aaj ka samay aur saath chalane par samay
 - Haan: Samay ghatega. Aapke ChatGPT aur Claude plan ki limit jaldi kharch hogi, isliye ek seema lagegi.
 - Na: Ek-ek karke hi. Poori kitaab mein kai hafte lagenge.
@@ -597,39 +617,39 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F16: Asli bachchon par jaanch
 
-- Kab: Charan 8 ke baad kabhi bhi
+- Kab: Stage 8 ke baad kabhi bhi
 - Sawaal: Kya aapki coaching ke 5 se 10 bachche, maa-baap ki haan ke saath, ek heading dekhein?
-- Maqsad: AI samajh sakta hai ki drishya saaf hai. Bachcha seekha ya nahi, yeh sirf bachcha bata sakta hai.
+- End goal: AI samajh sakta hai ki scene saaf hai. Bachcha seekha ya nahi, yeh sirf bachcha bata sakta hai.
 - File: Us waqt bhejunga: pehle aur baad ka chhota test
 - Haan: Unki uljhan seedhe tareeke mein judegi.
-- Na: BIE phir bhi taiyaar ho sakta hai, par 'bachcha seekhta hai' yeh daava hum nahi kar paayenge.
+- Na: BIE phir bhi taiyaar ho sakta hai, par 'bachcha seekhta hai' yeh claim hum nahi kar paayenge.
 - Claude ki salah: Haan
 
 ### F17: Pakka backup aur suraksha
 
-- Kab: Charan 10 ki shuruaat
+- Kab: Stage 10 ki shuruaat
 - Sawaal: Kya backup ki jagah aur tareeka chalu karun?
-- Maqsad: Machine raat ko akeli kaam kare, usse pehle kuchh kho na sake. Aapne ise abhi HOLD par rakha hai.
+- End goal: Machine raat ko akeli kaam kare, usse pehle kuchh kho na sake. Aapne ise abhi HOLD par rakha hai.
 - File: Us waqt bhejunga: suchi, jagah, kharcha
 - Haan: Jo jagah aap chunenge wahin; chaabi sirf aapke paas.
-- Na: Machine ko akela nahi chhodunga. Charan 10 yahin rukega.
-- Claude ki salah: Charan 10 par haan
+- Na: Machine ko akela nahi chhodunga. Stage 10 yahin rukega.
+- Claude ki salah: Stage 10 par haan
 
 ### F18: Machine khud kaam lagaye
 
-- Kab: Charan 10 mein
+- Kab: Stage 10 mein
 - Sawaal: Kya BIE bina mere lagaye agla kaam shuru kare?
-- Maqsad: Ek button.
-- File: Us waqt bhejunga: ek raat ka abhyaas, kya lagata aur kya nahi
+- End goal: Ek button.
+- File: Us waqt bhejunga: ek raat ka rehearsal, kya lagata aur kya nahi
 - Haan: Sirf isi list ke kaam, tay limit ke andar. Rokne ka button aapke paas.
 - Na: Har kaam main lagaunga. Chalega, par ek button nahi kehlayega.
 - Claude ki salah: Backup ke baad haan
 
 ### F19: Bharat ke nakshe ki seema
 
-- Kab: Charan 14 (Geography) ki shuruaat
+- Kab: Stage 14 (Geography) ki shuruaat
 - Sawaal: Kya dono naksha aapko ek jaise dikhte hain, aur yahi chale?
-- Maqsad: Naksha kanooni roop se sahi ho.
+- End goal: Naksha kanooni roop se sahi ho.
 - File: Us waqt bhejunga: hamara naksha aur Survey of India ka, saath-saath
 - Haan: Har naksha isi se banega.
 - Na: Seema wali jagah naksha nahi banega; sirf naam likha jaayega.
@@ -637,59 +657,88 @@ Aakhri teen parakh. Inke baad BIE kaam par.
 
 ### F20: Paanch kitaabein
 
-- Kab: Charan 15 se pehle
+- Kab: Stage 15 se pehle
 - Sawaal: Kya aap yeh PDF de sakte hain?
-- Maqsad: Bina kitaab padhe main nahi bata sakta ki us vishay ko kya chahiye.
+- End goal: Bina kitaab padhe main nahi bata sakta ki us subject ko kya chahiye.
 - File: Aap denge: Class 11 ki Mathematics, Economics, Accountancy, History, Political Science ki PDF
-- Haan: Us vishay ki suchi banegi aur uska charan khulega.
-- Na: Woh vishay list se hatega, aur 'nau vishay' kehna galat hoga.
+- Haan: Us subject ki suchi banegi aur uska stage khulega.
+- Na: Woh subject list se hatega, aur 'nau subject' kehna galat hoga.
 - Claude ki salah: Haan
 
-### F21: Har bhasha ka jaankaar
+### F21: Har language ka jaankaar
 
-- Kab: Charan 20 mein
-- Sawaal: Kya har bhasha ka ek insaan aap laa sakte hain?
-- Maqsad: Tamil, Marathi aur Spanish mein galti main pakki tarah nahi pakad sakta.
-- File: Us waqt bhejunga: har bhasha mein ek film
-- Haan: Uski haan par woh bhasha paas.
-- Na: Us bhasha par 'jaancha nahi' likha rahega.
-- Claude ki salah: Haan, kam se kam bikne wali bhasha ke liye
+- Kab: Stage 20 mein
+- Sawaal: Kya har language ka ek insaan aap laa sakte hain?
+- End goal: Tamil, Marathi aur Spanish mein galti main pakki tarah nahi pakad sakta.
+- File: Us waqt bhejunga: har language mein ek film
+- Haan: Uski haan par woh language paas.
+- Na: Us language par 'jaancha nahi' likha rahega.
+- Claude ki salah: Haan, kam se kam bikne wali language ke liye
 
 ### F22: Class 12 ke sirf topic ke naam
 
-- Kab: Charan 9 se pehle
-- Sawaal: Kya main Class 12 ke syllabus se sirf topic ke naam dekh kar unke auzaar bana lun? Kitaab nahi kholunga.
-- Maqsad: Class 12 ki kitaabein imtihaan ke liye band hain. Par wahan electric field, lens, circuit jaise tareeke lagenge jo Class 11 mein nahi aate.
+- Kab: Stage 9 se pehle
+- Sawaal: Kya main Class 12 ke syllabus se sirf topic ke naam dekh kar unke tools bana lun? Kitaab nahi kholunga.
+- End goal: Class 12 ki kitaabein exam ke liye band hain. Par wahan electric field, lens, circuit jaise tareeke lagenge jo Class 11 mein nahi aate.
 - File: Koi file nahi
-- Haan: Imtihaan mein BIE ke paas auzaar honge. Kitaab phir bhi anjaan rahegi.
-- Na: Imtihaan zyada kada hoga, par kuchh vishay sirf auzaar na hone se fail ho sakte hain.
+- Haan: Exam mein BIE ke paas tools honge. Kitaab phir bhi unseen rahegi.
+- Na: Exam zyada kada hoga, par kuchh subject sirf tools na hone se fail ho sakte hain.
 - Claude ki salah: Haan
 
 ### F23: Poori kitaab banana
 
-- Kab: Charan 21 se pehle
+- Kab: Stage 21 se pehle
 - Sawaal: Kya Class 11 Biology ki poori kitaab chalaun?
-- Maqsad: Raftaar ka asli saboot, aur aapki pehli bikne layak kitaab.
+- End goal: Speed ka asli proof, aur aapki pehli bikne layak kitaab.
 - File: Us waqt bhejunga: kitni filmein, kitne din, limit ka kitna hissa
 - Haan: Poori kitaab ek button se.
-- Na: Teen chapter par raftaar naapunga. Tab 3 se 5 din wala daava andaaza hi rahega.
+- Na: Teen chapter par speed naapunga. Tab 3 se 5 din wala claim andaaza hi rahega.
 - Claude ki salah: Haan
 
 ### F24: Class 12 kholna
 
-- Kab: Charan 22 mein
+- Kab: Stage 22 mein
 - Sawaal: Kya ab band kitaabein kholun? Nau chapter aap chunenge.
-- Maqsad: Antim imtihaan imaandaar rahe.
-- File: Us waqt bhejunga: imtihaan ke niyam
-- Haan: Aapke chune chapter par imtihaan shuru.
+- End goal: Antim exam imaandaar rahe.
+- File: Us waqt bhejunga: exam ke niyam
+- Haan: Aapke chune chapter par exam shuru.
 - Na: Kitaabein band rahengi; BIE ko taiyaar nahi kahunga.
-- Claude ki salah: Charan 21 ke baad
+- Claude ki salah: Stage 21 ke baad
+
+### F25: Studio ki machine ka naya sign-in
+
+- Kab: Lagbhag 20 January se pehle
+- Sawaal: Kya us waqt aap 10 minute dekar naya sign-in kar denge?
+- End goal: Machine par Claude ka sign-in lagbhag 4 hafte chalta hai. Pichhli baar aapne 23 December ko kiya tha.
+- File: Koi file nahi; us waqt ek-ek kadam bhejunga
+- Haan: Kaam beech mein nahi rukega.
+- Na: Jis din sign-in khatam hoga, script aur form likhna us din ruk jaayega.
+- Claude ki salah: Haan
 
 ## BIE taiyaar hone ke baad
 
+- Projects ka section (Navin, 1 January 2027): har chapter ke gyan se koi asli real-world technology samjhana, ya ek project banwana; aapke videos aane par baat hogi, tab tay hoga ki kis stage mein aaye
 - Bechna aur app: phone, tablet, TV, bina internet wala tutor, Shorts
 - Apna chhota AI model: data aur aapki haan ke baad
-- Nau ke alawa vishay aur star: Hindi, Computer Science, Music, Class 6 se 10, UGC NET
+- Nau ke alawa subject aur star: Hindi, Computer Science, Music, Class 6 se 10, UGC NET
 - Roz 4 se 5 kitaab: jab pehli kitaab bik jaaye aur aap machine par paisa lagayein
 
-Purani lists ke 561 khule kaam ek-ek karke: docs/roadmap/kaam_register/mission_milan.json (533 charanon mein, 28 baad mein).
+Purani lists ke 561 khule kaam ek-ek karke: docs/roadmap/kaam_register/mission_milan.json (533 stages mein, 28 baad mein).
+
+## Navin ke bataye faisle (1 January 2027, 20:02)
+
+- F2 Zanjeer wali film: Film pass. "Bie film 11.6 c v3 paas hain" 'Kaun kisko electron deta hai' wali film ka sample yahi. Notes V4 sirf apne hisse tak pass: "agar yeh ek well designed living book notes part ka chhota hissa hai iske defined scope mein to paas hai". Poori kitaab ka design khula hai.
+- F3 Molecule wali film: Film pass. "Baaki b v2 film ... bhi paas hain" Molecule judne aur tootne wali film ka sample yahi. Notes par 11.6 c wali hi baat.
+- F4 Physics ka numerical, film mein: Film pass. "physics 2.4 g v2 bhi paas hain" Physics ke numerical wali film ka sample yahi.
+- F6 Graph kheencho: Pass. "graph kheencho paas hai" Jis heading mein graph ho, wahan yeh game ban sakta hai.
+- F7 Aapki awaaz ka sample: Sample pass nahi; umeed likh li. "meri awaaj par studio quality and thoda sa refined jiski prnounciation bahut achhi ho hindi ke liye bhi english aur baaki languages ke liye ... free mein ho jaaega aur time nhi khayega" Yeh paanch baatein ab stage 5 ka goal hain: studio quality, thodi refined, sahi pronunciation, free, tez.
+
+## Har subject ke visual tools
+
+- Har subject mein kaam aane wale: Labelled picture: jis part ki baat ho wahi chamke, andar tak dikhe [Chalta hai, quality kam]; Before/after: cheez khule, band ho, murjhaye, ugay, toote [Chalta hai, quality kam]; Flow: paani, khoon, ion ya electron apne raaste par chale [Chalta hai, quality kam]; Counter: kitne aaye, kitne gaye, kitne bache [Chalta hai, quality kam]; Graph aur curve, formula ya data se [Aadha bana]; Bar chart, pie chart [Aadha bana]; Table, comparison, photo, zoom [Chalta hai]; 3D object: ghoome, khule, kate [Aadha bana]; Timeline [Aadha bana]
+- Biology: Life cycle aur hormone ka feedback loop [Aadha bana]; Classification tree [Aadha bana]; Size scale: metre se nanometre [Aadha bana]; Jeev ka chalna: amoeba, cilia [Aadha bana]; Floral formula se phool ka diagram [Aadha bana]; Jo paar na ho sake, wahi ruke [Chalta hai, quality kam]
+- Chemistry: Molecule: asli structure, judna, tootna [Chalta hai, quality kam]; Chemical bond orbitals se [Nahi bana]; Lewis structure, kadam dar kadam [Aadha bana]; Orbital, energy level, spectrum [Aadha bana]; Periodic table aur uske trends [Nahi bana]; Lab: test tube, rang badalna, filter [Aadha bana]; Gas ke particles [Aadha bana]
+- Physics: Motion: gaadi, gend, lift; har number ek hi calculation se [Chalta hai]; x-t aur v-t graph saath-saath [Chalta hai]; Force arrows: kaun kis par, kitna [Aadha bana]; Vectors: jodna, todna [Aadha bana]; Waves [Aadha bana]; Fluid: pressure, bahav, tairna [Aadha bana]; Vernier jaise instrument padhna [Nahi bana]; Numerical ka hal, kadam dar kadam [Aadha bana]
+- Geography: India map [Nahi bana]; World map [Aadha bana]; Globe: Earth, Sun, din-raat [Aadha bana]; Zameen ka badalna: nadi, glacier, plates [Nahi bana]; Mausam: hawa, pressure, baadal, ocean current [Nahi bana]
+- Maths (kitaab abhi nahi padhi): Number line [Chalta hai]; Sahi naap wali geometry [Nahi bana]; Function ka graph [Aadha bana]; Sawaal ka hal, line by line [Aadha bana]
+- History (kitaab abhi nahi padhi): Timeline [Aadha bana]; Map par raaste, seema, yuddh [Nahi bana]; Asli photo aur chitra, source ke saath [Chalta hai]; Kaun kyun jeeta: cause aur effect [Aadha bana]
