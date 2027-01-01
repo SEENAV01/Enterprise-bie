@@ -193,6 +193,97 @@ class WhatCodeDrewInTheFilm(unittest.TestCase):
             browser.close()
 
 
+class ThePaintedThingInTheStateOfItsLine(unittest.TestCase):
+    """The states of a picture (NIYAM TG-217) on the page: "darwaza band hua" is read over the shut door, and not over the picture with which the film's shot began."""
+
+    def test_each_line_has_the_state_that_stands_on_it(self):
+        import json
+        film = {"title": "t", "shots": [{"id": "S1", "title": "Ghar", "place": "Ghar", "sentences": [{"roman": "Ghar ka darwaza khula hai."}, {"roman": "Hawa tez chali aur darwaza band hua."}, {"roman": "Ab andar hawa nahi aati."}]}]}
+        soch = {"films": {"f": {"baatein": [{"point": "k", "notes": [{"khaana": "seedhi baat", "kya": "Ghar ka darwaza khula hai. Darwaza band hua."}, {"khaana": "exam", "kya": "Andar hawa nahi aati."}]}]}}}
+        maps = {"worlds": {"Ghar": {"picture": "ghar-1", "at": {"Darwaza": [50, 50], "Hawa": [10, 20]}, "haalat_at": {"ghar-2": {"at": {"Darwaza": [60, 50]}}}}}}
+        uri = {"ghar-1": "data:,ek", "ghar-2": "data:,do"}
+        html, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|0": "ghar-1", "S1|1": "ghar-2", "S1|2": "ghar-2"}, khadi_ki=lambda n: uri.get(n, ""))
+        data = json.loads(html.split('id="data">')[1].split("</script>")[0])
+        self.assertEqual([(d["id"], d["ns"]) for d in data["panna"]["drishya"]], [("ghar-1", [1]), ("ghar-2", [2, 3])])
+        self.assertEqual([q["drishya"] for r in data["panna"]["rows"] for q in r["lines"]], ["ghar-1", "ghar-2", "ghar-2"])
+        door = [next(h["box"] for h in d["hisse"] if h["naam"] == "Darwaza") for d in data["panna"]["drishya"]]
+        self.assertEqual(door[1][0] - door[0][0], 10)                                      # it lies elsewhere when it is shut
+        self.assertEqual(data["pictures"], uri)
+        # one line of the film told both ("hawa aaye to khulta hai, jaate hi band"): each sentence has the state it names
+        maps["worlds"]["Ghar"]["haalat_naam"] = {"ghar-1": "khula", "ghar-2": "band darwaza"}
+        soch["films"]["f"]["baatein"][0]["kyun"] = [{"n": 2, "baat": "Hawa dheemi ho to darwaza khulta hai; hawa aate hi band ho jaata hai; hawa tez chali."}]
+        html, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|0": "ghar-1", "S1|1": "ghar-2", "S1|2": "ghar-2"}, khadi_ki=lambda n: uri.get(n, ""))
+        why = next(r for r in json.loads(html.split('id="data">')[1].split("</script>")[0])["panna"]["rows"] if r["kism"] == "kyun")
+        self.assertEqual([q["drishya"] for q in why["lines"]], ["ghar-1", "ghar-2", "ghar-2"])
+        lost, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|1": "ghar-9"}, khadi_ki=lambda n: uri.get(n, ""))      # a state that was not drawn: as it was
+        self.assertEqual([d["id"] for d in json.loads(lost.split('id="data">')[1].split("</script>")[0])["panna"]["drishya"]], ["ghar-1"])
+
+
+class WhatTheFilmToldOnAStageOfItsOwn(unittest.TestCase):
+    """1 January 2027: in film b of 11.7.2, 25 of 31 lines are told with molecules that join and break; its notes had no moment for any of them, and "5 + 1 = 6, aur ek PGA mein sirf 3" was read over a leaf."""
+    SOCH = {"films": {"f": {"baatein": [{"point": "k1", "notes": [{"khaana": "seedhi baat", "kya": "Bhuj mein bhookamp lagbhag 7 number ka tha. Har dabbe mein 4 laddoo, toh 5 × 4 = 20 laddoo. Har ek number das guna zyada Hilna hai."}]}]}}}
+
+    def film(self):
+        from tests import test_ank_rekha as ar, test_ganana as ga
+        line, board = ar.kaho(ar.BHOOKAMP, ar.HILE, ["Hilna"]), ga.kaho(ga.BOARD, *ga.GUNA)
+        said = lambda rows: [{"roman": b} for b, _ in rows]
+        return {"title": "t", "shots": [{"id": "S1", "title": "Patti", "sentences": said(ar.HILE), "ghatna": {"rekha": line}}, {"id": "S2", "title": "Ginti", "sentences": said(ga.GUNA), "ghatna": {"ganana": board}}]}
+
+    def page(self):
+        import json
+        html, said = kp.film_ka(self.film(), self.SOCH, "f", lambda s: "", heading="1 Ginti")
+        return html, said, json.loads(html.split('id="data">')[1].split("</script>")[0])
+
+    def test_each_of_its_lines_is_a_moment_on_its_own_clock(self):
+        html, said, data = self.page()
+        d = data["panna"]["drishya"]
+        self.assertEqual([x["id"] for x in d], ["a0:1", "a0:2", "a0:3", "a1:4", "a1:5", "a1:6", "a1:7"])
+        self.assertTrue(all(a["chal"][1] < b["chal"][1] for a, b in zip(d[:3], d[1:3])) and d[3]["chal"][0] == 0)
+        self.assertEqual([x["khel"]["duniya"] for x in data["ghatna"]["aur"]], ["rekha", "ganana"])
+        self.assertEqual([q["drishya"] for q in data["panna"]["rows"][1]["lines"]], ["a0:1", "a1:6", "a0:2"])
+        self.assertEqual(said["kami"], [])
+        self.assertIsNone(data["ghatna"]["khel"])                                            # no chain's world in this film
+
+    def test_stretches_of_two_stages_are_never_one(self):
+        known = [{"id": f"a{w}:{n}", "kind": "ghatna", "w": w, "lines": ["x"], "hisse": [], "chal": [0.0, 4.0], "aaram": 4.0} for w, n in ((0, 1), (1, 2))]
+        line = lambda d, t: {"text": t, "drishya": d, "hisse": [], "kyun": "film ki line", "kitna": 1}
+        p = {"drishya": known, "rows": [{"kism": "card", "naam": "exam", "point": "k", "lines": [line("a0:1", "Pehli baat."), line("a1:2", "Doosri baat.")]},
+                                        {"kism": "kadam", "naam": "kadam", "lines": [line("a0:1", "ek"), line("a1:2", "do")]}]}
+        kp.chhune(p)
+        self.assertEqual([bool(q.get("chhuo")) for q in p["rows"][0]["lines"]], [True, True])      # the same seconds, yet two happenings
+        self.assertNotIn("chalo", p["rows"][1])                                              # steps on two stages are read, not run as one
+
+    def test_in_the_browser_every_stage_is_painted_and_painted_again(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        html, _, data = self.page()
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as play:
+            try:
+                browser = play.chromium.launch()
+            except Exception as exc:
+                raise unittest.SkipTest(f"no browser here: {exc}")
+            path, faults = Path(tmp) / "p.html", []
+            path.write_text("<!doctype html><meta charset=utf-8>" + html, encoding="utf-8")
+            tab = browser.new_page(viewport={"width": 1280, "height": 800})
+            tab.on("pageerror", lambda e: faults.append(str(e)))
+            tab.goto(path.as_uri())
+            seen = []
+            for i in (1, 2, 1):                                                                # the earthquake's line, the sweets, the line again
+                tab.evaluate("i => PANNA.go(i, true)", i)
+                tab.wait_for_function("() => PANNA.ghatna().ho")
+                tab.wait_for_timeout(700)
+                seen.append(tab.evaluate("() => document.querySelector('.cam.on canvas').toDataURL('image/png')"))
+            self.assertEqual(faults, [])
+            import io
+            from PIL import Image, ImageChops, ImageStat
+            ims = [Image.open(io.BytesIO(base64.b64decode(x.split(",")[1]))).convert("RGB") for x in seen]
+            far = lambda a, b: sum(ImageStat.Stat(ImageChops.difference(a, b)).mean)
+            self.assertGreater(far(ims[0], ims[1]), 5 * far(ims[0], ims[2]) + 1)               # the line again, and not the sweets that the other stage left on the canvas
+            browser.close()
+
+
 def picture(colour):
     return "data:image/svg+xml;base64," + base64.b64encode(f"<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'><rect width='1600' height='900' fill='{colour}'/></svg>".encode()).decode()
 

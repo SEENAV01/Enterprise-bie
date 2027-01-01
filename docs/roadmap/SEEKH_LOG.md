@@ -9312,6 +9312,73 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:52 · The doubts ready beforehand (TG-225)
+
+- **Why:** the first layer of the tutor found seven questions for the 41 lines of film b of 11.10.4, and nine of its seventeen things had none.
+- **Built (IMPLEMENTED with tests, branch jaan91):** one message to the writer for all films of a heading, code's checks (line, thing, kind, length, numbers, words, the same again), one mending, then the reader of the KYUN judges each answer without seeing how it was written; what he does not call exactly true is left out and kept on record. In Hinglish for the voice and in English for the screen. A film whose lines are as they were is not asked again.
+- **Expected cost:** some 40 doubts a film; two sittings and the readings, about half a million tokens a heading, a hundredth of the week's plan for a book of a hundred headings. To be measured on its first run.
+
+## 1 January 2027, 13:48 · The first part of the live tutor: touch a thing in the film and ask (TG-224)
+
+- **Asked by Navin:** the tutor belongs to the first book (1 January, 13:26).
+- **What BIE had:** every KYUN of a heading with the layer under it and every wrong thought, read by the second reader, each on its line; who stands where on each picture; which line speaks of what. All of it stood in the notes; in the film one button opened the chain of a line, whatever the learner had wanted to ask.
+- **Built (IMPLEMENTED with tests, branch jaan91):** `tutor.py` lays that out by the things a learner can touch, `tutor.js` is the layer. No AI, ₹0. Tried on film b of 11.10.4 (job an1-e, with a pore shut by hand) at tablet, phone upright and phone sideways: touch the guard cells on line 17, ask why the pore shuts, one step deeper, see line 18 of the film, and back on line 17.
+- **How far it reaches, measured on that film:** 17 things can be touched, 8 have a question, 6 questions in all; on 5 of the 41 lines a learner who stops finds only "show this line again". Six questions for 41 lines is thin: the writer's questions of the map (80 a page of script) and the notes' doubts are to go in next.
+- **Not yet:** questions in the learner's own words, a register of doubts, the same layer over games and notes, an AI for what is not ready.
+
+## 1 January 2027, 13:41 · A curve by its law, with the book as its witness (TG-223)
+
+- **Why:** 96 of the 1,187 ideas ask for a curve (Biology 14, Physics 27, Chemistry 36, Geography 19). BIE drew any curve, but by points, and in job an1-a the writer made the points of both his curves up ("srot": "shakl").
+- **Built (IMPLEMENTED with tests, branch jaan91):** seven laws, no subject named. Code sets a point where a straight line would be farthest from the law: the line drawn is within about a hundredth of its height of the law for all seven (test), with at most 48 points. A law with the book's numbers needs a reading of the book's own; the oxygen curve with its half at 26.6 mm Hg and n = 2.7 gives 75 at 40 and 97 at 104, as the khaka of Biology 14 asks; with a half at 60 it is refused.
+- **Next:** a run of BIE in which its writer uses it.
+
+## 1 January 2027, 13:38 · The first way that was missing whole: sizes from an atom to a man (TG-222)
+
+- **Why this one:** in the list of what Biology needs (`taiyaari.book`) three ways were missing altogether. This one stands in 11 ideas of 4 chapters, and comes back in Chemistry (atoms) and Physics (orders of magnitude).
+- **Built (IMPLEMENTED with tests, branch jaan91):** two cards and `seedhi.py`. The writer lists the things with their sizes as the book says them; the line, the places of the names and the arc "200,000 times" are code's. Looked at with eight things of our own (virus to DNA): on the first try one pole ran through another's name; names now stand to the side of their pole where two things are close, and a test holds it for all 28 choices of six of the eight.
+- **Not yet:** a scale bar on a painted picture that grows shorter as the picture is gone into; pictures of the things on their poles; no film has used it, so its state in the table is "aadha".
+
+## 1 January 2027, 13:32 · What a whole book needs, and what of it BIE has, before the book is begun (`taiyaari.book`)
+
+- **Asked by Navin** (1 January, 13:17, and 13:26: a goal for every subject and every book, "aise kaamo ki list jo bie mein ek unique capability jodenge ... ek heading ek film nahi").
+- **What stood:** the readiness check of 25 December knew one chapter (Physics 2), and its states were a week old; the 1,187 ideas of the 62 chapters had their labels of 9 December.
+- **Built (IMPLEMENTED with tests, branch jaan91):** each of Biology's 270 ideas is read into the ways of showing it needs; 34 ways more are in the table, every state held against the films BIE itself has made; a state "kachcha" is new: films use it and one without sound does not understand it. `taiyaari.book` counts a book, says which ways it lacks, in how many ideas and chapters, and in which order to build them. Physics (but for Chapter 2), Chemistry and Geography are read by label, which is coarser, and the tool says so.
+- **Found** (Class 11, 1,187 ideas): whole 47, weak 328, begun 580, missing 232. Biology 26 / 134 / 93 / 17. Four ways (a part of the picture, a thing that changes, things going along a way, counting) make 148 of Biology's 270 ideas whole by themselves; they are the same four that the looks without sound found weak (`tools/kaabiliyat.py`).
+- **The plan drawn from it** is the Claude Doc "BIE ka poora khaka" (1 January, made for Navin). Its dates are estimates.
+
+## 1 January 2027, 13:21 · What BIE can show, measured from looks without sound (`tools/kaabiliyat.py`)
+
+- **Asked by Navin** (1 January, 13:17): BIE's needed capabilities are to be whole before it is put to work, "kya pata kab kis cheej ki kami bie mein reh jaye jiski jarurat pade". A list of what was built does not answer that: the notes of Physics stood on it as built, and were dark.
+- **Built (IMPLEMENTED with tests, branch jaan90):** `tools/kaabiliyat.py`: over the films that one who hears nothing has looked at, how many lines he understood of each kind of happening and each sort of world; the last look of a film counts, a look that stood still does not.
+- **Measured** (150 lines of four films: 11.6 c, 11.7.2 b, 11.10.4 b, 2.4 g):
+
+| In what sort of world | Understood |
+| --- | --- |
+| drawn by code from the form's measures (boards, graphs, scales) | 45 of 50 |
+| molecules, drawn by code from their structure | 18 of 30 |
+| a cell, painted | 4 of 21 |
+| an everyday place, painted | 7 of 47 |
+
+   By what happens, the weakest: the painted thing becomes another 0 of 5, fills or empties 2 of 9, is counted 2 of 8.
+- **Read with care:** 41 of the 68 painted lines are the blind film an1-e, whose pictures had one state each. With states ordered by its planner (an1-d) the same film had 2 of 11 and 7 of 21: states alone do not close it. The reasons of an1-d's 26 lines, read one by one: a rate that falls or stops (sugar made more slowly, less light caught) had no picture, or its opposite (six); a light or a name lay on the wrong thing (six); how many are inside and outside was not seen (four); a push, an area (two).
+- **What follows:** what code draws is understood, what is painted is not. The order of building: lines of painted worlds get rates, counts, pushes and areas by code on the picture (`tasveer_karo`, built this morning and waiting for its first run), then the picture's parts as things of code. The table is made again after each film run.
+
+## 1 January 2027, 13:10 · Molecules, counts and number lines of a film stand in its notes (film b of 11.7.2 looked at again)
+
+- **Taught by:** the look at 2.4 g's notes (12:55) led to the next: what a film tells on a stage of its own (molecules that join and break, one seen close, things counted, a number on its line, what goes from hand to hand) had no moment on the notes' page at all. In film b of 11.7.2, which Navin has seen, that is 25 of 31 lines; its notes read "Carbon gino: 5 + 1 = 6, aur ek PGA mein sirf 3" over a leaf, and BIE's own check named ten of 21 sentences without a picture of their own. Nobody had acted on it.
+- **Changed in BIE (IMPLEMENTED with tests, branch jaan90):** `kitab_panna.drishya_aur`: each such line has its stretch of its own stage, on that stage's own clock, drawn by the film's own code; a page may hold several stages beside the chain's world. A fault found in the look: a stage that came back thought its picture was still on the canvas while another had painted there since; it is painted anew (the test fails without it).
+- **Measured (the run's own files, built again on the workspace):** sentences without a picture of their own 10 → 1 of 21; the steps "asthir 6C → 2 × 3-PGA" can now be run on the page. Claude looked at 20 of its places.
+- **Before the first run that needs it:** the states of a heading's pictures (TG-217) would have met the same fault: the page took the picture with which a shot opens for all of its lines, and "darwaza band hua" would have been read over the open one. Now each line has the state that stands at its end (`drishya_film`, `khadi`).
+- **Limits:** a sentence still finds its line by common words: "asthir 6C" stands at the end of the line in which the six-carbon molecule has already broken. No run of BIE has it yet.
+
+## 1 January 2027, 13:03 · The last few rows of a form are mended in a short sitting (`chhoti_rows`)
+
+- **Taught by:** seven jobs of the form (bi2-a to bi6-c, an1-a): after the first mending 1 to 7 problems are left, and each round that closes them reads the writer's whole sitting again. In an1-a three rows of 150 lines took two rounds of 315 and 324 thousand input tokens; over the five Biology headings such late rounds were 0.39, 1.35, 1.08, 0.99 and 0.40 M, about a third of what the form cost.
+- **Changed in BIE (IMPLEMENTED with tests, branch jaan90):** `tools/vm_claude_tags.py`: when at most eight problems are left and each names its row or its teaching point, a new sitting gets only these rows whole, what is wrong in each and what the teacher says there, and writes the rows again; code puts them in their places and takes no other. A problem that needs the lists or the things' names goes to the long sitting as before; so does everything, for the rest of the job, when the short sitting does not help (the rows are then as they were).
+- **Measured:** the message for one row is under two thousand letters. Expected, not measured: about 60 thousand tokens for such a round in the place of 315. The next heading tells.
+- **How often a person feels something in BIE's films (counted for TG-220):** of the 2,276 lines of the 61 films whose form stands, three ask for a person's face to change (a child hears good news, a policeman thinks, an anxious face that is crossed out); Galileo's face is shown as a portrait. Lips and small signs of feeling can be had (states of a picture, mouth shapes from the sound), yet on these lines there is hardly anybody to have them. Whether a companion who asks, doubts and understands belongs in a film is Navin's to say; until then nothing is built for it.
+- **Also:** job ph36-a (3.4 minutes, 1.0 M tokens, ₹0) gave the notes of the numerical 2.4 g a deeper layer under all four KYUN and a second reader's judgement of its 19 sentences (17 right, 2 mended, none wrong); Claude read them all.
+
 ## 1 January 2027, 12:55 · The notes of a film that code drew had no pictures at all (job ph35-c looked at again)
 
 - **Taught by:** the notes' page of the first Physics film (2.4 g, 46 lines of a measured building, arrows and working boards), made by BIE in job ph35-c and not looked at then: every one of its 43 sentences stood over the same empty dark ground. The page took for a shot's picture the ground that code lays under its cards. The same with the four lines of boxes in film b of 11.10.4. BIE's own check said nothing, for a picture was there.

@@ -69,24 +69,26 @@ def tukde(text: str) -> list:
 
 
 # ---- the film's moments -----------------------------------------------------------------------------------------------------
-def drishya_film(film: dict, pictures: dict, hisse: dict) -> list:
+def drishya_film(film: dict, pictures: dict, hisse: dict, khadi: dict | None = None) -> list:
     """The moments of a film of pictures: one for each picture, with every line spoken over it and the parts named in it.
     ``pictures``: {shot: picture's name}; ``hisse``: {picture: [{"naam", "box" or "at", "aur": other names, "insaan": a person,
-    who is named and not lit}]}."""
+    who is named and not lit}]}. ``khadi``: {"<shot>|<its line, from 0>": the picture that stands at that line's end}, where the painted thing has become another (``chitra_haalat``): "the pore is shut" is read over the shut pore."""
     out, by, n = [], {}, 0
     for shot in film.get("shots") or []:
         numbers, n = [(n + j + 1, q["roman"]) for j, q in enumerate(shot.get("sentences") or []) if q.get("roman")], n + len(shot.get("sentences") or [])      # the lines of the film by their numbers: the writer's notes name them so
-        name = pictures.get(shot["id"]) or pictures.get((shot.get("visual") or {}).get("same_as") or "")
-        if not name:
+        its = pictures.get(shot["id"]) or pictures.get((shot.get("visual") or {}).get("same_as") or "")
+        if not its:
             continue
-        if name not in by:
-            by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "ns": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
-            for h in hisse.get(name) or []:
-                box = h.get("box") or [h["at"][0] - 6, h["at"][1] - 9, h["at"][0] + 6, h["at"][1] + 9]
-                by[name]["hisse"].append({"naam": h["naam"], "box": [round(max(-6, min(106, float(v))), 2) for v in box], "aur": list(h.get("aur") or []), **({"insaan": True} if h.get("insaan") else {})})
-            out.append(by[name])
-        by[name]["lines"] += [q for _, q in numbers]
-        by[name]["ns"] += [x for x, _ in numbers]
+        for j, (number, text) in enumerate(numbers):
+            name = (khadi or {}).get(f"{shot['id']}|{j}") or its
+            if name not in by:
+                by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "ns": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
+                for h in hisse.get(name) or hisse.get(its) or []:
+                    box = h.get("box") or [h["at"][0] - 6, h["at"][1] - 9, h["at"][0] + 6, h["at"][1] + 9]
+                    by[name]["hisse"].append({"naam": h["naam"], "box": [round(max(-6, min(106, float(v))), 2) for v in box], "aur": list(h.get("aur") or []), **({"insaan": True} if h.get("insaan") else {})})
+                out.append(by[name])
+            by[name]["lines"].append(text)
+            by[name]["ns"].append(number)
     return out
 
 
@@ -125,6 +127,27 @@ def drishya_vastu(film: dict, film_id: str = "film") -> tuple:
                 out.append({"id": f"{film_id}:{n + j}", "kind": "card", "film": 0, "line": len(lines) - 1, "lines": [text], "ns": [n + j], "naam": shot.get("title") or "", "hisse": []})
         n += len(said)
     return out, {"film": film_id, "title": "", "duniya": duniya, "lines": lines} if lines else None
+
+
+def drishya_aur(rows: list) -> tuple:
+    """(the moments, the worlds) of the shots that the film tells on a stage of their own: molecules that join and break, one molecule seen close, things that are counted, a number on its line, what goes from hand to hand (``ghatna_film.for_player``). ``rows``:
+    [(the shot, the number of its first line, its picture's data address)]. Each line has its stretch of that stage, at the pace at which it would be said. (Until 1 January 2027 these lines had no moment here: of film b of 11.7.2, 25 of 31 lines.)"""
+    import copy
+    from . import ghatna_film as gf
+    out, worlds = [], []
+    for shot, first, uri in rows:
+        said = [{"text": str(q.get("roman") or ""), "dur": round(max(2.5, 0.075 * len(str(q.get("roman") or ""))), 2), "after": 0.45} for q in shot.get("sentences") or []]
+        try:
+            told = gf.for_player(copy.deepcopy(shot["ghatna"]), said, {}, uri or None)
+        except Exception:                                            # its lines are read with the moments there are
+            continue
+        w, t = len(worlds), 0.0
+        worlds.append({"khel": told["g"], "film": told["film"], "tasveer": {told["g"]["manch"].get("tasveer") or "": uri} if uri else {}})
+        for j, q in enumerate(said):
+            end = t + q["dur"]
+            out.append({"id": f"a{w}:{first + j}", "kind": "ghatna", "w": w, "lines": [q["text"]], "naam": shot.get("title") or "", "hisse": [], "chal": [round(t, 2), round(end + 0.4, 2)], "aaram": round(end + 0.4, 2)})
+            t = end + q["after"]
+    return out, worlds
 
 
 def _kab(text: str, word) -> float:
@@ -186,6 +209,7 @@ def drishya_ghatna(film: dict, naam: str = "", point: str = "", ank: str = "g") 
     return out
 
 
+ALAG = 100000.0                                     # seconds between the clocks of two stages, when stretches are compared
 BEECH_KE = 2                                        # so many happenings that no step names are run with the step before them
 HADD = 2                                            # so many sentences of one teaching point may be touched: each touch stops the reading
 
@@ -198,7 +222,8 @@ def chhune(p: dict, hadd: int = HADD) -> dict:
     for i, r in enumerate(p["rows"]):
         if r["kism"] == "kadam":
             kadam_chal(r, known)
-            steps += [tuple(x["chal"]) for x in r.get("chalo") or [] if x.get("chal")]
+            off = ALAG * (next((w for q in r["lines"] if (w := (known.get(q["drishya"]) or {}).get("w")) is not None), -1) + 1)
+            steps += [tuple(c + off for c in x["chal"]) for x in r.get("chalo") or [] if x.get("chal")]
             continue
         for j, q in enumerate(r["lines"]):
             d = known.get(q["drishya"]) or {}
@@ -207,6 +232,8 @@ def chhune(p: dict, hadd: int = HADD) -> dict:
             if d.get("kind") != "ghatna":
                 continue
             chal = q.get("chal") or d["chal"]
+            if chal and d.get("w") is not None:                      # a stage of its own has its own clock
+                chal = [x + ALAG * (d["w"] + 1) for x in chal]
             if not chal or q["kyun"] in ("pichhla", "chhota"):
                 q["kyun_nahi"] = "is vaakya mein kuchh badalta nahi"
             elif r["kism"] in ("shuru", "jaanch") or r["kism"] == "galat" and j == 0 or "?" in q["text"]:
@@ -240,12 +267,14 @@ def kadam_chal(r: dict, known: dict) -> None:
     r.pop("chalo", None)
     row = [d for d in known.values() if d.get("kind") == "ghatna"]
     at = [None if (known.get(q["drishya"]) or {}).get("kind") != "ghatna" or q["kyun"] in ("pichhla", "chhota") else row.index(known[q["drishya"]]) for q in r["lines"]]
+    if len({row[j].get("w") for j in at if j is not None}) > 1:       # steps told on more than one stage are read, each with its own
+        return
     out, till = [], -1.0
     for i, (q, j) in enumerate(zip(r["lines"], at)):
         if j is None:
             continue
         nxt = next((x for x in at[i + 1:] if x is not None), None)
-        more = [d["chal"] for d in row[j + 1:nxt] if d["chal"]] if nxt is not None else []
+        more = [d["chal"] for d in row[j + 1:nxt] if d["chal"] and d.get("w") == row[j].get("w")] if nxt is not None else []
         own = q.get("chal") or row[j]["chal"]
         here = 0
         for a, b in [*([own] if own else []), *(more if len(more) <= BEECH_KE else [])]:
@@ -308,7 +337,7 @@ def saath(words: list, d: dict, drishya: list, read: dict, idf) -> dict:
     sentence each, and something happens on them) belong to it: {"chal": from the first's beginning to the last's end, "aaram": how it stands after the last}; {} when one line is all."""
     if d["kind"] != "ghatna" or not d["chal"]:
         return {}
-    row = [x for x in drishya if x["kind"] == "ghatna"]
+    row = [x for x in drishya if x["kind"] == "ghatna" and x.get("w") == d.get("w")]
     j = a = b = row.index(d)
     left, whole = set(words) - {w for t in read[d["id"]] for w in t}, sum(map(idf, set(words))) or 1.0
     for way in (1, -1):
@@ -457,7 +486,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
             table, steps, after = x["khaana"] == "table" and "|" in x["kya"], *kadmon(x["kya"])
             add("table" if table else "kadam" if len(steps) > 2 else "card", x["khaana"], [x["kya"]] if table else steps if len(steps) > 2 else tukde(x["kya"]), **({"baad": after} if after and len(steps) > 2 and not table else {}), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
         for x in b.get("kyun") or []:
-            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"], **({"q": x["q"]} if x.get("q") else {}))
+            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"], **({"line": x["n"]} if x.get("n") else {}), **({"q": x["q"]} if x.get("q") else {}))
             aur = x.get("aur") or {}
             if aur.get("q") and aur.get("a"):                        # one layer under it (kyun_gehra), closed until it is asked for; read with the moment its words belong to, else with the reason's own
                 got = chuno(tukde(aur["a"]), drishya, now, idf, b["point"], sikhaya=sikhaya)
@@ -482,10 +511,34 @@ def likha(baatein: list, lines: list, *, heading: str = "") -> list:
     return texts({"panna": panna_soch(baatein, [{"id": "film", "kind": "tasveer", "src": "film", "lines": lines or [heading or "-"], "ns": list(range(1, len(lines) + 1)), "hisse": []}], heading=heading, sawaal=sawaal_ka(lines) or heading)})
 
 
-def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None) -> tuple:
+def _jad(word: str) -> str:
+    """What of a state's name stays when it is said another way: "khula", "khulta", "khule" are one; a short word is only itself."""
+    word = word.lower()
+    return re.escape(word[:max(4, len(word) - 2)]) + r"\w*" if len(word) > 4 else re.escape(word[:-1]) + "[aei]" if len(word) == 4 and word[-1] in "aei" else re.escape(word)
+
+
+def haalat_par(rows: list, known: dict, maps: dict) -> None:
+    """A sentence that names the state of a painted thing ("paani jaate hi pore band hota hai") is read over that state, when the line it was matched with stands over another of the same picture. ``maps``: the film's, whose worlds say what the states of their
+    picture are called ("haalat_naam"). In place."""
+    for world in maps.values():
+        names = {k: v for k, v in (world.get("haalat_naam") or {}).items() if k in known and v.strip()}
+        if len(names) < 2:
+            continue
+        things = {w for n in world.get("at") or {} for w in re.findall(r"\w+", n.lower())}      # "band darwaza" says "band"; the door is there in every state
+        words = {k: [w for w in re.findall(r"\w+", v.lower()) if w not in things and sum(w in re.findall(r"\w+", x.lower()) for x in names.values()) == 1] for k, v in names.items()}
+        said = {k: re.compile(r"(?i)\b(?:" + "|".join(map(_jad, ws)) + r")\b") for k, ws in words.items() if ws}
+        for q in (q for r in rows for q in [*r["lines"], *((r.get("aur") or {}).get("lines") or [])]):
+            if q.get("drishya") in names:
+                own = [k for k, how in said.items() if how.search(q["text"])]
+                if len(own) == 1 and own[0] != q["drishya"]:
+                    q["drishya"] = own[0]
+
+
+def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None, khadi: dict | None = None, khadi_ki=None) -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
     A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
+    ``khadi``: the pictures that stand on lines where the painted thing has become another ({"<shot>|<its line>": picture}), ``khadi_ki``(a picture's name): its data address.
     ``code``: the film player's own drawing of the cards (``tools/kachcha_film.player_code``) and ``kate`` the pictures those stand with ({name in the card: its data address}, ``zameen.hisse``): with it, what code drew in the film is drawn here too, line by line.
     ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
     from . import ghatna_film as gf
@@ -494,11 +547,12 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
     baatein = lagao(mine.get("baatein") or [], mine.get("gehra"), film_id)
     if not any(b.get("notes") for b in baatein):
         raise PannaError("the form of this film's lines holds no notes")
-    chains, n, order, pics, hisse, data = {}, 0, {}, {}, {}, {}
+    chains, n, order, pics, hisse, data, apne = {}, 0, {}, {}, {}, {}, []
     worlds = {str(k): v for k, v in ((maps or {}).get("worlds") or {}).items()}
     for shot in film.get("shots") or []:
         said, g = shot.get("sentences") or [], shot.get("ghatna")
-        if g and (g.get("anu") or g.get("jod") or g.get("khep") or g.get("ganana") or g.get("rekha") or g.get("poorti")):                                    # one molecule seen close: its lines have no moment on this page yet
+        if g and any(g.get(k) for k in ("anu", "jod", "khep", "ganana", "rekha", "poorti")):                                    # told on a stage of its own
+            apne.append((shot, n + 1, tasveer(shot) or ""))
             n += len(said)
             continue
         if g:
@@ -510,10 +564,19 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
             world = worlds.get(str(shot.get("place") or "")) or {}
             pics[shot["id"]] = name = str(world.get("picture") or shot["id"])
             data[name], hisse[name], order[name] = uri, hisse_of_map(world), min(order.get(name, n + 1), n + 1)
+            for j in range(len(said)):                               # a state of it: the same places, but for those that lie elsewhere in it
+                state = (khadi or {}).get(f"{shot['id']}|{j}")
+                if not state or state == name or not khadi_ki or not (own := data.get(state) or khadi_ki(state)):
+                    continue
+                if state not in data:
+                    data[state], hisse[state] = own, hisse_of_map({**world, "at": {**(world.get("at") or {}), **(((world.get("haalat_at") or {}).get(state) or {}).get("at") or {})}})
+                order[state] = min(order.get(state, n + j + 1), n + j + 1)
         n += len(said)
-    moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse)], None
+    moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse, {k: v for k, v in (khadi or {}).items() if v in data})], None
     drawn, scenes = drishya_vastu(film, film_id) if code else ([], None)
     moments += [(d["ns"][0], d) for d in drawn]
+    told, stages = drishya_aur(apne)
+    moments += [(int(d["id"].rsplit(":", 1)[1]), d) for d in told]
     if chains:
         row = max(chains.values(), key=lambda x: len(x["lines"]))
         told = gf.banao(row["g"]["parchi"], row["lines"], seekha=row["seekha"])
@@ -527,10 +590,11 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
         raise PannaError("no picture of this film is known to this page")
     drishya = [d for _, d in sorted(moments, key=lambda x: x[0])]
     p = chhune(panna_soch(baatein, drishya, heading=heading, sawaal=sawaal_ka([str(q.get("roman") or "") for s in film["shots"] for q in s.get("sentences") or []]) or heading))
+    haalat_par(p["rows"], {d["id"]: d for d in drishya}, worlds)
     if scenes:
         dabbon_par(p["rows"], [scenes], {d["id"]: d for d in drishya})
     said = {"kyun": [sum(r["kism"] == "kyun" for r in p["rows"]), sum(bool(r.get("aur")) for r in p["rows"])], "vaakya": sum(len(r["lines"]) for r in p["rows"]), "chhune": sum(bool(q.get("chhuo")) for r in p["rows"] for q in r["lines"]), "kadam": sum(bool(r.get("chalo")) for r in p["rows"]), "kami": problems(p)}
-    return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note, films=[scenes] if scenes else None, code=code if scenes else "", kate=kate), said
+    return page(p, tasveeren=data, ghatna=stage, title=heading or "Living Book", note=note, films=[scenes] if scenes else None, code=code if scenes else "", kate=kate, aur=stages), said
 
 
 def shuru(p: dict) -> dict:
@@ -605,7 +669,7 @@ def ghar(p: dict, banavat: dict, kiska: dict) -> dict:
     return out
 
 
-def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None, ghatna: dict | None = None, kate: dict | None = None) -> str:
+def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, code: str = "", title: str = "Living Book", note: str = "", banavat: dict | None = None, kiska: dict | None = None, ghatna: dict | None = None, kate: dict | None = None, aur: list | None = None) -> str:
     """The whole page, offline. ``ghatna``: for moments of kind ``ghatna``, {"parchi", "film", "world", "tasveer": the picture's data address}. ``tasveeren``: {picture's name: its data address or file's address}; ``films`` and ``code``
     (``tools/kachcha_film``'s scenes and the film player's drawing) when moments of kind ``card`` are among them.
     ``banavat`` and ``kiska`` (see ``ghar``) let the reader go inside a lit part and come back to the same sentence."""
@@ -618,7 +682,7 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
     if any(d["kind"] == "card" for d in p["drishya"]) and not (films and code):
         raise PannaError("a line drawn by code needs the film's scenes and the player's drawing")
     ids = sorted({x["card"] for f in films or [] for w in f["duniya"].values() for x in w})
-    if any(d["kind"] == "ghatna" for d in p["drishya"]):
+    if any(d["kind"] == "ghatna" and d.get("w") is None for d in p["drishya"]):
         if not ghatna:
             raise PannaError("a line told on a chain's world needs that world: the slip, its film, the picture and its map")
         from . import ghatna_film as gf
@@ -636,9 +700,18 @@ def page(p: dict, *, tasveeren: dict | None = None, films: list | None = None, c
         except Exception as exc:                                     # a chain that cannot be asked is read as before
             chain["pooch"], chain["pooch_nahi"] = None, f"{type(exc).__name__}: {exc}"[:200]
         chain["galat"] = {str(x["n"]): galat_duniya.duniya(ghatna["parchi"], x["band"], ghatna.get("world"), ghatna.get("tasveer") or None, ghatna["film"]) for x in ghatna["parchi"].get("galat") or [] if x["n"] in asked}
-        stage = gf.code([game["duniya"]])
+        stage, kinds = "", [game["duniya"]]
     else:
-        chain, stage = None, ""
+        chain, stage, kinds = None, "", []
+    if aur:                                                          # the film's other stages, each with its own clock
+        from . import ghatna_film as gf
+        chain = chain or {"khel": None, "film": {}, "saaman": {}, "tasveer": {}, "pooch": None, "galat": {}}
+        chain["aur"] = aur
+        chain["kit"] = gf.gk.anu([g for g in [chain["khel"], *(x["khel"] for x in aur)] if g and g["duniya"] in ("sukshm", "anu", "khep", "ganana")])
+        kinds += [x["khel"]["duniya"] for x in aur]
+    if kinds:
+        from . import ghatna_film as gf
+        stage = gf.code(kinds)
     data = {"ghatna": chain, "ghar": inside, "panna": p, "pictures": {k: v for k, v in (tasveeren or {}).items() if k in need}, "films": films or [], "cards": vastu.cards_of(ids) if ids else {}, "hisse": kate or {}}
     html = (HERE / "kitab_panna.html").read_text(encoding="utf-8")
     fill = {"@@TITLE@@": title, "@@NOTE@@": note, "@@GHATNA@@": stage, "@@CODE@@": code or "let TH=null;function thingsStep(){}function thingsBuild(){}function thingsSet(){}",

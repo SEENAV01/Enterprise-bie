@@ -348,6 +348,8 @@ def khaane_do(alone: list, jagah: bool = False) -> dict:
         return out
     if len(alone) == 1:
         one = alone[0]
+        if one["card"] == "naap.seedhi":                  # its names stand over it, and the arc under it
+            return {one["naam"]: (50, float(one.get("y") or 58), float((one.get("maan") or {}).get("chaudai") or 86))}
         return {one["naam"]: (50, 36 if one["card"] == "naap.graph" else 60 if jagah and one["card"] == "naap.rekha" else 50, 84 if one["card"] == "naap.talika" and _khaane_kitne(one) > 4 or one["card"] == "naap.board" and _lambi(one) > 34 else 64)}
     if len(alone) > 1 and all(x["card"] in CHHOTE for x in alone) and (len(alone) > 2 or any(x["card"] != "naap.dabba" for x in alone)):      # five boxes one under another ran out of the picture (2.4a line 40)
         many = len(alone)

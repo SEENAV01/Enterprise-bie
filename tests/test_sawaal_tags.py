@@ -204,6 +204,9 @@ class Stage(unittest.TestCase):
         panna = mock.patch.object(vm_claude_tags, "panna_kaam", return_value={})      # and on their notes' pages (tests/test_panna_bhasha.py)
         panna.start()
         self.addCleanup(panna.stop)
+        shak = mock.patch.object(vm_claude_tags, "shak_kaam", return_value={})        # and the doubts of their learners (tests/test_shak.py)
+        shak.start()
+        self.addCleanup(shak.stop)
         gehra = mock.patch.object(vm_claude_tags, "gehra_kaam", return_value={})      # and the notes' answers (tests/test_kyun_gehra.py)
         self.gehra = gehra.start()
         self.addCleanup(gehra.stop)
@@ -348,6 +351,39 @@ class Stage(unittest.TestCase):
             self.assertIn("<svg", board)
             self.assertIn("patta 1 dikhe", board)
 
+    def test_a_few_rows_are_mended_in_a_short_sitting_of_their_own(self):
+        """Job an1-a, 1 January 2027: the last three rows of 150 lines were mended in the long sitting, twice 315 thousand tokens."""
+        from bie.brain import patra
+        sheet = "3 | yaad | ek baat | Bagicha\n* hara | Patta | dikhna | patta dikhe\n\n12 | daava | ek baat | Bagicha\n- ek baat\n* giri | Patta | dikhna | patta\n"
+        self.assertEqual([sheet[slice(*patra.khand(sheet, n))].split(" |")[0] for n in (3, 12)], ["3", "12"])
+        self.assertIsNone(patra.khand(sheet, 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "film-h1.txt").write_text(sheet, encoding="utf-8")
+            (work / "soch-h1.json").write_text(json.dumps({"saamaan": {}, "baatein": [{"point": "k1", "kyun": [1]}, {"point": "k2", "kyun": [2]}]}), encoding="utf-8")
+            texts = {"h1": ["a"] * 11 + ["Patti giri."]}
+            found = ["film-h1.txt line 12: dekhna says nothing", "film-h1.txt line 12: ankahi is long", "soch-h1.json baat k2: kyun: 40 words, at most 30"]
+            rows = vm_claude_tags.chhoti_rows(found, work, texts)
+            self.assertEqual([(k, len(r[1]), r[2]) for k, r in rows.items()], [(("film-h1.txt", "12"), 2, "Patti giri."), (("soch-h1.json", "k2"), 1, "")])
+            task = vm_claude_tags.chhoti_task(rows, work, "Bagicha")
+            self.assertIn("== film-h1.txt 12 ==\nWRONG: film-h1.txt line 12: dekhna says nothing", task)
+            self.assertNotIn("3 | yaad", task)
+            # many, or one that needs the lists, or one of no row: the long sitting
+            for other in (found * 3, ["film-h1.txt line 12: pal 1: 'Ped' is not in the vastu-kosh"], ["kosh.json: colour missing"], ["film-h1.txt line 40: x"], ["soch-h1.json baat k9: x"], []):
+                self.assertEqual(vm_claude_tags.chhoti_rows(other, work, texts), {}, other)
+            (work / "theek.txt").write_text("== film-h1.txt 12 ==\n12 | daava | ek baat | Bagicha\n* giri | Patta | dikhna | patta zameen par\n\n== film-h1.txt 3 ==\n3 | badla | x | y\n== soch-h1.json k2 ==\n{\"point\": \"k2\", \"kyun\": [3]}\n", encoding="utf-8")
+            self.assertEqual(vm_claude_tags.chhoti_lagao(rows, work), 2)             # a row nobody asked for is not taken
+            now = (work / "film-h1.txt").read_text(encoding="utf-8")
+            self.assertTrue(now.startswith("3 | yaad | ek baat | Bagicha\n* hara"))
+            self.assertIn("patta zameen par", now)
+            self.assertNotIn("- ek baat", now)
+            self.assertEqual(json.loads((work / "soch-h1.json").read_text())["baatein"], [{"point": "k1", "kyun": [1]}, {"point": "k2", "kyun": [3]}])
+            self.assertFalse((work / "theek.txt").exists())
+            for spoilt in ("", "== film-h1.txt 12 ==\n12 | a | b | c\n13 | d | e | f\n", "== soch-h1.json k2 ==\n{not json}\n"):
+                (work / "theek.txt").write_text(spoilt, encoding="utf-8")
+                self.assertEqual(vm_claude_tags.chhoti_lagao(rows, work), 0, spoilt)
+            self.assertEqual((work / "film-h1.txt").read_text(encoding="utf-8"), now)
+
     def test_an_earlier_filling_is_mended_not_written_again(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -371,7 +407,7 @@ class Stage(unittest.TestCase):
             self.assertEqual((parts["h1a"]["lines"], thought["h1a"]["lines"], wrong), (lines, [moment], []))
             self.assertNotIn("id", json.loads((work / "kosh.json").read_text())["vastu_kosh"][0])          # code gives the ids again
 
-    def _again(self, spoil, videos="h11-6", likha="patta theek dikhe"):
+    def _again(self, spoil, videos="h11-6", likha="patta theek dikhe", chhoti=None, cmds=None):
         """One filling made by the stage, spoiled by ``spoil``, then given back to the stage as ``chhaya``."""
         calls = []
         with tempfile.TemporaryDirectory() as tmp:
@@ -386,6 +422,10 @@ class Stage(unittest.TestCase):
                 task = cmd[cmd.index("-p") + 1]
                 calls.append(task)
                 work = Path(cmd[cmd.index("--add-dir") + 1])
+                cmds.append(cmd) if cmds is not None else None
+                if chhoti is not None and "theek.txt" in task:          # the short sitting
+                    (work / "theek.txt").write_text(chhoti, encoding="utf-8")
+                    return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "kaun", "num_turns": 1}), stderr="")
                 path = work / "film-h11-6.txt"
                 rows = path.read_text(encoding="utf-8").splitlines()
                 at = next(i for i, row in enumerate(rows) if row.startswith("*"))
@@ -405,6 +445,22 @@ class Stage(unittest.TestCase):
         self.assertIn("film-h11-6.txt line 1", calls[0])
         self.assertNotIn("APNE AAP NAHI", calls[0].split("THE PROBLEMS:")[1])
         self.assertEqual(after["lines"][1:], before["lines"][1:])                       # the rest stands as it was
+
+    def test_the_last_row_goes_to_a_short_sitting_and_when_that_fails_back_to_the_long_one(self):
+        bura = lambda film: film["lines"][0]["pal"][0].update(dikhe="")
+        row = {}
+        self._again(lambda film: row.update(film["lines"][0]["pal"][0]))
+        theek = f"== film-h11-6.txt 1 ==\n1 | samjhaana | ek baat | Bagicha\n* {row['shabd']} | Patta | bas dikhana | patta ab theek dikhe\n"
+        cmds = []
+        calls, summary, _, after = self._again(bura, likha="bahut " * 60, chhoti=theek, cmds=cmds)
+        self.assertEqual((summary["status"], summary["problems"], [s["round"] for s in summary["steps"]]), ("ok", [], [0, "1 (a few rows)"]), summary.get("error"))
+        self.assertNotIn("--resume", cmds[1])
+        self.assertIn("THE TEACHER SAYS: ", calls[1])
+        self.assertEqual(after["lines"][0]["pal"][0]["dikhe"], "patta ab theek dikhe")
+        cmds.clear()
+        calls, summary, _, _ = self._again(bura, likha="bahut " * 60, chhoti="", cmds=cmds)           # he wrote nothing: the long sitting goes on, and no other short one is tried
+        self.assertEqual([s["round"] for s in summary["steps"]], [0, "1 (a few rows)", 2, 3])
+        self.assertEqual(["s2" in c for c in cmds], [False, False, True, True])
 
     def test_what_code_cannot_draw_from_the_form_is_told_once(self):
         # 28 December 2026: the measuring worlds are drawn by code; the writer hears once what the form does not say, a maker gets the rest

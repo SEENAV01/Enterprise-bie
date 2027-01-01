@@ -1787,21 +1787,46 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         of = {**(drawn.get("shots") or {}), **dhaara_shot.shot_pictures(film, plan)}
         maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {}
 
+        def uri(name: str) -> str:
+            f = work / "pictures" / f"{name}.png"
+            return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if name and f.is_file() else ""
+
         def address(shot: dict) -> str:
-            f = work / "pictures" / f"{of.get(str(shot.get('id'))) or ''}.png"
-            return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if f.is_file() else ""
+            return uri(of.get(str(shot.get("id"))) or "")
         head = question.get("heading") or {}
         before = json.loads((work / "pehle.json").read_text(encoding="utf-8")) if (work / "pehle.json").exists() else {}
         shelf = [{**k, "tasveer": "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode()} for k in before.get("khel") or [] if (f := work / "pehle" / f"{k['id']}.png").is_file()]
+        flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}      # what the painted things become on which line
         code, kate = "", {}
         if any(shot.get("vastu") for shot in film.get("shots") or []):      # what code drew in the film it draws on the page too, with the same pictures of the places behind it
             import kachcha_film
             from bie.brain import zameen
             code, kate = kachcha_film.player_code(), zameen.hisse(film, {p.stem: p for p in (work / "pictures").glob("*.png")})[0]
             zameen.bina(film, kate)
-        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate)
+        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate,
+                                         khadi={k: Path(str(v[-1])).stem for k, v in (flips.get("lines") or {}).items() if v}, khadi_ki=uri)
         (out / "panna.html").write_text(html, encoding="utf-8")
         return said
+    except Exception as exc:
+        return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
+
+
+def tutor_parat(work: Path, out: Path, asli: str, film_id: str = "", source: str = "") -> dict:
+    """What the tutor knows of this film (``bie/brain/tutor.py``, NIYAM TG-224): out/tutor.json. It is laid over the film's page when it is given to a learner (``python3 -m bie.brain.tutor film.html tutor.json out.html``); the film stays as it is, and is not stored twice. ``asli``: the notes' page as it was before it was put into English. No AI is asked; what stands in its way is said and stops nothing."""
+    from bie.brain import panna_bhasha, tutor
+    try:
+        read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
+        rows = [panna_bhasha.padho(x)["panna"]["rows"] for x in ((out / "panna.html").read_text(encoding="utf-8"), asli)]
+        form = read("chhaya.json")
+        lines = ((form.get("tags") or form).get("lines")) or []
+        soch = read("dhaara.json").get("soch") or {}
+        if not soch and source:
+            import vm_studio
+            soch = vm_studio.maybe_json(source, "soch.json") or {}
+        shak = (((soch.get("films") or {}).get(film_id) or {}).get("shak") or {}).get("sawaal") or []
+        data = tutor.banao(read("film.json"), read("maps.json"), {int(x["n"]): str(x.get("duniya") or "") for x in lines}, rows[0], asli=rows[1], kosh=read(PARDA), shak=shak)
+        (out / "tutor.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return tutor.kitna(data)
     except Exception as exc:
         return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
 
@@ -2449,8 +2474,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
                 with timed(summary, "notes page"):
                     summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
+                asli = (out / "panna.html").read_text(encoding="utf-8") if (out / "panna.html").is_file() else ""      # by the form's words a thing is found in a question
                 if brain == "claude" and (out / "panna.html").is_file():
                     summary["panna_parda"] = panna_parda(out / "panna.html", work, question, baithak)
+                if asli:
+                    summary["tutor"] = tutor_parat(work, out, asli, args.videos, args.chhaya)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock

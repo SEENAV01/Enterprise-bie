@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from . import patra, soch, vastu
+from . import patra, seedhi, soch, vastu
 
 MAIDAN, REKHA, GOLA = "naap.maidan", "naap.rekha", "naap.gola"
 KHADA = re.compile(r"(?i)\bkhad[iae]\b|\boo?nch|\bunch|\bheight|\bgeh?ra|\bdepth|\blambi\s+line|^\s*[yh]\b")      # a line that stands up, by its own name or its quantity's ("y (m)", "height (m)")
@@ -288,7 +288,7 @@ def saaf(form: dict, where: dict, model: dict | None, rang: dict) -> dict:
         return form
     kiska, worlds, names = form.get("kiska") or {}, {}, {}
     for w, things in said.items():
-        worlds[w], names[w] = seedha(things, kiska, model, rang) if isinstance(things, list) else (things, {})
+        worlds[w], names[w] = seedha(seedhi.taiyaar(things), kiska, model, rang) if isinstance(things, list) else (things, {})
     lines = []
     for r in form.get("lines") or []:
         w = where.get(r.get("n"))
@@ -296,5 +296,6 @@ def saaf(form: dict, where: dict, model: dict | None, rang: dict) -> dict:
         pal = [dict(p, cheez=gone.get(p.get("cheez"), p.get("cheez"))) for p in map(patra.sirf_tak, r.get("pal") or [])]
         lines.append(dict(r, pal=saath_naam([q for p in pal for h in hissa(worlds.get(w), p) for q in gap(worlds.get(w), naap(worlds.get(w), h))])))
     for w, things in worlds.items():
-        khambe(things if isinstance(things, list) else [], [p for r in lines if where.get(r.get("n")) == w for p in r["pal"]])
+        for look in (khambe, seedhi.bole):
+            look(things if isinstance(things, list) else [], [p for r in lines if where.get(r.get("n")) == w for p in r["pal"]])
     return dict(form, saamaan=worlds, lines=lines)

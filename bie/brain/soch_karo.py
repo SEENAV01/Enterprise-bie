@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, shaakha, soch, soch_badal, soch_film, vastu, zameen
+from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -218,6 +218,9 @@ def hilao(world: dict, naam: str, text: str, model: dict | None = None, whose: s
     card, chord = world[naam]["card"]["id"], _refs(world, naam)
     if card == "naap.rekha" and re.search(r"(?i)\bnumber\s+line\b", text) and not soch.numbers(text + " "):      # "ramp ki number line": it is that
         return {}
+    if card == seedhi.QAD:                               # "2 µm", "0.3 nm se 7 µm tak": a size is said in its unit and kept in metres
+        size = seedhi.metre(text)
+        return {"maan": size[-1]} if size and abs(size[-1] / max(float(world[naam]["maan"]["maan"]), 1e-13) - 1) > 0.02 else {}
     qs = soch.numbers(text + " ")
     if not qs and matra(world, naam, text) is not None:
         return matra(world, naam, text)
@@ -406,7 +409,7 @@ def bolta(dikhe: str) -> list:
 
 # the fields of a card that code sets: where a word stands, what is lit, how wide a thing is. The writer is not shown them: he guessed at them
 # ("card ki fields ka matlab saaf nahi tha", his own words after 11.10.1, 29 December 2026)
-CODE_KA = re.compile(r"(?:x_)?naam_(?:kahan|neeche|hat|hissa|w)|ank_neeche|r_se|r_tak|roshan\w*|kata\w*|takhta|dhaaga|per|sire_par|thos|alag|raah|raah_x|kshan|naam_dum|naam_door|dum_door|kam|zyada|rang\d?|bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|p[2-8]|[abcd]|neeche2|naam[2-4]b?|naam1b|[xy][3-5]")
+CODE_KA = re.compile(r"hat_naam|bana|likha|(?:x_)?naam_(?:kahan|neeche|hat|hissa|w)|ank_neeche|r_se|r_tak|roshan\w*|kata\w*|takhta|dhaaga|per|sire_par|thos|alag|raah|raah_x|kshan|naam_dum|naam_door|dum_door|kam|zyada|rang\d?|bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|p[2-8]|[abcd]|neeche2|naam[2-4]b?|naam1b|[xy][3-5]")
 SAB_JAGAH = {"maan": "its value", "naam": "its name", "ikai": "its unit", "se": "the least", "tak": "the most, or up to where it is drawn", "kadam": "the step of its numbers", "ank": "1: its number is written, 0: not"}      # one meaning in every card
 
 
@@ -2301,6 +2304,8 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
                 bare_ = bool(re.search(r"(?i)\bkhaali\b", str(one.get("dikhe") or ""))) and not any(k in tak for k in "abcd")
                 if bare_ == bool(world[name]["maan"]["ank"]) and (bare_ or any(k in tak for k in "abcd")):
                     tak = dict(tak, ank=0 if bare_ else 1)
+            if card == seedhi.QAD and act != "mitna" and float(world[name]["maan"]["guna_se"]) and seedhi.guna(one):
+                tak = dict(tak or {}, bana=1)
             if tak == {} and card == "naap.bhaag" and act != "mitna" and not world[name]["jod"]:
                 tak = bhaag_ke(f"{one.get('dikhe') or ''}")
             if card == "naap.dabba" and act != "mitna":     # "khaali dabba": its word comes when the voice says it

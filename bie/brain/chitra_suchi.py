@@ -285,6 +285,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
             rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
             continue
         there = {**there, "picture": chitra_haalat.naam(p["id"], 1), "haalat_at": {chitra_haalat.naam(p["id"], k): {"at": upar_rakho(s.get("at") or {})} for k, s in states.items()}}
+        there["haalat_naam"] = {chitra_haalat.naam(p["id"], k): str(s.get("naam") or "") for k, s in enumerate(p.get("haalat") or [], 1) if k == 1 or k in states}      # what each is called: a sentence of the notes that says it is read over it
         for k, s in enumerate(p.get("haalat") or [], 1):           # in this state nothing goes on behind the lines
             if s.get("ruka") and (k == 1 or k in states):
                 there["haalat_at"].setdefault(chitra_haalat.naam(p["id"], k), {"at": {}})["ruka"] = 1

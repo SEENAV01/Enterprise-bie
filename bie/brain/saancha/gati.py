@@ -33,6 +33,8 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
+from . import kanoon
+
 HERE = Path(__file__).resolve().parent / "gati_namune"
 SCHEMA = "bie.gati/1"
 # the places a scene of the model is shown in (bie/brain/manch.py PLATES; the photo-look manch, 25 December 2026)
@@ -232,12 +234,19 @@ REKHA_KITNI = 8                                      # how many such curves one 
 
 
 def _bindu_se(naam: str, g: dict) -> dict:
-    """A curve of the form given by its points: its pieces, or why not."""
+    """A curve of the form given by its points, or by its law (``kanoon``), from which code works the points out: its pieces, or why not."""
+    many = BINDU_KITNE[1]
+    if "kanoon" in g:
+        if "points" in g:
+            raise ValueError("points or kanoon, not both")
+        if g.get("srot") == "kitab" and not (isinstance(g["kanoon"], dict) and g["kanoon"].get("gawah")):
+            raise ValueError('srot "kitab" with a law needs a witness: "gawah": [[x, what the book reads there]]')
+        g, many = {**{k: v for k, v in g.items() if k != "kanoon"}, "points": kanoon.bindu(g["kanoon"])}, kanoon.KITNE
     if set(g) - {"naam", "points", "srot"} or not str(g.get("naam") or "").strip() or not re.fullmatch(r"[a-z][a-z0-9_]{1,30}", naam):
         raise ValueError("its key in small letters, and naam, points and srot, nothing else")
     if str(g.get("srot") or "") not in ("kitab", "shakl"):
         raise ValueError('srot is "kitab" (the points are the book\'s own numbers) or "shakl" (only the shape is known: no number of it is written)')
-    if not isinstance(g["points"], list) or not BINDU_KITNE[0] <= len(g["points"]) <= BINDU_KITNE[1]:
+    if not isinstance(g["points"], list) or not BINDU_KITNE[0] <= len(g["points"]) <= many:
         raise ValueError(f"points: {BINDU_KITNE[0]} to {BINDU_KITNE[1]} of [along, up]")
     return rekha(g["points"])
 
@@ -251,7 +260,7 @@ def jodo(model: dict | None, aur) -> tuple:
     has is asked for by its name, and its numbers stay the script's own."""
     if not aur:
         return model, []
-    if not isinstance(aur, dict) or len([g for g in aur.values() if not isinstance(g, dict) or "points" not in g]) > AUR_KITNI or len(aur) > REKHA_KITNI:
+    if not isinstance(aur, dict) or len([g for g in aur.values() if not isinstance(g, dict) or not {"points", "kanoon"} & set(g)]) > AUR_KITNI or len(aur) > REKHA_KITNI:
         return model, [f"gati_aur: an object of at most {AUR_KITNI} motions, or {REKHA_KITNI} curves with them in all, by name"]
     bare, model = model, model or {"schema": SCHEMA, "gati": {}, "cheezein": {}}      # a heading with no motion of its own: its curves are all the film's
     out, new, names = [], {}, {}
@@ -262,7 +271,7 @@ def jodo(model: dict | None, aur) -> tuple:
             if naam not in (model.get("apni") or []):
                 out.append(f"{w}: the model has a thing of this name: give the new motion its own")
             continue
-        if isinstance(g, dict) and "points" in g:
+        if isinstance(g, dict) and {"points", "kanoon"} & set(g):
             try:
                 new[naam], names[naam] = _bindu_se(naam, g), {"naam": str(g["naam"]).strip(), "chhota": str(g["naam"]).strip(), "srot": g["srot"]}
             except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:

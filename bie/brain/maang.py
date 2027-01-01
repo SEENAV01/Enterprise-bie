@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import re
 
-from . import kata_hissa, naap_aankh, soch, vastu
+from . import kata_hissa, naap_aankh, seedhi, soch, vastu
 
 GINTI = {"ek": 1, "do": 2, "dono": 2, "donon": 2, "teen": 3, "teeno": 3, "teenon": 3, "chaar": 4, "chaaro": 4, "chaaron": 4, "paanch": 5, "paanchon": 5}
 KISM = {"graph": ("naap.graph",), "graphs": ("naap.graph",), "tangent": ("naap.jeeva",), "tangents": ("naap.jeeva",), "chord": ("naap.jeeva",), "teer": ("naap.teer",),
@@ -130,6 +130,7 @@ def kami(p: dict, states: list, written: list) -> list:
     ends += [q for w in states for k in stands(w, ("naap.vakra",)) if float(w[k]["maan"].get("r_tak") or 0) > float(w[k]["maan"].get("r_se") or 0) for q in (w[k]["maan"]["r_se"], w[k]["maan"]["r_tak"])]
     there += [abs(float(q)) for q in ends]               # a curve is drawn from one moment to another, and a part of it glows from one to another
     there += [abs(q) for w in states for k in stands(w, (kata_hissa.CARD,)) for one in kata_hissa.kone(w[k]["maan"]) for q in one]      # a cut piece goes from corner to corner
+    there += [q for w in states for k in stands(w, (seedhi.QAD,)) for q in seedhi.kitna_guna(w[k]["maan"])]      # "200,000 times"
     for w in states:                                     # a bar and a change of place on their own scale: from one number of it to the other ("100 se 140 tak hara teer")
         for k in stands(w, ("naap.teer", "naap.patti")):
             m_, on_ = w[k]["maan"], w.get(w[k]["par"] or "") or {"card": {}, "maan": {}}

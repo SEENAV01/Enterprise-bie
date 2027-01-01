@@ -1,53 +1,706 @@
 {
  "schema": "bie.taiyaari-kits/1",
- "why": "The readiness check before a chapter's films (Navin, 25 December 2026, 16:55: \"kitabon aur courses wale kaam ke dauran kya kiya tha yaad hai na\"; the books work of 9 December, docs/vision/khaka/TAIYAARI.md, had named 2.1's two trains as missing). Each kit is a way BIE's film line shows something; its state says what BIE has today, with where. The chapter's golden-film ideas (taiyaari.json) are read once into the kits they need; code then says which ideas are showable and which kits are missing, and a chhaya's lines are swept by their words before a film is made. Change a kit's state only with its evidence (the PR or file that built it).",
- "states": {"hai": "BIE's film line has it and a real film used it", "aadha": "a part exists (another subject, the toolbox, or by hand), not yet for this", "nahi": "missing, to build"},
+ "why": "The readiness check before a chapter's films (Navin, 25 December 2026, 16:55: \"kitabon aur courses wale kaam ke dauran kya kiya tha yaad hai na\"; the books work of 9 December, docs/vision/khaka/TAIYAARI.md, had named 2.1's two trains as missing). Each kit is a way BIE's film line shows something; its state says what BIE has today, with where. The chapter's golden-film ideas (taiyaari.json) are read once into the kits they need; code then says which ideas are showable and which kits are missing, and a chhaya's lines are swept by their words before a film is made. Change a kit's state only with its evidence (the PR, the job or the file that built it). On 1 January 2027 every idea of Biology's 19 chapters was read into kits and every state was held against the films BIE itself has made; the chapters of the other books are read by the label each of their ideas got on 9 December (``labels``), which is coarser.",
+ "states": {
+  "hai": "BIE's film line has it and a real film of BIE's used it",
+  "kachcha": "a real film of BIE's used it, but one who watched without sound did not understand most of such lines (tools/kaabiliyat.py): it has to be made better, not made",
+  "aadha": "a part exists (code with tests, a game, the toolbox, or by hand); no film of BIE's has used it",
+  "nahi": "missing, to build"
+ },
  "kits": [
-  {"id": "photo", "naam": "asli photo, logon ki kahani", "state": "hai", "kahan": "studio_film visual photo; Codex pictures",
-   "words": "\\b(photo|tasveer|kahani)\\b"},
-  {"id": "zoom", "naam": "zoom aur dive", "state": "hai", "kahan": "studio_film zoom, enter zoom_out",
-   "words": "\\b(zoom\\w*|door se|paas se|dive|aasmaan se|upar se dekh\\w*)\\b"},
-  {"id": "rail", "naam": "3D rail duniya: patriyan, do train, camera ek par", "state": "hai", "kahan": "bie/brain/scene3d.html set rail, PR #572",
-   "words": "\\b(train\\w*|rail|patri\\w*|platform|station|dibb\\w*|coach|khidki)\\b"},
-  {"id": "gati", "naam": "gati ka ek model, har ank usi se", "state": "aadha", "kahan": "bie/brain/saancha/gati.py; 2.1-2.4 ke model Claude ne likhe, BIE khud abhi nahi likhta",
-   "words": "\\b(velocity|speed|raftaar|km\\s*(per|/)\\s*(ghanta|h)|m/s)\\b"},
-  {"id": "board", "naam": "board par hisaab, ank code se", "state": "hai", "kahan": "studio_film board; gati likha check",
-   "words": "\\b(hisaab|board|calculat\\w*|guna|bhaag do|divide)\\b"},
-  {"id": "number_line", "naam": "number line: origin, daayein +, baayein −", "state": "aadha", "kahan": "rail duniya ke chinh aur patti; alag number line nahi",
-   "words": "(number line|\\borigin\\b|mool bindu|\\bx\\s*=\\s*-?\\d|plus.{0,20}minus|daayein.{0,20}baayein)"},
-  {"id": "motion_graph", "naam": "x–t / v–t graph gati model se, cheez ke saath bane", "state": "nahi", "kahan": "graph_data mein sirf Biology ke curves; bridge ka function_graph hai",
-   "words": "(\\bgraph\\b|\\bx[–-]t\\b|\\bv[–-]t\\b|\\bcurve\\b|parabola)"},
-  {"id": "area", "naam": "v–t ke neeche ka area bhare, counter ginti kare", "state": "nahi", "kahan": "",
-   "words": "\\b(area|kshetrafal|trapezium|neeche ka hissa)\\b"},
-  {"id": "slope", "naam": "secant se tangent (limit dikhe)", "state": "nahi", "kahan": "Biology mein tasveer par dhalaan ki lakeer (11.6.3a); secant-tangent nahi",
-   "words": "\\b(slope|dhalaan|tangent|secant)\\b"},
-  {"id": "gauge", "naam": "speedometer aur odometer ki suee", "state": "aadha", "kahan": "chhaya_film needle_tip (pH ki patti); gauge saancha toolbox mein",
-   "words": "\\b(speedometer|odometer|suee|needle|meter)\\b"},
-  {"id": "vertical", "naam": "upar-neeche ki gati: gend, imarat, lift, free fall", "state": "nahi", "kahan": "rail duniya sirf seedhi zameen par",
-   "words": "(upar fenk|neeche gir|free fall|imarat|building|\\blift\\b|\\bgend\\b|\\bball\\b|ruler)"},
-  {"id": "strobe", "naam": "barabar samay par chamak (strobe)", "state": "nahi", "kahan": "",
-   "words": "(strobe|flash|barabar samay|equal time|1\\s*:\\s*3\\s*:\\s*5)"},
-  {"id": "incline", "naam": "dhalaan wali satah (Galileo ki naali)", "state": "nahi", "kahan": "",
-   "words": "\\b(inclined|groove|galileo|dhalaan wali)\\b"},
-  {"id": "road", "naam": "sadak aur gaadi: brake, rukne ki doori", "state": "nahi", "kahan": "",
-   "words": "\\b(sadak|road|car|cars|brake\\w*|rukne ki doori)\\b"},
-  {"id": "kirdaar", "naam": "bolte kirdaar, bhaav ke saath", "state": "aadha", "kahan": "scene3d hall/lab ke log (baithe, taali, sir hilana); Blender kirdaar baaki",
-   "words": "\\b(kisaan|aadmi|teacher|dost|kirdaar|bolta|bolti)\\b"},
-  {"id": "formula", "naam": "formula (MathJax)", "state": "hai", "kahan": "film_almaari formulas",
-   "words": "\\b(formula|equation|sameekaran)\\b"},
-  {"id": "tulna", "naam": "aamne-saamne (split, table)", "state": "hai", "kahan": "studio_film split, table",
-   "words": "\\b(tulna|table|aamne|split)\\b"},
-  {"id": "switch_axis", "naam": "disha badlne wala axis (up = + ↔ down = +)", "state": "nahi", "kahan": "game ke liye bhi",
-   "words": "(sign convention|up\\s*=\\s*\\+|down\\s*=\\s*\\+)"}
+  {
+   "id": "photo",
+   "naam": "asli photo, logon ki kahani",
+   "state": "hai",
+   "kahan": "studio_film visual photo; Codex pictures",
+   "words": "\\b(photo|tasveer|kahani)\\b"
+  },
+  {
+   "id": "zoom",
+   "naam": "zoom aur dive",
+   "state": "hai",
+   "kahan": "studio_film zoom, enter zoom_out",
+   "words": "\\b(zoom\\w*|door se|paas se|dive|aasmaan se|upar se dekh\\w*)\\b"
+  },
+  {
+   "id": "rail",
+   "naam": "3D rail duniya: patriyan, do train, camera ek par",
+   "state": "hai",
+   "kahan": "bie/brain/scene3d.html set rail, PR #572",
+   "words": "\\b(train\\w*|rail|patri\\w*|platform|station|dibb\\w*|coach|khidki)\\b"
+  },
+  {
+   "id": "gati",
+   "naam": "gati ka ek model, har ank usi se",
+   "state": "hai",
+   "kahan": "bie/brain/saancha/gati.py; job ph35-c (2.4 g) ki film isi se",
+   "words": "\\b(velocity|speed|raftaar|km\\s*(per|/)\\s*(ghanta|h)|m/s)\\b"
+  },
+  {
+   "id": "board",
+   "naam": "board par hisaab, ank code se",
+   "state": "hai",
+   "kahan": "naap.board, job ph35-c; code ki likhi lines 50 mein 45 bina awaaz samajh aayi (tools/kaabiliyat.py, 1 January)",
+   "words": "\\b(hisaab|board|calculat\\w*|guna|bhaag do|divide)\\b"
+  },
+  {
+   "id": "number_line",
+   "naam": "number line: origin, daayein +, baayein −",
+   "state": "hai",
+   "kahan": "naap.rekha, job ph35-c (leti aur khadi)",
+   "words": "(number line|\\borigin\\b|mool bindu|\\bx\\s*=\\s*-?\\d|plus.{0,20}minus|daayein.{0,20}baayein)"
+  },
+  {
+   "id": "motion_graph",
+   "naam": "x–t / v–t graph gati model se, cheez ke saath bane",
+   "state": "hai",
+   "kahan": "naap.graph, naap.vakra, job ph24-a (2.2 d)",
+   "words": "(\\bgraph\\b|\\bx[–-]t\\b|\\bv[–-]t\\b|\\bcurve\\b|parabola)"
+  },
+  {
+   "id": "area",
+   "naam": "v–t ke neeche ka area bhare, counter ginti kare",
+   "state": "aadha",
+   "kahan": "naap.kshetra aur naap.kata bane aur tested; kisi film mein nahi chale",
+   "words": "\\b(area|kshetrafal|trapezium|neeche ka hissa)\\b"
+  },
+  {
+   "id": "slope",
+   "naam": "secant se tangent (limit dikhe)",
+   "state": "hai",
+   "kahan": "naap.jeeva, naap.tikona, job ph24-a (2.2 d)",
+   "words": "\\b(slope|dhalaan|tangent|secant)\\b"
+  },
+  {
+   "id": "gauge",
+   "naam": "speedometer aur odometer ki suee",
+   "state": "aadha",
+   "kahan": "naap.meter aur naap.ank bane aur tested; kisi film mein nahi chale",
+   "words": "\\b(speedometer|odometer|suee|needle|meter)\\b"
+  },
+  {
+   "id": "vertical",
+   "naam": "upar-neeche ki gati: gend, imarat, lift, free fall",
+   "state": "hai",
+   "kahan": "naap.rekha khadi aur jagah.peeche (imarat), job ph35-c",
+   "words": "(upar fenk|neeche gir|free fall|imarat|building|\\blift\\b|\\bgend\\b|\\bball\\b|ruler)"
+  },
+  {
+   "id": "strobe",
+   "naam": "barabar samay par chamak (strobe)",
+   "state": "aadha",
+   "kahan": "naap.raasta ka chhaap bana; kisi film mein nahi chala",
+   "words": "(strobe|flash|barabar samay|equal time|1\\s*:\\s*3\\s*:\\s*5)"
+  },
+  {
+   "id": "incline",
+   "naam": "dhalaan wali satah (Galileo ki naali)",
+   "state": "aadha",
+   "kahan": "saancha/bal mein dhalaan ka niyam, sirf khel mein; film mein nahi",
+   "words": "\\b(inclined|groove|galileo|dhalaan wali)\\b"
+  },
+  {
+   "id": "road",
+   "naam": "sadak aur gaadi: brake, rukne ki doori",
+   "state": "aadha",
+   "kahan": "naap.gaadi, roz.board, roz.deewar bane; kisi film mein nahi chale",
+   "words": "\\b(sadak|road|car|cars|brake\\w*|rukne ki doori)\\b"
+  },
+  {
+   "id": "kirdaar",
+   "naam": "bolte kirdaar, bhaav ke saath",
+   "state": "aadha",
+   "kahan": "scene3d hall/lab ke log (baithe, taali, sir hilana); Blender kirdaar baaki",
+   "words": "\\b(kisaan|aadmi|teacher|dost|kirdaar|bolta|bolti)\\b"
+  },
+  {
+   "id": "formula",
+   "naam": "formula (MathJax)",
+   "state": "hai",
+   "kahan": "film_almaari formulas",
+   "words": "\\b(formula|equation|sameekaran)\\b"
+  },
+  {
+   "id": "tulna",
+   "naam": "aamne-saamne (split, table)",
+   "state": "hai",
+   "kahan": "studio_film split, table",
+   "words": "\\b(tulna|table|aamne|split)\\b"
+  },
+  {
+   "id": "switch_axis",
+   "naam": "disha badlne wala axis (up = + ↔ down = +)",
+   "state": "hai",
+   "kahan": "naap.rekha ka ulta, job ph35-c",
+   "words": "(sign convention|up\\s*=\\s*\\+|down\\s*=\\s*\\+)"
+  },
+  {
+   "id": "hissa",
+   "naam": "tasveer ka hissa: andar ki banawat dikhe, jo bola wahi chamke aur naam aaye",
+   "state": "kachcha",
+   "kahan": "jagah.hissa, zameen; chhoti duniya ki 21 mein 4, roz ki duniya ki 47 mein 7 lines bina awaaz samajh aayi"
+  },
+  {
+   "id": "badal",
+   "naam": "ek hi cheez ka badalna: ugna, khulna, murjhana, tootna (samay-lapse)",
+   "state": "kachcha",
+   "kahan": "chitra_haalat (1 January), job an1-d; 5 mein 0 lines samajh aayi"
+  },
+  {
+   "id": "raah",
+   "naam": "cheezein raaste par jaana: paani, khoon, ion, electron",
+   "state": "kachcha",
+   "kahan": "tasveer_karo, khep, jagah.bheed; tasveer ki duniya mein 22 mein 5"
+  },
+  {
+   "id": "ginti",
+   "naam": "ginti dikhna: kitne aaye, kitne gaye, kitne bache",
+   "state": "kachcha",
+   "kahan": "ganana, ghatna_gina; 8 mein 2 lines samajh aayi"
+  },
+  {
+   "id": "anu",
+   "naam": "molecule asli banawat se, judna aur tootna",
+   "state": "kachcha",
+   "kahan": "molecule_real, anu_manch, jod_tod; 30 mein 18 lines samajh aayi"
+  },
+  {
+   "id": "misaal",
+   "naam": "misaal: roz ki cheez aur science ki cheez, hissa-dar-hissa saath",
+   "state": "kachcha",
+   "kahan": "jobs bi9-e aur ph35 se pehle ki Biology filmein (dukaan); ek-ek hissa jodna nahi bana"
+  },
+  {
+   "id": "ghoomna",
+   "naam": "ghoomne wala hissa (motor, pahiya, turbine)",
+   "state": "hai",
+   "kahan": "part_spin, jobs k18 (11.6.3b) aur w10f"
+  },
+  {
+   "id": "curve",
+   "naam": "curve: data ya formula se (S-curve, absorption, growth)",
+   "state": "aadha",
+   "kahan": "naap.vakra, points se ya niyam se (saancha/kanoon, 1 January); film mein sirf Physics ka curve chala"
+  },
+  {
+   "id": "khambe",
+   "naam": "bar aur pie chart",
+   "state": "aadha",
+   "kahan": "naap.khambe (4 bar tak) bana; film mein nahi; pie nahi"
+  },
+  {
+   "id": "ped",
+   "naam": "ped, pyramid aur vargikaran, tasveeron ke saath",
+   "state": "aadha",
+   "kahan": "shaakha dabbe aur teer (job an1-d), bina tasveer ke"
+  },
+  {
+   "id": "chakra",
+   "naam": "chakra aur feedback ka gola (life cycle, hormone loop)",
+   "state": "aadha",
+   "kahan": "shaakha sirf shaakhein; gol chakra notes ke naqsha mein"
+  },
+  {
+   "id": "teen_d",
+   "naam": "3D cheez: ghoome, khule, kate",
+   "state": "aadha",
+   "kahan": "model_3d, scene3d aur Mol* alag; film mein sirf rail duniya"
+  },
+  {
+   "id": "samay_rekha",
+   "naam": "samay rekha: kab kya hua",
+   "state": "aadha",
+   "kahan": "bridge ka timeline_build; film mein nahi chala"
+  },
+  {
+   "id": "talika",
+   "naam": "bada table jo bhare",
+   "state": "hai",
+   "kahan": "studio_film table, jobs cf3 aur kf2; naap.talika naya"
+  },
+  {
+   "id": "lab",
+   "naam": "lab: jaar, test tube, rang badalna, filter",
+   "state": "aadha",
+   "kahan": "rasayan.beaker bana; film mein nahi chala"
+  },
+  {
+   "id": "jeev_chaal",
+   "naam": "jeev ka asli chalna: cilia, amoeba, flagellum",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "bahav",
+   "naam": "asli niyam se bahav: diffusion, dabav, tairna, ulti dhaara",
+   "state": "aadha",
+   "kahan": "saancha/dhaara aur bal khel mein; film mein nahi"
+  },
+  {
+   "id": "teer",
+   "naam": "bal aur lever: kaun kis par, kitna",
+   "state": "aadha",
+   "kahan": "naap.teer film mein (velocity); bal sirf khel mein (bal_drishya)"
+  },
+  {
+   "id": "phool_sutra",
+   "naam": "phool ka formula jo diagram banaye",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "seedhi",
+   "naam": "asli naap ki seedhi aur scale bar: metre se nanometre",
+   "state": "aadha",
+   "kahan": "naap.seedhi aur naap.qad (1 January) bane; kisi film mein nahi chale; tasveer par scale bar nahi"
+  },
+  {
+   "id": "bheed",
+   "naam": "bahut saari cheezein: 1 se 2 se 4, lakhon ka andaaza",
+   "state": "aadha",
+   "kahan": "jagah.bheed bana; film mein nahi chala"
+  },
+  {
+   "id": "lehar",
+   "naam": "lehar jo aage badhe: naadi ka spike, ECG, dori, awaaz",
+   "state": "aadha",
+   "kahan": "saancha/jaal khel mein; bridge mein wave aur signal_trace; film mein nahi"
+  },
+  {
+   "id": "rok",
+   "naam": "jo paar nahi kar sakta: wahi rukta dikhe, kyun ke saath",
+   "state": "kachcha",
+   "kahan": "tasveer_karo wapas/atka, 1 January; rehearsal mein, film ka natija aana baaki"
+  },
+  {
+   "id": "khel",
+   "naam": "bachcha khud badle ya chune (khel ka kaam)",
+   "state": "hai",
+   "kahan": "khel_duniya; Navin ne 29 December ko visual duniya pass ki"
+  },
+  {
+   "id": "bharat_naksha",
+   "naam": "Bharat ka naksha",
+   "state": "nahi",
+   "kahan": "seema ka source Navin ke faisle par"
+  },
+  {
+   "id": "duniya_naksha",
+   "naam": "duniya ka naksha",
+   "state": "aadha",
+   "kahan": "world_points, map_land toolbox mein; film mein nahi"
+  },
+  {
+   "id": "globe",
+   "naam": "globe, sooraj aur dharti, dharti ke andar",
+   "state": "aadha",
+   "kahan": "bridge ka orbits aur sky_dome; film mein nahi chala"
+  },
+  {
+   "id": "dharti",
+   "naam": "dharti ka badalna: nadi, glacier, plate",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "hawa",
+   "naam": "hawa, dabav, baadal, samudri dhaara",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "garmi",
+   "naam": "garmi aur gas ke kan",
+   "state": "aadha",
+   "kahan": "saancha/jaal ki garmi aur padarth khel mein; film mein nahi"
+  },
+  {
+   "id": "bond",
+   "naam": "bond ki banawat: Lewis, orbital, VSEPR, electron ke teer",
+   "state": "nahi",
+   "kahan": "pyq_chem ke kuchh tukde; film ya khel mein nahi"
+  },
+  {
+   "id": "jyamiti",
+   "naam": "ganit ki sahi jyamiti",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "yantra",
+   "naam": "yantra padhna: vernier, meniscus",
+   "state": "nahi",
+   "kahan": ""
+  },
+  {
+   "id": "ank_hal",
+   "naam": "ankon ka hal: sawaal ke ank code se, kadam dar kadam",
+   "state": "aadha",
+   "kahan": "naap.board film mein; sawaal ke ank aur significant figures ka engine nahi"
+  }
  ],
  "ideas": {
   "keph102": {
-   "914": ["photo", "zoom"], "915": ["photo", "zoom"], "916": ["number_line"], "917": ["number_line", "gauge"],
-   "918": ["board", "gati"], "919": ["photo", "board"], "920": ["motion_graph", "slope", "board"], "921": ["gauge", "road"],
-   "922": ["incline", "strobe"], "923": ["motion_graph", "number_line"], "924": ["motion_graph", "area", "board"],
-   "925": ["motion_graph"], "926": ["motion_graph", "area", "formula"], "927": ["vertical", "motion_graph", "board"],
-   "928": ["vertical", "strobe"], "929": ["road", "motion_graph"], "930": ["photo", "vertical", "board"],
-   "931": ["switch_axis", "vertical"], "932": ["rail"], "933": ["rail"], "934": ["motion_graph", "rail"], "935": ["road", "board"]
+   "914": ["photo", "zoom"],
+   "915": ["photo", "zoom"],
+   "916": ["number_line"],
+   "917": ["number_line", "gauge"],
+   "918": ["board", "gati"],
+   "919": ["photo", "board"],
+   "920": ["motion_graph", "slope", "board"],
+   "921": ["gauge", "road"],
+   "922": ["incline", "strobe"],
+   "923": ["motion_graph", "number_line"],
+   "924": ["motion_graph", "area", "board"],
+   "925": ["motion_graph"],
+   "926": ["motion_graph", "area", "formula"],
+   "927": ["vertical", "motion_graph", "board"],
+   "928": ["vertical", "strobe"],
+   "929": ["road", "motion_graph"],
+   "930": ["photo", "vertical", "board"],
+   "931": ["switch_axis", "vertical"],
+   "932": ["rail"],
+   "933": ["rail"],
+   "934": ["motion_graph", "rail"],
+   "935": ["road", "board"]
+  },
+  "kebo101": {
+   "0": ["photo", "ped"],
+   "1": ["kirdaar", "photo"],
+   "2": ["photo", "zoom", "raah"],
+   "3": ["photo"],
+   "4": ["kirdaar", "photo"],
+   "5": ["board"],
+   "6": ["board"],
+   "7": ["photo", "misaal"],
+   "8": ["ped"],
+   "9": ["misaal"],
+   "10": ["ped", "photo"],
+   "11": ["ped", "talika"],
+   "12": ["ped"],
+   "13": ["talika", "photo"],
+   "14": ["hissa"]
+  },
+  "kebo102": {
+   "15": ["ped", "photo"],
+   "16": ["ped"],
+   "17": ["talika"],
+   "18": ["ped"],
+   "19": ["zoom", "seedhi"],
+   "20": ["hissa", "seedhi"],
+   "21": ["photo"],
+   "22": ["hissa", "raah"],
+   "23": ["badal", "bheed", "photo"],
+   "24": ["badal", "bheed"],
+   "25": ["seedhi"],
+   "26": ["jeev_chaal"],
+   "27": ["hissa", "badal"],
+   "28": ["badal", "bheed"],
+   "29": ["hissa", "badal"],
+   "30": ["badal", "jeev_chaal"],
+   "31": ["jeev_chaal", "raah"],
+   "32": ["photo"],
+   "33": ["badal", "zoom"],
+   "34": ["badal", "tulna"],
+   "35": ["tulna", "hissa"],
+   "36": ["badal", "hissa"],
+   "37": ["hissa", "raah"],
+   "38": ["hissa", "kirdaar"],
+   "39": ["photo"],
+   "40": ["badal"],
+   "41": ["ped"],
+   "42": ["badal"],
+   "43": ["badal", "raah"],
+   "44": ["badal", "hissa"],
+   "45": ["chakra"],
+   "46": ["photo"],
+   "47": ["badal", "tulna"],
+   "48": ["raah", "lab"],
+   "49": ["badal"],
+   "50": ["teen_d"],
+   "51": ["tulna", "hissa"],
+   "52": ["badal", "bheed"],
+   "53": ["hissa"],
+   "54": ["tulna", "talika"]
+  },
+  "kebo103": {
+   "55": ["ped"],
+   "56": ["talika", "ped"],
+   "57": ["hissa"],
+   "58": ["hissa", "seedhi"],
+   "59": ["badal", "raah"],
+   "60": ["curve", "hissa"],
+   "61": ["photo"],
+   "62": ["talika"],
+   "63": ["zoom", "hissa"],
+   "64": ["chakra", "badal", "raah"],
+   "65": ["hissa", "raah"],
+   "66": ["badal"],
+   "67": ["photo"],
+   "68": ["zoom", "badal"],
+   "69": ["chakra", "badal"],
+   "70": ["hissa", "badal"],
+   "71": ["photo"],
+   "72": ["photo", "zoom", "raah"],
+   "73": ["badal", "raah", "tulna"],
+   "74": ["photo", "tulna"],
+   "75": ["tulna", "hissa"],
+   "76": ["seedhi"],
+   "77": ["badal"],
+   "78": ["seedhi"],
+   "79": ["tulna", "hissa"]
+  },
+  "kebo104": {
+   "80": ["zoom", "hissa"],
+   "81": ["raah", "tulna"],
+   "82": ["teen_d"],
+   "83": ["hissa"],
+   "84": ["tulna", "hissa"],
+   "85": ["hissa"],
+   "86": ["badal"],
+   "87": ["ped"],
+   "88": ["ped"],
+   "89": ["raah", "tulna"],
+   "90": ["curve"],
+   "91": ["bahav", "teer"],
+   "92": ["hissa", "raah"],
+   "93": ["photo", "hissa"],
+   "94": ["photo"]
+  },
+  "kebo105": {
+   "95": ["kirdaar"],
+   "96": ["kirdaar"],
+   "97": ["photo", "tulna"],
+   "98": ["badal"],
+   "99": ["ginti", "tulna"],
+   "100": ["tulna", "hissa"],
+   "101": ["hissa", "tulna"],
+   "102": ["hissa", "tulna"],
+   "103": ["photo", "tulna"],
+   "104": ["teen_d"],
+   "105": ["badal"],
+   "106": ["badal"],
+   "107": ["badal"],
+   "108": ["teen_d"],
+   "109": ["teen_d"],
+   "110": ["badal"],
+   "111": ["hissa", "tulna"],
+   "112": ["hissa", "tulna"],
+   "113": ["teen_d"],
+   "114": ["hissa"],
+   "115": ["photo"],
+   "116": ["hissa", "badal"],
+   "117": ["badal"],
+   "118": ["phool_sutra"],
+   "119": ["talika"],
+   "120": ["teen_d", "hissa"],
+   "121": ["tulna", "photo"],
+   "122": ["photo", "hissa"],
+   "123": ["phool_sutra"]
+  },
+  "kebo106": {
+   "124": ["hissa"],
+   "125": ["badal", "raah"],
+   "126": ["hissa"],
+   "127": ["tulna", "hissa"],
+   "128": ["teen_d", "zoom"],
+   "129": ["raah", "rok"],
+   "130": ["badal"],
+   "131": ["ginti", "tulna"],
+   "132": ["tulna", "hissa"],
+   "133": ["hissa"],
+   "134": ["teer", "tulna"],
+   "135": ["hissa", "raah"],
+   "136": ["tulna", "khambe"],
+   "137": ["badal"],
+   "138": ["tulna", "hissa"]
+  },
+  "kebo107": {
+   "139": ["zoom", "hissa"],
+   "140": ["zoom", "hissa"],
+   "141": ["tulna", "photo"],
+   "142": ["samay_rekha"],
+   "143": ["teen_d", "hissa"],
+   "144": ["tulna", "hissa"],
+   "145": ["badal", "hissa"],
+   "146": ["raah", "hissa"],
+   "147": ["badal", "tulna"],
+   "148": ["raah", "tulna"]
+  },
+  "kebo108": {
+   "149": ["samay_rekha", "kirdaar"],
+   "150": ["kirdaar", "badal"],
+   "151": ["seedhi"],
+   "152": ["seedhi"],
+   "153": ["hissa", "ghoomna"],
+   "154": ["lab"],
+   "155": ["raah", "hissa"],
+   "156": ["raah", "ginti"],
+   "157": ["raah"],
+   "158": ["raah", "badal"],
+   "159": ["ginti", "hissa"],
+   "160": ["jeev_chaal"],
+   "161": ["seedhi", "badal"],
+   "162": ["tulna", "hissa"]
+  },
+  "kebo109": {
+   "163": ["lab", "khambe"],
+   "164": ["anu"],
+   "165": ["hissa"],
+   "166": ["photo", "tulna"],
+   "167": ["khambe"],
+   "168": ["anu", "badal"],
+   "169": ["anu", "hissa"],
+   "170": ["teen_d"],
+   "171": ["teen_d", "badal"],
+   "172": ["gauge", "tulna"],
+   "173": ["curve"],
+   "174": ["teen_d", "badal"],
+   "175": ["curve"]
+  },
+  "kebo110": {
+   "176": ["chakra", "gauge"],
+   "177": ["raah", "chakra"],
+   "178": ["badal"],
+   "179": ["badal", "tulna"],
+   "180": ["hissa"],
+   "181": ["badal"],
+   "182": ["gauge", "badal"],
+   "183": ["badal", "ginti"]
+  },
+  "kebo111": {
+   "184": ["badal", "tulna"],
+   "185": ["gauge", "hissa"],
+   "186": ["bheed", "curve"],
+   "187": ["anu", "tulna"],
+   "188": ["hissa", "raah"],
+   "189": ["badal", "lab"],
+   "190": ["curve"],
+   "191": ["raah", "ginti"],
+   "192": ["ginti", "raah", "ghoomna"],
+   "193": ["raah"],
+   "194": ["anu", "ginti"],
+   "195": ["raah", "ginti"],
+   "196": ["anu", "bheed"],
+   "197": ["misaal", "bahav"],
+   "198": ["curve"]
+  },
+  "kebo112": {
+   "199": ["hissa", "raah"],
+   "200": ["misaal", "tulna"],
+   "201": ["anu", "ginti"],
+   "202": ["gauge", "raah"],
+   "203": ["hissa", "ginti"],
+   "204": ["raah", "ginti"],
+   "205": ["ghoomna", "raah", "ginti"],
+   "206": ["board", "talika"],
+   "207": ["chakra"],
+   "208": ["board", "gauge"]
+  },
+  "kebo113": {
+   "209": ["badal"],
+   "210": ["curve"],
+   "211": ["board", "tulna"],
+   "212": ["badal"],
+   "213": ["tulna", "hissa"],
+   "214": ["badal", "tulna"],
+   "215": ["badal"],
+   "216": ["badal", "raah"],
+   "217": ["khel"]
+  },
+  "kebo114": {
+   "218": ["zoom", "ginti", "hissa"],
+   "219": ["tulna", "hissa"],
+   "220": ["badal", "gauge", "bahav"],
+   "221": ["curve", "khambe"],
+   "222": ["raah", "ginti"],
+   "223": ["curve"],
+   "224": ["anu", "raah"],
+   "225": ["chakra"]
+  },
+  "kebo115": {
+   "226": ["bheed", "khambe"],
+   "227": ["talika", "badal"],
+   "228": ["chakra"],
+   "229": ["curve", "lehar"],
+   "230": ["raah", "hissa"],
+   "231": ["raah", "tulna"],
+   "232": ["raah", "hissa"]
+  },
+  "kebo116": {
+   "233": ["tulna", "hissa"],
+   "234": ["zoom", "hissa"],
+   "235": ["raah", "ginti"],
+   "236": ["bahav", "ginti"],
+   "237": ["chakra"],
+   "238": ["raah", "bahav"]
+  },
+  "kebo117": {
+   "239": ["jeev_chaal", "seedhi"],
+   "240": ["zoom", "seedhi"],
+   "241": ["hissa", "teen_d"],
+   "242": ["badal", "gauge"],
+   "243": ["badal", "anu"],
+   "244": ["raah", "badal"],
+   "245": ["tulna", "hissa"],
+   "246": ["hissa", "ginti"],
+   "247": ["hissa", "badal"],
+   "248": ["teen_d"],
+   "249": ["teer"]
+  },
+  "kebo118": {
+   "250": ["gauge"],
+   "251": ["chakra"],
+   "252": ["gauge", "raah"],
+   "253": ["lehar", "curve"],
+   "254": ["lehar"],
+   "255": ["lehar", "tulna"],
+   "256": ["raah", "badal"],
+   "257": ["teen_d", "hissa"],
+   "258": ["badal", "hissa"]
+  },
+  "kebo119": {
+   "259": ["raah", "tulna"],
+   "260": ["raah", "hissa"],
+   "261": ["chakra", "gauge"],
+   "262": ["gauge"],
+   "263": ["gauge", "kirdaar"],
+   "264": ["hissa", "badal"],
+   "265": ["curve", "raah"],
+   "266": ["curve"],
+   "267": ["hissa", "raah"],
+   "268": ["raah", "badal", "bheed"],
+   "269": ["raah", "hissa"]
   }
+ },
+ "labels": {
+  "Y": ["hissa"],
+  "N-sim": ["bahav", "teer"],
+  "P-graph": ["curve"],
+  "N-chem": ["bond"],
+  "N-calc": ["ank_hal"],
+  "N-imap": ["bharat_naksha"],
+  "N-vec": ["teer"],
+  "P-chart": ["khambe"],
+  "P-gauge": ["gauge"],
+  "N-land": ["dharti"],
+  "N-atmos": ["hawa"],
+  "N-wave": ["lehar"],
+  "P-analog": ["misaal"],
+  "P-3d": ["teen_d"],
+  "P-tree": ["ped"],
+  "N-heat": ["garmi"],
+  "P-lab": ["lab"],
+  "P-cycle": ["chakra"],
+  "N-earth": ["globe"],
+  "N-geom": ["jyamiti"],
+  "P-wmap": ["duniya_naksha"],
+  "P-time": ["samay_rekha"],
+  "P-table": ["talika"],
+  "G": ["khel"],
+  "N-move": ["jeev_chaal"],
+  "N-gen": ["phool_sutra"],
+  "N-inst": ["yantra"],
+  "P-cross": ["rok"]
  }
 }

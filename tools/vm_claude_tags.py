@@ -53,7 +53,7 @@ if str(ROOT / "tools") not in sys.path:
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
 PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json", "kachcha.html",
-           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json")
+           "banavat.json", "khel-parchi.json", "khel-duniya.html", "khel-dhaara.json", "khel-jaal.json", "khel-pehchaan.json", "khel-sharir.json", "khel-rekha.json", "khel-rekha.html", "shabd.json", "chitra.json", "gehra.json", "shak.json")
 PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in the list)")      # what the soch's own check says of the moment itself
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
@@ -247,13 +247,17 @@ another thing's motion there: add yours to the soch file, beside "kiska": "gati_
 
 BINDU_CURVE = "A curve is given by its points (below);"
 BINDU_SHAPE = """A CURVE OF THIS HEADING IS GIVEN BY ITS POINTS (it has no motion model). In the soch file, beside
-"baatein": "gati_aur": {"rate": {"naam": "kaam ki raftaar roshni ke saath", "points": [[0, 0], [10, 7], [20, 10], [30, 10]], "srot": "shakl"}}, its key in
-small letters, 3 to 24 points [along, up] from left to right, at most eight curves; and "kiska": {"Rate ki curve": "rate", "B": "rate"} says which of
+"baatein": "gati_aur": {{"rate": {{"naam": "kaam ki raftaar roshni ke saath", "points": [[0, 0], [10, 7], [20, 10], [30, 10]], "srot": "shakl"}}}}, its key in
+small letters, 3 to 24 points [along, up] from left to right, at most eight curves; and "kiska": {{"Rate ki curve": "rate", "B": "rate"}} says which of
 them each curve is, and each dot that stands on it. "srot": "kitab" when the points are the book's or the script's own numbers; "shakl" when only the
 shape is known: then give a graph from 0 to 10 or so, and BIE writes no number along its axes. BIE joins the points smoothly and never above them, so put a
 point at every turn, and two level ones where it stays level. A graph the lines draw by parts ("B tak") is one curve, drawn up to there by its tak ("12", "3 hafte":
 in the axis's own words). Several curves on one graph are several things, each with its own points. A tangent stands at one place of such a curve; no area under it is drawn. A year's
-rain, a price, a class's marks, a dose are given so."""
+rain, a price, a class's marks, a dose are given so.
+WHERE THE CURVE HAS A LAW, say the law in the place of "points" and make up no point: "kanoon": {{"kya": "hill", "had": 100, "aadha": 5, "se": 0, "tak": 40,
+"gawah": [[10, 67]]}} (how much a medicine helps, against its dose). "gawah" is what the book itself reads off the curve; "srot": "kitab" needs one at least, and BIE refuses a law that does not
+go there. The laws:
+{laws}"""
 
 LIKHA_NAHI = """BIE's code drew the measuring worlds from your form in {work}. These lines it could not draw as you mean them; the reason stands
 after each:
@@ -293,6 +297,78 @@ Fix every one in the file it names, with small edits. Where a problem asks for s
 a truer name, a game's second step), think about that line or point itself before you write. Reply DONE."""
 
 
+THEEK = """You are BIE's writer. The form of what is to be seen in the films of heading {title} stands, and BIE's code found {kitne} things in it that are wrong. The rows they are in stand here whole, each with what is wrong and, for a line, what the teacher says on it.
+Write each of these rows again, whole, in the marks it has, with only what is wrong put right; all that is right stays word for word. The script is final. What you need is in this message: open no file.
+
+{rows}
+
+Write {work}/theek.txt: for each row its heading ("== ... ==") as it stands here, and under it the row, all of it, without what is wrong and without the teacher's words. Then reply DONE."""
+CHHOTI, CHHOTI_ROWS = 8, 10      # so few problems, in so few rows, are mended in a sitting of their own
+LIST_KA = re.compile(r"not in the (?:vastu-kosh|list)|is not listed|saamaan")      # to mend these he needs the lists
+
+
+def chhoti_rows(problems: list, work: Path, texts: dict) -> dict:
+    """{(its file, its line's number or its teaching point): (the row as it stands, [what is wrong in it], what the teacher says)} when a few problems are left and each names its row; {} when they are many, or one of them needs more than its row to be mended."""
+    from bie.brain import patra
+    out: dict = {}
+    if not 0 < len(problems) <= CHHOTI or any(LIST_KA.search(p) for p in problems):
+        return {}
+    for p in problems:
+        line, point = re.match(r"(film-([\w-]+)\.txt) lines? (\d+(?:, ?\d+)*)\b", p), re.match(r"(soch-([\w-]+)\.json) baat (\S+?):", p)
+        if line:
+            sheet = (work / line[1]).read_text(encoding="utf-8") if (work / line[1]).exists() else ""
+            for n in map(int, line[3].split(",")):
+                at = patra.khand(sheet, n)
+                if at is None:
+                    return {}
+                said = (texts.get(line[2]) or [])[n - 1:n]
+                out.setdefault((line[1], str(n)), (sheet[at[0]:at[1]].strip(), [], said[0] if said else ""))[1].append(p)
+        elif point:
+            form, _ = read_json(work / point[1], point[1])
+            baat = next((b for b in (form or {}).get("baatein") or [] if isinstance(b, dict) and str(b.get("point")) == point[3]), None)
+            if baat is None:
+                return {}
+            out.setdefault((point[1], point[3]), (json.dumps(baat, ensure_ascii=False), [], ""))[1].append(p)
+        else:
+            return {}
+    return out if len(out) <= CHHOTI_ROWS else {}
+
+
+def chhoti_task(rows: dict, work: Path, title: str) -> str:
+    said = lambda key, row: f"== {key[0]} {key[1]} ==\n" + "".join(f"WRONG: {w}\n" for w in row[1]) + (f"THE TEACHER SAYS: {row[2]}\n" if row[2] else "") + row[0]
+    return THEEK.format(title=title, kitne=sum(len(r[1]) for r in rows.values()), work=work, rows="\n\n".join(said(k, r) for k, r in rows.items()))
+
+
+def chhoti_lagao(rows: dict, work: Path) -> int:
+    """What he wrote (``theek.txt``) put in the place of the rows that were asked for, and of no others; how many were."""
+    from bie.brain import patra
+    path, done = work / "theek.txt", 0
+    parts = re.split(r"^== *(\S+) +(\S+) *==[ \t]*$", path.read_text(encoding="utf-8"), flags=re.M) if path.exists() else []
+    path.unlink(missing_ok=True)
+    for file, key, new in zip(parts[1::3], parts[2::3], parts[3::3]):
+        new = "\n".join(x for x in new.strip().splitlines() if not re.match(r"(?:WRONG|THE TEACHER SAYS):|```", x)).strip()
+        if (file, key) not in rows or not new:
+            continue
+        if file.startswith("film-"):
+            sheet = (work / file).read_text(encoding="utf-8")
+            at = patra.khand(sheet, int(key))
+            if at is None or patra.khand(new, int(key)) != (0, len(new)):      # one row, and that one
+                continue
+            (work / file).write_text(sheet[:at[0]] + new + "\n" + sheet[at[1]:], encoding="utf-8")
+        else:
+            try:
+                baat = json.loads(new)
+            except ValueError:
+                continue
+            form = json.loads((work / file).read_text(encoding="utf-8"))
+            if not isinstance(baat, dict) or str(baat.get("point")) != key:
+                continue
+            form["baatein"] = [baat if isinstance(b, dict) and str(b.get("point")) == key else b for b in form["baatein"]]
+            (work / file).write_text(json.dumps(form, ensure_ascii=False, indent=1), encoding="utf-8")
+        done += 1
+    return done
+
+
 def brief_lists(lists: dict) -> str:
     """The sawaal-suchi in short: every closed list with what each name is and what BIE's code does with it, the fields,
     and what code works out itself."""
@@ -318,7 +394,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
     from bie.brain import patra, sawaal, soch_karo
-    from bie.brain.saancha import gati
+    from bie.brain.saancha import gati, kanoon
     path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
     rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
     example = "(none)"
@@ -331,7 +407,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=(SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "") + SOCH_NAAP.format(
-                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE))
+                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())))
 
 
 def banavat_task() -> str:
@@ -709,6 +785,40 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
     return {**out, **({"baaki": bad[:40]} if bad else {})}
 
 
+def shak_kaam(ask, work: Path, title: str, thought: dict, tags: dict, texts: dict, book: str, course: str = "") -> dict:
+    """The doubts a learner will have at the heading's films, with their answers (``bie/brain/shak.py``, NIYAM TG-225): asked once of the writer, read by one who did not write them, and only what he calls exactly true goes into the film's thought ("shak"). A film whose lines are
+    as they were keeps those it has."""
+    import hashlib
+    from bie.brain import kyun_gehra as kg, shak
+    mark = lambda film: hashlib.sha256("\n".join(texts[film]).encode("utf-8")).hexdigest()[:16]
+    films = {f: {"lines": texts[f], "cheezein": shak.cheezein(tags[f], texts[f]), "ready": [e["q"] for e in (thought[f].get("gehra") or {}).values() if e.get("q")] + [str(x.get("soch")) for b in thought[f].get("baatein") or [] for x in b.get("galat") or [] if x.get("soch")]}
+             for f in thought if f in tags and (thought[f].get("shak") or {}).get("lines") != mark(f)}
+    out = {"films": len(films), "kept": len(thought) - len(films), "calls": 0}
+    if not films:
+        return out
+    known, sitting, task, doubts, bad = "\n".join([book, *[x for t in texts.values() for x in t]]), "", shak.poochho(films, title, work, book), {}, []
+    (work / "shak.json").unlink(missing_ok=True)
+    while task and out["calls"] < 2:
+        sitting, _ = ask(task, sitting)
+        out["calls"] += 1
+        doubts, bad = shak.parkho(read_json(work / "shak.json", "shak.json")[0], films, known, course)
+        task = shak.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:80])) if bad else ""
+    rows, entries = shak.cards(doubts, films)
+    chhupa, faisle = [work / "shak.json", *work.glob("soch*.json"), *work.glob("film-*")], {}
+    for i in range(0, len(rows), GEHRA_EK_BAAR):
+        some = rows[i:i + GEHRA_EK_BAAR]
+        (work / "gehra-jaanch.json").unlink(missing_ok=True)
+        ask(kg.jaanch_poochho(some, entries, title, work, book), "", chhupa)
+        out["calls"] += 1
+        faisle.update(kg.jaanch_parkho(read_json(work / "gehra-jaanch.json", "gehra-jaanch.json")[0], some)[0])
+    (work / "gehra-jaanch.json").unlink(missing_ok=True)
+    good, gone = shak.pakke(doubts, faisle)
+    for f, mine in good.items():
+        thought[f]["shak"] = {"lines": mark(f), "sawaal": mine}
+    (work / "shak.json").write_text(json.dumps({"schema": shak.SCHEMA, "heading": title, "films": good, "giraye": gone}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {**out, "likhe": len(rows), "pakke": sum(map(len, good.values())), **({"giraye": [f"{g['film']} {g['n']}: {g['faisla']}: {g['kya'][:160]}" for g in gone[:30]]} if gone else {}), **({"baaki": bad[:30]} if bad else {})}
+
+
 def chitra_kaam(ask, work: Path, title: str, questions: list, tags: dict, script: dict, course: str, before: dict, source: str = "") -> dict:
     """chitra.json: the pictures of the heading, ordered once for all its films (bie/brain/chitra_suchi.py). The lines are first put where the film stage will put them: a thin space in its close-up, a scene of the photo look and a
     chain's lines in their own worlds, which need no picture from here. ``before``: the orders of an earlier run of this form; a world that needs nothing new keeps its own.
@@ -912,6 +1022,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             achha = {} if problems else {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
             first = 0 if problems or not (khel or bas_kyun) and banao() else MAX_ROUNDS + 1      # asked for the games of a right form, or its notes' answers: straight to them
+        chhoti = True
         for round_no in range(first, MAX_ROUNDS + 1):
             if round_no and not problems:                 # the form is right; what code could not draw from it is told once
                 task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
@@ -926,20 +1037,32 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 task = TASK.format(**fill)
             else:
                 task = AGAIN.format(work=work, problems="\n".join(f"- {p}" for p in problems[:80]))
-            cmd = command(task, work, binary=binary, env=env, session=session, hold=hold, model=model, effort=effort)
+            rows = chhoti_rows(problems, work, texts) if round_no and problems and chhoti else {}
+            if rows:                                      # a few rows are left: mended in a short sitting of their own, without the long one being read again (job an1-a: 639 thousand tokens for three rows of 150 lines)
+                was, before, number = {n: (work / n).read_bytes() for n, _ in rows}, len(problems), f"{round_no} (a few rows)"
+                task, sitting = chhoti_task(rows, work, fill["title"]), ""
+            else:
+                was, sitting, number = {}, session, round_no
+            cmd = command(task, work, binary=binary, env=env, session=sitting, hold=hold, model=model, effort=effort)
             step_started = time.time()
             try:
                 result = vm_claude.call_writer(cmd, env, run)
             except vm_claude.Limit as stop:
                 raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
-            session = str(result.get("session_id") or session)
+            session = session if rows else str(result.get("session_id") or session)
             got = vm_claude.usage_of(result)
             for k in usage:
                 usage[k] += got[k]
+            if rows:
+                chhoti_lagao(rows, work)
             problems = jaancho()
-            summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got,
+            summary["steps"].append({"round": number, "turns": result.get("num_turns"), "usage": got,
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
+            if rows and len(problems) >= before:          # it did not help: as it was, and the long sitting is asked from now on
+                for name, data in was.items():
+                    (work / name).write_bytes(data)
+                problems, chhoti = jaancho(), False
             if not problems:
                 achha = {p.name: p.read_bytes() for p in work.iterdir() if p.is_file()}
                 left = banao()
@@ -1025,6 +1148,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 summary["panna"] = panna_kaam(ask, work, fill["title"], str(heading.get("section") or ""), [q for q in questions if q["id"] in tags_by_film], thought, (vm_studio.maybe_json(args.chhaya, "shabd.json") or {}) if getattr(args, "chhaya", "") else {})
             except (Exception, SystemExit) as exc:
                 summary["panna"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            try:                                          # and the doubts a learner will have at these films, answered before he has them
+                summary["shak"] = shak_kaam(ask, work, fill["title"], {f: t for f, t in thought.items() if f in tags_by_film}, tags_by_film, texts, fill["book"], args.course or "")
+                (work / "soch.json").write_text(json.dumps({**(read_json(work / "soch.json", "soch.json")[0] or {}), "films": thought}, ensure_ascii=False, indent=1), encoding="utf-8")
+            except (Exception, SystemExit) as exc:
+                summary["shak"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
         if thought and not problems and not bas_kyun and (khel or not any(b.get("khel") for t in thought.values() for b in t.get("baatein") or [])):      # after the slips: what a chain's world shows needs no picture from here
             try:
                 summary["chitra"] = chitra_kaam(ask, work, fill["title"], [q for q in questions if q["id"] in tags_by_film], tags_by_film, script, args.course or "",
