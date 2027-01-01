@@ -1,4 +1,5 @@
-"""Offline checks. The book answers are regenerated from inputs, never a grading key."""
+"""Limits and derivatives (bie/brain/saancha/seema.py, seema_kadam.py, seema_prashn.py, seema_demo.py; Astra's Kaam 43). No book's answers stand here.
+It needs SymPy, which is an extra of the toolbox (pyproject, toolbox-core): so it lies here and runs in the toolbox lane, which fails on any skip; the canonical gates do not install it."""
 import ast
 from collections import Counter
 from hashlib import sha256
@@ -6,14 +7,17 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
 import unittest
 from unittest.mock import patch
 
 import sympy as S
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
 from bie.brain import kadam, vastu, seema_kadam as K, seema_demo as D, seema_prashn as Q
 from bie.brain.saancha import seema as M
 
-ROOT=Path(__file__).resolve().parents[1]
 LOCK='f57e8292908889db54d6bf13996a5aa7581f6cf0cbd6e6961e80c2a44382340f'
 def load(name):
     return json.loads((ROOT/name).read_text(encoding='utf-8'))
