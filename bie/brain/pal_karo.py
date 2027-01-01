@@ -743,6 +743,9 @@ class Likhne:
         said = [(p, *self.ek(p, w, row, text)) for p in pal]
         said = [(p, *(self.naam_bhar(p, w) if got is None else (got, why))) if got is not None or LABEL.search(str(p.get("dikhe") or "")) else (p, got, why) for p, got, why in said]
         word = next((p.get("shabd") for p, got, _ in said if p.get("kriya") in ROOP and got is not None), "") or row.get("shabd")
+        poori = str(w.get("picture") or "")
+        if len({*states}) == 1 and poori and states[0] != poori and "matlab" in (row.get("kaam") or []) and not any(p.get("kriya") in ROOP for p in pal) and any("khane" in e for _, got, _ in said for e in got or []):
+            states = [poori]                             # what a surface is, is seen on the thing while it is whole and open: on a leaf that has rolled itself up there is none to fill with squares (11.10.4 b, line 32)
         if states:
             kiska = next((p.get("cheez") for p in pal if p.get("kriya") in ROOP and tasveer_karo.kahan(w, p.get("cheez"))), "") or next((p.get("cheez") for p in pal if tasveer_karo.kahan(w, p.get("cheez"))), "")
             out += [{"haalat": states[0], "shabd": pal[0].get("shabd") or ""}] + ([{"haalat": states[-1], "shabd": word}] if states[-1] != states[0] else [])

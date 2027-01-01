@@ -300,6 +300,9 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         out["worlds"][world] = there
         out["pictures"].append(picture)
         out["shots"].update({s["id"]: picture["id"] for s in shots if norm(s.get("world")) == norm(world) and not s.get("same_as")})
+    ghar = {w: {"naam": [s.get("naam") for s in by[norm(w)].get("haalat") or []], "hain": [1, *(int(s["k"]) for s in laid[norm(w)].get("haalat") or [])], "kab": by[norm(w)].get("kab") or {}, "at": list(laid[norm(w)].get("at") or {})}
+            for w in wants if (by.get(norm(w)) or {}).get("haalat") and (laid.get(norm(w)) or {}).get("haalat")}
+    saath = chitra_haalat.saath_ke(ghar, film, shots)
     for world, need in wants.items():
         need = {**need, **{k: [n for n in need.get(k) or [] if not str(n).startswith(APNI)] for k in ("names", "parts")}}      # another of BIE's own worlds, named as the place a thing comes from, is on no picture
         p, there, home = by.get(norm(world)), laid.get(norm(world)), homes.get(norm(world))
@@ -320,7 +323,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue
         states = {int(s["k"]): s for s in there.get("haalat") or []}
-        ways, opens = chitra_haalat.flips(p["id"], p.get("kab") or {}, film, shots, world, states)
+        ways, opens = chitra_haalat.flips(p["id"], {film: {**saath.get(world, {}), **{int(n): way for n, way in ((p.get("kab") or {}).get(film) or {}).items()}}}, film, shots, world, states)
         there = {k: v for k, v in there.items() if k != "haalat"}
         if not ways:
             rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})

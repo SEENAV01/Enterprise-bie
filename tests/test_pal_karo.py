@@ -227,6 +227,14 @@ class TheDrawnStates(unittest.TestCase):
         self.assertNotIn("3", got)                                                # the chair's colour is in no state: the line is shown as before, and it is said
         self.assertIn("no drawn state", all_["baaki"][3][0])
 
+    def test_what_a_surface_is_is_seen_on_the_thing_while_it_is_open(self):
+        """"Surface area yaani patti ki sateh kitni jagah gherti hai" was shown on a leaf that had rolled itself up on the line before: there was nothing to fill (11.10.4 b line 32, 2 January 2027)."""
+        text, moment = "Surface area yaani parde ki sateh kitni jagah gherti hai", pal("jagah", "Parda", "naapna", "parde ki sateh par ghera, andar rang")
+        got, _ = likho([("Parda simat gaya", {}, pal("simat", "Parda", "roop badalna", "parda simte", tak="band")), (text, {"kaam": ["matlab"]}, moment)], {1: ["kamra-1", "kamra-2"], 2: ["kamra-2"]})
+        self.assertEqual(got["2"], [{"haalat": "kamra-1", "kiska": "Parda", "jhat": 1}, {"chamke": "Parda", "khane": 1}])
+        got, _ = likho([("Parda simat gaya", {}, pal("simat", "Parda", "roop badalna", "parda simte", tak="band")), (text, {"kaam": ["daava"]}, moment)], {1: ["kamra-1", "kamra-2"], 2: ["kamra-2"]})
+        self.assertEqual(got["2"][0]["haalat"], "kamra-2")                     # a line that says what has become of it stays by what has become
+
     def test_a_line_whose_main_happening_is_not_written_is_left_as_it_was(self):
         got, all_ = likho([("O₂ tootkar bijli deti hai", {"kriya": "tootna"}, pal("tootkar", "O₂", "tootna", "moti toote"), pal("bijli", "Khidki", "chamakna", "khidki chamke"))])
         self.assertEqual(got, {})
