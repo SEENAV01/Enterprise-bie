@@ -48,6 +48,9 @@ class TheRunInTheForm(unittest.TestCase):
         self.assertAlmostEqual(seen[2][1]["gend chaal y"]["maan"], 0, places=3)
         self.assertAlmostEqual(seen[2][1]["gend chaal x"]["maan"], 24.2, places=3)
         self.assertAlmostEqual(seen[3][1]["gend"]["x"], 24.2 * 28 / 9.8, places=2)
+        self.assertEqual(seen[2][1]["gend chaal v_y"]["maan"], 0)                          # the number beside it is 0, not 0.000004
+        ground = next(x for x in got["karo"]["duniya"]["Maidan"]["cheezein"] if x["naam"] == "Maidan")
+        self.assertGreater(ground["y"], 65)                                                # the ground is low in the picture and the sky over it
         self.assertIn("gend ka raasta", seen[3][0])
         self.assertNotIn("gend chaal x", seen[4][0])
         self.assertNotIn("gend chaal vₓ", seen[4][0])                                       # its number goes with it

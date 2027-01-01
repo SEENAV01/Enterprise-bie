@@ -64,7 +64,7 @@ def drishya(model: dict, dikhao: dict | None = None, tasveer: str = "neela") -> 
     per = min(room[0] / (box[1] - box[0]), room[1] / (box[3] - box[2]))
     mid = [(box[0] + box[1]) / 2, (box[2] + box[3]) / 2]
     out = [{"naam": GHADI, "card": "naap.ghadi", "x": 90, "y": 14, "maan": {"pal": 0, "chakkar": max(1.0, _gol(T)), "size": 0.4, "aks": 5.2}},
-           {"naam": "Maidan", "card": "naap.maidan", "x": 36 if bars else 47, "y": 50, "maan": {"x_se": box[0], "x_tak": box[1], "y_se": round(box[2], 6), "y_tak": round(box[3], 6), "chaudai": room[0], "unchai": room[1],
+           {"naam": "Maidan", "card": "naap.maidan", "x": 36 if bars else 47, "y": round(max(50.0, 100 - 100 / vastu.HIGH * (7 + 0.5 * per * (box[3] - box[2]))), 2) if 0.0 in ground and not level else 50, "maan": {"x_se": box[0], "x_tak": box[1], "y_se": round(box[2], 6), "y_tak": round(box[3], 6), "chaudai": room[0], "unchai": room[1],
                                                                                             "kadam": step, "zameen": 1 if 0.0 in ground else 0, "ank": 0 if level else 1, "ank_x": 1 if level else 0, "x_kadam": _gol((box[1] - box[0]) / 8)}}]
     clock = f"{{{GHADI}.pal}}"
     thread = lambda **puch: taar.bal_ki(run, puch)
@@ -124,7 +124,7 @@ def _teer(run, asked, clock, thread, seen, per, mid, room, colours, naam) -> lis
         name = f"{i} {q['kya']} {q.get('kaunsa') or ''}".strip()
         if kind == "bal":                                # no force, no arrow, and no word where it was
             jod["dikhe"] = f"{jod.get('dikhe', '1')} * (abs(vx({clock})) + abs(vy({clock})) > {1e-6 * longest[kind]:.12f})"
-        likho = lambda word, expr, colour: likha.append({"naam": f"{name} {word}", "card": "naap.ank", "taar": {k: ways[k] for k in ("vx", "vy")}, "jod": {"maan": expr}, "maan": {"naam": (f"{naam[i]}: " if twin else "") + word, "ikai": unit, "rang": colour}}) if many else None
+        likho = lambda word, expr, colour: likha.append({"naam": f"{name} {word}", "card": "naap.ank", "taar": {k: ways[k] for k in ("vx", "vy")}, "jod": {"maan": f"agar(abs({expr}) < {1e-4 * longest[kind]:.12f}, 0, {expr})"}, "maan": {"naam": (f"{naam[i]}: " if twin else "") + word, "ikai": unit, "rang": colour}}) if many else None
         if flat or up:                                  # along one line: a sign says which way
             out.append({"naam": name, "card": "naap.teer", "par": "Maidan", "taar": ways, "jod": dict(jod, maan=f"{'vx' if flat else 'vy'}({clock})"), "maan": dict(base, maan=0, disha=0 if flat else 90, bina_sign=0 if q["kya"] in ("chaal", "tvaran") else 1)})
             likho(base["naam"], f"{'' if q['kya'] in ('chaal', 'tvaran') else 'abs'}({'vx' if flat else 'vy'}({clock}))", base["rang"])

@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 17:35: what Physics' and Chemistry's next chapters need, read idea by idea (works 6 and 7 of the mission)
+
+- **Run:** none yet; the two chapters are being read by BIE on the studio machine (jobs vi1-a, vi1-b). Their 68 ideas of 9 December were read into kits one by one.
+- **Taught:** Chemistry's Structure of Atom wants first where an electron is and at what energy (14 of its 38 ideas), Physics' Motion in a Plane arrows that are added and parted (20 of 30) and runs of forces (13). `bal` could work out such a run since 28 December and no form could ask for it.
+- **Changed in BIE:** seven cards: `anu.orbital` (twelve orbitals of hydrogen as |ψ|² added up along the line of sight, `tools/orbital_banao.py`; no image model), `anu.khaane` (boxes filled by Hund's and Pauli's rules), `anu.star` (E = −13.6 Z²/n² eV to scale, a step's wavelength), `anu.kaksha` (Bohr's orbits to scale), `prakash.patti` (380 to 750 nm; bright or dark lines at their own places), `naap.tal` with `naap.sadish` (arrows on a plane of one scale: head to tail, parts, shadows). `bal_film`: a film's form gives a run of forces for a world and its lines say only till when. A card of some subjects is offered to their headings alone (`vishay`): a Biology heading's message is as it was. TG-236. IMPLEMENTED: no film has used any of it.
+- **Measured (by the table, not by films):** Chemistry, chapter 2: 0 of 38 ideas without a way of showing (by their labels 11 were); Physics, chapter 3: 2 of 30 (a proof by geometry). "A way" is code with tests; whether it teaches is for the headings of works 6 and 7 to say.
+
 ## 1 January 2027, 17:11: a third heading, and one thing taken away at a time (work 2 of the mission)
 
 - **Run:** job an3-a (11.1, 155 lines, never met before), its form read by code with stand-ins for its pictures.

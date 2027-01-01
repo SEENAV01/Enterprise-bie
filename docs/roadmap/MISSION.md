@@ -34,11 +34,11 @@ Har vishay ki apni cheezein dikhane ke tareeke, film, khel aur notes teenon mein
 6. **Physics** [Aadha bana hai]
    - BIE mein kya hoga: Bal aur unke teer, asli niyam se bahav aur lehar, graph ke saath chalti cheez, ank ka hal kadam dar kadam.
    - Navin kya dekhenge: Physics ki ek nayi heading, jismein number code se nikle hon.
-   - Aaj: 315 baatein: 15 poori, 37 film mein par saaf nahi, 250 aadhi, 13 baaki (bie/brain/taiyaari_kits.json se ginti).
+   - Aaj: 315 baatein: 15 poori, 36 film mein par saaf nahi, 251 aadhi, 13 baaki (bie/brain/taiyaari_kits.json se ginti).
 7. **Chemistry** [Aadha bana hai]
    - BIE mein kya hoga: Bond aur orbital, electron ke teer, molecule ka asli aakaar, reaction ki ginti, lab ke prayog.
    - Navin kya dekhenge: Chemistry ki ek nayi heading. Atom aur charge ki ginti code jaanchega.
-   - Aaj: 299 baatein: 2 poori, 85 film mein par saaf nahi, 133 aadhi, 79 baaki (bie/brain/taiyaari_kits.json se ginti).
+   - Aaj: 299 baatein: 3 poori, 81 film mein par saaf nahi, 147 aadhi, 68 baaki (bie/brain/taiyaari_kits.json se ginti).
 8. **Geography** [Aadha bana hai]
    - BIE mein kya hoga: Naksha, globe, nadi aur glacier ka kaam, hawa aur samudri dhaara.
    - Navin kya dekhenge: Geography ki ek nayi heading. Bharat ke nakshe ki seema aap pehle dekh kar haan karenge.
