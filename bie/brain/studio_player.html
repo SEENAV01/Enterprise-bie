@@ -457,9 +457,9 @@ function molecule(name,parent,n,q){const spec=q&&q.unnamed!=null?Object.assign({
     else if(k==='g')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:(E[q[4]]||['#fff'])[0],opacity:.5,filter:'url(#halo)'},inner);
     else if(k==='o')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:'none',stroke:'#bfe6ff','stroke-width':.07,'stroke-dasharray':'.18 .12',opacity:.9},inner);
     else if(k==='t')MK.fill(sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':q[5]||.62,'font-weight':800,fill:q[4]||'#1a1206'},inner),q[1]);}
-  if(spec.tag){const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=tagged.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
+  const many=!spec.tag&&(n>1||n==='kai')?(n>1?n+' × ':'kai ')+((spec.parts.find(q=>q[0]==='t')||[])[1]||name):'';if(spec.tag||many){const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=(many||tagged).length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
     sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:'rgba(255,255,255,.35)','stroke-width':.08},tg);
-    MK.fill(sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#f6f0de'},tg),tagged);}
+    MK.fill(sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#f6f0de'},tg),many||tagged);}      // four H⁺ drawn as one say so: "4 × H⁺" (an ion bears its name on itself and had no tag, so 2 H₂O became one O₂, one H⁺ and one electron)
   return outer;}
 // name tags never pile up (Navin's first living film, 20 November 2026: tags sat on each other under the Calvin cycle):
 // a tag that would overlap a label or a more important tag hides until it is clear; the molecule itself stays.
@@ -539,6 +539,20 @@ function sprite(what,colour,parent,n,q){if(KIT.molecules[what])return molecule(w
   else{sv('circle',{r:.9,fill:c[1],opacity:.35,filter:'url(#halo)'},g);sv('circle',{r:.5,fill},g);}
   return outer;}
 let actors=[];      // live animations of the current shot: {kind, ...}
+// So many of a thing stand in a place, and on a word they become more or fewer (bie/brain/tasveer_karo.py, "dher"): each has its own spot; the first are those that stay. How lively they are is a number too (chaal: before the word, after it), and
+// where they react with each other small sparks say so, more of them the livelier they are. All of it is worked out from the line's own clock.
+let DHER=[];
+function dherGo(list,now){const ids=new Set((list||[]).map(d=>d.id+'/'+d.spots.length));DHER=DHER.filter(h=>{if(ids.has(h.key))return true;h.g.remove();return false;});
+  for(const d of list||[]){const key=d.id+'/'+d.spots.length;let h=DHER.find(x=>x.key===key);if(!h){h={key,g:sv('g',{class:'dher'},wsvg)};h.items=d.spots.map(()=>{const o=sv('g',{opacity:0},h.g);floored(sprite(d.what,d.colour,o,0),d.what,d.size);return o;});if(d.spots.length>3)h.items.slice(1).forEach(o=>o.querySelectorAll('.mtag').forEach(q=>q.remove()));      // (of many alike one says what they are)
+      h.star=sv('path',{d:'M0 -1.5L.34 -.34L1.5 0L.34 .34L0 1.5L-.34 .34L-1.5 0L-.34 -.34Z',fill:'#fff3b0',stroke:'#ffb638','stroke-width':.12,opacity:0},h.g);DHER.push(h);}h.off=h.ph||0;h.d=d;h.born=now;}dherStep(now);}
+function dherStep(now){for(const h of DHER){const d=h.d,t=Math.max(0,(now-h.born)/1000),at=d.at||0,c=d.chaal||[.6,.6],w=Math.max(0,Math.min(1,(t-at)/1.4)),speed=c[0]+(c[1]-c[0])*w,
+    ph=h.ph=h.off+t*.35+(t<at?c[0]*t:c[0]*at+(t-at)*(w<1?c[0]+(c[1]-c[0])*w/2:c[1])-(w<1?0:.7*(c[1]-c[0]))),gap=.22,pts=[];
+  h.items.forEach((g,i)=>{const was=i<d.pehle,is=i<d.kitne,start=at+(was&&!is?d.pehle-1-i:is&&!was?i-d.pehle:0)*gap,u=ease(Math.max(0,Math.min(1,(t-start)/.95)));let [x,y]=d.spots[i],a=was?1:0;
+    if(was&&!is){a=1-Math.max(0,u-.45)/.55;const q=d.jaaye||[x,y-9];x+=(q[0]-x)*u;y+=(q[1]-y)*u;}else if(is&&!was){a=Math.min(1,u*2.2);const q=d.aaye||[x,y-7];x=q[0]+(x-q[0])*u;y=q[1]+(y-q[1])*u;}
+    const k=reduced?0:Math.min(1,.12+.36*speed);x+=k*(Math.sin(ph*2.1+i*2.4)+.5*Math.sin(ph*3.7+i*1.3));y+=k*1.3*(Math.cos(ph*1.8+i*1.9)+.5*Math.sin(ph*3.1+i*.7));
+    g.setAttribute('transform',`translate(${x.toFixed(2)} ${(y*.5625).toFixed(2)})`);g.setAttribute('opacity',a.toFixed(2));if(a>.6)pts.push([x,y*.5625]);});
+  if(d.chamak&&pts.length>1&&speed>.05){const n=Math.floor(ph/1.1),f=ph/1.1-n,i=(n*7)%pts.length,j=(i+1+(n*3)%(pts.length-1))%pts.length,s=Math.sin(Math.PI*Math.min(1,f/.5));
+    h.star.setAttribute('transform',`translate(${((pts[i][0]+pts[j][0])/2).toFixed(2)} ${((pts[i][1]+pts[j][1])/2).toFixed(2)}) scale(${(.4+1.1*Math.max(0,s)).toFixed(2)})`);h.star.setAttribute('opacity',(f<.5?Math.max(0,s):0).toFixed(2));}else h.star.setAttribute('opacity',0);}}
 // the thing itself travels its route with a short tail that fades at once; no line stays on the picture (Navin, 23
 // November 2026: "Cheez khud chale")
 const TAIL=[.035,.07,.105];
@@ -1120,7 +1134,7 @@ function aglaTick(){const p=kahanHai();if(p!==jagaP){jagaP=p;jaga=performance.no
 // not there at all, while words and marks went on. Two looks and one MP4 of job ph35-a were lost so, and older ones before it. What failed is kept in BIEGalti, for the look to report; and a loop
 // that has not turned for a while though the film plays is started again.
 const GALTI=window.BIEGalti=[];let agla=0,nabz=performance.now();const galti=(e,f)=>{const s=(f?f+': ':'')+String(e&&e.message||e).slice(0,160)+' '+String(e&&e.stack||'').split('\n').slice(1,2).join('').trim().slice(0,120);if(GALTI.length<12&&!GALTI.includes(s))GALTI.push(s);};
-const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
+const KADAM=[camStep,edgeCut,stageStep,ghatnaStep,thingsStep,partsStep,patriStep,aliveStep,deepStep,clipStep,ridersStep,fieldsStep,followStep,actorsStep,dherStep,()=>{placeLabels();placeSides();},declutter,readable,now=>{if(BLK)BLK.h.seek((now-BLK.t0)/1000);}];
 function tick(now){nabz=performance.now();for(const f of KADAM)try{f(now);}catch(e){galti(e,f.name);}aglaTick();}
 setInterval(()=>{if(!playing||performance.now()-nabz<1500)return;galti('the loop stood still and was started again');try{cancelAnimationFrame(agla);}catch(e){}nabz=performance.now();agla=requestAnimationFrame(tick);},700);
 function actorsStep(now){
@@ -1899,7 +1913,7 @@ function thingsStep(now){if(!TH||!wsvg)return;const done={};
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,Object.assign({},up?up.on:null,it.fn),(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
     if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);const phir=it.phir==null?1:Math.min(1,(now-it.phir)/380);it.g.style.opacity=(it.now.dikhe==null?1:it.now.dikhe)*phir;if(phir>=1)it.phir=null;if(it.now.dikhe!==0)thPaint(it,thPop(it,thDraw(it.C,it.env),now));it.dirty=ran||going.length>0;}}}
 function thingsReplay(k){if(!TH)return;const s=F.shots[si];for(let j=0;j<k;j++)for(const b of (s.sentences[j]||{}).badlo||[])thingsSet(b,performance.now(),true);thingsStep(performance.now());}
-function clearShot(){clip=null;MS=null;TH=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function clearShot(){clip=null;MS=null;TH=null;actors=[];DHER=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl,#stage>.side').forEach(e=>e.remove());blockGone();
@@ -2050,7 +2064,8 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
 // electrons ran under a question and the term lines; Navin, 9 December 2026: "jaise electron ka flow")
 let HUSH=null;
 function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/350):Math.min(1,(now-HUSH.t)/500);}
-function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;if(MS&&MS.s===s)stageLine(k);if(GH&&GH.s===s)ghatnaLine(k);if(PT&&PT.s===s)patriLine(k);labelRound++;retireLabels();
+function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;if(MS&&MS.s===s)stageLine(k);if(GH&&GH.s===s)ghatnaLine(k);if(PT&&PT.s===s)patriLine(k);labelRound++;retireLabels();if(t.likhi)labels.forEach(l=>{if(l.k<labelRound&&!l.boxed&&!l.math&&!l.gone){dropLabel(l);l.gone=true;}});      // (a line of the fixed form shows what it says, and no name of an earlier one)
+  
   {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   whyFor(t);MK.fill($('sub'),t.en||t.text);pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);
@@ -2089,7 +2104,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // what the line names lights in the picture's drawing and in the book figure's panel (N5)
   const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dreamLine(t,now);tallLine(t,k);
+  dherGo(t.dher,now);dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
 function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my!==token)return;if(t.socho&&playing)sochoAsk(t.socho,()=>{if(my===token)next();});else next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}
@@ -2245,6 +2260,8 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
     skPath(`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} Q${C[0].toFixed(2)} ${C[1].toFixed(2)} ${P[2][0].toFixed(2)} ${P[2][1].toFixed(2)}`,st,g,hand);
     const a=Math.atan2(P[2][1]-C[1],P[2][0]-C[0]),r=1.8,e=P[2];
     skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}
+  else if(it.kind==='arrow'&&it.mota){const q=P[P.length-1],o=P[P.length-2],a=Math.atan2(q[1]-o[1],q[0]-o[0]),w=.34*it.mota,hd=1.1+.75*it.mota,b=[q[0]-Math.cos(a)*hd*.8,q[1]-Math.sin(a)*hd*.8];      // how much goes that way is how thick it is
+    skPath(L([...P.slice(0,-1),b]),st,g,false).style.strokeWidth=w.toFixed(2);const e=sv('path',{d:`M${q[0].toFixed(2)} ${q[1].toFixed(2)} L${(q[0]+Math.cos(a+2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a+2.62)*hd).toFixed(2)} L${(q[0]+Math.cos(a-2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a-2.62)*hd).toFixed(2)}Z`,fill:SKCOL[st]||'#fff','stroke-linejoin':'round'},g);skPop(e);}
   else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g,hand);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
       skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);};
     head(P[P.length-1],P[P.length-2]||P[0]);if(it.kind==='measure'){head(P[0],P[1]);const tk=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
@@ -2286,7 +2303,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
   else if(it.kind==='dot')sv('circle',{cx:P[0][0],cy:P[0][1],r:.9,fill:st==='red'?'#ff6a55':st==='gold'?'#f2c75c':'#fff',class:'skdraw'},g);
   // the form's arrows and lines, for the look's check that no stroke runs through a word (tools/film_faults.py)
   if(/^(arrow|line|measure|steps)$/.test(it.kind))Array.from(g.childNodes).slice(from).forEach(n=>{if(n.tagName==='path')n.dataset.stroke='1';});
-  if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
+  if(it.text){const mid=it.kind==='measure'||it.kind==='line'||!!it.mota,a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
     const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);if(!it.tukde)MK.fill(q,it.text);else it.tukde.forEach((s,i)=>{const e=sv('tspan',i?{'data-k':i,style:'opacity:0;transition:opacity .35s'}:{},q);MK.fill(e,s);});}
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}

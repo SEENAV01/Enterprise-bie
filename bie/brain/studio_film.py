@@ -1633,7 +1633,7 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     """Something on the screen moves or changes on this line: a move, an act other than a glow, an effect, a reaction, a
     joining, a growing, a cycle, a step picture other than the one already shown, a 3D clip of the shot, or a word that
     flies, splits or joins."""
-    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo")):
+    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo")) or any(d.get("pehle") != d.get("kitne") or any(d.get("chaal") or []) for d in sentence.get("dher") or []):
         return True
     if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
         return True
@@ -1684,7 +1684,7 @@ def still_line_problems(film: dict) -> list:
             drawn = [w for w in sentence.get("words") or [] if w.get("do") != "gone"] + list(sentence.get("sketch") or [])
             board = sentence.get("board") or {}
             new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
-                   or bool(sentence.get("badlo"))          # a thing of code changes (job ph20-a: two lines called still)
+                   or bool(sentence.get("badlo") or sentence.get("dher"))          # a thing of code changes (job ph20-a: two lines called still)
                    or bool(drawn) or bool(board.get("add") or board.get("lit"))
                    or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
             if k > 1 and not new:
@@ -2999,10 +2999,12 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 sentences[-1]["kadi"] = {f: chain.get(f) for f in ("kya", "kisne", "kahan_se", "kahan_gaya", "kyun")}   # voice does not say
             if sentence.get("hush"):                 # the shot's running flow pauses on this line (job k7, chhaya_film)
                 sentences[-1]["hush"] = True
+            if sentence.get("likhi"):                # the fixed form on a painting: what an earlier line named there is named no more
+                sentences[-1]["likhi"] = True
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli"):   # badlo: a thing's card changes;
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher"):   # dher: so many of a thing in a place; badlo: a thing's card changes;
                 #                                                                       ungli: what stands there lights as it is said
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
@@ -3056,7 +3058,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   question=text.rstrip().endswith("?"))
             if sentence.get("badle") or sentence.get("milao"):   # the whole molecule stays in sight while it changes
                 sentences[-1]["track"] = []
-            if sentence.get("names"):            # the picture's things the voice names: the camera fills a pause with them
+            if sentence.get("names") and not sentence.get("likhi"):            # (a line that the fixed form has written shows what it says, and no more) the picture's things the voice names: the camera fills a pause with them
                 sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
                 sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
                                                 key=lambda c: c["at"])
@@ -4270,8 +4272,13 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     for move in sentence.get("moves") or []:
         move = dict(move)
         what = str(move.get("what") or "")
-        at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what]
-                     + MOVER_WORDS.get(what, []) + telling_words(what), roman, seconds)
+        on, late = str(move.pop("on", "") or ""), float(move.pop("der", 0) or 0)       # the form gives its own word (bie/brain/tasveer_karo.py), and of several of it each sets out a little after the one before
+        at = said_on(on, roman, seconds) if on else None
+        if at is None:
+            at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what]
+                         + MOVER_WORDS.get(what, []) + telling_words(what), roman, seconds)
+        if late:
+            at = round((0.3 if at is None else at) + late, 2)
         if at is not None:
             move["at"] = at
         if move.get("gino"):                    # its atoms are counted on it as the number is said
@@ -4451,7 +4458,7 @@ def kit_for(shots: list) -> dict:
     used = set()
     for shot in shots:
         for sentence in shot.get("sentences") or []:
-            used.update(m.get("what") for m in sentence.get("moves") or [])
+            used.update(m.get("what") for m in [*(sentence.get("moves") or []), *(sentence.get("dher") or [])])
             for react in sentence.get("reacts") or []:
                 used.update(x.get("what") for x in (react.get("inputs") or []) + (react.get("outputs") or []))
             for cycle in sentence.get("cycles") or []:
