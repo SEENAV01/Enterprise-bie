@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 14:04 · A learner's own words find the question that is ready (TG-224)
+
+- **Why:** the tutor showed a list of doubts; a learner types his own, in his own spelling ("anaj ek sath q nahi dalte").
+- **Built (IMPLEMENTED with tests, branch jaan92):** in `tutor.js`, code alone: the words are brought to a common spelling, the rare word weighs most, and the kind of the question (why, why not, what if, from where, how many) is read. It asks "Do you mean this?" and never answers a question the learner did not choose. Where nothing fits it says that no checked answer is ready, and keeps the question on the device.
+- **Measured:** 16 of 16 sentences typed in our own spellings found the right one of ten ready questions; 5 of 5 that are about something else found none. These sentences are Claude's and the film is a small test film, so this proves the mechanism and not how well it will do with real learners.
+- **Open:** the questions kept on the device go nowhere yet; a register for the book needs a place to send them (privacy: Navin's word). A question that no ready answer fits needs an AI answer from the book (cost: Navin's word).
+
 ## 1 January 2027, 14:02 · A face that speaks, from the heads BIE already had (TG-226)
 
 - **Asked by Navin** (1 January, 12:12): light acting, lips with the voice, a smile, a blink, puzzlement, astonishment.

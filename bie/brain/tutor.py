@@ -96,8 +96,12 @@ def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None 
                     if any(_shabd(spot) == _shabd(a) for a in names):
                         box = ((m.get("areas") or {}).get(spot) or {}).get("box")
                         kahan.setdefault(world, {})[key] = [round(float(v), 1) for v in (box or (x - 5, y - 7, x + 5, y + 7))]
+    of = {i: [c["id"] for c in things if i in c["sawaal"]] for i in (q["id"] for q in asked)}
+    names = {key: " ".join([*(c.get("names") or []), *(str(kosh.get(x) or "") for x in c.get("names") or [])]) for key, c in (film.get("cheezein") or {}).items()}
     for q in asked:
-        q.pop("_said"), q.pop("_lines")
+        said = str((q.pop("_said") or [""])[0] or "")
+        q["milan"] = _shabd(" ".join([q["q"], said if said != q["q"] else "", *(names[c] for c in of[q["id"]][:3])]))      # by these words a question typed by a learner finds it, in the voice's language and the screen's
+        q.pop("_lines")
     return {"schema": SCHEMA, "cheez": things, "sawaal": asked, "kahan": kahan, "duniya": {str(k): v for k, v in sorted(where.items())}, "kitni": KITNI, "aage": AAGE}
 
 
