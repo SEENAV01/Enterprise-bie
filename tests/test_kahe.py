@@ -84,6 +84,23 @@ class OfAnAtom(unittest.TestCase):
         self.assertIn("Proton is not among", got["baaki"][3][0])
 
 
+class OfYears(unittest.TestCase):
+    LINE = [{"naam": "Raja ki rekha", "card": "naap.kaal", "maan": {"se": -300, "tak": 500, "kadam": 100, "v1": -268, "t1": "raaj shuru", "v2": -232, "t2": "raaj khatam", "v3": 320, "t3": "naya raaj"}}]
+
+    def test_an_event_stands_at_its_year_and_the_gap_is_counted(self):
+        got = kahe.ek_duniya("K", self.LINE, rows([("a", "Raja ki rekha", "dikhna", "-268")], [("b", "Raja ki rekha", "dikhna", "-232")], [("c", "Raja ki rekha", "naapna", "-268 aur -232 ke beech")], [("d", "Raja ki rekha", "zoom", "-300 se -200 paas se")],
+                                                  [("e", "Raja ki rekha", "dikhna", "poori rekha")]))
+        self.assertEqual(got["baaki"], {})
+        seen = [x["Raja ki rekha"] for x in chalao(got)]
+        self.assertEqual([[m[f"h{k}"] for k in (1, 2, 3)] for m in seen], [[1, 0, 0], [1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 1, 1]])      # no year before it is told
+        card = CARDS["naap.kaal"]
+        words = lambda m: [p["text"] for p in vastu.draw(card, m) if p["kind"] == "text"]
+        self.assertIn("36 saal", words(seen[2]))
+        self.assertIn("268 BCE", words(seen[0]))
+        self.assertEqual((seen[3]["w_se"], seen[3]["w_tak"], seen[4]["w_se"], seen[4]["w_tak"]), (-300, -200, -300, 500))
+        self.assertIn("-280", [w.replace("−", "-") for w in words(seen[3])])      # nearer, its marks are finer
+
+
 class InTheForm(unittest.TestCase):
     def form(self, saamaan: list) -> tuple:
         lines = rows([("A", "A", "dikhna", "")], [("B", "B", "dikhna", "")])

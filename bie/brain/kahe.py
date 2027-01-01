@@ -7,7 +7,7 @@ ladder of energies, an arrow on a plane. To teach the reader each would be code 
 
 A value is a number or a sum in the cards' small language over the card's own numbers, with ``m1``, ``m2`` for what the pattern caught (a number, or a word's number in
 ``table``) and, where the rule needs other things of the same kind (``doosre``), ``d_`` and ``e_`` before theirs: "A aur B ka jod" finds A and B by their names. ``ugta`` names
-the number that grows from nothing when the thing is first seen; ``kad`` is how wide and high the card stands. This code names no card and no subject. No AI is asked."""
+the number that grows from nothing when the thing is first seen; ``shuru`` how it stands before a line has changed it; ``kad`` how wide and high it stands. This code names no card and no subject. No AI is asked."""
 from __future__ import annotations
 
 import re
@@ -31,6 +31,12 @@ def apna(things: list) -> bool:
     return bool(things) and all("kahe" in (cards.get(str(x.get("card") or "")) or {}) for x in things)
 
 
+def _env(card: dict, maan: dict) -> dict:
+    """The card's own numbers, and how long each of its words is ("t1_l")."""
+    props = {**vastu.defaults(card), **maan}
+    return {**props, **{f"{k}_l": float(len(str(props[k]))) for k, spec in card["maan"].items() if spec.get("type") == "text"}, "pi": 3.141592653589793}
+
+
 def padho(card: dict, maan: dict, text: str, doosre=()) -> dict:
     """What a phrase asks of a card that stands as ``maan``: {"pehle": {...}, "maan": {...}}, both empty when it knows none of the words. ``doosre``: the numbers of the other things that the phrase names."""
     out: dict = {"pehle": {}, "maan": {}}
@@ -39,7 +45,7 @@ def padho(card: dict, maan: dict, text: str, doosre=()) -> dict:
         m = re.search(rule["shabd"], text, re.I)
         if not m or len(doosre) < int(rule.get("doosre") or 0):
             continue
-        env = dict(vastu.defaults(card), **maan, pi=3.141592653589793)
+        env = _env(card, maan)
         for i, g in enumerate(m.groups(), 1):
             g = str(g or "").replace(" ", "")
             table = {saada(k): float(v) for k, v in (rule.get("table") or {}).items()}
@@ -130,7 +136,10 @@ def ek_duniya(naam: str, things: list, rows: list) -> dict:
     cards = vastu.cards()
     things = [{k: (dict(v) if isinstance(v, dict) else v) for k, v in x.items() if k in ("naam", "card", "par", "maan")} for x in things]
     for x in things:
-        x["maan"] = {k: v for k, v in (x.get("maan") or {}).items() if k in cards[x["card"]]["maan"]}
+        card = cards[x["card"]]
+        x["maan"] = {k: v for k, v in (x.get("maan") or {}).items() if k in card["maan"]}
+        for k, v in (card.get("shuru") or {}).items():   # how it begins, by its own numbers: the whole of its line is seen
+            x["maan"].setdefault(k, vastu.value(str(v), _env(card, x["maan"])))
     now = {x["naam"]: dict(x["maan"]) for x in things}
     names = {saada(x["naam"]): x["naam"] for x in things}
     names.update({saada(x["maan"].get("naam")): x["naam"] for x in things if x["maan"].get("naam") and saada(x["maan"]["naam"]) not in names})
