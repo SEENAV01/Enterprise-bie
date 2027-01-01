@@ -112,6 +112,13 @@
    "min": 0,
    "max": 20,
    "kya": "code's: how far from its tail its words are at the least, when it starts in the middle of a thing"
+  },
+  "naam_dikhe": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: its name at its tip is seen (1), or not (0) while the tip of another arrow of the same thing lies there"
   }
  },
  "hisaab": {
@@ -271,7 +278,7 @@
    "rang": "rang"
   },
   {
-   "kab": "sire_par * (1 - ank) * seedha",
+   "kab": "sire_par * (1 - ank) * seedha * naam_dikhe",
    "text": "{naam}",
    "at": [
     "sx",
@@ -282,7 +289,7 @@
    "op": "1 - naam_dum"
   },
   {
-   "kab": "sire_par * (1 - ank) * (1 - seedha) * daayein",
+   "kab": "sire_par * (1 - ank) * (1 - seedha) * daayein * naam_dikhe",
    "text": "{naam}",
    "at": [
     "sx",
@@ -293,7 +300,7 @@
    "rang": "rang"
   },
   {
-   "kab": "sire_par * (1 - ank) * (1 - seedha) * (1 - daayein)",
+   "kab": "sire_par * (1 - ank) * (1 - seedha) * (1 - daayein) * naam_dikhe",
    "text": "{naam}",
    "at": [
     "sx",
@@ -315,7 +322,7 @@
    "op": "naam_dum"
   },
   {
-   "kab": "sire_par * (1 - ank) * seedha",
+   "kab": "sire_par * (1 - ank) * seedha * naam_dikhe",
    "text": "{naam}",
    "at": [
     "sx",

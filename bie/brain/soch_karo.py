@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import aatma, ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
+from . import aatma, bal_film, ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, seedhi, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -409,7 +409,7 @@ def bolta(dikhe: str) -> list:
 
 # the fields of a card that code sets: where a word stands, what is lit, how wide a thing is. The writer is not shown them: he guessed at them
 # ("card ki fields ka matlab saaf nahi tha", his own words after 11.10.1, 29 December 2026)
-CODE_KA = re.compile(r"hat_naam|bana|likha|(?:x_)?naam_(?:kahan|neeche|hat|hissa|w)|ank_neeche|r_se|r_tak|roshan\w*|kata\w*|takhta|dhaaga|per|sire_par|thos|alag|raah|raah_x|kshan|naam_dum|naam_door|dum_door|kam|zyada|rang\d?|bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|p[2-8]|[abcd]|neeche2|naam[2-4]b?|naam1b|[xy][3-5]")
+CODE_KA = re.compile(r"hat_naam|bana|likha|(?:x_)?naam_(?:kahan|neeche|hat|hissa|w|dikhe)|ank_neeche|r_se|r_tak|roshan\w*|kata\w*|takhta|dhaaga|per|sire_par|thos|alag|raah|raah_x|kshan|naam_dum|naam_door|dum_door|kam|zyada|rang\d?|bada|mota|size|dikhe|jaali|aks|unchai|chaudai|lamba|p[2-8]|[abcd]|neeche2|naam[2-4]b?|naam1b|[xy][3-5]")
 SAB_JAGAH = {"maan": "its value", "naam": "its name", "ikai": "its unit", "se": "the least", "tak": "the most, or up to where it is drawn", "kadam": "the step of its numbers", "ank": "1: its number is written, 0: not"}      # one meaning in every card
 
 
@@ -446,7 +446,7 @@ def saamaan_problems(soch_form: dict, tags: dict, model: dict | None) -> list:
     used: dict = {}
     for r in soch_form.get("lines") or []:
         for p in r.get("pal") or []:
-            if where.get(r.get("n")) in worlds:
+            if where.get(r.get("n")) in worlds and where[r["n"]] not in (soch_form.get("bal") or {}):      # a world that forces move has its run, not a list
                 used.setdefault(where[r["n"]], {}).setdefault(str(p.get("cheez")), None)
     if not used:
         return []
@@ -3766,6 +3766,17 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         rows = [r for r in soch_form.get("lines") or [] if where.get(int(r["n"])) == name]
         total += len(rows)
         if not rows:
+            continue
+        if (soch_form.get("bal") or {}).get(name):       # what forces move: its run is the picture (bal_film)
+            try:
+                got = bal_film.ek_duniya(soch_form["bal"][name], rows)
+            except Exception as exc:
+                baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
+                continue
+            karo["duniya"][name] = got["vastu"]
+            karo["lines"].update(got["n"])
+            baaki.update(got["baaki"])
+            bane += [int(r["n"]) for r in rows if int(r["n"]) not in got["baaki"]]
             continue
         if not said.get(name):
             baaki.update({int(r["n"]): [f"{name}: its things are not listed (saamaan)"] for r in rows})

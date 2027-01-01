@@ -134,9 +134,11 @@ def _teer(run, asked, clock, thread, seen, per, mid, room, colours, naam) -> lis
         likho(base["naam"], f"sqrt({a} * {a} + {b} * {b})", base["rang"])
         if q.get("hisse"):
             for part, d in (("x", 0), ("y", 90)):
-                out.append({"naam": f"{name} {part}", "card": "naap.teer", "par": "Maidan", "taar": ways, "jod": dict(jod, maan=f"v{part}({clock})"),
-                            "maan": dict(base, maan=0, disha=d, mota=0.5, naam=f"{base['naam']}{part}", rang="gold" if part == "x" else "green")})
-                likho(f"{base['naam']}{part}", f"v{part}({clock})", "gold" if part == "x" else "green")
+                hai = base["naam"] + ("ₓ" if part == "x" else "_y")
+                beside = f"agar(abs(v{'y' if part == 'x' else 'x'}({clock})) > 0.2 * sqrt({a} * {a} + {b} * {b}), 1, 0)"      # where the whole lies along this part, one name stands at the tip
+                out.append({"naam": f"{name} {part}", "card": "naap.teer", "par": "Maidan", "taar": ways, "jod": dict(jod, maan=f"v{part}({clock})", naam_dikhe=beside),
+                            "maan": dict(base, maan=0, disha=d, mota=0.5, naam=hai, rang="gold" if part == "x" else "green")})
+                likho(hai, f"v{part}({clock})", "gold" if part == "x" else "green")
     at = 3.0
     for x in likha[:4]:                                  # side by side at the top, left of the clock
         wide = (len(x["maan"]["naam"]) + len(x["maan"]["ikai"]) + 9) * 2.2 * 0.56
