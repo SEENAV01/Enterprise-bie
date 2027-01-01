@@ -9319,6 +9319,21 @@ Learned: a sentence that says that something moves must be checked against the p
 - **Found in its notes, before they were sent:** on the narrow panel of the notes and of a phone the scale's foot "redox potential kam negative = zyada positive" ran out of the panel, and the cut words were the mended ones. It goes on a second line now (branch jaan82); the notes that Navin has are laid by BIE's code with it.
 - **Found in the rehearsal of film 2.4 g:** two checks reported three faults of a film that had none (the opener of a sum's next piece as "text without its text", TG-187; beads asked for a sum of measures on its board). A maker would have been asked to mend them. Closed (branch jaan83).
 
+## 1 January 2027, 06:56 · A film made without its own world (job bi10-d, 33 minutes, ₹0)
+
+- **Run:** film 11.6 part c, meant as V3 with its notes V4. **Not shown to Navin:** 11 of its 12 shots had no picture. The notes page of the same run was whole.
+- **Why:** a run that holds no file itself is read through the run it goes on from, three runs back at the most (`vm_studio.read_bytes`). With one more run of the notes in between, the film's world lay four back, "not found" was taken for "this film has none", and a film was made of an empty stage. The silent viewer was then asked about it and an MP4 was made of it twice, 26 of the 33 minutes.
+- **The fault before that one:** the job was sent without its rehearsal on the workspace, against our own rule. The rehearsal would have shown it in a minute.
+- **Changed in BIE (branch jaan81, IMPLEMENTED with tests):** a run is read through as many runs as there are (12); a film that goes on from one told on a living world stops before anything is made when that world is not found (`vm_claude_film.duniya_gayab`); a film with a quarter of its shots, and two at least, without a picture gets no silent viewer and no MP4, and its report says so (`khaali_film`).
+- **Beside BIE:** a small check is run before each film job is sent: does `main`'s own code find the film's world through the runs that the job names.
+
+## 1 January 2027, 06:22 · Two more films of 2.3 looked at blind (h and j), and the "why" of 11.6 (job bi10-c, 2.8 minutes, ₹0)
+
+- **2.3 h and j, 58 lines that code makes:** of those it called whole, one untrue ("badlav hamesha lagaataar hota hai" over a graph with a step) and two that told an answer a line early (TG-195). With the four films before: 204 lines, 7 untrue, 5 early.
+- **Changed besides:** a line that asks for a change which code cannot read ("corner gol ho jaaye") now goes to a maker; before, the corner would have stood there under the word SMOOTH.
+- **Open:** a corner that becomes round is no picture of code yet (7 lines of 2.3 j); a board with one line on it is mostly empty; a name may lie on another name at the end of a line.
+- **11.6 part c, its three questions of "why":** all three have a deeper layer now (two of three before): the one that fell over the name of its source came back whole, as #715 meant it to.
+
 ## 1 January 2027, 06:13 · The Physics slice was made by old code, and the page's loop can die (job ph35-a, 66 minutes, ₹0)
 
 - **Run:** film 2.4 g (46 lines), its first time on the studio machine. **It is not shown to Navin:** it is not the film that was rehearsed. It stands on a dark ground with small dots, not in its place with the building.

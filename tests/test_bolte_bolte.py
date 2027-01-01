@@ -2,6 +2,8 @@
 import json
 import shutil
 import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +12,7 @@ from tests.test_apni_jagah import film
 from tests.test_saamaan import pal
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 TABLE = {"naam": "Naap", "card": "naap.talika", "maan": {"khaane": 3, "panktiyan": 3, "naam": "Lambai | Tol | Bhaav", "ikai": "cm | g | ", "p1": "4 | 12 | 3", "p2": "6 | 30 | 5", "p3": "9 | 72 | 8"}}
 
 
@@ -83,7 +86,6 @@ const MK=require(process.argv[2]);const sv=(t,a,p)=>{const e=N(t);p.appendChild(
 %s
 const out={};for(const s of ['t_r = 2 s','v = 5']){const e=N('text');thLikho(e,s);const flat=[];(function go(n){(n.kids||[]).forEach(k=>{if(k.s!=null)return;flat.push([k.textContent,k.a.dy||'']);go(k);});})(e);out[s]=[e.textContent.replace(/\\u200b/g,''),flat];}
 console.log(JSON.stringify(out));""" % page[at:page.index("\n", at)]
-        import tempfile
         with tempfile.TemporaryDirectory() as folder:
             js = Path(folder) / "t.js"
             js.write_text(code, encoding="utf-8")
@@ -122,6 +124,26 @@ class TodaysCodeWritesTheFilm(unittest.TestCase):
         untrue = "'neeche aata': a line that goes down is asked for and the one drawn goes up"
         coded = {"karo": {"lines": {"1": [{"badlo": "x"}], "2": [], "3": [{"badlo": "x"}], "4": [{"badlo": "x"}]}}, "bane": {1}, "baaki": {2: ["nothing"], 3: ["one small thing"], 4: [untrue]}}
         self.assertEqual(soch_karo.adhoori(coded), {2: ["nothing"], 4: [untrue]})
+
+
+class AFilmWithoutItsWorld(unittest.TestCase):
+    """Job bi10-d (1 January 2027) made 33 minutes of film on an empty stage."""
+
+    def test_the_world_it_goes_on_from_must_be_found(self):
+        import vm_claude_film as film_
+        was = {"shots": {"Dhaara: khet se mandi": {"lines": {}}}}
+        self.assertIn("khet se mandi", film_.duniya_gayab(was, {}))
+        for now in ({"shots": {"Dhaara: khet se mandi": 9}},):
+            self.assertEqual(film_.duniya_gayab(was, now), "")
+        self.assertEqual((film_.duniya_gayab(None, {}), film_.duniya_gayab({"shots": {}}, None)), ("", ""))
+
+    def test_a_film_with_a_quarter_of_its_pictures_gone_is_not_rendered(self):
+        import vm_claude_film as film_
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "film.json").write_text(json.dumps({"shots": [{}] * 12}), encoding="utf-8")
+            self.assertEqual(film_.khaali_film({"missing": ["S1", "S2"]}, Path(folder)), "")
+            self.assertIn("3 of 12", film_.khaali_film({"missing": ["S1", "S2", "S3"]}, Path(folder)))
+            self.assertEqual(film_.khaali_film({}, Path(folder)), "")
 
 
 if __name__ == "__main__":

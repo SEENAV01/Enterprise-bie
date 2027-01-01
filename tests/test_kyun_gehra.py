@@ -232,6 +232,16 @@ class InTheStage(unittest.TestCase):
             (old / vm_studio.PICHHE).write_text(json.dumps({"run": "../../etc"}))
             self.assertEqual(vm_studio.pichhe(str(old)), "")               # only a run that lies beside it
 
+    def test_it_is_read_through_as_many_runs_as_there_are(self):
+        """Job bi10-d (1 January 2027): the film's world lay four runs back, and three were looked at."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(7):
+                Path(tmp, f"vm-{i}").mkdir()
+                if i:
+                    Path(tmp, f"vm-{i}", vm_studio.PICHHE).write_text(json.dumps({"run": f"vm-{i - 1}"}))
+            Path(tmp, "vm-0", "khel-dhaara.json").write_text('{"here": 1}')
+            self.assertEqual(vm_studio.read_json(str(Path(tmp, "vm-6")), "khel-dhaara.json"), {"here": 1})
+
 
 if __name__ == "__main__":
     unittest.main()
