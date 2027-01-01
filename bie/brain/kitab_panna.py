@@ -486,7 +486,7 @@ def panna_soch(baatein: list, drishya: list, *, heading: str = "", sawaal: str =
             table, steps, after = x["khaana"] == "table" and "|" in x["kya"], *kadmon(x["kya"])
             add("table" if table else "kadam" if len(steps) > 2 else "card", x["khaana"], [x["kya"]] if table else steps if len(steps) > 2 else tukde(x["kya"]), **({"baad": after} if after and len(steps) > 2 and not table else {}), point=b["point"], **({"shart": b["shart"]} if i == 0 and b.get("shart") else {}))
         for x in b.get("kyun") or []:
-            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"], **({"q": x["q"]} if x.get("q") else {}))
+            add("kyun", "Aisa kyun?", tukde(x["baat"]), n=x.get("n"), point=b["point"], **({"line": x["n"]} if x.get("n") else {}), **({"q": x["q"]} if x.get("q") else {}))
             aur = x.get("aur") or {}
             if aur.get("q") and aur.get("a"):                        # one layer under it (kyun_gehra), closed until it is asked for; read with the moment its words belong to, else with the reason's own
                 got = chuno(tukde(aur["a"]), drishya, now, idf, b["point"], sikhaya=sikhaya)

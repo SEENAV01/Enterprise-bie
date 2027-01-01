@@ -1,0 +1,128 @@
+"""The tutor's layer on a film: stop it, touch a thing, ask; be shown; and go on from where it stood (``bie.tutor/1``, 1 January 2027; NIYAM TG-224).
+
+Navin wants the live tutor in the first book ("Pehli kitab se hi chahiye", 1 January 2027, 13:26). What is settled about it: the film itself never changes, the tutor is a layer of its own over it; what is right is for code to say, an AI only explains; and the order of building of 16 December: first what costs
+nothing, by touch, from what BIE knows of the film already; then a register of doubts and the matching of a learner's own words; an AI last, and only when its money is agreed on.
+
+This is that first part. Everything in it was made, and read by the second reader, for the notes: every KYUN with the layer under it, every wrong thought with what is so, each on the line of the film it belongs to. Here it is laid out by the things a learner can touch. What the film tells much later is not told
+before; an answer can be seen in the film itself, on the line that showed it; and a thing of which BIE has no answer says so. No AI is asked, and no subject is known."""
+from __future__ import annotations
+
+import html as _html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCHEMA = "bie.tutor/1"
+JS = HERE / "tutor.js"
+NISHAN = "<!--bie-tutor-->"
+AAGE = 3                                   # a question whose line comes within so many lines may be asked already
+KITNI = 7                                  # so many things stand on the panel, those of the line first
+
+
+def _shabd(text) -> str:
+    return " ".join(re.findall(r"[\w₀-₉⁺⁻]+", str(text or "").lower()))
+
+
+def _bola(naam: str, text: str) -> bool:
+    """Whether a text speaks of a thing by its name: "guard cells", "guard cell ki deewar"."""
+    n, t = _shabd(naam), f" {_shabd(text)} "
+    return bool(n) and (f" {n} " in t or n.endswith("s") and f" {n[:-1]} " in t or f" {n}s " in t)
+
+
+def _chhua(names: list, lines: list, *texts) -> bool:
+    return any(h in names for q in lines for h in q.get("hisse") or []) or any(_bola(n, t) for n in names for t in texts)
+
+
+def _lines(row: dict) -> list:
+    return [str(q["text"]).strip() for q in row.get("lines") or [] if str(q.get("text") or "").strip()]
+
+
+def sawaal(rows: list, asli: list | None = None) -> list:
+    """The questions of a page of notes: [{"id", "kism", "q", "a": [sentences], "n": its line, "aur"?: {"q", "a"}, "lagta"?}]. ``asli``: the same rows in the words of the form, by which a thing is found when the page is in another language."""
+    out = []
+    for i, r in enumerate(rows):
+        bare = (asli or rows)[i]
+        if r["kism"] == "kyun" and r.get("q") and _lines(r):
+            one = {"kism": "kyun", "q": r["q"], "a": _lines(r)}
+            aur = r.get("aur") or {}
+            if aur.get("q") and _lines(aur):
+                one["aur"] = {"q": aur["q"], "a": _lines(aur)}
+            said = [bare.get("q"), *_lines(bare)]
+        elif r["kism"] == "galat" and len(_lines(r)) > 1:
+            one = {"kism": "galat", "q": _lines(r)[0], "a": _lines(r)[1:], **({"lagta": r["lagta"]} if r.get("lagta") else {})}
+            said = _lines(bare)
+        else:
+            continue
+        out.append({"id": f"s{len(out) + 1}", **one, "n": int(r.get("line") or 0), "_said": said, "_lines": bare.get("lines") or []})
+    return out
+
+
+def banao(film: dict, maps: dict, where: dict, rows: list, *, asli: list | None = None, kosh: dict | None = None) -> dict:
+    """What the layer knows of one film. ``where``: {line: its world}; ``rows``: the rows of its notes, as they are read; ``asli``: the same as the form has them; ``kosh``: names in the screen's language."""
+    kosh, texts = kosh or {}, {}
+    n = 0
+    for shot in film.get("shots") or []:
+        for s in shot.get("sentences") or []:
+            n += 1
+            texts[n] = str(s.get("roman") or s.get("text") or "")
+    asked = sawaal(rows, asli)
+    things, kahan = [], {}
+    for key, c in (film.get("cheezein") or {}).items():
+        names = [x for x in c.get("names") or [] if str(x).strip()]
+        if not names or key.startswith("abstract."):                        # a box, a meter, a thought's cloud: nothing that a learner asks about by its name
+            continue
+        lines = sorted({int(x) for x in c.get("lines") or []} | {n for n, t in texts.items() if any(_bola(x, t) for x in names)})
+        mine = [q["id"] for q in asked if _chhua(names, q["_lines"], *q["_said"])]
+        if lines:
+            things.append({"id": key, "naam": str(kosh.get(names[0]) or names[0]), "lines": lines, "sawaal": mine})
+            for world, m in ((maps or {}).get("worlds") or {}).items():
+                for spot, (x, y) in (m.get("at") or {}).items():
+                    if any(_shabd(spot) == _shabd(a) for a in names):
+                        box = ((m.get("areas") or {}).get(spot) or {}).get("box")
+                        kahan.setdefault(world, {})[key] = [round(float(v), 1) for v in (box or (x - 5, y - 7, x + 5, y + 7))]
+    for q in asked:
+        q.pop("_said"), q.pop("_lines")
+    return {"schema": SCHEMA, "cheez": things, "sawaal": asked, "kahan": kahan, "duniya": {str(k): v for k, v in sorted(where.items())}, "kitni": KITNI, "aage": AAGE}
+
+
+def page_par(page: str, data: dict) -> str:
+    """A film's page with the layer laid over it; the film under it stays as it was, letter for letter. A page that has the layer gets the new one."""
+    if NISHAN in page:
+        a = page.index(NISHAN)
+        page = page[:a] + page[page.index(NISHAN, a + 1) + len(NISHAN):]
+    at = page.rindex("</body>")
+    layer = f'{NISHAN}<script type="application/json" id="bie-tutor">{json.dumps(data, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script><script>{JS.read_text(encoding="utf-8")}</script>{NISHAN}'
+    return page[:at] + layer + page[at:]
+
+
+def bina(page: str) -> str:
+    """The page without the layer."""
+    if NISHAN not in page:
+        return page
+    a = page.index(NISHAN)
+    return page[:a] + page[page.index(NISHAN, a + 1) + len(NISHAN):]
+
+
+def kitna(data: dict) -> dict:
+    """What a run's summary says: how many things can be touched, how many have a question, how many questions there are, and the lines on which a learner who stops finds nothing but "once more"."""
+    lines = len(data["duniya"])
+    with_q = {n for n in range(1, lines + 1) for c in data["cheez"] if n in c["lines"] and any(q["id"] in c["sawaal"] and q["n"] <= n + AAGE for q in data["sawaal"])}
+    return {"cheez": len(data["cheez"]), "poochhe": sum(1 for c in data["cheez"] if c["sawaal"]), "sawaal": len(data["sawaal"]), "lines": lines, "khaali_lines": [n for n in range(1, lines + 1) if n not in with_q]}
+
+
+def padho(page: str) -> dict:
+    """The layer's data of a page; {} when it has none."""
+    m = re.search(r'<script type="application/json" id="bie-tutor">(.*?)</script>', page, re.S)
+    return json.loads(_html.unescape(m.group(1)) if "&quot;" in m.group(1)[:40] else m.group(1)) if m else {}
+
+
+def main(argv=None) -> int:
+    import sys
+    page, data, out = (argv if argv is not None else sys.argv[1:])[:3]
+    Path(out).write_text(page_par(Path(page).read_text(encoding="utf-8"), json.loads(Path(data).read_text(encoding="utf-8"))), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

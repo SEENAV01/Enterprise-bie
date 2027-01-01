@@ -1811,6 +1811,21 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
 
 
+def tutor_parat(work: Path, out: Path, asli: str) -> dict:
+    """What the tutor knows of this film (``bie/brain/tutor.py``, NIYAM TG-224): out/tutor.json. It is laid over the film's page when it is given to a learner (``python3 -m bie.brain.tutor film.html tutor.json out.html``); the film stays as it is, and is not stored twice. ``asli``: the notes' page as it was before it was put into English. No AI is asked; what stands in its way is said and stops nothing."""
+    from bie.brain import panna_bhasha, tutor
+    try:
+        read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else {}
+        rows = [panna_bhasha.padho(x)["panna"]["rows"] for x in ((out / "panna.html").read_text(encoding="utf-8"), asli)]
+        form = read("chhaya.json")
+        lines = ((form.get("tags") or form).get("lines")) or []
+        data = tutor.banao(read("film.json"), read("maps.json"), {int(x["n"]): str(x.get("duniya") or "") for x in lines}, rows[0], asli=rows[1], kosh=read(PARDA))
+        (out / "tutor.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return tutor.kitna(data)
+    except Exception as exc:
+        return {"nahi": f"{type(exc).__name__}: {exc}"[:300]}
+
+
 def panna_parda(page: Path, work: Path, question: dict, baithak) -> dict:
     """The notes' page put into the screen's language (``bie/brain/panna_bhasha.py``, NIYAM TG-214): what the film's own list does not hold is asked of the writer in one message, and goes into the page as it stands. Nothing that goes wrong here stops a run: a text
     without its English is read as the form has it, and the summary says which."""
@@ -2454,8 +2469,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if form == "code" and args.chhaya and (work / "film.json").exists():      # film, game and notes from one form of the lines (NIYAM TG-10)
                 with timed(summary, "notes page"):
                     summary["panna"] = notes_page(work, out, question, args.videos, args.chhaya)
+                asli = (out / "panna.html").read_text(encoding="utf-8") if (out / "panna.html").is_file() else ""      # by the form's words a thing is found in a question
                 if brain == "claude" and (out / "panna.html").is_file():
                     summary["panna_parda"] = panna_parda(out / "panna.html", work, question, baithak)
+                if asli:
+                    summary["tutor"] = tutor_parat(work, out, asli)
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file() and not bina_tasveer:
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock

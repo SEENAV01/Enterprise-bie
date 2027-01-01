@@ -9312,6 +9312,14 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 13:48 · The first part of the live tutor: touch a thing in the film and ask (TG-224)
+
+- **Asked by Navin:** the tutor belongs to the first book (1 January, 13:26).
+- **What BIE had:** every KYUN of a heading with the layer under it and every wrong thought, read by the second reader, each on its line; who stands where on each picture; which line speaks of what. All of it stood in the notes; in the film one button opened the chain of a line, whatever the learner had wanted to ask.
+- **Built (IMPLEMENTED with tests, branch jaan91):** `tutor.py` lays that out by the things a learner can touch, `tutor.js` is the layer. No AI, ₹0. Tried on film b of 11.10.4 (job an1-e, with a pore shut by hand) at tablet, phone upright and phone sideways: touch the guard cells on line 17, ask why the pore shuts, one step deeper, see line 18 of the film, and back on line 17.
+- **How far it reaches, measured on that film:** 17 things can be touched, 8 have a question, 6 questions in all; on 5 of the 41 lines a learner who stops finds only "show this line again". Six questions for 41 lines is thin: the writer's questions of the map (80 a page of script) and the notes' doubts are to go in next.
+- **Not yet:** questions in the learner's own words, a register of doubts, the same layer over games and notes, an AI for what is not ready.
+
 ## 1 January 2027, 13:41 · A curve by its law, with the book as its witness (TG-223)
 
 - **Why:** 96 of the 1,187 ideas ask for a curve (Biology 14, Physics 27, Chemistry 36, Geography 19). BIE drew any curve, but by points, and in job an1-a the writer made the points of both his curves up ("srot": "shakl").
