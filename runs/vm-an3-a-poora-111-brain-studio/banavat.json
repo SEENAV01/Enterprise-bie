@@ -1,0 +1,15 @@
+{"schema": "bie.banavat-heading/1",
+"banavat": [
+{"schema": "bie.banavat/1", "cheez": "Variegated patti", "kahan_se": "Chapter 11, section 11.1, p003-i11",
+ "hisse": [{"naam": "Hare hisse", "aur": ["hare hisse"], "kaam": "chlorophyll wale; roshni mein starch banate"},
+           {"naam": "Safed hisse", "aur": ["safed hisse"], "kaam": "chlorophyll nahi; starch nahi banta"},
+           {"naam": "Rang ki seema", "aur": ["hare-safed ki seema"], "kaam": "hare aur safed hisson ko alag karti; starch ka neela-kaala yahin tak"}],
+ "deewar": [{"hissa": "Rang ki seema", "ek": ["Hare hisse"], "doosri": ["Safed hisse"]}]},
+{"schema": "bie.banavat/1", "cheez": "KOH nali setup", "kahan_se": "Chapter 11, section 11.1, p004-i1",
+ "hisse": [{"naam": "Test tube", "aur": ["test tube"], "kaam": "patti ke aadhe hisse ko band rakhti"},
+           {"naam": "KOH wali rui", "aur": ["KOH wali rui"], "kaam": "CO₂ sokhti", "andar": "Test tube"},
+           {"naam": "Andar wala aadha", "aur": ["nali ke andar"], "kaam": "bina CO₂; starch negative", "andar": "Test tube"},
+           {"naam": "Bahar wala aadha", "aur": ["bahar khuli hawa"], "kaam": "hawa mein; starch positive"}],
+ "deewar": [{"hissa": "Test tube", "ek": ["Andar wala aadha", "KOH wali rui"], "doosri": ["Bahar wala aadha"]}]}
+],
+"nahi": ""}

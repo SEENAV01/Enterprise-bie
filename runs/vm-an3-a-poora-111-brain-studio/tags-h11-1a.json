@@ -1,0 +1,1165 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-1a",
+ "heading": "11.1",
+ "vastu_kosh": [
+  {
+   "naam": "Willow ka ped",
+   "asli_shakal": "chhota willow ka ped, lambi jhukti tehniyan",
+   "rang": "hara-bhoora",
+   "hilte_hisse": "pattiyan hilti hain",
+   "duniya": "Van Helmont ka tarazu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2 m ooncha",
+   "id": "roz.willow-ka-ped"
+  },
+  {
+   "naam": "Mitti ka gamla",
+   "asli_shakal": "bada mitti bhara gamla",
+   "rang": "terracotta",
+   "hilte_hisse": "nahi",
+   "duniya": "Van Helmont ka tarazu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 60 cm",
+   "id": "roz.mitti-ka-gamla"
+  },
+  {
+   "naam": "Tarazu",
+   "asli_shakal": "do palde wala purana tarazu",
+   "rang": "peetal",
+   "hilte_hisse": "palde oopar-neeche",
+   "duniya": "Van Helmont ka tarazu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m",
+   "id": "roz.tarazu"
+  },
+  {
+   "naam": "C¹⁴ carbon",
+   "asli_shakal": "chamakta carbon atom",
+   "rang": "chamakta narangi",
+   "hilte_hisse": "hawa se patti tak chalta hai",
+   "duniya": "Calvin ka peechha",
+   "scale": "kan",
+   "asli_naap": "lagbhag 0.15 nm",
+   "id": "kan.c14-carbon"
+  },
+  {
+   "naam": "CO₂",
+   "asli_shakal": "seedha molecule: beech mein ek C, dono taraf ek-ek O",
+   "rang": "dhoosar C, laal O",
+   "hilte_hisse": "hawa mein tairta, pakda jaata hai",
+   "duniya": "CO₂ molecule",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.23 nm lamba",
+   "smiles": "O=C=O",
+   "sutra": "CO2",
+   "id": "anu.carbon-dioxide"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "H₂O: ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "jud jaata hai",
+   "duniya": "Calvin ka peechha",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O",
+   "sutra": "H2O",
+   "id": "anu.water"
+  },
+  {
+   "naam": "Oxygen",
+   "asli_shakal": "do O ka molecule",
+   "rang": "halka laal",
+   "hilte_hisse": "bahar nikalta hai",
+   "duniya": "Calvin ka peechha",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.12 nm",
+   "smiles": "O=O",
+   "sutra": "O2",
+   "id": "anu.oxygen"
+  },
+  {
+   "naam": "Glucose",
+   "asli_shakal": "chhe-kone ka chhalla, sugar ka molecule",
+   "rang": "safed-peela",
+   "hilte_hisse": "judta hai, ghulta hai",
+   "duniya": "Patti ki cell",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OCC1OC(O)C(O)C(O)C1O",
+   "sutra": "C6H12O6",
+   "id": "anu.glucose"
+  },
+  {
+   "naam": "Starch",
+   "asli_shakal": "glucose ke motiyon ki lambi zanjeer; cell mein safed daane",
+   "rang": "motiya safed",
+   "hilte_hisse": "zanjeer lambi hoti, daane bante, ghat-te",
+   "duniya": "Patti ki cell",
+   "scale": "anu",
+   "asli_naap": "daana kuch µm; zanjeer hazaaron glucose",
+   "smiles": "OCC1OC(OC2C(O)C(O)C(O)OC2CO)C(O)C(O)C1O",
+   "sutra": "C12H22O11",
+   "id": "anu.starch"
+  },
+  {
+   "naam": "Hari patti",
+   "asli_shakal": "asli hari patti, nasein dikhein",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Hari patti",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8-10 cm",
+   "id": "roz.hari-patti"
+  },
+  {
+   "naam": "Magnifier",
+   "asli_shakal": "haath wala lens",
+   "rang": "kaala handle, kaanch",
+   "hilte_hisse": "patti par chalta hai",
+   "duniya": "Hari patti",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.magnifier"
+  },
+  {
+   "naam": "Microscope",
+   "asli_shakal": "lab ka microscope",
+   "rang": "safed-kaala",
+   "hilte_hisse": "nahi",
+   "duniya": "Hari patti",
+   "scale": "lab",
+   "asli_naap": "lagbhag 35 cm",
+   "id": "abstract.microscope"
+  },
+  {
+   "naam": "Chlorophyll",
+   "asli_shakal": "cell ke andar hare daane jinmein hara pigment bhara",
+   "rang": "chamakta hara",
+   "hilte_hisse": "roshni pakadte waqt chamakte, alcohol mein ghulte",
+   "duniya": "Patti ki cell",
+   "scale": "koshika",
+   "asli_naap": "daana lagbhag 5 µm",
+   "id": "koshika.chlorophyll"
+  },
+  {
+   "naam": "Roshni",
+   "asli_shakal": "upar se aati dhoop ki kirnein",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai, rukti hai, kaanch ke aar-paar jaati",
+   "duniya": "Patti ki cell",
+   "scale": "abstract",
+   "asli_naap": "nahi (kiran)",
+   "id": "abstract.roshni"
+  },
+  {
+   "naam": "Energy ka teer",
+   "asli_shakal": "chamakta teer",
+   "rang": "sunehri",
+   "hilte_hisse": "badhta hai",
+   "duniya": "Patti ki cell",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.energy-ka-teer"
+  },
+  {
+   "naam": "Choolhe ki aag",
+   "asli_shakal": "gas choolhe ki neeli-narangi lau",
+   "rang": "narangi",
+   "hilte_hisse": "lau hilti, bujhti",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm lau",
+   "id": "roz.choolhe-ki-aag"
+  },
+  {
+   "naam": "Tawa",
+   "asli_shakal": "lohe ka gol tawa",
+   "rang": "kaala",
+   "hilte_hisse": "garam hokar laal chamak",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.tawa"
+  },
+  {
+   "naam": "Aata",
+   "asli_shakal": "parat mein gundha aata, loi",
+   "rang": "halka bhoora",
+   "hilte_hisse": "bel kar roti banta",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "loi lagbhag 5 cm",
+   "id": "roz.aata"
+  },
+  {
+   "naam": "Roti",
+   "asli_shakal": "gol phooli roti",
+   "rang": "sunehra-bhoora, kachchi ho to safed",
+   "hilte_hisse": "phoolti, sikti",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 18 cm",
+   "id": "roz.roti"
+  },
+  {
+   "naam": "Roti ka dabba",
+   "asli_shakal": "steel ka gol dabba, dhakkan ke saath",
+   "rang": "steel",
+   "hilte_hisse": "dhakkan khulta-band",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.roti-ka-dabba"
+  },
+  {
+   "naam": "Class ki copy",
+   "asli_shakal": "khuli school copy, patti ke prayog ke chitra",
+   "rang": "safed panne, neeli syahi",
+   "hilte_hisse": "panne palatte",
+   "duniya": "Class ki copy",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.class-ki-copy"
+  },
+  {
+   "naam": "Anaaj",
+   "asli_shakal": "kata aaloo, chawal aur gehun ke daane",
+   "rang": "safed andar, bhoora chhilka",
+   "hilte_hisse": "nahi",
+   "duniya": "Anaaj ki tokri",
+   "scale": "roz",
+   "asli_naap": "aaloo lagbhag 8 cm, daane kuch mm",
+   "id": "roz.anaaj"
+  },
+  {
+   "naam": "Iodine",
+   "asli_shakal": "dropper ki botal mein bhoora-peela ghol",
+   "rang": "bhoora-peela",
+   "hilte_hisse": "boond girti, starch par neela-kaala",
+   "duniya": "Lab ki mez",
+   "scale": "lab",
+   "asli_naap": "botal lagbhag 10 cm",
+   "smiles": "II",
+   "sutra": "I2",
+   "id": "anu.pndpgzbmcmupri"
+  },
+  {
+   "naam": "Alcohol",
+   "asli_shakal": "chhoti kaanch ki katori mein saaf ghol",
+   "rang": "rangheen, baad mein hara",
+   "hilte_hisse": "hara hota jaata",
+   "duniya": "Lab ki mez",
+   "scale": "lab",
+   "asli_naap": "katori lagbhag 8 cm",
+   "smiles": "CCO",
+   "sutra": "C2H6O",
+   "id": "anu.ethanol"
+  },
+  {
+   "naam": "Ubalta bartan",
+   "asli_shakal": "burner par paani ka bartan, bulbule",
+   "rang": "steel, neela paani",
+   "hilte_hisse": "paani ubalta, bhaap",
+   "duniya": "Lab ki mez",
+   "scale": "lab",
+   "asli_naap": "lagbhag 20 cm",
+   "id": "abstract.ubalta-bartan"
+  },
+  {
+   "naam": "Burner",
+   "asli_shakal": "lab ka spirit lamp ya burner",
+   "rang": "kaanch, neeli lau",
+   "hilte_hisse": "lau",
+   "duniya": "Lab ki mez",
+   "scale": "lab",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "abstract.burner"
+  },
+  {
+   "naam": "Gamle ka paudha",
+   "asli_shakal": "gamle mein chhota hara paudha",
+   "rang": "hara, terracotta gamla",
+   "hilte_hisse": "pattiyan",
+   "duniya": "Andhera kamra",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.gamle-ka-paudha"
+  },
+  {
+   "naam": "Calendar",
+   "asli_shakal": "deewar ka calendar",
+   "rang": "safed, laal ank",
+   "hilte_hisse": "panne palatte",
+   "duniya": "Andhera kamra",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.calendar"
+  },
+  {
+   "naam": "Variegated patti",
+   "asli_shakal": "croton jaisi patti: hare hisse, beech mein safed-peele dhabbe",
+   "rang": "hara aur safed-peela",
+   "hilte_hisse": "nahi",
+   "duniya": "Variegated prayog",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.variegated-patti"
+  },
+  {
+   "naam": "Kaagaz ka naksha",
+   "asli_shakal": "kaagaz par patti ki rooprekha, hare hisse chhayankit",
+   "rang": "safed kaagaz, hari pencil",
+   "hilte_hisse": "patti par rakha jaata",
+   "duniya": "Variegated prayog",
+   "scale": "roz",
+   "asli_naap": "patti jitna",
+   "id": "roz.kaagaz-ka-naksha"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "deewar ghadi",
+   "rang": "safed",
+   "hilte_hisse": "sui ghoomti",
+   "duniya": "Variegated prayog",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Kaala kaagaz",
+   "asli_shakal": "kaale kaagaz ki patli patti, patti ke upar-neeche clip",
+   "rang": "kaala",
+   "hilte_hisse": "lagta-hat-ta",
+   "duniya": "Black paper prayog",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2 cm chaudi",
+   "id": "roz.kaala-kaagaz"
+  },
+  {
+   "naam": "Sookhi rui",
+   "asli_shakal": "safed rui ka gola",
+   "rang": "safed",
+   "hilte_hisse": "paani sokh kar bhaari",
+   "duniya": "Rui aur paani",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3 cm",
+   "id": "roz.sookhi-rui"
+  },
+  {
+   "naam": "KOH",
+   "asli_shakal": "safed daane / ghol ki botal, label KOH",
+   "rang": "safed",
+   "hilte_hisse": "CO₂ pakadta",
+   "duniya": "KOH nali prayog",
+   "scale": "lab",
+   "asli_naap": "botal lagbhag 12 cm",
+   "smiles": "[K+].[OH-]",
+   "sutra": "KHO",
+   "id": "anu.kwyufkzdyynotn"
+  },
+  {
+   "naam": "Potassium carbonate",
+   "asli_shakal": "KOH aur CO₂ se bana namak",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "KOH nali prayog",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "[K+].[K+].[O-]C([O-])=O",
+   "sutra": "K2CO3",
+   "id": "anu.bwhmmnnqkkpapp"
+  },
+  {
+   "naam": "Test tube",
+   "asli_shakal": "kaanch ki patli nali, neeche band",
+   "rang": "saaf kaanch",
+   "hilte_hisse": "nahi",
+   "duniya": "KOH nali prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "abstract.test-tube"
+  },
+  {
+   "naam": "KOH wali rui",
+   "asli_shakal": "nali ke tale mein bhigi rui",
+   "rang": "safed, geeli",
+   "hilte_hisse": "CO₂ sokhti",
+   "duniya": "KOH nali prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 2 cm",
+   "id": "abstract.koh-wali-rui"
+  },
+  {
+   "naam": "Cork",
+   "asli_shakal": "nali ke munh ka cork, beech mein daraar",
+   "rang": "halka bhoora",
+   "hilte_hisse": "lagta hai",
+   "duniya": "KOH nali prayog",
+   "scale": "lab",
+   "asli_naap": "lagbhag 2 cm",
+   "id": "abstract.cork"
+  },
+  {
+   "naam": "Nali wali patti",
+   "asli_shakal": "paudhe se judi hari patti, aadhi nali ke andar, aadhi bahar",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "KOH nali prayog",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.nali-wali-patti"
+  },
+  {
+   "naam": "Doctor ki report",
+   "asli_shakal": "lab report ka kaagaz, ek khaane mein 'Positive'",
+   "rang": "safed, laal mohar",
+   "hilte_hisse": "nahi",
+   "duniya": "Doctor ka clinic",
+   "scale": "roz",
+   "asli_naap": "A4 kaagaz",
+   "id": "roz.doctor-ki-report"
+  },
+  {
+   "naam": "Murjhaayi patti",
+   "asli_shakal": "latki sikudi patti",
+   "rang": "peela-hara",
+   "hilte_hisse": "jhuk jaati",
+   "duniya": "Murjhaata paudha",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8 cm",
+   "id": "roz.murjhaayi-patti"
+  },
+  {
+   "naam": "Kaanch ka jar",
+   "asli_shakal": "ulta rakha band kaanch ka jar",
+   "rang": "saaf kaanch",
+   "hilte_hisse": "nahi",
+   "duniya": "Purani prayogshala",
+   "scale": "lab",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "abstract.kaanch-ka-jar"
+  },
+  {
+   "naam": "Mombatti",
+   "asli_shakal": "jalti mom ki mombatti",
+   "rang": "safed, peeli lau",
+   "hilte_hisse": "lau jalti, bujhti, dhuan",
+   "duniya": "Purani prayogshala",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm",
+   "id": "roz.mombatti"
+  },
+  {
+   "naam": "Soch ka badal",
+   "asli_shakal": "soch ka halka badal",
+   "rang": "dhoosar",
+   "hilte_hisse": "toot jaata hai",
+   "duniya": "Hari patti",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.soch-ka-badal"
+  },
+  {
+   "naam": "Do hisson ki table",
+   "asli_shakal": "a table whose boxes fill one by one as the voice says them, a row or a column lit",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Do hisson ki table",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.do-hisson-ki-table"
+  },
+  {
+   "naam": "Teen prayog ki table",
+   "asli_shakal": "a table whose boxes fill one by one as the voice says them, a row or a column lit",
+   "rang": "apna",
+   "hilte_hisse": "form ke hisaab se",
+   "duniya": "Teen prayog ki table",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ki cheez)",
+   "id": "abstract.teen-prayog-ki-table"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Van Helmont ka tarazu",
+   "scale": "roz",
+   "jagahen": [
+    "baayan palda",
+    "daayan palda"
+   ],
+   "cheezon_ki_jagah": "Purane bagiche ki photo-jaisi tasveer: beech mein tarazu, baayein palde par willow, daayein palde par mitti ka gamla.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Calvin ka peechha",
+   "scale": "anu",
+   "jagahen": [
+    "hawa",
+    "patti",
+    "sugar"
+   ],
+   "cheezon_ki_jagah": "Baayein hawa mein CO₂, beech mein patti ka kata hissa, daayein sugar ka molecule.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hari patti",
+   "scale": "roz",
+   "jagahen": [
+    "patti ki sataah",
+    "microscope"
+   ],
+   "cheezon_ki_jagah": "Beech mein badi hari patti, upar magnifier; daayein microscope.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Patti ki cell",
+   "scale": "koshika",
+   "jagahen": [
+    "upar se roshni",
+    "cell ki deewar",
+    "hare daane",
+    "cell ka beech",
+    "starch ke daane"
+   ],
+   "cheezon_ki_jagah": "Ek patti ki cell kati hui: kinaare par hare chlorophyll daane, upar se roshni aati, beech mein sugar aur starch ke daane.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "upar se roshni ki kirnein hare daanon par girti rahein"
+  },
+  {
+   "naam": "Rasoi",
+   "scale": "roz",
+   "jagahen": [
+    "choolha",
+    "tawa",
+    "parat",
+    "dabba"
+   ],
+   "cheezon_ki_jagah": "Rasoi saamne se: baayein choolhe par tawa, beech mein aate ki parat, daayein roti ka dabba.",
+   "misaal_ka_mel": "aag = roshni (energy); tawa = chlorophyll (garmi/roshni pakadta); aata = CO₂ (jisse khana banta); roti = khana (sugar); dabbe ki roti = jama starch",
+   "peeche_chalti": "jab aag jale, lau halke-halke hilti rahe"
+  },
+  {
+   "naam": "Class ki copy",
+   "scale": "roz",
+   "jagahen": [
+    "baayan panna",
+    "daayan panna"
+   ],
+   "cheezon_ki_jagah": "Mez par do copy khuli, panno par patti ke prayog ke chitra.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "CO₂ molecule",
+   "scale": "anu",
+   "jagahen": [
+    "carbon",
+    "oxygen",
+    "neeche ka 2"
+   ],
+   "cheezon_ki_jagah": "Bada CO₂ molecule beech mein; upar sutra CO₂ likha.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Anaaj ki tokri",
+   "scale": "roz",
+   "jagahen": [
+    "aaloo",
+    "chawal",
+    "gehun"
+   ],
+   "cheezon_ki_jagah": "Mez par kata aaloo baayein, chawal beech, gehun daayein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Lab ki mez",
+   "scale": "lab",
+   "jagahen": [
+    "burner",
+    "ubalta bartan",
+    "alcohol ki katori",
+    "petri dish",
+    "dropper",
+    "iodine ki botal",
+    "aaloo ki sataah",
+    "patti ki sataah"
+   ],
+   "cheezon_ki_jagah": "School lab ki mez: baayein burner par paani ka bartan, uske andar alcohol ki katori; daayein petri dish mein patti aur iodine ki botal.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Andhera kamra",
+   "scale": "roz",
+   "jagahen": [
+    "kamre ka kona",
+    "deewar"
+   ],
+   "cheezon_ki_jagah": "Andhere kamre ke kone mein gamla, deewar par calendar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Variegated prayog",
+   "scale": "lab",
+   "jagahen": [
+    "suraj",
+    "dhoop wali jagah",
+    "petri dish",
+    "kaagaz"
+   ],
+   "cheezon_ki_jagah": "Baayein dhoop mein gamla, daayein petri dish mein patti, bagal mein kaagaz ka naksha; deewar par ghadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Black paper prayog",
+   "scale": "lab",
+   "jagahen": [
+    "mez",
+    "dhoop wali jagah",
+    "dhaka hissa",
+    "petri dish"
+   ],
+   "cheezon_ki_jagah": "Dhoop mein gamla, ek patti par beech mein kaale kaagaz ki patti; baad mein petri dish.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Rui aur paani",
+   "scale": "roz",
+   "jagahen": [
+    "paani ki boond",
+    "rui"
+   ],
+   "cheezon_ki_jagah": "Mez par paani ki boondein, beech mein sookhi rui.",
+   "misaal_ka_mel": "rui = KOH; paani = hawa ki CO₂",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "KOH nali prayog",
+   "scale": "lab",
+   "jagahen": [
+    "nali ke andar",
+    "KOH wali rui",
+    "cork",
+    "nali ka kaanch",
+    "bahar khuli hawa",
+    "paudha",
+    "petri dish"
+   ],
+   "cheezon_ki_jagah": "Gamle ka paudha baayein; uski ek patti cork ki daraar se test tube mein, nali stand par; nali ke tale mein KOH wali rui; patti ka aadha hissa daayein bahar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "bahar ki hawa mein CO₂ tairti rahe; nali ke andar CO₂ rui tak jaakar ruk jaaye"
+  },
+  {
+   "naam": "Doctor ka clinic",
+   "scale": "roz",
+   "jagahen": [
+    "mez",
+    "report"
+   ],
+   "cheezon_ki_jagah": "Doctor ki mez par report.",
+   "misaal_ka_mel": "positive report = jo dhoondha woh mila (yahan starch)",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Do hisson ki table",
+   "scale": "abstract",
+   "jagahen": [
+    "bahar wala hissa",
+    "nali wala hissa"
+   ],
+   "cheezon_ki_jagah": "Table: cheez, bahar wala hissa, nali wala hissa.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Teen prayog ki table",
+   "scale": "abstract",
+   "jagahen": [
+    "variegated",
+    "black paper",
+    "nali"
+   ],
+   "cheezon_ki_jagah": "Table: cheez, aur teen prayog ke khaane.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Murjhaata paudha",
+   "scale": "roz",
+   "jagahen": [
+    "gamla",
+    "sookhi mitti"
+   ],
+   "cheezon_ki_jagah": "Sookhi mitti ke gamle mein murjhaata paudha.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Purani prayogshala",
+   "scale": "lab",
+   "jagahen": [
+    "mez ke upar",
+    "mez",
+    "jar ke andar"
+   ],
+   "cheezon_ki_jagah": "Purane zamaane ki lab ki mez par ulta kaanch ka jar, andar mombatti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "tulna",
+   "duniya": "Van Helmont ka tarazu",
+   "cheezein": [
+    "Willow ka ped",
+    "Mitti ka gamla",
+    "Tarazu"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "75 kilo badha",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baayein palde par willow ka ped; ped bada hota jaaye, label: +75 kilo; gamle ki mitti zara si neeche utre, label: sirf 57 gram kam"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Calvin ka peechha",
+   "cheezein": [
+    "C¹⁴ carbon",
+    "CO₂",
+    "Glucose"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "sugar tak pahuncha",
+   "raasta": "hawa → patti → sugar",
+   "badlaav": "",
+   "dekhna": "hawa ke CO₂ mein ek carbon chamke; chamakta carbon hawa se patti mein, phir sugar ke chhalle mein baith jaaye"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "yaad",
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Roshni",
+    "CO₂",
+    "Glucose",
+    "Paani"
+   ],
+   "kriya": "dikhna",
+   "shabd": "photosynthesis",
+   "raasta": "",
+   "badlaav": "CO₂ aur paani se sugar bani, oxygen nikli",
+   "dekhna": "roshni hare daanon par gire aur chamke; CO₂ aur paani jud kar sugar ka chhalla bane, oxygen bahar nikle; bade shabd: PHOTOSYNTHESIS",
+   "hisaab": {
+    "pehle": {
+     "CO₂": 6,
+     "Paani": 6
+    },
+    "baad": {
+     "Glucose": 1,
+     "Oxygen": 6
+    }
+   }
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Hari patti",
+   "cheezein": [
+    "Hari patti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "yakeen kyun",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ke upar khaali jagah se shaakhon wala teer, aage sawaal ka nishaan"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Hari patti",
+   "cheezein": [
+    "Magnifier"
+   ],
+   "kriya": "dhoondhna",
+   "shabd": "jhaank kar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "magnifier patti par ghoome, andar kuch badalta na dikhe; magnifier ruk jaaye, patti waisi hi"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Hari patti",
+   "cheezein": [
+    "Microscope",
+    "Glucose"
+   ],
+   "kriya": "mitna",
+   "shabd": "nahi dikhte",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "microscope mein patti ki cells dikhein; sugar ka chhota molecule dikhte-dikhte dhundhla hokar gaayab"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Hari patti",
+   "cheezein": [
+    "Hari patti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "pakka kaise",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ke upar do khaali jagah chamkein: 'banati hai?' aur 'kya-kya chahiye?'"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Lab ki mez",
+   "cheezein": [
+    "Iodine"
+   ],
+   "kriya": "dikhna",
+   "shabd": "saral prayog",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lab ki mez par petri dish aur iodine ki botal, aage shaakhon wala teer"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Class ki copy",
+   "cheezein": [
+    "Class ki copy"
+   ],
+   "kriya": "dikhna",
+   "shabd": "pehle se",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd: WHAT DO WE KNOW?; shabd 'pehle se' ude khuli copy par"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Class ki copy",
+   "cheezein": [
+    "Class ki copy"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Class 7 aur Class 10",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "do copy khulen, label: Class 7 aur Class 10; panno par patti ke prayog ke chitra ubhren"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Chlorophyll",
+    "Roshni",
+    "CO₂"
+   ],
+   "kriya": "dikhna",
+   "shabd": "teen cheezein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teen khaane bane; pehle khaane mein hare daane chamkein; doosre mein roshni ki kiran; teesre mein CO₂ molecule"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "matlab",
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Chlorophyll",
+    "Roshni"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "sokh leta",
+   "raasta": "upar se roshni → hare daane",
+   "badlaav": "",
+   "dekhna": "hare daane ko label: pigment = rang dene wala padarth; kiran ka ek hissa daane mein sama jaaye, baaki wapas lautey"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "banawat",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Hari patti",
+    "Chlorophyll"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "patti ki cells",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti par zoom, patti cells mein khul jaaye; cell ke andar hare daane chamkein"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Chlorophyll",
+    "Roshni"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "roshni ko pakadta",
+   "raasta": "upar se roshni → hare daane",
+   "badlaav": "",
+   "dekhna": "hare daanon se poori patti hari dikhe; kirnein hare daanon mein jaakar ruk jaayein"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Chlorophyll",
+    "Hari patti"
+   ],
+   "kriya": "chamakna",
+   "shabd": "chloro yaani hara",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd: CHLOROPHYLL; 'CHLORO' tukda hare rang par ude; 'PHYLL' tukda patti par ude, phir dono jud jaayein"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "CO₂ molecule",
+   "cheezein": [
+    "CO₂"
+   ],
+   "kriya": "dikhna",
+   "shabd": "CO₂",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sutra CO₂ ke saath bada molecule"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "CO₂ molecule",
+   "cheezein": [
+    "CO₂"
+   ],
+   "kriya": "ginna",
+   "shabd": "oxygen ke do atom",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neeche ka 2 chamke; carbon ke dono taraf oxygen gine jaayein"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Energy ka teer",
+    "CO₂",
+    "Roshni",
+    "Glucose"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "energy deti",
+   "raasta": "roshni → sugar; CO₂ → sugar",
+   "badlaav": "",
+   "dekhna": "roshni se energy ka teer sugar ki or; CO₂ se carbon ka teer sugar ke chhalle tak"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Patti ki cell",
+   "cheezein": [
+    "Chlorophyll",
+    "Roshni",
+    "CO₂"
+   ],
+   "kriya": "dikhna",
+   "shabd": "nichod",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teeno khaane saath aayein; bade shabd: CHLOROPHYLL + LIGHT + CO₂"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Choolhe ki aag",
+    "Tawa",
+    "Aata"
+   ],
+   "kriya": "dikhna",
+   "shabd": "aag",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "choolha jale; choolhe par tawa; parat mein aate ki loi, phir roti"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Choolhe ki aag",
+    "Aata",
+    "Tawa",
+    "Roti"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "roti sekta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "aag ke paas chhota chitra: roshni; aate ke paas: CO₂; tawe ke paas: chlorophyll; tawe par kachchi roti sik kar phool jaaye"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Choolhe ki aag",
+    "Roti"
+   ],
+   "kriya": "mitna",
+   "shabd": "ek bhi na ho",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "aag bujh jaaye; tawe par roti kachchi padi rahe, ✕"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Roti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "pakki kaise",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teeno cheezon ke upar sawaal ka nishaan"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "kram",
+   "duniya": "Lab ki mez",
+   "cheezein": [
+    "Roshni",
+    "Starch",
+    "Chlorophyll",
+    "CO₂"
+   ],
+   "kriya": "mitna",
+   "shabd": "ek cheez hata kar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teen khaanon mein se ek khaana khaali hota jaaye, baaki do bane rahein; khaali khaane ke neeche khana nahi, ✕"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Hari patti",
+   "cheezein": [
+    "Hari patti"
+   ],
+   "kriya": "dhoondhna",
+   "shabd": "dikhta hi nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "magnifier patti par ghoome aur khaali laute; patti par sawaal ka nishaan chamke, khula rahe"
+  }
+ ]
+}

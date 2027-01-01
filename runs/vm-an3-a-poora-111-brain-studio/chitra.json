@@ -1,0 +1,841 @@
+{
+ "schema": "bie.chitra-suchi/1",
+ "pictures": [
+  {
+   "id": "ghar-van-helmont-ka-tarazu",
+   "world": "Van Helmont ka tarazu",
+   "prompt": "Photoreal photograph of an old garden in soft morning light, seen from the front at eye level, 16:9. In the middle at 50 % across and 35 % down stands an old brass two-pan balance scale, its beam level, warm brass colour. On its left pan, at 30 % across and 55 % down, a small young willow tree with long drooping green-brown branches, whole and clear of the beam. On its right pan, at 70 % across and 55 % down, a large terracotta pot filled with dark soil, no plant in it. Plain space above each pan. The lowest quarter is only soft garden grass and earth, empty. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a"
+   ],
+   "bie_ke": [
+    "kam",
+    "kam wali taraf",
+    "zyada",
+    "zyada wali taraf"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Mitti ka gamla",
+     "Tarazu",
+     "Willow ka ped"
+    ],
+    "parts": [],
+    "kahan": {
+     "Mitti ka gamla": "terracotta soil pot on right pan, 70 % across, 55 % down",
+     "Tarazu": "brass balance in the middle, 50 % across, 35 % down",
+     "Willow ka ped": "small willow on left pan, 30 % across, 55 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "chhota"
+    },
+    {
+     "naam": "bada",
+     "hai": "The willow on the left pan is now a big full tree, twice as tall and wide, branches spreading; the soil in the terracotta pot lies a little lower."
+    }
+   ],
+   "kab": {
+    "h11-1a": {
+     "1": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "0770880cc9ba"
+  },
+  {
+   "id": "ghar-calvin-ka-peechha",
+   "world": "Calvin ka peechha",
+   "prompt": "Photoreal structural-biology cutaway, 16:9, soft even light on a pale blue-grey ground. On the left, from 5 % to 30 % across and 20 % to 65 % down, open clear air, a soft pale haze with nothing in it. In the middle at 50 % across and 45 % down, a cut section of a green leaf showing its layered cells, deep green, matte natural surfaces. Within the air at 18 % across and 35 % down, one single glowing orange carbon atom, a small bright sphere alone with plain ground around it. On the right at 80 % across and 45 % down, a matte sugar molecule model-free, a realistic ring-shaped glucose structure in soft white and grey. The lowest quarter is plain pale ground. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "Glucose"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "C¹⁴ carbon",
+     "hawa",
+     "patti",
+     "sugar"
+    ],
+    "parts": [],
+    "kahan": {
+     "C¹⁴ carbon": "glowing orange atom in the air, 18 % across, 35 % down",
+     "hawa": "plain pale air space on the left, 18 % across",
+     "patti": "cut leaf section in the middle, 50 % across, 45 % down",
+     "sugar": "sugar ring molecule on the right, 80 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-patti-ki-cell",
+   "world": "Patti ki cell",
+   "prompt": "Photoreal structural-biology cutaway of one leaf cell cut open, seen from the front, 16:9, soft light. Golden sunlight rays fall from the top edge, centred at 50 % across and 8 % down. The cell fills 15 % to 85 % across and 15 % to 72 % down; its cell wall is a thick matte pale-green border. Along the inside of the wall, near 25 % across and 35 % down and around the edge, many bright green chlorophyll-filled oval grains. In the cell's middle at 50 % across and 45 % down, a clear watery space with a few small pale starch and sugar granules at 55 % across and 50 % down, leaving plain room around them. Below 74 % down only plain soft background. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a",
+    "h11-1b",
+    "h11-1c",
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "Calvin ka peechha",
+    "CO₂",
+    "CO₂ molecule",
+    "Energy ka teer",
+    "Glucose",
+    "Hari patti",
+    "Paani",
+    "Roshni",
+    "kam",
+    "kam wali taraf",
+    "Starch",
+    "zyada",
+    "zyada wali taraf",
+    "Iodine"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "upar se roshni ki kirnein hare daanon par girti rahein",
+    "dive_from": "",
+    "turn_after": "Rasoi",
+    "names": [
+     "Chlorophyll",
+     "hare daane",
+     "sugar",
+     "upar se roshni",
+     "cell ka beech",
+     "cell ki deewar"
+    ],
+    "parts": [],
+    "kahan": {
+     "Chlorophyll": "bright green grains along the wall, 25 % across, 35 % down",
+     "hare daane": "green chlorophyll grains at the cell edge, 25 % across",
+     "sugar": "small pale granules in the middle, 55 % across, 50 % down",
+     "upar se roshni": "golden sun rays at top, 50 % across, 8 % down",
+     "cell ka beech": "clear middle space of the cell, 50 % across, 45 % down",
+     "cell ki deewar": "pale green wall around the cell, 15-85 % across"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "roshni"
+    },
+    {
+     "naam": "andhera",
+     "hai": "No sunlight rays at the top; the cell is dim, the green grains dull and dark; the pale starch and sugar granules in the middle are gone, the middle empty.",
+     "ruka": 1
+    },
+    {
+     "naam": "neela",
+     "hai": "Sunlight rays back; in the cell's middle several round starch grains, all deep blue-black."
+    }
+   ],
+   "kab": {
+    "h11-1b": {
+     "15": [
+      3
+     ],
+     "22": [
+      1
+     ],
+     "26": [
+      1,
+      2
+     ],
+     "28": [
+      1
+     ]
+    },
+    "h11-1c": {
+     "11": [
+      2
+     ]
+    },
+    "h11-1d": {
+     "37": [
+      3
+     ]
+    }
+   },
+   "haalat_hukm": "8cb1ec908996"
+  },
+  {
+   "id": "ghar-hari-patti",
+   "world": "Hari patti",
+   "prompt": "Photoreal photograph on a plain light table top, 16:9, soft daylight from above. In the middle at 45 % across and 45 % down, one large deep green real leaf lying flat, its veins clearly seen, whole. Above it, at 40 % across and 18 % down, a hand magnifying lens with black handle and clear glass, alone with plain space round it, not over the leaf. On the right at 82 % across and 42 % down, a white-and-black lab microscope standing whole, plain space round it. Plain table room at 20 % across and 30 % down and at 70 % across and 20 % down. The lowest quarter is only plain table surface. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a",
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "Glucose",
+    "Soch ka badal",
+    "banati hai?",
+    "kya-kya chahiye?",
+    "Nali wali patti",
+    "patti hi kharab?"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Hari patti",
+     "Magnifier",
+     "Microscope",
+     "patti"
+    ],
+    "parts": [
+     "Magnifier",
+     "Microscope"
+    ],
+    "kahan": {
+     "Hari patti": "large green leaf in the middle, 45 % across, 45 % down",
+     "Magnifier": "black-handled lens above the leaf, 40 % across, 18 % down",
+     "Microscope": "white-black microscope on the right, 82 % across, 42 % down",
+     "patti": "the same leaf's surface, 45 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-lab-ki-mez",
+   "world": "Lab ki mez",
+   "prompt": "Photoreal photograph of a school lab bench seen from the front, 16:9, bright even room light. On the left at 15 % across and 60 % down, a glass spirit lamp burner with a small blue flame. On it at 22 % across and 42 % down, a steel pot of water with bubbles, and standing inside the water at 24 % across and 38 % down, a small clear glass bowl of colourless liquid. In the middle at 50 % across and 55 % down, a cut potato half showing its white face. On the right at 70 % across and 55 % down, a glass petri dish with one pale leaf lying in it. At 88 % across and 45 % down, a small brown-yellow iodine bottle, and beside it at 88 % across and 65 % down a glass dropper lying flat. The lowest quarter is plain bench. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a",
+    "h11-1b",
+    "h11-1c",
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "Iodine",
+    "Roshni",
+    "Starch",
+    "Alcohol",
+    "Hari patti",
+    "Chlorophyll",
+    "nali ke andar",
+    "Nali wali patti"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Rasoi",
+    "names": [
+     "aaloo ki sataah",
+     "alcohol ki katori",
+     "Burner",
+     "dropper",
+     "iodine ki botal",
+     "patti ki sataah",
+     "petri dish",
+     "Ubalta bartan"
+    ],
+    "parts": [],
+    "kahan": {
+     "aaloo ki sataah": "white cut face of potato, 50 % across, 55 % down",
+     "alcohol ki katori": "small clear glass bowl in the water, 24 % across",
+     "Burner": "glass spirit lamp, blue flame, 15 % across, 60 % down",
+     "dropper": "glass dropper lying flat, 88 % across, 65 % down",
+     "iodine ki botal": "brown-yellow bottle, 88 % across, 45 % down",
+     "patti ki sataah": "pale leaf surface in the dish, 70 % across",
+     "petri dish": "glass dish on the right, 70 % across, 55 % down",
+     "Ubalta bartan": "steel water pot on burner, 22 % across, 42 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "pehle"
+    },
+    {
+     "naam": "ubli",
+     "hai": "The leaf is gone from the petri dish; it now lies limp and soft in the small glass bowl inside the water pot, and that liquid is pale green."
+    },
+    {
+     "naam": "dhuli",
+     "hai": "The leaf lies flat again in the petri dish, now pale yellow-white, not green; the glass bowl's liquid is green."
+    },
+    {
+     "naam": "neeli",
+     "hai": "The pale leaf in the petri dish now has large deep blue-black patches spread over it."
+    }
+   ],
+   "kab": {
+    "h11-1b": {
+     "16": [
+      1,
+      2
+     ],
+     "20": [
+      3
+     ],
+     "21": [
+      3,
+      4
+     ]
+    },
+    "h11-1d": {
+     "41": [
+      3,
+      4
+     ]
+    }
+   },
+   "haalat_hukm": "937f7797d12f"
+  },
+  {
+   "id": "ghar-class-ki-copy",
+   "world": "Class ki copy",
+   "prompt": "Photoreal photograph from above of a wooden school desk, 16:9, soft daylight. In the middle, at 50 % across and 45 % down, one open school notebook lying flat and whole, white pages, with plain wooden desk all round it. On its left page at 35 % across and 45 % down and its right page at 65 % across and 45 % down, simple blue-ink hand drawings of leaves and small leaf experiments: a leaf, a potted plant, a test tube, drawn lines only, with no writing at all. The lowest quarter is only plain wooden desk. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Class ki copy",
+     "khuli copy"
+    ],
+    "parts": [
+     "Class ki copy"
+    ],
+    "kahan": {
+     "Class ki copy": "open notebook whole on the desk, 50 % across, 45 % down",
+     "khuli copy": "open notebook pages, 50 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-rasoi",
+   "world": "Rasoi",
+   "prompt": "Photoreal photograph of an Indian home kitchen seen from the front, 16:9, warm light. On the left at 20 % across and 55 % down, a gas stove with a blue-orange flame burning, whole and alone. Beside it, lying on the counter at 20 % across and 30 % down with plain space round it, a round black iron tawa. In the middle at 50 % across and 55 % down, a steel plate of kneaded light brown dough with one dough ball. Near it at 50 % across and 30 % down, one round puffed golden-brown roti alone on plain counter. On the right at 80 % across and 52 % down, a round steel roti box with its lid, alone. The lowest quarter is plain counter. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1a",
+    "h11-1b",
+    "h11-1c",
+    "h11-1d"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "jab aag jale, lau halke-halke hilti rahe",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "aag",
+     "Aata",
+     "Choolhe ki aag",
+     "dabbe ki roti",
+     "Roti",
+     "Tawa",
+     "Roti ka dabba"
+    ],
+    "parts": [
+     "Roti",
+     "Roti ka dabba",
+     "Tawa",
+     "Choolhe ki aag",
+     "Aata"
+    ],
+    "kahan": {
+     "aag": "the stove flame, 20 % across, 55 % down",
+     "Aata": "kneaded dough in plate, 50 % across, 55 % down",
+     "Choolhe ki aag": "blue-orange gas flame, 20 % across, 55 % down",
+     "dabbe ki roti": "the roti box holding stored roti, 80 % across",
+     "Roti": "puffed golden roti, 50 % across, 30 % down",
+     "Tawa": "black iron tawa on counter, 20 % across, 30 % down",
+     "Roti ka dabba": "steel roti box with lid, 80 % across, 52 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "pehle"
+    },
+    {
+     "naam": "kachchi",
+     "hai": "The black tawa now sits on the burning stove flame, with a flat white raw roti on it; the counter where the puffed roti lay is empty."
+    },
+    {
+     "naam": "bujhi",
+     "hai": "The tawa sits on the stove with the flat white raw roti, and the stove has no flame at all, cold and dark.",
+     "ruka": 1
+    },
+    {
+     "naam": "khula",
+     "hai": "The steel roti box stands open, its lid lying beside it, one folded golden roti inside; the counter where the puffed roti lay is empty."
+    }
+   ],
+   "kab": {
+    "h11-1a": {
+     "21": [
+      2,
+      1
+     ],
+     "22": [
+      3
+     ],
+     "23": [
+      1
+     ]
+    },
+    "h11-1b": {
+     "24": [
+      4
+     ],
+     "36": [
+      1
+     ],
+     "45": [
+      2
+     ]
+    },
+    "h11-1c": {
+     "13": [
+      2,
+      3
+     ]
+    },
+    "h11-1d": {
+     "27": [
+      3
+     ],
+     "44": [
+      1
+     ]
+    }
+   },
+   "haalat_hukm": "2e2351ec307c"
+  },
+  {
+   "id": "ghar-anaaj-ki-tokri",
+   "world": "Anaaj ki tokri",
+   "prompt": "Photoreal photograph of a plain wooden table from slightly above, 16:9, soft daylight. On the left at 22 % across and 50 % down, a potato cut in half, white inside, brown skin. In the middle at 50 % across and 50 % down, a small heap of white rice grains. On the right at 78 % across and 50 % down, a small heap of brown wheat grains. Each clearly apart with plain table between. The lowest quarter is only plain table. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1b"
+   ],
+   "bie_ke": [],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Anaaj"
+    ],
+    "parts": [],
+    "kahan": {
+     "Anaaj": "cut potato, rice and wheat heaps, 22-78 % across, 50 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-andhera-kamra",
+   "world": "Andhera kamra",
+   "prompt": "Photoreal photograph of the corner of a dim, nearly dark room, 16:9, only faint cool light. On the floor in the corner at 40 % across and 60 % down, a small green plant in a terracotta pot, whole. On the wall at 72 % across and 30 % down, a white wall calendar with red marks, no readable text or numbers. Plain dark wall elsewhere. The lowest quarter is only plain dark floor. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1b",
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "Alcohol",
+    "Chlorophyll"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Calendar",
+     "Gamle ka paudha"
+    ],
+    "parts": [],
+    "kahan": {
+     "Calendar": "white wall calendar, 72 % across, 30 % down",
+     "Gamle ka paudha": "potted plant in the dark corner, 40 % across, 60 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-variegated-prayog",
+   "world": "Variegated prayog",
+   "prompt": "Photoreal photograph of a sunny window table, 16:9, bright sunlight. The sun shines through the window at top left, 12 % across and 12 % down. In the sunny patch on the left at 22 % across and 55 % down, a small green plant in a terracotta pot, whole and alone. On the right at 60 % across and 58 % down, a glass petri dish holding one croton-like leaf with green parts and white-yellow patches, alone. Beside it at 82 % across and 58 % down, a white sheet of paper with a pencil outline of a leaf, green parts shaded, no writing. On the wall at 70 % across and 18 % down, a white wall clock without numbers. The lowest quarter is plain table. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1b",
+    "h11-1c"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "Glucose",
+    "Iodine",
+    "Roshni",
+    "Starch",
+    "Hari patti",
+    "Kaala kaagaz"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "Rasoi",
+    "names": [
+     "Chlorophyll",
+     "dhoop wali jagah",
+     "Gamle ka paudha",
+     "Ghadi",
+     "kaagaz",
+     "Kaagaz ka naksha",
+     "petri dish",
+     "suraj",
+     "Variegated patti"
+    ],
+    "parts": [
+     "Ghadi",
+     "Gamle ka paudha",
+     "Variegated patti"
+    ],
+    "kahan": {
+     "Chlorophyll": "green parts of the variegated leaf, 60 % across",
+     "dhoop wali jagah": "sunny patch on the left, 22 % across",
+     "Gamle ka paudha": "potted plant in sun, 22 % across, 55 % down",
+     "Ghadi": "white wall clock, 70 % across, 18 % down",
+     "kaagaz": "white paper sheet, 82 % across, 58 % down",
+     "Kaagaz ka naksha": "pencil leaf outline on paper, 82 % across",
+     "petri dish": "glass dish on right, 60 % across, 58 % down",
+     "suraj": "sun through window, 12 % across, 12 % down",
+     "Variegated patti": "green and white-yellow leaf in dish, 60 % across"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "pehle"
+    },
+    {
+     "naam": "neeli",
+     "hai": "The leaf in the petri dish: its former green parts are now deep blue-black, its white patches brownish-yellow."
+    }
+   ],
+   "kab": {
+    "h11-1b": {
+     "38": [
+      1,
+      2
+     ]
+    },
+    "h11-1c": {
+     "15": [
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "eb531a87b2dc"
+  },
+  {
+   "id": "ghar-black-paper-prayog",
+   "world": "Black paper prayog",
+   "prompt": "Photoreal photograph of a table by a sunny window, 16:9, bright sunlight. On the table on the left, in the sunny patch at 30 % across and 50 % down, a green plant in a terracotta pot; one of its leaves held out at 38 % across and 38 % down has a thin strip of black paper clipped across its middle, top and bottom. Separately, a thin black paper strip lies alone on the table at 60 % across and 65 % down. On the right at 78 % across and 60 % down, an empty glass petri dish. On the wall at 75 % across and 18 % down, a white wall clock without numbers. The lowest quarter is plain table. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1c"
+   ],
+   "bie_ke": [
+    "Hari patti",
+    "Iodine",
+    "Roshni",
+    "Starch",
+    "khana nahi"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "dhaka hissa",
+     "dhoop wali jagah",
+     "Gamle ka paudha",
+     "Ghadi",
+     "Kaala kaagaz",
+     "mez"
+    ],
+    "parts": [
+     "Ghadi",
+     "Kaala kaagaz"
+    ],
+    "kahan": {
+     "dhaka hissa": "black-strip covered leaf middle, 38 % across, 38 % down",
+     "dhoop wali jagah": "sunny patch on the left, 30 % across",
+     "Gamle ka paudha": "potted plant in sun, 30 % across, 50 % down",
+     "Ghadi": "white wall clock, 75 % across, 18 % down",
+     "Kaala kaagaz": "black paper strip alone on table, 60 % across, 65 % down",
+     "mez": "the table top, 50 % across, 65 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "dhaka"
+    },
+    {
+     "naam": "khula",
+     "hai": "The clipped black strip is gone from the leaf; that leaf now lies cut in the petri dish, pale, with a brownish-yellow band across its middle."
+    },
+    {
+     "naam": "neeli",
+     "hai": "The leaf in the petri dish is deep blue-black everywhere except its brownish-yellow middle band."
+    }
+   ],
+   "kab": {
+    "h11-1c": {
+     "6": [
+      1,
+      2
+     ],
+     "9": [
+      2,
+      3
+     ]
+    }
+   },
+   "haalat_hukm": "707f1d86b0ec"
+  },
+  {
+   "id": "ghar-koh-nali-prayog",
+   "world": "KOH nali prayog",
+   "prompt": "Photoreal photograph of a lab table, 16:9, soft daylight. On the left at 18 % across and 55 % down, a green plant in a terracotta pot. One of its leaves, still joined to the plant, goes through the split cork at the mouth of a clear glass test tube held on a stand at 50 % across and 45 % down: half of the leaf inside the tube at 50 % across and 50 % down, the other half outside to the right at 62 % across and 30 % down in open air. At the bottom of the tube at 50 % across and 68 % down, a wet white cotton wad. The cork, light brown, at 50 % across and 28 % down. Open air space at 80 % across and 30 % down. A white wall clock without numbers at 85 % across and 12 % down. The lowest quarter is plain table. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1c",
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "Hari patti",
+    "KOH",
+    "Potassium carbonate",
+    "Roshni",
+    "Oxygen",
+    "Soch ka badal",
+    "Starch"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": true,
+    "flow": "bahar ki hawa mein CO₂ tairti rahe; nali ke andar CO₂ rui tak jaakar ruk jaaye",
+    "dive_from": "",
+    "turn_after": "Rui aur paani",
+    "names": [
+     "bahar khuli hawa",
+     "cork",
+     "Gamle ka paudha",
+     "Ghadi",
+     "KOH wali rui",
+     "nali ke andar",
+     "Nali wali patti",
+     "Test tube",
+     "nali ka kaanch"
+    ],
+    "parts": [
+     "Test tube",
+     "Ghadi",
+     "Nali wali patti"
+    ],
+    "kahan": {
+     "bahar khuli hawa": "open air right of tube, 80 % across, 30 % down",
+     "cork": "split cork at tube mouth, 50 % across, 28 % down",
+     "Gamle ka paudha": "potted plant on the left, 18 % across, 55 % down",
+     "Ghadi": "white wall clock, 85 % across, 12 % down",
+     "KOH wali rui": "wet cotton at tube bottom, 50 % across, 68 % down",
+     "nali ke andar": "inside space of the tube, 50 % across, 50 % down",
+     "Nali wali patti": "leaf half inside tube, half outside, 50-62 % across",
+     "Test tube": "clear glass tube on stand, 50 % across, 45 % down",
+     "nali ka kaanch": "glass wall of the tube, 50 % across"
+    }
+   }
+  },
+  {
+   "id": "ghar-rui-aur-paani",
+   "world": "Rui aur paani",
+   "prompt": "Photoreal photograph of a plain wooden table from slightly above, 16:9, soft daylight. In the middle at 50 % across and 50 % down, one ball of dry white cotton, whole, with plain table all round. Around it, clearly apart, a few clear water drops on the table at 25 % across and 45 % down and 75 % across and 50 % down. The lowest quarter is only plain table. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1c"
+   ],
+   "bie_ke": [
+    "CO₂",
+    "paani"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "rui",
+     "Sookhi rui"
+    ],
+    "parts": [],
+    "kahan": {
+     "rui": "the cotton ball in the middle, 50 % across",
+     "Sookhi rui": "dry white cotton ball, 50 % across, 50 % down"
+    }
+   },
+   "haalat": [
+    {
+     "naam": "sookhi"
+    },
+    {
+     "naam": "bhari",
+     "hai": "The water drops on the table are gone; the cotton ball is wet, greyish, heavier and slightly sagging."
+    }
+   ],
+   "kab": {
+    "h11-1c": {
+     "20": [
+      1,
+      2
+     ]
+    }
+   },
+   "haalat_hukm": "dbc2b5fe3713"
+  },
+  {
+   "id": "ghar-doctor-ka-clinic",
+   "world": "Doctor ka clinic",
+   "prompt": "Photoreal photograph of a doctor's clinic desk seen from the front, 16:9, soft white clinic light. On the desk in the middle at 50 % across and 50 % down, one white lab report sheet lying flat with faint grey lines of blank boxes and one red stamp mark, no readable writing. A stethoscope lies aside at 80 % across and 55 % down. Plain wall behind. One blank box of the report at 55 % across and 45 % down left clear. The lowest quarter is plain desk. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1c"
+   ],
+   "bie_ke": [
+    "Positive"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Doctor ki report",
+     "positive report"
+    ],
+    "parts": [],
+    "kahan": {
+     "Doctor ki report": "white report sheet on desk, 50 % across, 50 % down",
+     "positive report": "the report with red stamp, 50 % across"
+    }
+   }
+  },
+  {
+   "id": "ghar-murjhaata-paudha",
+   "world": "Murjhaata paudha",
+   "prompt": "Photoreal photograph of a terracotta pot on a plain floor by a wall, 16:9, warm afternoon light. In the middle at 50 % across and 55 % down, the pot with dry cracked pale soil, and a wilting small plant in it; one drooping shrivelled yellow-green leaf hangs clearly at 58 % across and 45 % down. Plain wall behind. The lowest quarter is plain floor. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "Paani"
+   ],
+   "need": {
+    "people": false,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Murjhaayi patti"
+    ],
+    "parts": [],
+    "kahan": {
+     "Murjhaayi patti": "drooping yellow-green leaf, 58 % across, 45 % down"
+    }
+   }
+  },
+  {
+   "id": "ghar-purani-prayogshala",
+   "world": "Purani prayogshala",
+   "prompt": "Photoreal photograph of an eighteenth-century laboratory, 16:9, warm window light. An old wooden table across the middle, its top at 60 % down. On the left on the table at 35 % across and 45 % down, a clear glass bell jar standing upside down, whole, with a lit white wax candle with yellow flame inside it at 35 % across and 50 % down. On the right on the table at 70 % across and 50 % down, a small green plant in a terracotta pot, alone with plain table round it. Plain space above the table at 55 % across and 25 % down. The lowest quarter is plain wooden floor. No people. No text, letters, numbers, labels, arrows or logos.",
+   "films": [
+    "h11-1d"
+   ],
+   "bie_ke": [
+    "Rasoi"
+   ],
+   "need": {
+    "people": true,
+    "levels": false,
+    "air": false,
+    "flow": "",
+    "dive_from": "",
+    "turn_after": "",
+    "names": [
+     "Gamle ka paudha",
+     "jar ke andar",
+     "Kaanch ka jar",
+     "mez",
+     "mez ke upar",
+     "Mombatti"
+    ],
+    "parts": [
+     "Kaanch ka jar",
+     "Gamle ka paudha"
+    ],
+    "kahan": {
+     "Gamle ka paudha": "potted plant on the table, 70 % across, 50 % down",
+     "jar ke andar": "inside of the jar, 35 % across, 50 % down",
+     "Kaanch ka jar": "upside-down glass jar, 35 % across, 45 % down",
+     "mez": "old wooden table, 50 % across, 60 % down",
+     "mez ke upar": "space above the table, 55 % across, 25 % down",
+     "Mombatti": "lit candle inside jar, 35 % across, 50 % down"
+    }
+   }
+  }
+ ],
+ "nahi": {
+  "CO₂ molecule": "only a molecule and its formula, BIE draws it itself"
+ }
+}

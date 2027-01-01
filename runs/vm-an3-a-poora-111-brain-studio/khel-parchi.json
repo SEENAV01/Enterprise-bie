@@ -1,0 +1,203 @@
+{
+ "schema": "bie.khel-parchi-heading/1",
+ "khel": [
+  {
+   "point": "11.1-k2",
+   "nahi": "chhaantna",
+   "kyun": "11.1-k8"
+  },
+  {
+   "point": "11.1-k3",
+   "nahi": "jodna",
+   "kyun": "starch test ke kadam sahi kram mein lagana"
+  },
+  {
+   "point": "11.1-k4",
+   "nahi": "chhaantna",
+   "kyun": "11.1-k8"
+  },
+  {
+   "point": "11.1-k5",
+   "nahi": "chhaantna",
+   "kyun": "11.1-k8"
+  },
+  {
+   "point": "11.1-k6",
+   "nahi": "chhaantna",
+   "kyun": "11.1-k8"
+  },
+  {
+   "point": "11.1-k7",
+   "nahi": "chhaantna",
+   "kyun": "11.1-k8"
+  },
+  {
+   "schema": "bie.pehchaan/1",
+   "point": "11.1-k8",
+   "naam": "Patti ke chaar hisse",
+   "cheez": "patti ka hissa",
+   "lakshan": [
+    {
+     "id": "chl",
+     "naam": "Chlorophyll",
+     "poochho": "Is hisse mein hara chlorophyll hai?",
+     "maan": {
+      "haan": "hara hai",
+      "nahi": "safed hai"
+     },
+     "shabd": [
+      "chlorophyll",
+      "hara",
+      "safed"
+     ]
+    },
+    {
+     "id": "roshni",
+     "naam": "Roshni",
+     "poochho": "Kya is hisse tak roshni pahunchi?",
+     "maan": {
+      "haan": "roshni mili",
+      "nahi": "andhera raha"
+     },
+     "shabd": [
+      "roshni",
+      "light",
+      "dhaka"
+     ]
+    },
+    {
+     "id": "co2",
+     "naam": "Carbon dioxide",
+     "poochho": "Kya is hisse ko CO₂ wali hawa mili?",
+     "maan": {
+      "haan": "CO₂ mili",
+      "nahi": "CO₂ nahi mili"
+     },
+     "shabd": [
+      "CO₂",
+      "carbon dioxide",
+      "KOH"
+     ]
+    },
+    {
+     "id": "iodine",
+     "naam": "Iodine ke baad rang",
+     "poochho": "Iodine daalne par yeh hissa kis rang ka hota hai?",
+     "maan": {
+      "neela": "neela-kaala",
+      "bhoora": "bhoora-peela"
+     },
+     "shabd": [
+      "iodine",
+      "neela-kaala",
+      "bhoora-peela",
+      "starch"
+     ]
+    }
+   ],
+   "samooh": [
+    {
+     "id": "khula",
+     "naam": "Khula hara hissa",
+     "misaal": "nali ke bahar wala aadha",
+     "hai": {
+      "chl": "haan",
+      "roshni": "haan",
+      "co2": "haan",
+      "iodine": "neela"
+     },
+     "srot": [
+      "11.1-k6 line 17",
+      "11.1-k5 line 9",
+      "11.1-k4 line 10",
+      "11.1-k7 line 5",
+      "11.1-k7 line 6",
+      "11.1-k7 line 7"
+     ],
+     "roop": "a green part of a leaf in bright sunlight, stained deep blue-black by iodine"
+    },
+    {
+     "id": "safed",
+     "naam": "Safed hissa",
+     "misaal": "variegated leaf ka dhabba",
+     "hai": {
+      "chl": "nahi",
+      "roshni": "haan",
+      "co2": "haan",
+      "iodine": "bhoora"
+     },
+     "srot": [
+      "11.1-k8 line 2",
+      "11.1-k4 line 11"
+     ],
+     "roop": "a creamy white patch of a variegated leaf, stained brownish yellow by iodine"
+    },
+    {
+     "id": "dhaka",
+     "naam": "Kaagaz se dhaka",
+     "misaal": "black paper ke neeche",
+     "hai": {
+      "chl": "haan",
+      "roshni": "nahi",
+      "co2": "haan",
+      "iodine": "bhoora"
+     },
+     "srot": [
+      "11.1-k8 line 3",
+      "11.1-k5 line 8"
+     ],
+     "apna": [
+      "co2"
+     ],
+     "roop": "a green leaf band covered on both sides by a strip of black paper"
+    },
+    {
+     "id": "nali",
+     "naam": "Nali ke andar",
+     "misaal": "KOH wali nali mein",
+     "hai": {
+      "chl": "haan",
+      "roshni": "haan",
+      "co2": "nahi",
+      "iodine": "bhoora"
+     },
+     "srot": [
+      "11.1-k8 line 4",
+      "11.1-k6 line 18"
+     ],
+     "roop": "half of a green leaf inside a corked glass test tube with white cotton at its bottom"
+    }
+   ],
+   "gawaah": [
+    {
+     "sirf": [
+      "khula"
+     ],
+     "lakshan": "iodine",
+     "maan": "neela",
+     "srot": "11.1-k5 line 15"
+    },
+    {
+     "sivay": [
+      "safed"
+     ],
+     "lakshan": "chl",
+     "maan": "haan",
+     "srot": "11.1-k4 line 5"
+    },
+    {
+     "sivay": [
+      "dhaka"
+     ],
+     "lakshan": "roshni",
+     "maan": "haan",
+     "srot": "11.1-k8 line 5"
+    }
+   ]
+  }
+ ],
+ "bane": [
+  "11.1-k8"
+ ],
+ "problems": []
+}
