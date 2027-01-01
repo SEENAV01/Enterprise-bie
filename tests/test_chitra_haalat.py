@@ -187,6 +187,16 @@ class TheWriterTellsTheStates(unittest.TestCase):
         out, _ = self.go([{"worlds": [{"world": "Chhaate ki dukaan", "ek_hi": "no"}]}], again, changed)
         self.assertEqual((out["asked"], out["haalat"], "kab" in again[0]), (1, 0, False))
 
+    def test_what_is_true_of_a_thing_in_its_state_goes_into_the_order_once(self):
+        """11.10.4 b line 29: a wilted leaf's cell was drawn with its contents shrunk away from the wall, as in a strong solution."""
+        plain = "The cell has gone slack: the green wall sags and folds inward."
+        said = ch.sach_ke_saath(plain, "One leaf cell seen close, on plain ground.")
+        self.assertIn("stay close against the wall", said)
+        self.assertEqual(ch.sach_ke_saath(said, "One leaf cell seen close, on plain ground."), said)
+        for hai, hukm in ((plain, "One leaf cell in a strong sugar solution."), ("The red umbrella is limp.", "A shop of umbrellas."), ("The leaf cell stands full.", "One leaf cell seen close.")):
+            self.assertEqual(ch.sach_ke_saath(hai, hukm), hai)
+        self.assertTrue(all(r["srot"] and r["sach"] for r in ch.sach()))
+
     def test_a_heading_in_which_nothing_painted_changes_asks_nobody(self):
         self.assertEqual(self.go([], [dict(self.PICTURE, world="Sadak")]), ({}, []))
 

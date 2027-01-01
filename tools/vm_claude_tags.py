@@ -1081,6 +1081,10 @@ def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sittin
         for k in ("haalat", "kab", "ek_hi"):
             p.pop(k, None)
         p.update(row, haalat_hukm=sign[w])
+    for p in pictures:                                    # and of those that stand: a state whose order says more now is drawn again
+        for state in p.get("haalat") or []:
+            if state.get("hai"):
+                state["hai"] = chitra_haalat.sach_ke_saath(state["hai"], str(p.get("prompt") or ""))
     return {**out, "haalat": sum(len(p.get("haalat") or []) - 1 for p in pictures if p.get("haalat")), **({"baaki": bad[:40]} if bad else {})}
 
 

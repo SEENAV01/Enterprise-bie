@@ -1,0 +1,14 @@
+{
+ "schema": "bie.haalat-sach/1",
+ "why": "What is true of a thing when it is in a state, for the pictures of a heading's states: put to the order of a state by code (chitra_haalat.sach_ke_saath), so that the one who draws it and the one who looks at it hold to the same. \"cheez\" and \"haalat\" are looked for in the order's own English words, \"nahi\" says where the row does not hold. Each row has its source.",
+ "rows": [
+  {
+   "id": "sookhi-koshika",
+   "cheez": "\\b(?:leaf|plant|root|stem|mesophyll)\\s+cell\\b",
+   "haalat": "\\b(?:slack|limp|shrunk|shrivel\\w*|sags?|sagged|wilt\\w*|flaccid|collaps\\w*)\\b",
+   "nahi": "\\b(?:solution|plasmolys\\w*|plasmolyz\\w*|guard cells? (?:is|are) the)\\b",
+   "sach": "The cell's outer wall and all that is inside it sink in together: the living contents stay close against the wall all round, and no empty gap opens between the wall and them.",
+   "srot": "In a tissue that loses water to the air the membrane keeps its connections with the wall and both fold in (cytorrhysis; en.wikipedia.org/wiki/Cytorrhysis, read 1 January 2027); the membrane draws away from a wall that stays as it was only where a strong solution lies round the cell (plasmolysis; Lang et al. 2014, Plasmolysis: Loss of Turgor and Beyond, PMC4844282)."
+  }
+ ]
+}
