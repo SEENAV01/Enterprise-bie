@@ -1,6 +1,6 @@
 # BIE ka mission: 23 charan, ek raasta, BIE taiyaar
 
-Taaza: 1 January 2027, 19:30. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". Yeh 18 kaam wali list ki jagah hai. Ek samay ek hi charan khula; kram sirf Navin ki haan se badle. Abhi khula: charan 0. Navin ki haan is list par (F1) abhi baaki.
+Taaza: 1 January 2027, 19:03. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". Yeh 18 kaam wali list ki jagah hai. Ek samay ek hi charan khula; kram sirf Navin ki haan se badle. Abhi khula: charan 0. Navin ki haan is list par (F1) abhi baaki.
 
 ## Kram par taala
 
