@@ -1787,19 +1787,24 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         of = {**(drawn.get("shots") or {}), **dhaara_shot.shot_pictures(film, plan)}
         maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {}
 
+        def uri(name: str) -> str:
+            f = work / "pictures" / f"{name}.png"
+            return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if name and f.is_file() else ""
+
         def address(shot: dict) -> str:
-            f = work / "pictures" / f"{of.get(str(shot.get('id'))) or ''}.png"
-            return "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode() if f.is_file() else ""
+            return uri(of.get(str(shot.get("id"))) or "")
         head = question.get("heading") or {}
         before = json.loads((work / "pehle.json").read_text(encoding="utf-8")) if (work / "pehle.json").exists() else {}
         shelf = [{**k, "tasveer": "data:image/jpeg;base64," + base64.b64encode(_jpeg(f)).decode()} for k in before.get("khel") or [] if (f := work / "pehle" / f"{k['id']}.png").is_file()]
+        flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}      # what the painted things become on which line
         code, kate = "", {}
         if any(shot.get("vastu") for shot in film.get("shots") or []):      # what code drew in the film it draws on the page too, with the same pictures of the places behind it
             import kachcha_film
             from bie.brain import zameen
             code, kate = kachcha_film.player_code(), zameen.hisse(film, {p.stem: p for p in (work / "pictures").glob("*.png")})[0]
             zameen.bina(film, kate)
-        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate)
+        html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate,
+                                         khadi={k: Path(str(v[-1])).stem for k, v in (flips.get("lines") or {}).items() if v}, khadi_ki=uri)
         (out / "panna.html").write_text(html, encoding="utf-8")
         return said
     except Exception as exc:

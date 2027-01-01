@@ -69,24 +69,26 @@ def tukde(text: str) -> list:
 
 
 # ---- the film's moments -----------------------------------------------------------------------------------------------------
-def drishya_film(film: dict, pictures: dict, hisse: dict) -> list:
+def drishya_film(film: dict, pictures: dict, hisse: dict, khadi: dict | None = None) -> list:
     """The moments of a film of pictures: one for each picture, with every line spoken over it and the parts named in it.
     ``pictures``: {shot: picture's name}; ``hisse``: {picture: [{"naam", "box" or "at", "aur": other names, "insaan": a person,
-    who is named and not lit}]}."""
+    who is named and not lit}]}. ``khadi``: {"<shot>|<its line, from 0>": the picture that stands at that line's end}, where the painted thing has become another (``chitra_haalat``): "the pore is shut" is read over the shut pore."""
     out, by, n = [], {}, 0
     for shot in film.get("shots") or []:
         numbers, n = [(n + j + 1, q["roman"]) for j, q in enumerate(shot.get("sentences") or []) if q.get("roman")], n + len(shot.get("sentences") or [])      # the lines of the film by their numbers: the writer's notes name them so
-        name = pictures.get(shot["id"]) or pictures.get((shot.get("visual") or {}).get("same_as") or "")
-        if not name:
+        its = pictures.get(shot["id"]) or pictures.get((shot.get("visual") or {}).get("same_as") or "")
+        if not its:
             continue
-        if name not in by:
-            by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "ns": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
-            for h in hisse.get(name) or []:
-                box = h.get("box") or [h["at"][0] - 6, h["at"][1] - 9, h["at"][0] + 6, h["at"][1] + 9]
-                by[name]["hisse"].append({"naam": h["naam"], "box": [round(max(-6, min(106, float(v))), 2) for v in box], "aur": list(h.get("aur") or []), **({"insaan": True} if h.get("insaan") else {})})
-            out.append(by[name])
-        by[name]["lines"] += [q for _, q in numbers]
-        by[name]["ns"] += [x for x, _ in numbers]
+        for j, (number, text) in enumerate(numbers):
+            name = (khadi or {}).get(f"{shot['id']}|{j}") or its
+            if name not in by:
+                by[name] = {"id": name, "kind": "tasveer", "src": name, "lines": [], "ns": [], "naam": shot.get("title") or shot.get("key") or "", "hisse": []}
+                for h in hisse.get(name) or hisse.get(its) or []:
+                    box = h.get("box") or [h["at"][0] - 6, h["at"][1] - 9, h["at"][0] + 6, h["at"][1] + 9]
+                    by[name]["hisse"].append({"naam": h["naam"], "box": [round(max(-6, min(106, float(v))), 2) for v in box], "aur": list(h.get("aur") or []), **({"insaan": True} if h.get("insaan") else {})})
+                out.append(by[name])
+            by[name]["lines"].append(text)
+            by[name]["ns"].append(number)
     return out
 
 
@@ -509,10 +511,11 @@ def likha(baatein: list, lines: list, *, heading: str = "") -> list:
     return texts({"panna": panna_soch(baatein, [{"id": "film", "kind": "tasveer", "src": "film", "lines": lines or [heading or "-"], "ns": list(range(1, len(lines) + 1)), "hisse": []}], heading=heading, sawaal=sawaal_ka(lines) or heading)})
 
 
-def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None) -> tuple:
+def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "", maps: dict | None = None, note: str = "", pehle: list | None = None, h: str = "", code: str = "", kate: dict | None = None, khadi: dict | None = None, khadi_ki=None) -> tuple:
     """The page of one film from what its own run already has: ``film`` (film.json: its shots, those told on a chain's world with their slip), ``soch`` (the form of its lines, whose teaching points hold the notes' boxes).
     ``tasveer``(a shot): the data address of its picture, or "". Nothing is asked of an AI and nothing is drawn again: film, game and notes come from one form (NIYAM TG-10). Returns (the page's html, what is to be said of it).
     A film on two chains is read with the one of more lines; the other's lines, and lines no picture is known for, have no moment here.
+    ``khadi``: the pictures that stand on lines where the painted thing has become another ({"<shot>|<its line>": picture}), ``khadi_ki``(a picture's name): its data address.
     ``code``: the film player's own drawing of the cards (``tools/kachcha_film.player_code``) and ``kate`` the pictures those stand with ({name in the card: its data address}, ``zameen.hisse``): with it, what code drew in the film is drawn here too, line by line.
     ``pehle``: the living worlds of the book's earlier headings, the nearest first, into which the page's questions go on (``pooch.paar``); ``h``: this heading's number. A film that stands in an earlier heading's own world asks from there back."""
     from . import ghatna_film as gf
@@ -538,8 +541,15 @@ def film_ka(film: dict, soch: dict, film_id: str, tasveer, *, heading: str = "",
             world = worlds.get(str(shot.get("place") or "")) or {}
             pics[shot["id"]] = name = str(world.get("picture") or shot["id"])
             data[name], hisse[name], order[name] = uri, hisse_of_map(world), min(order.get(name, n + 1), n + 1)
+            for j in range(len(said)):                               # a state of it: the same places, but for those that lie elsewhere in it
+                state = (khadi or {}).get(f"{shot['id']}|{j}")
+                if not state or state == name or not khadi_ki or not (own := data.get(state) or khadi_ki(state)):
+                    continue
+                if state not in data:
+                    data[state], hisse[state] = own, hisse_of_map({**world, "at": {**(world.get("at") or {}), **(((world.get("haalat_at") or {}).get(state) or {}).get("at") or {})}})
+                order[state] = min(order.get(state, n + j + 1), n + j + 1)
         n += len(said)
-    moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse)], None
+    moments, stage = [(order[d["id"]], d) for d in drishya_film(film, pics, hisse, {k: v for k, v in (khadi or {}).items() if v in data})], None
     drawn, scenes = drishya_vastu(film, film_id) if code else ([], None)
     moments += [(d["ns"][0], d) for d in drawn]
     told, stages = drishya_aur(apne)

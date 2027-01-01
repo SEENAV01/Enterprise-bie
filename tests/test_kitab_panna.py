@@ -193,6 +193,26 @@ class WhatCodeDrewInTheFilm(unittest.TestCase):
             browser.close()
 
 
+class ThePaintedThingInTheStateOfItsLine(unittest.TestCase):
+    """The states of a picture (NIYAM TG-217) on the page: "darwaza band hua" is read over the shut door, and not over the picture with which the film's shot began."""
+
+    def test_each_line_has_the_state_that_stands_on_it(self):
+        import json
+        film = {"title": "t", "shots": [{"id": "S1", "title": "Ghar", "place": "Ghar", "sentences": [{"roman": "Ghar ka darwaza khula hai."}, {"roman": "Hawa tez chali aur darwaza band hua."}, {"roman": "Ab andar hawa nahi aati."}]}]}
+        soch = {"films": {"f": {"baatein": [{"point": "k", "notes": [{"khaana": "seedhi baat", "kya": "Ghar ka darwaza khula hai. Darwaza band hua."}, {"khaana": "exam", "kya": "Andar hawa nahi aati."}]}]}}}
+        maps = {"worlds": {"Ghar": {"picture": "ghar-1", "at": {"Darwaza": [50, 50], "Hawa": [10, 20]}, "haalat_at": {"ghar-2": {"at": {"Darwaza": [60, 50]}}}}}}
+        uri = {"ghar-1": "data:,ek", "ghar-2": "data:,do"}
+        html, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|0": "ghar-1", "S1|1": "ghar-2", "S1|2": "ghar-2"}, khadi_ki=lambda n: uri.get(n, ""))
+        data = json.loads(html.split('id="data">')[1].split("</script>")[0])
+        self.assertEqual([(d["id"], d["ns"]) for d in data["panna"]["drishya"]], [("ghar-1", [1]), ("ghar-2", [2, 3])])
+        self.assertEqual([q["drishya"] for r in data["panna"]["rows"] for q in r["lines"]], ["ghar-1", "ghar-2", "ghar-2"])
+        door = [next(h["box"] for h in d["hisse"] if h["naam"] == "Darwaza") for d in data["panna"]["drishya"]]
+        self.assertEqual(door[1][0] - door[0][0], 10)                                      # it lies elsewhere when it is shut
+        self.assertEqual(data["pictures"], uri)
+        lost, _ = kp.film_ka(film, soch, "f", lambda s: uri["ghar-1"], maps=maps, khadi={"S1|1": "ghar-9"}, khadi_ki=lambda n: uri.get(n, ""))      # a state that was not drawn: as it was
+        self.assertEqual([d["id"] for d in json.loads(lost.split('id="data">')[1].split("</script>")[0])["panna"]["drishya"]], ["ghar-1"])
+
+
 class WhatTheFilmToldOnAStageOfItsOwn(unittest.TestCase):
     """1 January 2027: in film b of 11.7.2, 25 of 31 lines are told with molecules that join and break; its notes had no moment for any of them, and "5 + 1 = 6, aur ek PGA mein sirf 3" was read over a leaf."""
     SOCH = {"films": {"f": {"baatein": [{"point": "k1", "notes": [{"khaana": "seedhi baat", "kya": "Bhuj mein bhookamp lagbhag 7 number ka tha. Har dabbe mein 4 laddoo, toh 5 × 4 = 20 laddoo. Har ek number das guna zyada Hilna hai."}]}]}}}
