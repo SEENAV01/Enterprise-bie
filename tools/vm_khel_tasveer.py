@@ -274,6 +274,62 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
     return said
 
 
+def dabbe(source: str, client, model: str, out: Path, summary: dict, course: str = "") -> dict | None:
+    """The small pictures for the boxes of the heading's boards (``dabbe.json``: bie/brain/dabbe_chitra.py): six to an order, cut apart by code, looked at once by one who is not told which is which; what does not come right is drawn once more, on another ground. ``dabbe/<id>.webp`` and
+    ``dabbe-hain.json``; one that an earlier run has drawn from the same words is kept. None when nothing is ordered."""
+    import vm_studio
+    from PIL import Image
+    from bie.brain import dabbe_chitra as dc
+    suchi = vm_studio.maybe_json(source, "dabbe.json") or {}
+    if not suchi.get("chitra"):
+        return None
+    folder, there, left = out / "dabbe", {}, []
+    folder.mkdir(parents=True, exist_ok=True)
+    before = (vm_studio.maybe_json(source, "dabbe-hain.json") or {}).get("chitra") or {}
+    said = {"ordered": len(suchi["chitra"]), "kept": 0, "patte": 0, "baaki": {}}
+    likho = lambda: (out / "dabbe-hain.json").write_text(json.dumps({"schema": dc.SCHEMA, "chitra": there}, ensure_ascii=False, indent=1), encoding="utf-8")
+    for c in suchi["chitra"]:
+        sign = hashlib.sha1(c["hai"].encode()).hexdigest()[:12]
+        try:
+            if before.get(c["id"], {}).get("hukm") != sign:
+                raise KeyError(c["id"])
+            (folder / f"{c['id']}.webp").write_bytes(vm_studio.read_bytes(source, f"dabbe/{c['id']}.webp"))
+            there[c["id"]] = before[c["id"]]
+            said["kept"] += 1
+        except Exception:
+            left.append({**c, "hukm": sign})
+    for baar in range(2):
+        phir = []
+        for k, ones in enumerate(dc.patte(left), 1):
+            png = folder / f"patta-{baar + 1}-{k}.png"
+            try:
+                vm_studio.draw(client, dc.hukm(ones, baar), png)
+                said["patte"] += 1
+                cut, bad = dc.kaato(Image.open(png), len(ones))
+                if cut:
+                    bad = {**dc.dekho(client, model, png, ones), **bad}
+            except Exception as exc:                      # one order that does not come keeps nobody waiting
+                cut, bad = {}, {j: f"{type(exc).__name__}: {str(exc)[:160]}" for j in range(len(ones))}
+            for j, c in enumerate(ones):
+                if j in cut and j not in bad:
+                    (folder / f"{c['id']}.webp").write_bytes(dc.webp(cut[j]))
+                    there[c["id"]] = {"hukm": c["hukm"], "naam": c["naam"]}
+                    said["baaki"].pop(c["naam"], None)
+                else:
+                    said["baaki"][c["naam"]] = bad.get(j, "it was not cut")
+                    phir.append(c)
+            if png.exists():
+                Image.open(png).convert("RGB").save(png.with_suffix(".jpg"), "JPEG", quality=82)      # the order as it came, to be looked at
+                png.unlink()
+            likho()
+        left = phir
+        if not left:
+            break
+    likho()
+    summary["dabbe"] = {**said, "hain": len(there)}
+    return summary["dabbe"]
+
+
 def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> None:
     import vm_studio
     source, pictures, at_path = out / "slips", out / "pictures", out / "at.json"
@@ -294,6 +350,9 @@ def run(args, client, model: str, out: Path, summary: dict, *, look=None) -> Non
     summary["disha"] = taraf(args.from_run, source, out)
     slips, persons = khel_tasveer.slips(source), khel_tasveer.sharir_hukm(source)
     drawn_for_films = chitra(args.from_run, client, model, out, summary, getattr(args, "course", "") or "")
+    chhoti = dabbe(args.from_run, client, model, out, summary, getattr(args, "course", "") or "")
+    if drawn_for_films is None and chhoti is not None:
+        drawn_for_films = {"ordered": chhoti["ordered"], "drawn": chhoti["patte"], "baaki": chhoti["baaki"]}
     if not slips and not persons and drawn_for_films is not None:
         came = drawn_for_films["ordered"] > len(drawn_for_films["baaki"])          # a picture that did not come right is asked for by its film; only when none did has this step failed
         summary.update(status="ok" if came else "needs_fix", slips=0, bane=0, pictures=drawn_for_films["drawn"], problems=[f"{w}: {why}" for w, why in drawn_for_films["baaki"].items()], model=model)

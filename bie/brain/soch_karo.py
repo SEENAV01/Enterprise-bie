@@ -3707,6 +3707,19 @@ def jhat(lines: dict, things: list, kiska: dict, model: dict | None) -> None:
                 e["jhat"] = 1
 
 
+CHINH = re.compile(r"^[A-Za-zΔδ][A-Za-z₀-₉0-9′']{0,2}$")
+
+
+def naam_naap_par(lines: dict, things: list) -> None:
+    """A sign that is written at a bar or an arrow which has no name is that bar's name: "y = 25 m" on the bar, and not a "y" by itself in the sky beside "25 m" (2.4 g line 12)."""
+    bina_naam = {x["naam"] for x in things if x.get("card") in ("naap.patti", "naap.teer") and not (x.get("maan") or {}).get("naam")}
+    bina_naam -= {e["badlo"] for own in lines.values() for e in own if (e.get("maan") or {}).get("naam")}
+    for own in lines.values():
+        for i, e in enumerate(own):
+            if e.get("par") in bina_naam and CHINH.match(str(e.get("likho") or "")):
+                own[i] = {"badlo": e["par"], "maan": {"naam": e["likho"]}, "shabd": e.get("shabd", "")}
+
+
 def naya_raasta(lines: dict, things: list) -> None:
     """The dots on a way go when the way is gone anew: "jaate hue" and "aate hue" stood by the ball for twelve more lines, which were about its arrow, its signs and its turning (2.4 g). A dot that a later line speaks of comes back with it."""
     ways = {x["naam"]: x.get("par") for x in things if x.get("card") == "naap.raasta"}
@@ -3771,6 +3784,7 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
             got["baaki"].pop(n, None) if not left else got["baaki"].update({n: left})
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
         naya_raasta(got["n"], got["vastu"]["cheezein"])
+        naam_naap_par(got["n"], got["vastu"]["cheezein"])
         soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})
         baaki.update(got["baaki"])
         for r in rows:

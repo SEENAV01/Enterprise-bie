@@ -117,30 +117,62 @@ def khadi(boxes: list, links: list, chitra=()) -> list:
     return []
 
 
-def jagah(names: list, links: list, upar_se: list = ()) -> tuple:
-    """({box: (x, y) in percent}, how wide each is, how high): ranks from left to right; a ring where they lead back to the first."""
+def chakkar(names: list, links: list) -> list:
+    """The longest way round that leads back to where it began, from the box that is first in the list: [] when none does."""
+    to: dict = {}
+    for a, b in links:
+        to.setdefault(a, []).append(b)
+    best: list = []
+    for first in names:
+        ways = [[first]]
+        while ways:
+            way = ways.pop()
+            for b in to.get(way[-1]) or []:
+                if b == first and len(way) > max(1, len(best)):
+                    best = way
+                elif b not in way and len(ways) < 2000:
+                    ways.append([*way, b])
+    k = min((best.index(n) for n in names if n in best), key=lambda i: names.index(best[i]), default=0)
+    return best[k:] + best[:k]
+
+
+ANDAR = (20.0, 8.0)                               # how wide and high a box within a ring is: the ring leaves no more room
+
+
+def andar(names: list, links: list) -> list:
+    """What only leads to a ring or from it, one or two boxes: they stand within it. [] when there is no ring, or too many lie outside it."""
+    ring = chakkar(names, links) if not taraf(names, links) else []
+    out = [n for n in names if n not in ring]
+    return out if len(ring) > 2 and len(out) < 3 else []
+
+
+def jagah(names: list, links: list, upar_se: list = (), chitra: bool = False) -> tuple:
+    """({box: (x, y) in percent}, how wide each is, how high): ranks from left to right; a ring where they lead back to the first, and what only leads to it or from it stands within the ring. ``chitra``: small pictures stand in them, and they are as high as there is room."""
     ranks = taraf(names, links)
     if ranks and upar_se:                                                # ranks from above down, each from left to right as they are told
-        most, high = max(len(r) for r in ranks), 9.5
+        most, high = max(len(r) for r in ranks), 9.5 if not chitra else min(17.0, round(((NEECHE - UPAR) * HIGH + 5) / len(ranks) - 5, 1))
         wide, step = min(34.0, round(94 / most - 5, 1)), (NEECHE - UPAR) * 100 - high / HIGH * 100
         at = lambda n: upar_se.index(n) if n in upar_se else len(upar_se)
         return {n: (round(3 + 94 * (k + .5) / len(r), 2), round(UPAR * 100 + high / HIGH * 50 + i * step / (len(ranks) - 1), 2)) for i, r in enumerate(ranks) for k, n in enumerate(sorted(r, key=at))}, wide, high
     if ranks:
         wide = min(25.0, round((94 - 7.5 * (len(ranks) - 1)) / len(ranks), 1))
         most = max(len(r) for r in ranks)
-        high = min(13.0, round((NEECHE - UPAR) * HIGH / most - 2.4, 1))
+        high = min(19.0 if chitra else 13.0, round((NEECHE - UPAR) * HIGH / most - 2.4, 1))
         gap = (94 - wide * len(ranks)) / max(1, len(ranks) - 1)
         gap = min(gap, 14.0)
         left = (100 - wide * len(ranks) - gap * (len(ranks) - 1)) / 2
         mid, part = (UPAR + NEECHE) / 2 * 100, (NEECHE - UPAR) * 100
         return {n: (round(left + wide / 2 + i * (wide + gap), 2), round(mid + (k - (len(r) - 1) / 2) * part / max(2, most), 2)) for i, r in enumerate(ranks) for k, n in enumerate(r)}, wide, high
-    order, left = [names[0]], [n for n in names[1:]]
+    within = andar(names, links)
+    ring = chakkar(names, links) if within else []
+    order, left = [ring[0] if within else names[0]], [n for n in (ring[1:] if within else names[1:])]
     while left:                                                          # round the ring, as the arrows lead
         nxt = next((b for a, b in links if a == order[-1] and b in left), left[0])
         order.append(nxt)
         left.remove(nxt)
     wide = min(24.0, round(118 / len(order), 1))
-    return {n: (round(50 + (48 - wide / 2) * math.sin(2 * math.pi * i / len(order)), 2), round(45 - 30 * math.cos(2 * math.pi * i / len(order)), 2)) for i, n in enumerate(order)}, wide, 11.0
+    at = {n: (round(50 + (48 - wide / 2) * math.sin(2 * math.pi * i / len(order)), 2), round(45 - 30 * math.cos(2 * math.pi * i / len(order)), 2)) for i, n in enumerate(order)}
+    return {**at, **{n: (50, round(42 + (k - (len(within) - 1) / 2) * 17, 2)) for k, n in enumerate(within)}}, wide, 11.0
 
 
 def _kinara(a: tuple, b: tuple, wide: float, high: float, door: float = 0.9) -> tuple:
@@ -158,6 +190,43 @@ def alag(things: list, rows: list) -> tuple:
     return [x for x in things if x["naam"] not in arrows], [dict(r, pal=[p for p in r.get("pal") or [] if p.get("cheez") not in arrows]) for r in rows]
 
 
+def chitra_lagao(spec: dict, chitra: dict) -> int:
+    """A world of boxes laid by ``lagao`` laid once more with the small pictures that were drawn for them (``dabbe_chitra``), in place: how many boxes have one. ``chitra``: {a box's name in the list: its picture's name on the page}. Where each box stands is the same
+    way as before (ranks, from above down, or a ring); only the room each has is another, and so its arrows."""
+    things = spec.get("cheezein") or []
+    boxes, arrows = [x for x in things if x.get("card") == DABBA], [x for x in things if x.get("card") == KADI]
+    mine = {x["naam"] for x in boxes if chitra.get(x["naam"])}
+    links = [(a, b) for x in arrows for a, b in [(_dabba(x["maan"].get("se"), boxes), _dabba(x["maan"].get("tak"), boxes))] if a and b]
+    if not mine or not links or len(boxes) + len(arrows) < len(things):
+        return 0
+    names = [x["naam"] for x in boxes]
+    was = {x["naam"]: (x["x"], x["y"]) for x in boxes}
+    ranks = taraf(names, links)
+    khada = len(ranks) > 1 and all(len({was[n][1] for n in r}) == 1 for r in ranks) and was[ranks[0][0]][1] < was[ranks[1][0]][1]
+    at, wide, high = jagah(names, links, sorted(names, key=lambda n: (was[n][1], was[n][0])) if khada else [], chitra=True)
+    within = andar(names, links)
+    for x in boxes:
+        m = x["maan"]
+        m.update(chaudai=ANDAR[0] if x["naam"] in within else wide, unchai=ANDAR[1] if x["naam"] in within else high if x["naam"] in mine else min(high, 11.0))
+        x.update(x=at[x["naam"]][0], y=at[x["naam"]][1])
+        if x["naam"] in mine:
+            m.update(chitra=chitra[x["naam"]], **({"neeche": f"{m.get('neeche') or ''} {m.pop('neeche2')}".strip()} if m.get("neeche2") else {}))
+    hai = {x["naam"]: (x["maan"]["chaudai"], x["maan"]["unchai"]) for x in boxes}
+    for x in arrows:
+        a, b = _dabba(x["maan"].get("se"), boxes), _dabba(x["maan"].get("tak"), boxes)
+        if a and b:
+            yahan, kaisa = _teer(at[a], at[b], hai[a], hai[b])
+            x.update(yahan)
+            x["maan"].update(kaisa)
+    return len(mine)
+
+
+def _teer(a: tuple, b: tuple, one: tuple, other: tuple) -> tuple:
+    """An arrow from one box's edge to another's: ({"x", "y"}, {"lamba", "disha"}). ``one``, ``other``: how wide and high the two are."""
+    p, q = _kinara(a, b, *one), _kinara(b, a, *other)
+    return ({"x": round(p[0], 2), "y": round(p[1] / HIGH * 100, 2)}, {"lamba": round(math.hypot(q[0] - p[0], q[1] - p[1]), 2), "disha": round(-math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 2)})
+
+
 def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = (), chitra=()) -> set:
     """A world of boxes put in order, in place: its boxes stand where they belong on all its lines, its arrows are there and grow on their words, and what has come stays. Returns where an arrow was told of: {(line, word)}; nothing, and nothing changed, for a world of other things, or one in which nobody says
     that one box leads to another. ``kadiyon``: the form's own arrows (``alag`` took them out). ``chitra``: what the notes say of how the chapter's pictures are drawn (``khadi``)."""
@@ -172,22 +241,22 @@ def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = (), chitra=()) ->
     names = [x["naam"] for x in boxes]
     upar_se = khadi(boxes, links, chitra)
     at, wide, high = jagah(names, links, upar_se)
+    within = andar(names, links)
     out = []
     for x in boxes:
         maan = {k: v for k, v in x["maan"].items() if k not in ("hat_x", "hat_y", "size", "chaudai", "unchai", "naam_w")}
         if upar_se and maan.get("neeche2"):                               # a wide box holds its smaller line in one
             maan["neeche"] = f"{maan.get('neeche') or ''} {maan.pop('neeche2')}".strip()
         small = vastu.lambai(str(maan.get("naam") or "")) * 0.6 * 2.0 > wide - 2.4      # a long word is written smaller, and its box says how long it is
-        out.append({**x, "x": at[x["naam"]][0], "y": at[x["naam"]][1], "maan": {**maan, "size": 1, "chaudai": wide, "unchai": max(high, 11.0) if maan.get("neeche2") else min(high, 11.0), **({"naam_w": x["maan"]["naam_w"]} if x["maan"].get("naam_w") and small else {}), "dikhe": 0}})
-    hai = {x["naam"]: x["maan"]["unchai"] for x in out}
+        out.append({**x, "x": at[x["naam"]][0], "y": at[x["naam"]][1], "maan": {**maan, "size": 1, "chaudai": ANDAR[0] if x["naam"] in within else wide, "unchai": ANDAR[1] if x["naam"] in within else max(high, 11.0) if maan.get("neeche2") else min(high, 11.0), **({"naam_w": x["maan"]["naam_w"]} if x["maan"].get("naam_w") and small else {}), "dikhe": 0}})
+    hai = {x["naam"]: (x["maan"]["chaudai"], x["maan"]["unchai"]) for x in out}
     given = {(_dabba(x["maan"].get("se"), boxes), _dabba(x["maan"].get("tak"), boxes)): x for x in things if x.get("card") == KADI}
     kadi = {}
     for a, b in links:
-        p, q = _kinara(at[a], at[b], wide, hai[a]), _kinara(at[b], at[a], wide, hai[b])
-        far = math.hypot(q[0] - p[0], q[1] - p[1])
+        yahan, kaisa = _teer(at[a], at[b], hai[a], hai[b])
         one = given.get((a, b)) or {"naam": f"{a} → {b}"[:60], "card": KADI, "maan": {}}
         kadi[a, b] = one["naam"]
-        out.append({**{k: v for k, v in one.items() if k not in ("x", "y")}, "x": round(p[0], 2), "y": round(p[1] / HIGH * 100, 2), "maan": {**one["maan"], "se": a[:60], "tak": b[:60], "lamba": round(far, 2), "disha": round(-math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 2), "bana": 0, "dikhe": 0}})
+        out.append({**{k: v for k, v in one.items() if k not in ("x", "y")}, **yahan, "maan": {**one["maan"], "se": a[:60], "tak": b[:60], **kaisa, "bana": 0, "dikhe": 0}})
     spec["cheezein"] = out
     shown, drawn = set(), set()
     for r in rows:

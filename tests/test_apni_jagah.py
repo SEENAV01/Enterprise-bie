@@ -175,6 +175,14 @@ class TheFirstPhysicsFilmOnTheScreen(unittest.TestCase):
         soch_karo.jhat(lines, [self.GIRNA], {"Girne ka teer": "ball"}, swing)
         self.assertNotIn("jhat", lines["1"][0])                                        # this one does change, and its change is seen
 
+    def test_a_sign_at_a_bar_without_a_name_is_its_name(self):
+        """2.4 g line 12: "y" stood by itself in the sky beside "25 m"."""
+        bar, named = {"naam": "Oonchai ka naap", "card": "naap.patti", "maan": {"naam": "", "lambai": 30}}, {"naam": "Doosra naap", "card": "naap.patti", "maan": {"naam": "h", "lambai": 5}}
+        lines = {"1": [{"likho": "y", "par": "Oonchai ka naap", "shabd": "naapi"}, {"likho": "?", "par": "Oonchai ka naap", "shabd": "kitni"}, {"likho": "s", "par": "Doosra naap", "shabd": "s"}, {"likho": "chhat se", "par": "Oonchai ka naap", "shabd": "chhat"}]}
+        soch_karo.naam_naap_par(lines, [bar, named])
+        self.assertEqual(lines["1"][0], {"badlo": "Oonchai ka naap", "maan": {"naam": "y"}, "shabd": "naapi"})
+        self.assertEqual([e.get("likho") for e in lines["1"][1:]], ["?", "s", "chhat se"])
+
     def test_the_dots_of_a_way_go_when_it_is_gone_anew_and_come_back_when_spoken_of(self):
         things = [{"naam": "Raah", "card": "naap.raasta", "par": "L", "maan": {"tak": 5}}, {"naam": "Gend", "card": "naap.bindu", "par": "L", "maan": {"kshan": 0}, "chaal": {}},
                   {"naam": "Jaate hue", "card": "naap.bindu", "par": "L", "maan": {"naam": "jaate", "kshan": 1.0, "dikhe": 0}}, {"naam": "Aate hue", "card": "naap.bindu", "par": "L", "maan": {"naam": "aate", "kshan": 3.0, "dikhe": 0}}]

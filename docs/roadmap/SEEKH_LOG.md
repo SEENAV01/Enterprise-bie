@@ -9312,6 +9312,17 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 14:21 · A picture in every box that names a thing; the states of a heading's pictures have come (TG-227, TG-217)
+
+- **The states (an1-f, an1-g, an1-g2; 2.4 + 9.9 + 1.9 minutes):** the writer asked 12 more states for 10 of the 20 pictures of 11.10.4; Codex drew each as an edit of the first picture, and code put back what the edit had changed by the way. All 12 are there now. Looked at side by side: the door is shut and the same two people sit
+  in the same room; the maize plant droops, then dries; the tyre is flat; the pore is shut. One (the shut pore seen from the leaf's surface) was refused twice because its cells were "plump rather than limp", and came at the third drawing. The look is now told that a detail weaker than ordered is not false when the change itself is plain.
+- **Found for the whole book:** 24 of Biology's 270 showable ideas are trees, rings and loops whose boxes name what a learner has never seen (prothallus, renin, Panthera). BIE drew them as words.
+- **Built (IMPLEMENTED with tests, branch jaan92):** the writer says once for a heading which boxes name a thing that can be seen, and what is in its picture; six small pictures are one order on one plain ground, cut apart by code (holes, a white thing on a pale ground and lines drawn against the order are dealt with); one look that is not told which is
+  which must find each description at its own place; the board gives each box its room and lays its arrows again. In a ring, what only leads to it or from it stands within it.
+- **Cost, by reckoning:** 24 boxes are 4 pictures and 4 looks, not 24 and 24; about 20 KB for each small picture in the page.
+- **Tried:** the cutting, on a sheet of six things that Codex had drawn for a game on 29 December: six of six clean. No run of BIE has made such a board yet.
+- **Film 2.4 g, seen in rehearsal:** the acceleration's arrow ran from 0 to −10 in a fifth of a second and showed "−0.51" for an instant: what never changes is now there at once. A "y" that stood by itself in the sky is now the bar's own name ("y = 25 m").
+
 ## 1 January 2027, 14:04 · A learner's own words find the question that is ready (TG-224)
 
 - **Why:** the tutor showed a list of doubts; a learner types his own, in his own spelling ("anaj ek sath q nahi dalte").

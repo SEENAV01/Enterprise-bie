@@ -12,7 +12,9 @@ a photograph (``manch.PLATES``) and the model says how tall the building is and 
 A line whose place BIE has no plate for, or that is far too long for one (200 km of highway), stays on the plain ground."""
 from __future__ import annotations
 
+import base64
 import re
+from pathlib import Path
 
 from . import manch, vastu
 
@@ -317,6 +319,12 @@ def hisse(film: dict, pictures: dict) -> tuple:
                 out[src] = manch._uri(banao(src, pictures[plate_ka(src)]), "JPEG", 80)
         except (KeyError, OSError, ValueError, StopIteration) as exc:
             gone.append(f"{src}: {type(exc).__name__}: {exc}")
+    from . import dabbe_chitra
+    for src in dabbe_chitra.srcs([x for shot in film.get("shots") or [] for x in shot.get("vastu") or []]):      # the small pictures in a board's boxes lie there ready
+        try:
+            out[src] = "data:image/webp;base64," + base64.b64encode(Path(pictures[src.replace(":", "-", 1)]).read_bytes()).decode()
+        except (KeyError, OSError) as exc:
+            gone.append(f"{src}: {type(exc).__name__}: {exc}")
     return out, gone
 
 
@@ -324,7 +332,7 @@ def bina(film: dict, bane: dict) -> dict:
     """The film with the names of pictures that could not be made taken out of its things, so each is drawn as code draws it."""
     for shot in film.get("shots") or []:
         for x in shot.get("vastu") or []:
-            for k in ("src", "asli", "asli_ulta"):
+            for k in ("src", "asli", "asli_ulta", "chitra"):
                 if (x.get("maan") or {}).get(k) and x["maan"][k] not in bane and (k != "src" or x.get("card") == CARD):
                     x["maan"][k] = ""
     return film

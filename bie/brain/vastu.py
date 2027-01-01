@@ -351,14 +351,30 @@ HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
 NAAP_HAI = re.compile(r"[+\u2212-]?\d+(?:\.\d+)?\s*[A-Za-z%\u00b0/][^\s=]*")      # a name that is itself a quantity: "20 m/s"
 
 
+LAMBA = 12                                         # so many letters stand in one row where there is little room
+
+
+def do_pankti(text) -> list:
+    """A word of a thing in the one or two rows in which it fits beside a picture: ["Mitti", "ka ghada"]. It is broken where the longer row is shortest."""
+    parts = str(text or "").split()
+    if len(" ".join(parts)) <= LAMBA or len(parts) < 2:
+        return [" ".join(parts)]
+    k = min(range(1, len(parts)), key=lambda i: max(len(" ".join(parts[:i])), len(" ".join(parts[i:]))))
+    return [" ".join(parts[:k]), " ".join(parts[k:])]
+
+
 def words(template: str, env: dict) -> str:
     """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three, "{p1#i}" the
-    i-th piece (from 0) of a word whose pieces stand between bars ("2.0 | 3.0 | 5.0": a table's row)."""
+    i-th piece (from 0) of a word whose pieces stand between bars ("2.0 | 3.0 | 5.0": a table's row), "{naam:0}" and "{naam:1}" the two rows of a long word (``do_pankti``)."""
     template = str(template)
     if template.startswith("{naam} = ") and not str(env.get("naam") or "").strip():      # a level that has no name reads "10 m/s", not "= 10 m/s" (2.4 c line 32)
         template = template[len("{naam} = "):]
     def fill(m):
         name = m.group(1).strip()
+        if ":" in name:
+            word, at = name.split(":", 1)
+            rows = do_pankti(bina_chinh(env.get(word.strip(), "")))
+            return rows[int(at)] if int(at) < len(rows) else ""
         if "#" in name:
             word, at = name.split("#", 1)
             pieces = str(env.get(word.strip(), "")).split("|")
@@ -529,6 +545,7 @@ def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) 
         if spec.get("type") == "text":
             env[name + "_l"] = float(len(" ".join(tukde(bina_chinh(env.get(name))))))
             env[name + "_m"] = float(max([len(x) for x in tukde(bina_chinh(env.get(name)))] or [0]))     # its longest piece
+            env[name + "_d"] = float(max(len(x) for x in do_pankti(bina_chinh(env.get(name)))))         # and its longer row, where it stands in two
     for name, expr in (card.get("hisaab") or {}).items():       # its own worked-out numbers, in order
         env[name] = value(expr, env)
     return env

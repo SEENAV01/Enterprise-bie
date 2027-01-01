@@ -438,6 +438,22 @@ def own_english(question: dict, work: Path) -> int:
     return len(own)
 
 
+def dabbon_ki_tasveer(work: Path, source: str, film: str, coded: dict) -> dict:
+    """The small pictures that the heading had drawn for the boxes of its boards (``bie/brain/dabbe_chitra.py``, NIYAM TG-227), put beside this film's own and into its boards, in place: {world: how many boxes have one}; {} when the run has none."""
+    import vm_studio
+    from bie.brain import dabbe_chitra
+    suchi, hain = vm_studio.maybe_json(source, "dabbe.json"), vm_studio.maybe_json(source, "dabbe-hain.json")
+    mine = ((suchi or {}).get("kis") or {}).get(film) or {}
+    there = set(((hain or {}).get("chitra") or {})) & {i for boxes in mine.values() for i in boxes.values() if re.fullmatch(r"[a-z0-9-]{1,40}", str(i))}
+    (work / "pictures").mkdir(parents=True, exist_ok=True)
+    for i in sorted(there):
+        try:
+            (work / "pictures" / f"dabba-{i}.webp").write_bytes(vm_studio.read_bytes(source, f"dabbe/{i}.webp"))
+        except Exception:                                # not to be had: its box keeps its word
+            there.discard(i)
+    return dabbe_chitra.lagao(coded["karo"], mine, there) if there and coded else {}
+
+
 def heading_pictures(work: Path, source: str, aur: Path | None = None) -> dict:
     """The pictures that the heading had drawn once for all its films (tools/vm_khel_tasveer.py, ``chitra``), put where this film's maker would have had them made: {"worlds": how many, "baaki": {world: why it is still asked
     for}}; {} when its run has none. ``aur``: the folder of those that this film had made in the same way (``ghar_ke_baaki``)."""
@@ -1500,6 +1516,9 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
         need = zameen.chahiye((json.loads((work / "karo.json").read_text(encoding="utf-8")).get("duniya") or {}).values())
         if need:
             spec["manch_pictures"] = {**{i: f"pictures/{i}.png" for i in need}, **spec.get("manch_pictures", {})}
+    chhoti = {f.stem: f"pictures/{f.name}" for f in sorted((work / "pictures").glob("dabba-*.webp"))}      # the small pictures in the boxes of a board (bie/brain/dabbe_chitra.py)
+    if chhoti:
+        spec["manch_pictures"] = {**spec.get("manch_pictures", {}), **chhoti}
     if (work / "dhaara.json").exists():                  # a chain's shot stands on its game's own picture
         from bie.brain import dhaara_shot
         for sid, name in dhaara_shot.shot_pictures(film, json.loads((work / "dhaara.json").read_text(encoding="utf-8"))).items():
@@ -1801,7 +1820,7 @@ def notes_page(work: Path, out: Path, question: dict, film_id: str, source: str 
         if any(shot.get("vastu") for shot in film.get("shots") or []):      # what code drew in the film it draws on the page too, with the same pictures of the places behind it
             import kachcha_film
             from bie.brain import zameen
-            code, kate = kachcha_film.player_code(), zameen.hisse(film, {p.stem: p for p in (work / "pictures").glob("*.png")})[0]
+            code, kate = kachcha_film.player_code(), zameen.hisse(film, {p.stem: p for kind in ("*.png", "dabba-*.webp") for p in (work / "pictures").glob(kind)})[0]
             zameen.bina(film, kate)
         html, said = kitab_panna.film_ka(film, form or {}, film_id, address, heading=" ".join(str(head.get(k) or "") for k in ("section", "title")).strip(), maps=maps, pehle=shelf, h=str(before.get("h") or ""), code=code, kate=kate,
                                          khadi={k: Path(str(v[-1])).stem for k, v in (flips.get("lines") or {}).items() if v}, khadi_ki=uri)
@@ -1954,6 +1973,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 from vm_claude_tags import line_points
                 coded = soch_karo.film_ka(soch_karo.aaj_ka(stored, vm_studio.maybe_json(chhaya_from, "soch.json"), vm_studio.maybe_json(chhaya_from, "chhaya.json"), args.videos,
                                                            getattr(args, "course", "") or "", line_points(question)), args.videos)
+                chhoti = dabbon_ki_tasveer(work, chhaya_from, args.videos, coded)
+                if chhoti:
+                    summary["dabbe"] = chhoti
             summary["chhaya"] = {"from": chhaya_from, "lines": len(shadow["lines"]), "worlds": len(shadow["duniya"]),
                                  "things": len(shadow["vastu_kosh"])}
             if carried:
