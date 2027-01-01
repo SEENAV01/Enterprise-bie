@@ -130,6 +130,9 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     if (it.pop || (Object.keys(it.tw).length && it.g.querySelector('foreignObject'))) badal = 1; });        // a wall moved in a picture is not in the drawing's text
   // a chain's world is drawn on one canvas: it says itself whether anything in the eye's reach has gone somewhere (bie/brain/khel/ghatna_film.js)
   if (typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.badla(GH.f)) badal = 1;
+  // so many of a thing that come, go or react with each other, a flame that grows small, a living thing that moves: small in the frame, and what the line is about (11.10.4 b, lines 1, 6 and 34, 1 January 2027)
+  const ginti = JSON.stringify([(typeof DHER !== 'undefined' ? DHER : []).map(h => [h.key, h.items.map(o => Math.round(4 * o.getAttribute('opacity'))), Math.round(2 * h.star.getAttribute('opacity'))]), (typeof LAU !== 'undefined' ? LAU : []).map(h => Math.round(4 * h.glow.getAttribute('rx')))]);
+  if (window.__ginti !== undefined && window.__ginti !== ginti || (typeof JEEV !== 'undefined' && JEEV.length)) badal = 1; window.__ginti = ginti;
   // and what its line tells of, as it lies in the picture now (a canvas has no elements to be measured)
   const gawah = typeof GH !== 'undefined' && GH && GH.ho && GH.f != null && GH.G.gawah ? {f: GH.f, ...GH.G.gawah(GH.f)} : null;
   // a world's picture that is cut to fill its frame: how much of its width or height is gone, while what stands on it is placed by the whole of it

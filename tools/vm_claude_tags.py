@@ -61,6 +61,7 @@ PAL_KE = re.compile(r"^\S+ line \d+: (?:dekhna |shabd |kriya '[^']*' is not in t
 PAL_SE = ("cheezein", "kriya + shabd", "dekhna zaroori")       # what BIE takes from a line's moments
 GEHRA_BAAR, GEHRA_PHIR = 3, 2                # the writer writes a KYUN's layer at most so often for the code's checks, and answers the reader's words so often
 GEHRA_EK_BAAR = 60                         # so many sentences of the notes one reader judges at a sitting
+SHAK_LINES = 100                            # so many lines' doubts are written at a sitting: the films of a long heading sit apart, at once
 SAATH = 3                                   # so many of the writer's sittings at once, where none needs what the other writes; 1: one after the other
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
@@ -654,6 +655,15 @@ class Saath:
             self.pool.shutdown()
 
 
+def ek_saath(kaam: list) -> list:
+    """What each of these gives, in their order; they are done at once when more than one sitting is allowed (``SAATH``: how many of them really sit is counted where the writer is called)."""
+    if len(kaam) < 2 or SAATH < 2:
+        return [k() for k in kaam]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=len(kaam)) as pool:
+        return [f.result() for f in [pool.submit(k) for k in kaam]]
+
+
 def likh_do(path: Path, data: dict) -> None:
     """A file that another sitting may be reading at this moment: it is there whole, as it was or as it is."""
     import os
@@ -808,6 +818,17 @@ def panna_kaam(ask, work: Path, title: str, section: str, questions: list, thoug
     return {**out, **({"baaki": bad[:40]} if bad else {}), **({"nahi": nahi} if nahi else {})}
 
 
+def padhne_wale(rows: list, work: Path, naam: str = "padh") -> list:
+    """[(the entries one reader judges, the folder he writes in)]: each has a folder of his own when there is more than one, for they sit at once."""
+    parts = [rows[i:i + GEHRA_EK_BAAR] for i in range(0, len(rows), GEHRA_EK_BAAR)]
+    if len(parts) < 2:
+        return [(some, work) for some in parts]
+    out = [(some, work / f"{naam}-{i}") for i, some in enumerate(parts, 1)]
+    for _, ghar in out:
+        ghar.mkdir(exist_ok=True)
+    return out
+
+
 def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: str, sawaal: list, course: str = "") -> dict:
     """The deeper layer under every KYUN of the notes, and a second reader's judgement of every sentence of theirs (``bie/brain/kyun_gehra.py``). What an earlier run was told of a
     sentence that still stands is kept. Puts it into each film's thought ("gehra") and writes gehra.json, the whole account; returns what the summary says of it."""
@@ -820,7 +841,7 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
         return out
     entries, sitting, bad = {}, "", []
 
-    def likhwao(task: str, name: str, parkho, phir: str = "", sit: str = "", hold=()) -> tuple:
+    def likhwao(task: str, name: str, parkho, phir: str = "", sit: str = "", hold=(), work: Path = work) -> tuple:
         """One thing asked and read; what code finds in it is sent back twice."""
         (work / name).unlink(missing_ok=True)
         got = None
@@ -843,9 +864,8 @@ def gehra_kaam(ask, work: Path, title: str, thought: dict, texts: dict, book: st
 
     def padhwao(rows: list) -> dict:
         said: dict = {}
-        for i in range(0, len(rows), GEHRA_EK_BAAR):
-            some = rows[i:i + GEHRA_EK_BAAR]
-            (got, miss), _s = likhwao(kg.jaanch_poochho(some, {**entries, **naya}, title, work, book), "gehra-jaanch.json", lambda g, some=some: kg.jaanch_parkho(g, some), kg.PHIR.replace("gehra.json", "gehra-jaanch.json"), "", chhupa)
+        for (got, miss), _s in ek_saath([lambda some=some, ghar=ghar: likhwao(kg.jaanch_poochho(some, {**entries, **naya}, title, ghar, book), "gehra-jaanch.json", lambda g: kg.jaanch_parkho(g, some), kg.PHIR.replace("gehra.json", "gehra-jaanch.json"), "", chhupa, ghar)
+                                         for some, ghar in padhne_wale(rows, work)]):
             said.update(got)
             bad.extend(miss)
         return said
@@ -901,21 +921,38 @@ def shak_kaam(ask, work: Path, title: str, thought: dict, tags: dict, texts: dic
     out = {"films": len(films), "kept": len(thought) - len(films), "calls": 0}
     if not films:
         return out
-    known, sitting, task, doubts, bad = "\n".join([book, *[x for t in texts.values() for x in t]]), "", shak.poochho(films, title, work, book), {}, []
-    (work / "shak.json").unlink(missing_ok=True)
-    while task and out["calls"] < 2:
-        sitting, _ = ask(task, sitting)
-        out["calls"] += 1
-        doubts, bad = shak.parkho(read_json(work / "shak.json", "shak.json")[0], films, known, course)
-        task = shak.PHIR.format(work=work, problems="\n".join(f"- {b}" for b in bad[:80])) if bad else ""
+    known, tolis, doubts, bad = "\n".join([book, *[x for t in texts.values() for x in t]]), [[]], {}, []
+    for f in films:                                       # films that sit together: as many as hold SHAK_LINES lines, and one at least
+        if tolis[-1] and sum(len(films[x]["lines"]) for x in tolis[-1]) + len(films[f]["lines"]) > SHAK_LINES:
+            tolis.append([])
+        tolis[-1].append(f)
+
+    def likho(k: int, mine: dict) -> tuple:
+        ghar = work if len(tolis) < 2 else work / f"shak-{k}"
+        ghar.mkdir(exist_ok=True)
+        (ghar / "shak.json").unlink(missing_ok=True)
+        sitting, task, got, wrong, calls = "", shak.poochho(mine, title, ghar, book), {}, [], 0
+        while task and calls < 2:
+            sitting, _ = ask(task, sitting)
+            calls += 1
+            got, wrong = shak.parkho(read_json(ghar / "shak.json", "shak.json")[0], mine, known, course)
+            task = shak.PHIR.format(work=ghar, problems="\n".join(f"- {b}" for b in wrong[:80])) if wrong else ""
+        return got, wrong, calls
+    for got, wrong, calls in ek_saath([lambda k=k, mine=toli: likho(k, {f: films[f] for f in mine}) for k, toli in enumerate(tolis, 1)]):
+        doubts.update(got)
+        bad += wrong
+        out["calls"] += calls
     rows, entries = shak.cards(doubts, films)
-    chhupa, faisle = [work / "shak.json", *work.glob("soch*.json"), *work.glob("film-*")], {}
-    for i in range(0, len(rows), GEHRA_EK_BAAR):
-        some = rows[i:i + GEHRA_EK_BAAR]
-        (work / "gehra-jaanch.json").unlink(missing_ok=True)
-        ask(kg.jaanch_poochho(some, entries, title, work, book), "", chhupa)
-        out["calls"] += 1
-        faisle.update(kg.jaanch_parkho(read_json(work / "gehra-jaanch.json", "gehra-jaanch.json")[0], some)[0])
+    chhupa, faisle = [work / "shak.json", *work.glob("shak-*"), *work.glob("soch*.json"), *work.glob("film-*")], {}
+
+    def padho(some: list, ghar: Path) -> dict:
+        (ghar / "gehra-jaanch.json").unlink(missing_ok=True)
+        ask(kg.jaanch_poochho(some, entries, title, ghar, book), "", chhupa)
+        return kg.jaanch_parkho(read_json(ghar / "gehra-jaanch.json", "gehra-jaanch.json")[0], some)[0]
+    log = padhne_wale(rows, work, "shak-padh")
+    for got in ek_saath([lambda some=some, ghar=ghar: padho(some, ghar) for some, ghar in log]):
+        faisle.update(got)
+    out["calls"] += len(log)
     (work / "gehra-jaanch.json").unlink(missing_ok=True)
     good, gone = shak.pakke(doubts, faisle)
     for f, mine in good.items():

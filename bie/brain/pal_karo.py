@@ -611,7 +611,9 @@ class Likhne:
         said = [(p, *(self.naam_bhar(p, w) if got is None else (got, why))) if got is not None or LABEL.search(str(p.get("dikhe") or "")) else (p, got, why) for p, got, why in said]
         word = next((p.get("shabd") for p, got, _ in said if p.get("kriya") in ROOP and got is not None), "") or row.get("shabd")
         if states:
+            kiska = next((p.get("cheez") for p in pal if p.get("kriya") in ROOP and tasveer_karo.kahan(w, p.get("cheez"))), "") or next((p.get("cheez") for p in pal if tasveer_karo.kahan(w, p.get("cheez"))), "")
             out += [{"haalat": states[0], "shabd": pal[0].get("shabd") or ""}] + ([{"haalat": states[-1], "shabd": word}] if states[-1] != states[0] else [])
+            out[-1].update({"kiska": kiska} if kiska else {})      # where the eye is while the word is waited for
         for p, got, why in said:
             if got is None:
                 baaki.append(why)

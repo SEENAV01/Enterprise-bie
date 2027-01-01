@@ -87,6 +87,27 @@ class TheRun(unittest.TestCase):
         self.assertEqual((again["calls"], again["kept"], len(self.asked)), (0, 1, 3))      # the same lines: nothing is asked again
         self.assertEqual(vt.shak_kaam(self.ask, self.work, "Chakki", self.thought, self.tags, {"f1": [*LINES[:-1], "Aata ab bori mein girta hai seedha."]}, BOOK, "x")["films"], 1)
 
+    def test_the_films_of_a_long_heading_are_written_and_read_at_once_each_in_its_own_folder(self):
+        import re
+        from unittest import mock
+        self.thought["f2"], self.tags["f2"] = {"baatein": [], "gehra": {}}, self.tags["f1"]
+        kahan = []
+
+        def ask(words, sitting, hold=()):
+            kahan.append([ghar := Path(re.search(r"(\S+)/(?:shak|gehra-jaanch)\.json", words)[1]), "gehra-jaanch" in words])
+            if kahan[-1][1]:
+                (ghar / "gehra-jaanch.json").write_text(json.dumps({"faisle": {i: {"faisla": "sahi"} for i in re.findall(r"f[12]\.s\d", words)}}), encoding="utf-8")
+                self.assertTrue({"shak-1", "shak-2"} <= {Path(h).name for h in hold})      # a reader sees no writer's folder
+            else:
+                f = "f1" if "f1" in words.split("THE FILMS")[-1] and ghar.name == "shak-1" else "f2"
+                (ghar / "shak.json").write_text(json.dumps({"films": {f: GOOD}}), encoding="utf-8")
+            return "b", {}
+        with mock.patch.multiple(vt, SHAK_LINES=8, GEHRA_EK_BAAR=4):
+            said = vt.shak_kaam(ask, self.work, "Chakki", self.thought, self.tags, {"f1": LINES, "f2": LINES}, BOOK, "x")
+        self.assertEqual((said["likhe"], said["pakke"], said["calls"]), (6, 6, 4), said)
+        self.assertEqual({(g.name, r) for g, r in kahan}, {("shak-1", False), ("shak-2", False), ("shak-padh-1", True), ("shak-padh-2", True)})
+        self.assertEqual([len(self.thought[f]["shak"]["sawaal"]) for f in ("f1", "f2")], [3, 3])
+
     def test_at_the_film_they_stand_under_their_thing_in_the_screens_language(self):
         film = {"shots": [{"sentences": [{"roman": t} for t in LINES]}], "cheezein": {"roz.patthar": {"names": ["Patthar"], "lines": [2]}, "roz.thaila": {"names": ["Thaila"], "lines": [5]}}}
         data = tutor.banao(film, {}, {n: "Chakki" for n in range(1, 6)}, [], shak=[{k: v for k, v in g.items()} for g in GOOD])
