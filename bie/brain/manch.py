@@ -14,7 +14,10 @@ ki jaankari").
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+from pathlib import Path
 
 NO_TEXT = "No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark."
 PHOTO = "Real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left."
@@ -44,14 +47,28 @@ PLATES = {
               "from the top and its far edge at about 60 percent. Green fields in front of it fill the bottom third, flat "
               "fields with a few trees and electric poles beyond it, a wide pale blue sky above. The road is empty: no "
               "vehicle, no people, no animals. " + NO_TEXT),
+    # an open place in which things are thrown, and a table on which they slide, roll and hit: worlds that forces move (1 January 2027)
+    "maidan": ("16:9 wide " + PHOTO + " An open village playground in North India, seen exactly from the side from about 60 metres away, level: "
+               "the frame shows about 80 metres from left to right. The ground is flat, bare, pale brown packed earth, perfectly level; "
+               "its far edge is one straight horizontal line from the left edge to the right edge at about 66 percent of the height from "
+               "the top, and the same plain earth fills the whole part below it. Beyond it a thin low line of distant green trees, and above "
+               "it a wide, empty, clear blue sky that fills the upper 60 percent of the picture. No people, no animals, no goal posts, no "
+               "buildings, no vehicles. " + NO_TEXT),
+    "mez": ("16:9 wide " + PHOTO + " A long plain wooden table in a quiet Indian school laboratory, seen exactly from the side with the eye at the "
+            "height of its top: the table runs from the left edge of the picture to the right edge, and its top is one perfectly straight, "
+            "level, horizontal edge at about 66 percent of the height from the top, smooth light wood, nothing standing on it; below the edge only the "
+            "table's own plain wooden front. The frame shows about 3 metres of the table. Behind it, far back and quite out of focus, a plain pale "
+            "green wall that fills all of the picture above the table. No people, no objects, no equipment. " + NO_TEXT),
 }
 
 # how many metres across each plate shows (asked so in its prompt): the player draws a plate larger for a nearer look
-PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0, "imarat": 55.0}   # imarat: metres from the ground line up
+PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0, "imarat": 55.0, "maidan": 80.0, "mez": 3.0}   # imarat: metres from the ground line up
 
 # the plate each place is drawn on, and the picture of each fixed thing a place has (a bridge is the farmland's track with
 # the bridge's own spans standing from its start to its end)
-JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak", "imarat": "imarat"}
+# how far down such an open place's picture its ground (the table's top) begins: height 0 of the field that stands on it
+TAL_PAR = {"maidan": 0.66, "mez": 0.66}
+JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak", "imarat": "imarat", "maidan": "maidan", "mez": "mez"}
 JAGAH_FIXTURES = {"pul": {"pul": "pul-span"}}
 SPAN_M = 50.0                    # the length of the one span a fixture's picture shows (asked so in its prompt)
 
@@ -113,6 +130,19 @@ MOVERS = {
                    "bogies and wheels in view. Alone on a plain pure white background, no rails, no ground, no shadow, "
                    "nothing else in the picture. " + NO_TEXT),
 }
+
+
+SHELF = Path(__file__).resolve().parent / "manch_chitra"      # the places and movers that are drawn already (tools/manch_rakho.py)
+
+
+def rakha(pid: str, prompt: str) -> Path | None:
+    """The kept picture of a place or a mover, when it was asked with the very words that are asked now and is the file on record; None: it has to be drawn."""
+    try:
+        said = json.loads((SHELF / "kahan_se.json").read_text(encoding="utf-8")).get(str(pid)) or {}
+        path = SHELF / f"{pid}.webp"
+        return path if said.get("prompt") == prompt and hashlib.sha256(path.read_bytes()).hexdigest() == said.get("sha256") else None
+    except (OSError, ValueError):
+        return None
 
 
 def prompts(ids) -> dict:

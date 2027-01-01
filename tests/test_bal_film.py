@@ -42,7 +42,7 @@ class TheRunInTheForm(unittest.TestCase):
         got = soch_karo.likho(said, tags, texts)
         self.assertEqual((got["bane"], got["baaki"], got["naapne"]), ([1, 2, 3, 4, 5], {}, 5))
         seen = list(chalao(got))
-        self.assertEqual(seen[0][0], {"Ghadi", "Maidan", "gend"})                          # nothing that no line has spoken of yet
+        self.assertEqual(seen[0][0], {"Ghadi", "Maidan", "Maidan ki jagah", "gend"})                          # nothing that no line has spoken of yet
         self.assertAlmostEqual(seen[0][1]["gend"]["x"], 12.1, places=3)
         self.assertAlmostEqual(seen[2][1]["gend"]["y"], 0.1 + 14 ** 2 / 19.6, places=3)     # v²/2g over the hand
         self.assertAlmostEqual(seen[2][1]["gend chaal y"]["maan"], 0, places=3)
@@ -98,6 +98,31 @@ class TheRunInTheForm(unittest.TestCase):
         runs = [b for s in film["shots"] for x in s["sentences"] for b in x.get("badlo") or [] if b["thing"] == "Ghadi"]
         self.assertEqual([round(b["maan"]["pal"], 2) for b in runs], [0.5, 1.43, 2.86, 0.0, 1.0])
         json.dumps(film)
+
+
+class SomewhereReal(unittest.TestCase):
+    def test_the_place_lies_behind_the_field_to_its_scale_and_its_ground_is_the_fields(self):
+        from bie.brain import zameen
+        for wide, T in ((24.2, 2.9), (0.5, 2.9)):                                          # a long throw, and one almost straight up: the place is as wide as the picture
+            spec = json.loads(json.dumps(PHENK))
+            spec["model"]["cheezein"]["gend"]["chaal"][0] = wide
+            world = vastu.things(bal_film.padho(spec)["vastu"])
+            field, place = world["Maidan"], world["Maidan ki jagah"]
+            self.assertEqual(field["maan"]["zameen"], 0)                                    # no ground is drawn over the real one
+            box = vastu.draw(place["card"], place["maan"], vastu._chain(world, place)[3])[0]["at"]
+            x, y = field["x"] + box[0], field["y"] + box[1]                                 # (the world's own unit, 100 across and 56.25 down)
+            self.assertLessEqual(x, 0)
+            self.assertGreaterEqual(x + box[2], 100)
+            self.assertLessEqual(y, 0)
+            self.assertGreaterEqual(y + box[3], vastu.HIGH)
+            self.assertAlmostEqual(y + place["maan"]["gy"] * box[3], field["y"] + vastu.where(field["card"], field["maan"], "zameen")[1], places=4)
+        self.assertEqual(zameen.chahiye([{"cheezein": bal_film.padho(PHENK)["vastu"]["cheezein"]}]), ["plate-maidan", "ball-red"])
+
+    def test_where_there_is_no_ground_there_is_no_place(self):
+        spec = json.loads(json.dumps(PHENK))
+        spec["model"]["lagaav"] = []
+        self.assertNotIn("Maidan ki jagah", {x["naam"] for x in bal_film.padho(spec)["vastu"]["cheezein"]})
+        self.assertNotIn("Maidan ki jagah", {x["naam"] for x in bal_film.padho(dict(PHENK, jagah=""))["vastu"]["cheezein"]})
 
 
 class TheAsk(unittest.TestCase):

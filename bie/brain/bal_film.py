@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import re
 
-from . import bal_drishya, vastu
+from . import bal_drishya, manch, vastu, zameen
 from .saancha import bal
 
 GHADI = bal_drishya.GHADI
@@ -55,6 +55,15 @@ def padho(spec: dict) -> dict:
         names[str(bars.pop("kosh", "") or "Khambe")] = ["Khambe"]
     laid = bal_drishya.drishya(model, {**{k: v for k, v in asked.items() if k not in ("cheez", "teer", "raah", "khambe")}, "cheez": {k: {a: b for a, b in v.items() if a != "kosh"} for k, v in cheez.items()}, "teer": arrows, "raah": ways,
                                        **({"khambe": bars} if bars else {})}, str(spec.get("tasveer") or "neela"))
+    field = next(x for x in laid["cheezein"] if x["card"] == "naap.maidan")
+    if spec.get("jagah") in manch.JAGAH_PLATE and field["maan"].get("zameen"):      # it happens somewhere: that place stands behind it to its own scale, and its ground is the real one
+        field["maan"]["zameen"] = 0
+        laid["cheezein"].insert(laid["cheezein"].index(field) + 1, zameen.maidan_ki(field, spec["jagah"]))
+        for x in laid["cheezein"]:                       # and a ball or a car there is a real one
+            said = f"{x['naam']} {(cheez.get(x['naam']) or {}).get('naam', '')} {(cheez.get(x['naam']) or {}).get('kosh', '')}"
+            kind = next((k for k in ("ball", "car", "bus", "cycle") if manch.KINDS[k]["words"].search(said)), "") if x["card"] == "naap.gola" else ""
+            if kind and x["maan"].get("roop") == (0 if kind == "ball" else 2):
+                x["maan"].update(asli=f"mover:{manch.KINDS[kind]['looks'][0][0]}", asli_uncha=zameen.UNCHA[kind])
     there = {x["naam"] for x in laid["cheezein"]}
     names = {k: [x for x in v if x in there] for k, v in names.items()}
     later = {x for k, v in names.items() for x in v if x not in model["cheezein"]}
@@ -210,7 +219,8 @@ def problems(soch_form: dict, tags: dict) -> list:
 TASK = """
 WHAT FORCES MOVE. A throw, a fall, a stone on a string, a block on a slope, a collision, a cart that is pushed, a particle before a charge: you do
 not draw its way and work out no number. Give the run itself, and BIE finds the whole motion by Newton's laws and shows it: put "bal" in that
-film's soch file, {"<the world's name>": {"model": {...}, "dikhao": {...}}}; that world (scale "abstract") then has no saamaan.
+film's soch file, {"<the world's name>": {"jagah": "maidan" (an open playground) | "mez" (a laboratory's table) | "sadak" (a road) | "" (no ground: space, an
+atom), "model": {...}, "dikhao": {...}}}; that world (scale "abstract") then has no saamaan.
 model (SI units, x to the right, y up): "T" (how many seconds it runs), "kahan_se" (the frame, in words: "zameen"), "cheezein": {id: {"mass",
 "jagah": [x, y], "chaal": [vx, vy], "r" (its size, m)}; {"thos": true} for what never moves (the ground, a nucleus)}, "bal": [{"id", "kism", "kisne" (who
 pushes), "kispar" (on whom), ...}]: "vazan" with "g": [0, -9.8]; "dhakka" with "f": [x, y] and "tak" (till when); "hawa" with "c"; "spring" with "k",
@@ -222,7 +232,7 @@ dikhao: "cheez": {id: {"naam" (the word on the screen), "roop": "gend" | "pahiya
 spoken of}]; "raah": {id: the name the lines use for its way}; "chhaap": a mark after every so many seconds; "khambe": {"kya": "urja" | "momentum", "kosh": ...}.
 In the lines a moment of such a thing says only till when: "tak": "t = 1.5 s", or what happens: "sabse upar", "zameen par", "rassi toot-te hi", "ruk jaaye",
 "ant". What a line has not spoken of yet is not on the screen; an arrow, a way or a bar comes on the word of the line that first names it.
-Example: {"Maidan": {"model": {"T": 2.9, "kahan_se": "zameen", "cheezein": {"zameen": {"thos": true}, "gend": {"mass": 0.16, "r": 0.1, "jagah": [0, 0.1], "chaal": [24.2, 14]}},
+Example: {"Maidan": {"jagah": "maidan", "model": {"T": 2.9, "kahan_se": "zameen", "cheezein": {"zameen": {"thos": true}, "gend": {"mass": 0.16, "r": 0.1, "jagah": [0, 0.1], "chaal": [24.2, 14]}},
 "bal": [{"id": "weight", "kism": "vazan", "kisne": "zameen", "kispar": "gend", "g": [0, -9.8]}], "lagaav": [{"id": "ground", "kism": "satah", "kisne": "zameen", "kispar": "gend", "n": [0, 1]}]},
 "dikhao": {"cheez": {"gend": {"kosh": "Cricket ball"}}, "raah": {"gend": "Gend ka raasta"}, "teer": [{"kiska": "gend", "kya": "chaal", "naam": "v", "kosh": "Velocity teer", "hisse": {"x": "vₓ teer", "y": "v_y teer"}}]}}}
 """

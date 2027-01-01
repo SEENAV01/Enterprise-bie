@@ -1287,10 +1287,21 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     if not pictures:                                     # a film whose every shot is code's asks for none
         folder.mkdir(parents=True, exist_ok=True)
         return {"made": {}, "failed": []}
+    folder.mkdir(parents=True, exist_ok=True)
+    from bie.brain import manch
+    kept = {p["id"]: manch.rakha(p["id"], p["prompt"]) for p in pictures if not p.get("grid")}      # a road, a car, a ball that is drawn already is not drawn again
+    made_before = {}
+    for pid, path in kept.items():
+        if path:
+            from PIL import Image
+            Image.open(path).convert("RGB").save(folder / f"{pid}.png")
+            made_before[pid] = [f"{pid}.png"]
+    pictures = [p for p in pictures if p["id"] not in made_before]
+    if not pictures:
+        return {"made": made_before, "failed": [], "kept": sorted(made_before)}
     if image_run is None:
         import vm_image
         image_run = vm_image.run
-    folder.mkdir(parents=True, exist_ok=True)
     scratch = folder.parent / "drawn"
     prompts = {"schema": "bie.image-prompts/1", "version": time.strftime("%Y-%m-%d"),
                "prompts": [{"id": p["id"], "prompt": science_look(p["prompt"])} for p in pictures]}
@@ -1308,7 +1319,7 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
             from PIL import Image
             Image.open(found[0]).convert("RGB").save(target)
             made[p["id"]] = [target.name]
-    return {"made": made, "failed": failed, "status": (summary or {}).get("status")}
+    return {"made": {**made_before, **made}, "failed": failed, "status": (summary or {}).get("status"), **({"kept": sorted(made_before)} if made_before else {})}
 
 
 def colour_key(pictures: dict, work: Path, course: str) -> tuple:
