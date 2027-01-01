@@ -1,0 +1,575 @@
+{
+ "schema": "bie.mook/1",
+ "dekha": {
+  "1": {
+   "dekha": "The dark screen gets the word PS I.",
+   "naam": {
+    "PS I": "nothing in the picture; only the word on an empty screen"
+   },
+   "sawaal": [
+    "4.5s: PS I is written large, but what thing in the picture is PS I? I see nothing drawn."
+   ]
+  },
+  "2": {
+   "dekha": "PS I stays, then it goes and the screen is empty.",
+   "naam": {
+    "PS I": "nothing drawn"
+   },
+   "sawaal": [
+    "12.0s: Where did PS I go, and why?"
+   ]
+  },
+  "3": {
+   "dekha": "A ring with the label 'usi waqt' comes on the empty screen, then goes.",
+   "naam": {
+    "usi waqt": "an empty spot in a ring"
+   },
+   "sawaal": [
+    "16.5s: The ring for 'usi waqt' points at nothing; what is in it?"
+   ]
+  },
+  "4": {
+   "dekha": "A ring labelled 'P700 = reaction centre' comes, then a second ring labelled '700 nm'.",
+   "naam": {
+    "P700 = reaction centre": "an empty spot on the left",
+    "700 nm": "an empty spot on the right"
+   },
+   "sawaal": [
+    "21.0s: The reaction centre is named, but I cannot find any reaction centre drawn.",
+    "26.5s: What has 700 nm? I see no light or thing at that ring."
+   ]
+  },
+  "5": {
+   "dekha": "The rings go; the two labels 'P700 = reaction centre' and '700 nm' stay as plain words.",
+   "naam": {
+    "P700 = reaction centre": "plain word, no thing",
+    "700 nm": "plain word, no thing"
+   },
+   "sawaal": []
+  },
+  "6": {
+   "dekha": "A ring labelled 'doosra acceptor' comes onto the words P700 = reaction centre.",
+   "naam": {
+    "doosra acceptor": "the word P700 = reaction centre"
+   },
+   "sawaal": [
+    "39.5s: 'doosra acceptor' points at the P700 word; is P700 the acceptor, or something else? I see no acceptor."
+   ]
+  },
+  "7": {
+   "dekha": "'+1 e-' marks P700 and '-1 e-' marks 700 nm, then everything goes.",
+   "naam": {
+    "+1 e-": "the P700 word",
+    "-1 e-": "the 700 nm word"
+   },
+   "sawaal": [
+    "46.5s: Why does 700 nm lose an electron? It is a number, not a thing.",
+    "46.5s: No electron moves; from where to where does it go?"
+   ]
+  },
+  "8": {
+   "dekha": "A ring labelled 'redox potential scale' stands on the empty screen.",
+   "naam": {
+    "redox potential scale": "an empty spot"
+   },
+   "sawaal": [
+    "48.0s: The scale is named but I cannot see any scale."
+   ]
+  },
+  "9": {
+   "dekha": "A star comes at the top corner, then a ring 'greater redox potential wala acceptor'.",
+   "naam": {
+    "greater redox potential wala acceptor": "an empty spot"
+   },
+   "sawaal": [
+    "56.5s: What does the star mean?",
+    "64.0s: Which acceptor? Nothing is drawn."
+   ]
+  },
+  "10": {
+   "dekha": "Ring 'greater = upar' comes, then ring 'zyada negative'.",
+   "naam": {
+    "greater = upar": "an empty spot",
+    "zyada negative": "an empty spot"
+   },
+   "sawaal": [
+    "69.5s: Upar on what? There is no scale to see up or down."
+   ]
+  },
+  "11": {
+   "dekha": "Ring 'Chemistry mein: greater = zyada positive' comes, then 'zyada positive = mazboot pakad'.",
+   "naam": {
+    "Chemistry mein: greater = zyada positive": "an empty spot",
+    "zyada positive = mazboot pakad": "an empty spot"
+   },
+   "sawaal": [
+    "78.5s: Part 10 said zyada negative, here greater = zyada positive; which is it?"
+   ]
+  },
+  "12": {
+   "dekha": "Ring 'sign se pakka: zyada negative' stands.",
+   "naam": {
+    "sign se pakka: zyada negative": "an empty spot"
+   },
+   "sawaal": [
+    "79.5s: Which sign? No number is shown."
+   ]
+  },
+  "13": {
+   "dekha": "Empty screen, then ring 'zyada energy' comes.",
+   "naam": {
+    "zyada energy": "an empty spot"
+   },
+   "sawaal": [
+    "91.5s: What has more energy? Nothing is drawn."
+   ]
+  },
+  "14": {
+   "dekha": "Empty screen, then ring 'aasaani se aage' comes.",
+   "naam": {
+    "aasaani se aage": "an empty spot"
+   },
+   "sawaal": [
+    "96.5s: What goes ahead, and to where?"
+   ]
+  },
+  "15": {
+   "dekha": "Ring 'doosra dhakka' comes, then 'energy ka ek hissa diya'.",
+   "naam": {
+    "doosra dhakka": "an empty spot",
+    "energy ka ek hissa diya": "an empty spot"
+   },
+   "sawaal": [
+    "108.0s: Who gave the energy, and to whom?"
+   ]
+  },
+  "16": {
+   "dekha": "Empty screen, then ring 'roshni se dobara energy' comes.",
+   "naam": {
+    "roshni se dobara energy": "an empty spot"
+   },
+   "sawaal": [
+    "113.5s: I see no light coming in."
+   ]
+  },
+  "17": {
+   "dekha": "A red car rolls down from a small hill to the bottom of a track before a tall hill with a chain; a dashed line appears at the small hill's height.",
+   "naam": {
+    "pehli choti": "the top of the small hill",
+    "Motor OFF": "the gear at the bottom of the chain"
+   },
+   "sawaal": []
+  },
+  "18": {
+   "dekha": "With motor off the car climbs the tall slope only to the dashed line, then rolls back to the bottom.",
+   "naam": {
+    "Motor OFF": "the gear and chain, not moving"
+   },
+   "sawaal": []
+  },
+  "19": {
+   "dekha": "Motor on, the chain lights yellow and pulls the car up to the top of the tall hill.",
+   "naam": {
+    "Motor ON": "the gear and moving chain",
+    "doosri choti = PS I ka acceptor": "the top of the tall hill where the car stands"
+   },
+   "sawaal": [
+    "137.0s: If the car is the electron, what are the small hill and the track?"
+   ]
+  },
+  "20": {
+   "dekha": "Ring 'roshni = doosri motor' comes on a dark screen, then goes.",
+   "naam": {
+    "roshni = doosri motor": "an empty spot"
+   },
+   "sawaal": [
+    "144.0s: Why 'doosri' motor? I saw only one motor."
+   ]
+  },
+  "21": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "22": {
+   "dekha": "Ring 'clue' stands on the empty screen.",
+   "naam": {
+    "clue": "an empty spot"
+   },
+   "sawaal": [
+    "154.5s: Clue to what? I see nothing."
+   ]
+  },
+  "23": {
+   "dekha": "Empty screen, then ring 'koi fixed wire nahi' comes.",
+   "naam": {
+    "koi fixed wire nahi": "an empty spot"
+   },
+   "sawaal": [
+    "167.0s: Wire between what?"
+   ]
+  },
+  "24": {
+   "dekha": "A question box 'Ruko, pehle khud socho: PS I ki yeh khaali jagah kaun bharta hoga?' stands while its timer ring fills.",
+   "naam": {
+    "khaali jagah": "nothing drawn"
+   },
+   "sawaal": [
+    "168.5s: Which empty place? None is shown on PS I."
+   ]
+  },
+  "25": {
+   "dekha": "Empty screen, then ring 'apna jawab milao' comes.",
+   "naam": {
+    "apna jawab milao": "an empty spot"
+   },
+   "sawaal": []
+  },
+  "26": {
+   "dekha": "The word PLASTOCYANIN comes large, then a ring marks it 'PC'.",
+   "naam": {
+    "PLASTOCYANIN": "only the word",
+    "PC": "a spot beside the word"
+   },
+   "sawaal": [
+    "189.0s: Plastocyanin is named but I cannot see it or where it goes."
+   ]
+  },
+  "27": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "28": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "29": {
+   "dekha": "Ring '-1 e-' stands on the empty screen.",
+   "naam": {
+    "-1 e-": "an empty spot"
+   },
+   "sawaal": [
+    "206.0s: Who loses an electron? Nothing is there."
+   ]
+  },
+  "30": {
+   "dekha": "The '-1 e-' stays as a word, then ring 'P700 poora' comes on it.",
+   "naam": {
+    "P700 poora": "the -1 e- word"
+   },
+   "sawaal": [
+    "218.0s: P700 poora points at '-1 e-'; how is P700 full if it has minus one electron?"
+   ]
+  },
+  "31": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  },
+  "32": {
+   "dekha": "khada",
+   "naam": {},
+   "sawaal": []
+  }
+ },
+ "lines": [
+  {
+   "n": 1,
+   "haal": "adhoora",
+   "kab": 4.5,
+   "kyun": "I saw only the word PS I on an empty screen, with no PS I or chain end to go to.",
+   "dekha": "The dark screen gets the word PS I."
+  },
+  {
+   "n": 2,
+   "haal": "adhoora",
+   "kab": 5.5,
+   "kyun": "No electron, molecule or chain was drawn; only the word PS I stayed.",
+   "dekha": "PS I stays, then it goes and the screen is empty."
+  },
+  {
+   "n": 3,
+   "haal": "adhoora",
+   "kab": 16.5,
+   "kyun": "The 'usi waqt' ring pointed at nothing; no light fell on any PS I.",
+   "dekha": "A ring with the label 'usi waqt' comes on the empty screen, then goes."
+  },
+  {
+   "n": 4,
+   "haal": "adhoora",
+   "kab": 21.0,
+   "kyun": "I saw the labels P700 and 700 nm but no reaction centre and no red light reaching it.",
+   "dekha": "A ring labelled 'P700 = reaction centre' comes, then a second ring labelled '700 nm'."
+  },
+  {
+   "n": 5,
+   "haal": "adhoora",
+   "kab": 27.5,
+   "kyun": "Only the two labels stood; I saw no electron getting excited.",
+   "dekha": "The rings go; the two labels 'P700 = reaction centre' and '700 nm' stay as plain words."
+  },
+  {
+   "n": 6,
+   "haal": "ulta",
+   "kab": 39.5,
+   "kyun": "The 'doosra acceptor' ring sat on the P700 words, so I took P700 for the acceptor, and no electron was taken.",
+   "dekha": "A ring labelled 'doosra acceptor' comes onto the words P700 = reaction centre."
+  },
+  {
+   "n": 7,
+   "haal": "ulta",
+   "kab": 46.5,
+   "kyun": "'+1 e-' marked P700 and '-1 e-' marked 700 nm, so I took P700 to gain an electron, but the line says the acceptor gains one and P700 loses one.",
+   "dekha": "'+1 e-' marks P700 and '-1 e-' marks 700 nm, then everything goes."
+  },
+  {
+   "n": 8,
+   "haal": "adhoora",
+   "kab": 48.0,
+   "kyun": "The scale was named on an empty spot; no scale and no two acceptors on it were shown.",
+   "dekha": "A ring labelled 'redox potential scale' stands on the empty screen."
+  },
+  {
+   "n": 9,
+   "haal": "ulta",
+   "kab": 56.5,
+   "kyun": "A star came that the line does not speak of, and I asked what it meant; the acceptor itself was not drawn.",
+   "dekha": "A star comes at the top corner, then a ring 'greater redox potential wala acceptor'."
+  },
+  {
+   "n": 10,
+   "haal": "adhoora",
+   "kab": 67.5,
+   "kyun": "'greater = upar' stood with no scale to be high on.",
+   "dekha": "Ring 'greater = upar' comes, then ring 'zyada negative'."
+  },
+  {
+   "n": 11,
+   "haal": "adhoora",
+   "kab": 74.0,
+   "kyun": "Only labels; the opposite meaning was not shown on anything, so I took it as a contradiction with part 10.",
+   "dekha": "Ring 'Chemistry mein: greater = zyada positive' comes, then 'zyada positive = mazboot pakad'."
+  },
+  {
+   "n": 12,
+   "haal": "adhoora",
+   "kab": 79.5,
+   "kyun": "No sign or number of the acceptor's potential was shown.",
+   "dekha": "Ring 'sign se pakka: zyada negative' stands."
+  },
+  {
+   "n": 13,
+   "haal": "adhoora",
+   "kab": 91.5,
+   "kyun": "'zyada energy' pointed at nothing; no acceptor high on a scale.",
+   "dekha": "Empty screen, then ring 'zyada energy' comes."
+  },
+  {
+   "n": 14,
+   "haal": "adhoora",
+   "kab": 96.5,
+   "kyun": "No electron was seen being passed on.",
+   "dekha": "Empty screen, then ring 'aasaani se aage' comes."
+  },
+  {
+   "n": 15,
+   "haal": "adhoora",
+   "kab": 108.0,
+   "kyun": "No electron losing energy from molecule to molecule was shown.",
+   "dekha": "Ring 'doosra dhakka' comes, then 'energy ka ek hissa diya'."
+  },
+  {
+   "n": 16,
+   "haal": "adhoora",
+   "kab": 113.5,
+   "kyun": "No light and no electron were drawn.",
+   "dekha": "Empty screen, then ring 'roshni se dobara energy' comes."
+  },
+  {
+   "n": 20,
+   "haal": "adhoora",
+   "kab": 144.0,
+   "kyun": "'roshni = doosri motor' stood on an empty screen; no light giving energy to an electron was shown.",
+   "dekha": "Ring 'roshni = doosri motor' comes on a dark screen, then goes."
+  },
+  {
+   "n": 21,
+   "haal": "adhoora",
+   "kab": 145.5,
+   "kyun": "The screen was empty; no P700 with an empty place.",
+   "dekha": "khada"
+  },
+  {
+   "n": 22,
+   "haal": "adhoora",
+   "kab": 154.5,
+   "kyun": "Only 'clue'; no electron moving toward PS I.",
+   "dekha": "Ring 'clue' stands on the empty screen."
+  },
+  {
+   "n": 23,
+   "haal": "adhoora",
+   "kab": 167.0,
+   "kyun": "No last molecule moving to PS I, only the words 'koi fixed wire nahi'.",
+   "dekha": "Empty screen, then ring 'koi fixed wire nahi' comes."
+  },
+  {
+   "n": 26,
+   "haal": "adhoora",
+   "kab": 189.0,
+   "kyun": "Plastocyanin was only a word with PC beside it; no molecule at the chain's end.",
+   "dekha": "The word PLASTOCYANIN comes large, then a ring marks it 'PC'."
+  },
+  {
+   "n": 27,
+   "haal": "adhoora",
+   "kab": 192.5,
+   "kyun": "The screen was empty; no PC carrying an electron to P700.",
+   "dekha": "khada"
+  },
+  {
+   "n": 28,
+   "haal": "adhoora",
+   "kab": 201.0,
+   "kyun": "The screen was empty; no empty place being filled.",
+   "dekha": "khada"
+  },
+  {
+   "n": 29,
+   "haal": "adhoora",
+   "kab": 206.0,
+   "kyun": "'-1 e-' pointed at nothing; no P700 giving an electron.",
+   "dekha": "Ring '-1 e-' stands on the empty screen."
+  },
+  {
+   "n": 30,
+   "haal": "ulta",
+   "kab": 218.0,
+   "kyun": "'P700 poora' sat on the '-1 e-' word, so P700 looked short of an electron while called full, and no electron came from PS II.",
+   "dekha": "The '-1 e-' stays as a word, then ring 'P700 poora' comes on it."
+  },
+  {
+   "n": 31,
+   "haal": "adhoora",
+   "kab": 219.0,
+   "kyun": "The screen was empty; no two photosystems joined by one path.",
+   "dekha": "khada"
+  },
+  {
+   "n": 32,
+   "haal": "adhoora",
+   "kab": 227.5,
+   "kyun": "The screen was empty; no PS II, chain and PS I in a line.",
+   "dekha": "khada"
+  }
+ ],
+ "sawaal": [
+  {
+   "n": 1,
+   "kya": "4.5s: PS I is written large, but what thing in the picture is PS I? I see nothing drawn."
+  },
+  {
+   "n": 2,
+   "kya": "12.0s: Where did PS I go, and why?"
+  },
+  {
+   "n": 3,
+   "kya": "16.5s: The ring for 'usi waqt' points at nothing; what is in it?"
+  },
+  {
+   "n": 4,
+   "kya": "21.0s: The reaction centre is named, but I cannot find any reaction centre drawn."
+  },
+  {
+   "n": 4,
+   "kya": "26.5s: What has 700 nm? I see no light or thing at that ring."
+  },
+  {
+   "n": 6,
+   "kya": "39.5s: 'doosra acceptor' points at the P700 word; is P700 the acceptor, or something else? I see no acceptor."
+  },
+  {
+   "n": 7,
+   "kya": "46.5s: Why does 700 nm lose an electron? It is a number, not a thing."
+  },
+  {
+   "n": 7,
+   "kya": "46.5s: No electron moves; from where to where does it go?"
+  },
+  {
+   "n": 8,
+   "kya": "48.0s: The scale is named but I cannot see any scale."
+  },
+  {
+   "n": 9,
+   "kya": "56.5s: What does the star mean?"
+  },
+  {
+   "n": 9,
+   "kya": "64.0s: Which acceptor? Nothing is drawn."
+  },
+  {
+   "n": 10,
+   "kya": "69.5s: Upar on what? There is no scale to see up or down."
+  },
+  {
+   "n": 11,
+   "kya": "78.5s: Part 10 said zyada negative, here greater = zyada positive; which is it?"
+  },
+  {
+   "n": 12,
+   "kya": "79.5s: Which sign? No number is shown."
+  },
+  {
+   "n": 13,
+   "kya": "91.5s: What has more energy? Nothing is drawn."
+  },
+  {
+   "n": 14,
+   "kya": "96.5s: What goes ahead, and to where?"
+  },
+  {
+   "n": 15,
+   "kya": "108.0s: Who gave the energy, and to whom?"
+  },
+  {
+   "n": 16,
+   "kya": "113.5s: I see no light coming in."
+  },
+  {
+   "n": 19,
+   "kya": "137.0s: If the car is the electron, what are the small hill and the track?"
+  },
+  {
+   "n": 20,
+   "kya": "144.0s: Why 'doosri' motor? I saw only one motor."
+  },
+  {
+   "n": 22,
+   "kya": "154.5s: Clue to what? I see nothing."
+  },
+  {
+   "n": 23,
+   "kya": "167.0s: Wire between what?"
+  },
+  {
+   "n": 24,
+   "kya": "168.5s: Which empty place? None is shown on PS I."
+  },
+  {
+   "n": 26,
+   "kya": "189.0s: Plastocyanin is named but I cannot see it or where it goes."
+  },
+  {
+   "n": 29,
+   "kya": "206.0s: Who loses an electron? Nothing is there."
+  },
+  {
+   "n": 30,
+   "kya": "218.0s: P700 poora points at '-1 e-'; how is P700 full if it has minus one electron?"
+  }
+ ],
+ "bina": []
+}
