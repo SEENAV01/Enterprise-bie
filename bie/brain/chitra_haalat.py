@@ -150,6 +150,37 @@ def flips(pid: str, kab: dict, film: str, shots: list, world: str, hain) -> tupl
     return out, opens
 
 
+def saath_ke(ghar: dict, film: str, shots: list) -> dict:
+    """{a world: {line: [its state]}} for the lines on which the writer said nothing and the same thing stands shut (open, limp) in another picture already. Two pictures of one thing, the leaf from outside and from inside, had their guard cells shut on one line and open on
+    the next (11.10.4 b, lines 19 and 20; 2 January 2027). ``ghar``: {world: {"naam": [its states' names, the first first], "hain": the states that were drawn, "kab": the writer's, "at": the names of its places}}. Two worlds go together in a state only when both call it
+    by the same name and have a place of the same name; a room's door that is shut shuts no leaf."""
+    nam = {w: {norm(n): k for k, n in enumerate(g.get("naam") or [], 1) if k == 1 or k in set(g.get("hain") or [])} for w, g in ghar.items()}
+    at = {w: {norm(x) for x in g.get("at") or []} for w, g in ghar.items()}
+    by = {w: {int(n): way for n, way in ((g.get("kab") or {}).get(film) or {}).items()} for w, g in ghar.items()}
+    now, out, mine, liya = {w: 1 for w in ghar}, {}, {norm(w): w for w in ghar}, set()      # ``liya``: worlds that stand in a state taken from another
+    for s in shots:
+        w = mine.get(norm(s.get("world")))
+        for n in (s.get("lines") or []) if w is not None else []:
+            said = by[w].get(int(n))
+            if not said:
+                if w in liya:
+                    out.setdefault(w, {})[int(n)] = [now[w]]
+                continue
+            now[w] = said[-1]
+            liya.discard(w)
+            name = next((x for x, k in nam[w].items() if k == said[-1]), None)
+            for v in ghar:
+                if v == w or not at[v] & at[w]:
+                    continue
+                if name in nam[v] and nam[v][name] != 1:
+                    now[v] = nam[v][name]
+                    liya.add(v)
+                elif said[-1] == 1 and next((x for x, k in nam[v].items() if k == now[v]), None) in nam[w]:      # it is as at first again, and so is the other
+                    now[v] = 1
+                    liya.add(v)
+    return out
+
+
 # ---- what the edit changed by the way ------------------------------------------------------------------------------------------
 FARAK, POORA = 14, 0.72            # a difference (of 255) that is a change and no grain; above this share of the picture it is another picture
 
