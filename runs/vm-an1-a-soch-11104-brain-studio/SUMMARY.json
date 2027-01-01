@@ -1,0 +1,232 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort low",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 12,
+   "usage": {
+    "input_tokens": 569548,
+    "output_tokens": 58490
+   },
+   "minutes": 8.3,
+   "problems": 59,
+   "reply": " the leaf (`CO₂ ka meter`) has scale abstract but stands in a cell world. So no card draws it, and it goes to a maker.\n- Some `tak` numbers are my own choice, each with a `chuna` reason: 6 stomata, 12 or 20 CO₂ beads, 70 drops. In 4a line 31, the \"100 drops\" comes from line 12 rather than that line."
+  },
+  {
+   "round": 1,
+   "turns": 45,
+   "usage": {
+    "input_tokens": 291209,
+    "output_tokens": 10795
+   },
+   "minutes": 1.4,
+   "problems": 2,
+   "reply": "nd entry, \"Patti ka cell\", for the cut-open world inside the leaf. Its parts are the cell wall, the liquid inside the cell and the enzymes, named as that world names them. The book only says here that wilting lowers metabolic activity. So this entry rests on that one sentence, not on a drawn figure."
+  },
+  {
+   "round": 2,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 314924,
+    "output_tokens": 677
+   },
+   "minutes": 0.2,
+   "problems": 1,
+   "reply": "used for the reaction and for growth is measured from that same total, and a bigger share means more water.\n- **`soch-h11-10-4b.json`, point 11.10.4-k3:** in the `kyun` for line 18, I dropped the word \"mudte\". It now says the guard cells swell with water and pull apart outward, which opens the pore."
+  },
+  {
+   "round": 3,
+   "turns": 2,
+   "usage": {
+    "input_tokens": 323882,
+    "output_tokens": 381
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": "`kyun`) for line 18 is now 20 words, under the 30-word limit. It keeps the same meaning: water makes the guard cells swell and move apart, so the pore opens; when the water goes, they come together and close it. Nothing else changed. I couldn't run a check myself, so BIE's next pass will confirm it."
+  }
+ ],
+ "film": "h11-10-4",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "",
+ "soch": {
+  "h11-10-4a": {
+   "lines": 39,
+   "ankahi": 9,
+   "pal": 63,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 7,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 5
+  },
+  "h11-10-4b": {
+   "lines": 41,
+   "ankahi": 2,
+   "pal": 69,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 4,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 1,
+   "notes": 4
+  },
+  "h11-10-4c": {
+   "lines": 28,
+   "ankahi": 1,
+   "pal": 50,
+   "maan": 2,
+   "chhupe": 0,
+   "kise": 3,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 5
+  },
+  "h11-10-4d": {
+   "lines": 42,
+   "ankahi": 1,
+   "pal": 66,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 2,
+   "notes": 7
+  }
+ },
+ "karo": {
+  "h11-10-4a": {
+   "naapne": 3,
+   "bane": 2,
+   "baaki": {
+    "4": [
+     "the voice names C₄, C₃ and it is written nowhere: give it as a dot with its naam, or a label"
+    ]
+   }
+  },
+  "h11-10-4b": {
+   "naapne": 4,
+   "bane": 2,
+   "baaki": {
+    "24": [
+     "'roka': a teer is asked for and none stands there: list it, with its card"
+    ],
+    "41": [
+     "'kam': 2 teer are asked for and none stand there: list each as a thing of its own"
+    ]
+   }
+  },
+  "h11-10-4c": {
+   "naapne": 0,
+   "bane": 0,
+   "baaki": {}
+  },
+  "h11-10-4d": {
+   "naapne": 4,
+   "bane": 3,
+   "baaki": {
+    "30": [
+     "'seedhe reaction ko kam': a teer is asked for and none stands there: list it, with its card",
+     "'poore paudhe': a teer is asked for and none stands there: list it, with its card"
+    ]
+   }
+  }
+ },
+ "jaan": {
+  "lines": 150,
+  "happening": 103,
+  "happening_percent": 68.7,
+  "still": 47,
+  "trips": 42,
+  "changes": 6,
+  "worlds": 23,
+  "worlds_flowing": 8,
+  "asks": 10,
+  "asks_by_action": 9,
+  "misaal": 13,
+  "kahani": 2,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 34,
+   "dikhna": 31,
+   "khulna-band": 20,
+   "bharna-khaali": 16,
+   "chamakna": 14,
+   "roop badalna": 12,
+   "ginna": 7,
+   "ghoomna": 3,
+   "tootna": 3,
+   "dhoondhna": 2,
+   "mitna": 2,
+   "naapna": 2,
+   "bas dikhana": 1,
+   "failna": 1,
+   "le jaana": 1,
+   "pakadna-chhodna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 4,
+ "lines": 150,
+ "films": [
+  "h11-10-4a",
+  "h11-10-4b",
+  "h11-10-4c",
+  "h11-10-4d"
+ ],
+ "gehra": {
+  "cards": 46,
+  "kyun": 12,
+  "kept": 0,
+  "calls": 9,
+  "gehre": 12,
+  "pehli_nazar": {
+   "sahi": 41,
+   "kachcha": 5,
+   "galat": 0
+  },
+  "badle": 5,
+  "vivaad": [],
+  "giraye": 0
+ },
+ "shabd": {
+  "words": 154,
+  "english": 150,
+  "calls": 1
+ },
+ "usage": {
+  "input_tokens": 2916483,
+  "output_tokens": 109314
+ },
+ "minutes": 16.4,
+ "kachcha": {
+  "h11-10-4a": [
+   3,
+   2
+  ],
+  "h11-10-4b": [
+   4,
+   2
+  ],
+  "h11-10-4d": [
+   4,
+   3
+  ]
+ }
+}
