@@ -47,6 +47,7 @@ PHIR = """BIE's code read {work}/chitra.json and found this; correct the file, c
 {problems}"""
 
 
+NAHI_BANTI = ("kan", "anu", "abstract")           # the sizes of thing that no painter is asked for
 KOI_NAHI = ("kan", "anu", "koshika", "dharti", "antariksh", "abstract")      # the sizes of world in which nobody stands
 
 
@@ -95,6 +96,8 @@ def maang(films: dict, pal: dict | None = None) -> dict:
             here = rows.get(norm(world)) or {}
             row["people"] = row["people"] and str(here.get("scale")) not in KOI_NAHI
             row["_jagahen"] += [norm(x) for x in here.get("jagahen") or []]
+            things = {norm(t.get("naam")) for t in shadow.get("vastu_kosh") or [] if isinstance(t, dict) and str(t.get("scale")) not in NAHI_BANTI}
+            row["_jagahen"] += [norm(c) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for c in r.get("cheezein") or [] if norm(c) in things and norm(c) != norm(world) and not actor(c)]      # a thing that a line has in this place is painted here, though a closer look at it is a world of its own (the bell jars on Ingenhousz's table, 11.2: the order left them out, and two lines carried nothing)
             row["jagah"] = row["jagah"] or "; ".join(x for x in (", ".join(map(str, here.get("jagahen") or [])), str(here.get("cheezon_ki_jagah") or ""), str(here.get("misaal_ka_mel") or "")) if x)
             row["_khep"] = [*row.get("_khep", []), *khep.apni(here, shadow.get("vastu_kosh") or [], [[{"n": n, "bol": "", "pal": (pal or {}).get(film, {}).get(str(n)) or []} for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) for n in [int(r.get("n") or 0)]]])]
             row["bol"] += [str(lines[int(r["n"]) - 1]["roman"]) for r in shadow.get("lines") or [] if norm(r.get("duniya")) == norm(world) and 0 < int(r.get("n") or 0) <= len(lines)]
