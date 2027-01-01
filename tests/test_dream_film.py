@@ -643,7 +643,12 @@ class TheSubtitleBesideThePath(unittest.TestCase):
                         const p = el('div', 'path'); p.textContent = 'Gaon ki chakki'; st.appendChild(p);
                         const box = text => { $('sub').textContent = text; pathClear(); const r = $('sub').getBoundingClientRect(), q = p.getBoundingClientRect(), em = parseFloat(getComputedStyle($('sub')).fontSize);
                           return {left: r.left, right: r.right, lines: Math.round((r.height - .5 * em) / (1.35 * em)), clear: q.right < r.left || q.bottom < r.top}; };
-                        return [box('The water turns the wheel.'), box('The wheel turns slower because there is less water in the canal now, and so the stone above it grinds fewer grains in an hour than it did before the summer.'), box('The water turns the wheel.')]; }""")
+                        // as long as makes three lines of it between two equal margins and two in all the width that is left, whatever letters this machine has
+                        const words = 'The wheel turns slower because there is less water in the canal now and so the stone above it grinds fewer grains in an hour than it did before the summer came'.split(' '), probe = el('span', '');
+                        $('sub').textContent = 'x'; probe.style.cssText = 'position:absolute;white-space:nowrap;font:' + getComputedStyle($('sub')).font; $('stage').appendChild(probe);
+                        const em = parseFloat(getComputedStyle($('sub')).fontSize), at = p.getBoundingClientRect().right, want = (1280 - 2 * (at + 10) - 1.6 * em) + (1280 - at - 16 - 1.6 * em);
+                        let text = ''; for (let i = 0; probe.getBoundingClientRect().width < want; i++) { text = (text + ' ' + words[i % words.length]).trim(); probe.textContent = text; } probe.remove();
+                        return [box('The water turns the wheel.'), box(text), box('The water turns the wheel.')]; }""")
                     browser.close()
             except Exception as exc:                      # no browser here
                 self.skipTest(f"no browser: {type(exc).__name__}")
