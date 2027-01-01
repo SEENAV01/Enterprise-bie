@@ -9312,6 +9312,84 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 12:24 · A small reader that says whether the book says it (research register; a ready model measured, nothing trained)
+
+1. **Problem.** A wrong line of a script ("the stomata gain K⁺" for "lose") is found today by an AI that reads everything again. Navin, 1 January, 11:18 and 12:12: move that to code as far as it goes; "scuence ke daavo ki jaanch yaani verification ai ke review wala hissa jiski capability code ko dene ki soch rahe the".
+2. **Objective.** Each line of a script set against the book's own sentences, at script time, at no cost; only what it doubts goes to an AI.
+3. **Existing.** `gawah.py` (a number or a name has its witness), `paimana.py` (scales), the reviewer's AI.
+4. **Baseline.** None of these reads a sentence's sense.
+5. **References.** Natural language inference: a model says of two sentences whether one follows from the other, goes against it, or neither. `cross-encoder/nli-deberta-v3-base` (Apache-2.0; trained by its makers on SNLI and MultiNLI), 184 M weights, revision 6c749ce3.
+6. **Hypothesis.** Ready as it is, it tells a right line from one with a single fault.
+7. **Prototype and measure.** 30 lines of the passed scripts of 11.10.4 and 11.7.2 (their English), those that code could lay beside the book's sentences on the same thing, and 56 made wrong from them by code (who for whom, a name, a number, not, some for all, the opposite). Each is read beside the four nearest of the book's 573 sentences. Only our own lines: no evaluation material of Astra's.
+8. **Measured.** One second a line on one CPU, ₹0.
+
+| Rule | Wrong lines caught | Right lines accused |
+| --- | --- | --- |
+| it does not follow from the book (entailment under 0.5) | 43 of 56 | 11 of 30 |
+| it goes against the book (contradiction over 0.9) | 30 of 56 | 3 of 30 |
+
+   By kind, caught by the first rule: not 12 of 15, the opposite 8 of 10, a number 7 of 10, who for whom 6 of 10, a name 7 of 8, some for all 3 of 3.
+9. **Why it failed, where it did (each one read).** Of the 11 accused, most had no right sentence beside them (the nearest four by words were on another thing), or are no claim of the book at all ("From this you may feel the answer is simple"). Of the 13 missed, most are lines of two or three claims of which one was spoilt: the model goes by the larger part.
+10. **Limits.** 30 and 56 lines of one chapter; faults made by code are cleaner than a writer's. Good enough to point, not to judge.
+11. **Next, still without training:** one claim at a time (the slips already hold who, what, whom and which way), the figure's words among the book's sentences, and numbers and names compared by code, not by the model. Training it on pairs made from the book by code needs Navin's yes, and is asked for only if this does not do. What a Claude wrote is never training material.
+
+**Also: a test of the gates that hung on a machine's letters.** PR #724's canonical gate failed in `test_dream_film` (the long subtitle took three lines, not two). The film is right; the test's sentence was of a fixed length, and the gate's machine has wider letters (the same failure comes here with DejaVu Sans). The test now makes its sentence as long as the letters there need; it holds in five typefaces.
+
+## 1 January 2027, 11:57 · What is read on the screen is English (`parda_bhasha`)
+
+- **Navin, 1 January, 11:01:** "meri aawaj ke sath production,instant dubbingke sath ,screen notes mein text english mein".
+- **Built.** A film is made as before, with the words of its form: by these code finds its things and the voice's words. When its page is written, each text that is read (names, labels, boxes, a board's lines, questions, big words, a told world's parts) is put into the screen's language from one list. A question that
+  is a whole line is read as the line under it. What the list lacks stays as it is and is named in the build's report.
+- **Measured.** A film of 31 to 46 lines has 27 to 30 such texts; heading 11.10.4 (150 lines, four films) has 74: one message to the writer for all of them, about two thousand letters. Three finished films were put into English in the workspace, with Claude's own words for the test ("Claude's sample, not BIE output"),
+  in under a second each and with nothing built again: the same way will serve any other language of the screen.
+- **Seen in it:** an English name longer than the Hindi one lies over a number ("coming down" on the scale's 30); the film's look finds that, and the writer is told to stay as short as what stands there. Not built: the notes in English; the voice in another language (a told film's words have their moments by the voice).
+- **Maturity:** IMPLEMENTED, with tests.
+
+## 1 January 2027, 11:50 · Boxes that lead to one another (`shaakha`, card `naap.kadi`)
+
+- **Problem.** The line that sums up a cause and its two ways ("water stress do raaston se rokta hai ...") is in every subject, and BIE drew it as boxes one under another, each leaving to make room for the next. Of the blind film's 41 lines four are such, and none of them was understood.
+- **Built.** Which box leads to which is read from the form's own words ("water stress se pehli shaakh", "dono shaakhon ke teer ... par") or told by a new card that the writer names with two boxes only; code ranks them, places them (a ring where they lead back to the first), and grows each arrow on its
+  word. No picture and no AI.
+- **Tried** on the forms there are: 11.10.4 b (all four lines drawn by code, nothing left over) and d. Seen in the workspace in the film player's own drawing. The boxes of an equation (2.4 a) and the twelve of the book's Figure 11.8 have no such words, and stay as they were; a figure of the book needs its own
+  places, which is not built.
+- **Maturity:** IMPLEMENTED, with tests.
+
+## 1 January 2027, 11:42 · The states of a heading's pictures (`chitra_haalat`)
+
+- **Problem.** The entry below: a heading's pictures, drawn once for all its films, made a film four times as fast and took its understanding from 15 lines to 7 of 41, for a pore that is always open cannot shut. How much of a book is that? Counted on heading
+  11.10.4 (150 lines, 19 pictures): 45 lines say that the painted thing itself opens, droops, fills or dries, in 10 of the worlds.
+- **Ways weighed.** A grid of four states in one picture (what the film's own maker had ordered): each state at a quarter of the size, always four, and the pot and the wall a little different each time. A thing bent by code: a leaf perhaps, a guard cell or a tyre not.
+  Chosen: each state is an edit of the first picture, at its full size, as many as the lines need; the studio's image service has taken a picture to edit since 1 December.
+- **What an edit gets wrong, and the answer by code.** An image model draws the whole picture again. So all that is not near a real difference is taken back from the first picture, in its own light (`jodo`). Tried on five pairs of states that BIE had drawn (plant, leaf
+  surface, pot, cell, tyre): 8 to 36 % of the picture is new, the rest is the first picture to the last dot.
+- **A gain by the way.** The frames between two states are drawn only for the part that differs (`badla_hissa`): they took 17 of the 60 minutes of the blind film, whole frames each time. Expected: a few minutes; to be measured.
+- **Also.** The writer says once, for all films, which state stands from which line on (one message, in the session that wrote the orders); eyes look at each state beside the first ("is the change seen at a glance?") and say where a thing now lies, so a name is on the
+  leaf where it hangs; a state that cannot be seen is drawn once more with the reason, then left out.
+- **Tried on the film of 11.10.4 b** with a pore that Claude shut by hand ("Claude's sample, not BIE output"): the picture changed on the words of lines 14 and 17 and stood shut where the lines say so. And it showed a fault that had been there all along: vapour
+  streamed out through the shut pore. A state can now say that what goes on behind the lines does not go on in it. A cloud for "the old idea" had been painted into the sky: a thought is BIE's own to draw, and is no longer ordered.
+- **Maturity:** IMPLEMENTED, with tests. The next run is the same heading: its pictures are kept, only their states are asked for and drawn; then its film again, looked at by the same eyes.
+
+## 1 January 2027, 11:25 · A heading BIE had never met, made by BIE alone; and the lines that told nothing shown anew (`sudhaar`, `tasveer_karo`)
+
+- **The question.** Everything of the last week was built on headings that had been looked at line by line. What does BIE do alone with one it has never met? Heading 11.10.4 "Water" (Biology 11, 150 lines, four films), each step laid as BIE's own list names it, nothing mended on the way. One film of it (part b, 41 lines).
+- **The steps:** what is to be seen on each word 16.4 minutes; the slip 6.3; twenty pictures for all four films 18.0 (22 drawn, 19 taken, looked at: good); the film. It was made twice, the first time through a mistake of Claude's (laid before the pictures were there, so that it had its own drawn):
+
+  | | own pictures, each in four states | the heading's pictures, one state each |
+  | --- | --- | --- |
+  | minutes | 60.4 | 15.9 |
+  | tokens, million | 16.5 | 2.8 |
+  | lines understood with the sound off (of 41) | 15 | 7 |
+
+- **Read:** to prepare a heading's pictures once makes its film four times as fast and six times as cheap; and it took from it what it needs most. A pore that is always open cannot shut on its word. The states of a thing have to be ordered with the heading (next entry).
+- **The same eyes on other kinds of film:** a told chain (11.7.2 b) 20 of 31 lines, a numerical by the measuring worlds (2.4 g) 34 of 46. The painted film is the weakest of BIE's by far.
+- **What was wrong in it, by kinds (41 lines looked at):** the wrong thing lit, or a scrap of it; "less" and "stopped" shown as a thing that comes; words that stand in the air or outlive their line; a length where an area is meant; a change that comes on no word. Code had guessed each from free words.
+- **Experiment.** Problem: the guesses. Baseline: 15 of 41. Hypothesis: one who did not understand says best what was missing; given his sentence, the maker writes the line in a few exact words and code does just that. What the form lacked for a painting was built first (a number of things that changes, what becomes of a thing that goes, things that become others, the drawn states, what presses on its wall, a place that no map has). Related work: a repair that is told where a film failed mends 78 % in one try (OmniManim, arXiv 2605.15585, its own measure); a model that judges its own answer is not to be trusted (survey, arXiv 2603.04445), so the one who looks is not the one who made it.
+- **Tried in the workspace** with a form written by Claude for 22 of the 26 lines ("Claude's sample, not BIE output"): each new word of the form does on the page what it says. Not measured yet: BIE's own maker, and the same eyes before and after. That is the next job (the same film gone on from), and the number decides.
+- **Cost of the step, expected:** one message of 24 thousand letters in place of thirteen readings of BIE's own code (the plan of the first film: 9.9 million tokens).
+- **Also in this change:** a picture is looked at while the next is drawn; a picture that lacks only its two levels of water is kept after the second try; a long line under the film takes the width beside the place's name. The MP4's mended clock is proven on the studio machine: 7.1 and 4.0 minutes, no empty stretch.
+- **Physics 2.4 g, V2 (job ph35-c, 12.4 minutes, 1.0 million tokens):** with what its first film had taught (TG-202 to TG-209) the one who watches without the voice understood 44 of its 46 lines; 34 before. Looked at whole by Claude, all 46 lines. Left over: line 12's bar stands far from the scale it measures on; line 21's "a = 0" did not say that it is only supposed (TG-215); names of dots that stay (TG-216); an acceleration that never changes still ran through two values in a fifth of a second (TG-206, now at once). The film went to Navin with this list.
+- **Maturity:** IMPLEMENTED, with tests. No run of BIE's has used it yet.
+
 ## 1 January 2027, 09:00 · The first Physics film seen whole, and what its eye asks (film 2.4 g, 46 lines), and the cloud of a wrong thought
 
 - **Seen:** all 46 lines of film 2.4 g in its own place, from the MP4 rendered with the mended clock (branch jaan83). The sum is right, each number comes when it is said, and the ball, the scale and the board say the same. It went to Navin as a test film (08:45); no verdict yet.

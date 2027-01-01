@@ -797,14 +797,20 @@ def samao(x: float, size: float, room: dict) -> tuple:
 DAAYEIN, BAAYEIN = "_daayein", "_baayein"      # how far a standing line's lanes reach at its right, and the room its numbers and its way need at its left
 
 
-def kataar(out: list, sirf=None, lines: list = ()) -> dict:
+def kataar(out: list, sirf=None, lines: list = (), hadd: list = ()) -> dict:
     """Where the things on a number line stand beside one another, for those of them that share the picture (``sirf``; all of them when
     it is not given): {thing: what changes}. On a line that stands up the way gone, the arrows, the bars and outermost the names of the
     marks are side by side at its right; on one that lies, the names of the marks are above its arrows. None lies on another.
     ``lines``: what is seen on each line of the voice: two things that are never seen together may have one place, so that a ball's
-    velocity is beside its ball and not at the far end of the picture (2.4h line 25)."""
+    velocity is beside its ball and not at the far end of the picture (2.4h line 25). ``hadd``: on each of those lines from what height to what height of the line a bar or an arrow goes: one that ends where another begins has the same place, so that
+    25 m and 20 m stand on each other beside the 45 m, and a bar that measures on the scale stands next to it and not at the far side of the picture (2.4 g lines 12 and 31)."""
     new: dict = {}
     together = lambda a, b: not lines or any(a in s and b in s for s in lines)
+    def takraye(a, b):
+        """Whether two things on an upright line are ever seen together at one height of it."""
+        if not lines or len(hadd) != len(lines):
+            return together(a, b)
+        return any(a in s and b in s and (a not in h or b not in h or min(h[a][1], h[b][1]) - max(h[a][0], h[b][0]) > 1e-6) for s, h in zip(lines, hadd))
     name = lambda x: str(x["maan"].get("naam") or "")
     here = lambda x: sirf is None or x["naam"] in sirf
     for line in (x for x in out if x["card"] == "naap.rekha"):
@@ -838,7 +844,7 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
             its = [v for k, v in upto.items() if any(together(k, a) for a in who)]
             at = min(13.0, max(its)) if its else 3.4 if any(x["card"] == "naap.bindu" and any(together(x["naam"], a) for a in who) for x in on) else 0.6
             for _ in placed:
-                on_it = [q for q in placed if q[1] < at + wide - 1e-9 and at < q[2] - 1e-9 and any(together(a, b) for a in who for b in q[0])]
+                on_it = [q for q in placed if q[1] < at + wide - 1e-9 and at < q[2] - 1e-9 and any(takraye(a, b) for a in who for b in q[0])]
                 if not on_it:
                     break
                 at = max(q[2] for q in on_it)
@@ -849,12 +855,12 @@ def kataar(out: list, sirf=None, lines: list = ()) -> dict:
         for x in faasle:
             if lane(x) not in lanes:
                 its = [y for y in faasle if lane(y) == lane(x)]
-                lanes[lane(x)] = round(jagah([y["naam"] for y in its], 5 + 1.2 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in its))) + 1.2, 2)
+                lanes[lane(x)] = round(jagah([y["naam"] for y in its], 7.5 + 1.2 * min(28, max(len(name(y)) + len(str(y["maan"].get("ikai") or "")) + 6 for y in its))) + 1.2, 2)
         ek_kataar: dict = {}
         for x in (x for x in on if x["card"] == "naap.patti"):
             base = re.sub(r" gap \d+$", "", x["naam"])      # the gaps of one way stand one over another
             if base not in ek_kataar:
-                ek_kataar[base] = round(jagah([y["naam"] for y in on if y["card"] == "naap.patti" and re.sub(r" gap \d+$", "", y["naam"]) == base], 4 + 1.35 * min(14, len(name(x)) + 6)) - 1.1, 2)
+                ek_kataar[base] = round(jagah([y["naam"] for y in on if y["card"] == "naap.patti" and re.sub(r" gap \d+$", "", y["naam"]) == base], 4 + 1.35 * min(14, len(name(x)) + 6)) - 0.1, 2)
             new[x["naam"]] = {"hat_x": ek_kataar[base]}
         for x in arrows:
             if lane(x) not in lanes:
@@ -898,7 +904,7 @@ def mandal(needs: list, naya: list = (), kism: dict | None = None) -> list:
     return out
 
 
-def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = "neela", sab: list = (), har: list = ()) -> tuple:
+def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = "neela", sab: list = (), har: list = (), hadd: list = ()) -> tuple:
     """(the world, [for each stretch {thing: what changes in its place and size}]). ``stretches``: [(things that stand by
     themselves, the room kept at the head)]; ``sab``, ``har``: all that is seen in each, and on each of its lines. A thing's own place is the first it stands in; a later one is how far it moves."""
     lib = vastu.film_cards()
@@ -916,7 +922,7 @@ def baithao(cheezein: list, model: dict | None, stretches: list, tasveer: str = 
             seat = own[x["naam"]]
             x.update(x=seat["hat_x"], y=round(seat["hat_y"] / vastu.HIGH * 100, 2), maan=dict(x["maan"], **{k: v for k, v in seat.items() if k in THAUR}))
     now = {naam: dict(seat) for naam, seat in own.items()}
-    beside = [kataar(base["cheezein"], set(sab[i]), har[i] if i < len(har) else ()) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
+    beside = [kataar(base["cheezein"], set(sab[i]), har[i] if i < len(har) else (), hadd[i] if i < len(hadd) else ()) if i < len(sab) and sab[i] is not None else {} for i in range(len(stretches))]      # and what stands on a number line, beside what shares it then
     rooms: dict = {}
     for i, (one, spec) in enumerate(zip(beside, specs)):     # its lanes ran out of the picture (2.4h line 19): it stands farther left while they do
         for naam in [k for k, v in one.items() if DAAYEIN in v]:

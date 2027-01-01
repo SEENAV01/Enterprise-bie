@@ -106,6 +106,20 @@ def model_path() -> Path:
     return Path(hf_hub_download(MODEL_REPO, MODEL_FILE, revision=REVISION))
 
 
+def badla_hissa(a_path, b_path, kinara: float = 0.04) -> tuple | None:
+    """(left, top, right, bottom), in parts of the picture, of all that two states of one picture do not share (bie/brain/chitra_haalat.py puts the rest back as it was): only this much is drawn between them, which takes a fraction of the time. None for
+    two frames that differ all over."""
+    import numpy as np
+    from PIL import Image
+    x, y = (np.asarray(Image.open(p).convert("RGB").resize((480, 270), Image.BOX), dtype=np.float32) for p in (a_path, b_path))
+    far = np.abs(x - y).max(axis=2) > 6
+    if not far.any():
+        return None
+    rows, cols = np.where(far.any(axis=1))[0], np.where(far.any(axis=0))[0]
+    box = tuple(float(v) for v in (max(0.0, cols[0] / 480 - kinara), max(0.0, rows[0] / 270 - kinara), min(1.0, (cols[-1] + 1) / 480 + kinara), min(1.0, (rows[-1] + 1) / 270 + kinara)))
+    return box if (box[2] - box[0]) * (box[3] - box[1]) < 0.6 else None
+
+
 def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_max: float = SMOOTH_MAX,
           trusted: tuple = ()) -> dict:
     import numpy as np
@@ -123,17 +137,22 @@ def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_m
     for a_path, b_path in zip(frames, frames[1:]):
         pair, gap, face = f"{Path(a_path).stem}|{Path(b_path).stem}", jump(a_path, b_path), face_jump(a_path, b_path)
         a, b = load(a_path), load(b_path)
+        box = badla_hissa(a_path, b_path)
         if far_apart(gap, face, smooth_max=smooth_max) and pair not in trusted:   # FILM would melt them: a cut
             done[f"{a_path}|{b_path}"], report[pair] = [], {"jump": gap, "face": face, "how": "cut"}
             continue
-        report[pair] = {"jump": gap, "face": face, "how": "film"}
+        report[pair] = {"jump": gap, "face": face, "how": "film", **({"hissa": [round(v, 2) for v in box]} if box else {})}
         h, w = a.shape[2], a.shape[3]
-        pad = lambda x: torch.nn.functional.pad(x, (0, (-w) % 64, 0, (-h) % 64), mode="replicate")
+        x0, y0, x1, y1 = (int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)) if box else (0, 0, w, h)
+        whole, a, b = a, a[:, :, y0:y1, x0:x1], b[:, :, y0:y1, x0:x1]      # two states of one picture (bie/brain/chitra_haalat.py) differ in a part of it: only that is drawn between them
+        ch, cw = y1 - y0, x1 - x0
+        pad = lambda x: torch.nn.functional.pad(x, (0, (-cw) % 64, 0, (-ch) % 64), mode="replicate")
         a, b = pad(a), pad(b)
         files = []
         with torch.no_grad():
             for k in range(1, n + 1):
-                mid = net(a, b, torch.tensor([[k / (n + 1)]], dtype=torch.float32))[0, :, :h, :w]
+                mid = whole[0].clone()
+                mid[:, y0:y1, x0:x1] = net(a, b, torch.tensor([[k / (n + 1)]], dtype=torch.float32))[0, :, :ch, :cw]
                 image = Image.fromarray((mid.clamp(0, 1).permute(1, 2, 0).numpy() * 255).astype("uint8"))
                 target = out / f"{Path(a_path).stem}__{Path(b_path).stem}-{k:02d}.webp"
                 image.save(target, "WEBP", quality=74)

@@ -41,9 +41,10 @@ def _p(base: Path, value) -> Path:
     return path if path.is_absolute() else base / path
 
 
-def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12) -> dict:
+def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: float | None = None) -> dict:
     """The key frames in turn with the in-between frames from each to the next (a pair backwards plays its frames
-    backwards: a head that turns and turns back), the first and last key held longest, so the whole lasts the line."""
+    backwards: a head that turns and turns back), the first and last key held longest, so the whole lasts the line.
+    ``par``: the second at which the voice says that it changes: until then the first stands, and it goes to the last without a stop (1 January 2027: a change came in the middle of its line, whatever word that was)."""
     frames, index, order = [], {}, []
 
     def at(path):
@@ -57,8 +58,10 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12) -> dict:
         return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
     moving = sum(len(mid(a, b)) for a, b in zip(keys, keys[1:]))
     hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
+    first = None if par is None or len(keys) < 2 else max(2, min(round(par * fps), round(dur * fps) - moving - 2 * len(keys)))
     for i, key in enumerate(keys):
-        order += [at(key)] * (hold if i in (0, len(keys) - 1) else max(2, hold // 2))
+        last = i == len(keys) - 1
+        order += [at(key)] * (hold if first is None and (i == 0 or last) else max(2, hold // 2) if first is None else first if i == 0 else max(2, round(dur * fps) - len(order)) if last else 2)
         if i + 1 < len(keys):
             order += [at(f) for f in mid(key, keys[i + 1])]
     return {"frames": frames, "order": order, "fps": fps, "overlay": False}
@@ -112,7 +115,7 @@ def dark_ink(film: dict, paths: dict) -> int:
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
-    from bie.brain import studio, studio_film, studio_voice, uchharan
+    from bie.brain import samay, studio, studio_film, studio_voice, uchharan
     base = spec_path.resolve().parent
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     out = _p(base, spec.get("out") or "out")
@@ -239,7 +242,9 @@ def build(spec_path: Path) -> dict:
     for key, frames in (spec.get("flips") or {}).items():
         sid, k = key.split("|")[0], int(key.split("|")[1])
         if (sid, k) in seconds:
-            clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri)
+            on, line = str((spec.get("flip_par") or {}).get(key) or ""), next((s["sentences"][k] for s in film["shots"] if s["id"] == sid), {})
+            text = samay.Bola.of(line.get("roman", ""), line.get("voice") or "")
+            clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None)
 
     # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
     # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.
@@ -276,6 +281,10 @@ def build(spec_path: Path) -> dict:
                                    clips=clips, formulas=rendered, stages=stages)
     if peeche:
         data["hisse"] = {**(data.get("hisse") or {}), **peeche}
+    parda = {}
+    if spec.get("parda"):                                # what is read on the screen, in the screen's language (bie/brain/parda_bhasha.py): the last thing before the page is written
+        from bie.brain import parda_bhasha
+        parda = parda_bhasha.lagao(data, json.loads(_p(base, spec["parda"]).read_text(encoding="utf-8")), {str(s.get("text")): str(s.get("en") or "") for sh in data["shots"] for s in sh["sentences"]})
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
@@ -288,6 +297,7 @@ def build(spec_path: Path) -> dict:
               "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems + stage_problems,
               "missing": studio_film.missing_pictures(film, images) + studio_film.missing_stages(film, stages), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               **({"jagah_peeche": {"bane": sorted(peeche), "nahi": no_place}} if peeche or no_place else {}),
+              **({"parda": parda} if parda else {}),
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
               # a chain's world and a thing on its way, looked at from their own clocks with the sound off (``ghatna_kahani.teen_pal``, ``patri.jaanch``): what a line tells and the eye would not see, and an answer seen before its question

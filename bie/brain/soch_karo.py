@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_badal, soch_film, vastu, zameen
+from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -1901,6 +1901,33 @@ def saath_saath(spec: dict, got: dict, rows: list, sab: bool = False) -> list:
     return out
 
 
+def unchaiyan(spec: dict, got: dict, rows: list) -> list:
+    """For each line from what height to what height each bar and each arrow between two heights goes on its upright number line: {thing: (from, to)}, over all that it is on that line."""
+    world, out = vastu.things(spec), []
+    def ab(x):
+        m = x["maan"]
+        if x["card"]["id"] == "naap.patti":
+            a, b = float(m.get("shuru") or 0), float(m.get("shuru") or 0) + float(m.get("lambai") or 0)
+        elif x["card"]["id"] == "naap.teer" and "se_par" in m and not m.get("sire_par"):
+            a, b = float(m.get("se_par") or 0), float(m.get("se_par") or 0) + float(m.get("maan") or 0)
+        else:
+            return None
+        return min(a, b), max(a, b)
+    for row in rows:
+        here: dict = {}
+        def dekho():
+            for k, x in world.items():
+                if x["maan"].get("dikhe") and (q := ab(x)):
+                    here[k] = (min(q[0], here[k][0]), max(q[1], here[k][1])) if k in here else q
+        for e in got.get(str(row["n"])) or []:
+            if e.get("badlo") and e.get("maan"):
+                vastu.change(world, e["badlo"], e["maan"])
+                dekho()
+        dekho()
+        out.append(here)
+    return out
+
+
 def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = ()) -> dict:
     """One measuring world: {"vastu", "n": {line: entries}, "baaki": {line: [why]}}. It is walked twice: once to know which
     things ever stand together, and then with the picture set for those alone."""
@@ -1913,13 +1940,13 @@ def ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict,
         return {"vastu": {"tasveer": "neela", "cheezein": []}, "n": {}, "baaki": {int(r["n"]): list(dict.fromkeys(f"{k}: {v}" for k, v in chhoda.items())) for r in rows}}
     got = _ek_duniya(naam, things, rows, texts, soch_form, model, points)
     if sum(not x.get("par") for x in got["vastu"]["cheezein"]) > 1 or any(soch_film.khadi(x) for x in got["vastu"]["cheezein"]):
-        got = _ek_duniya(naam, things, rows, texts, soch_form, model, points, saath_saath(got["vastu"], got["n"], rows), saath_saath(got["vastu"], got["n"], rows, True))
+        got = _ek_duniya(naam, things, rows, texts, soch_form, model, points, saath_saath(got["vastu"], got["n"], rows), saath_saath(got["vastu"], got["n"], rows, True), unchaiyan(got["vastu"], got["n"], rows))
     for n, why in got["baaki"].items():                  # a thing that was left out: why, and not that it is not there
         got["baaki"][n] = list(dict.fromkeys(next((f"{k}: {v}" for k, v in chhoda.items() if w.endswith(f": {k} is not among this world's things")), w) for w in why))
     return got
 
 
-def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = (), needs: list | None = None, sab: list | None = None) -> dict:
+def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict, model: dict | None, points: list = (), needs: list | None = None, sab: list | None = None, hadd: list = ()) -> dict:
     points_ka: dict = {}
     khinchi: set = set()                                 # the graphs whose axis a line has drawn in
     naye = {x["naam"]: x["jaisa"] for x in things if x.get("jaisa")}      # a second thing's curve, and the one whose place it takes
@@ -2037,7 +2064,7 @@ def _ek_duniya(naam: str, things: list, rows: list, texts: list, soch_form: dict
     else:
         point = [points[int(r["n"]) - 1] if 0 < int(r["n"]) <= len(points) else "" for r in rows]
         cuts = [c for c in soch_film.mandal(needs, [i for i in range(1, len(rows)) if point[i] != point[i - 1]], {x["naam"]: x["card"] for x in cheezein}) if c[2]]
-        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], zamin, sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else ())
+        spec, set_ = soch_film.baithao(cheezein, model, [(c[2], head(rows[c[0]:c[1]])) for c in cuts], zamin, sab=[frozenset().union(*(sab[k] for k in range(c[0], c[1]))) for c in cuts] if sab else (), har=[[sab[k] for k in range(c[0], c[1])] for c in cuts] if sab else (), hadd=[[hadd[k] for k in range(c[0], c[1])] for c in cuts] if hadd else ())
         seats = {next((int(r["n"]) for r in rows[c[0]:c[1]] if r.get("pal")), 0): s for c, s in zip(cuts, set_)}
     world = vastu.things(spec)                          # it goes along with the lines only to read names and the last values
     owner = {x["naam"]: x.get("gati") or "" for x in cheezein}
@@ -3675,6 +3702,36 @@ def jhat(lines: dict, things: list, kiska: dict, model: dict | None) -> None:
                 e["jhat"] = 1
 
 
+def naya_raasta(lines: dict, things: list) -> None:
+    """The dots on a way go when the way is gone anew: "jaate hue" and "aate hue" stood by the ball for twelve more lines, which were about its arrow, its signs and its turning (2.4 g). A dot that a later line speaks of comes back with it."""
+    ways = {x["naam"]: x.get("par") for x in things if x.get("card") == "naap.raasta"}
+    dots = {x["naam"]: x for x in things if x.get("card") == "naap.bindu" and (x.get("maan") or {}).get("naam") and "kshan" in (x.get("maan") or {}) and not x.get("chaal")}
+    shown, hidden, upto = {k for k, x in dots.items() if x["maan"].get("dikhe", 1)}, set(), {}
+    for n in sorted(lines, key=int):
+        own, said = lines[n], set()
+        for e in own:
+            said |= {str(e.get(k) or "").split(":")[0] for k in ("badlo", "chamke", "par", "kaato", "tak")}
+        for k in sorted(hidden & said):
+            e = next(e for e in own if k in {str(e.get(q) or "").split(":")[0] for q in ("badlo", "chamke", "par", "kaato", "tak")})
+            if (e.get("maan") or {}).get("dikhe") is None:
+                own.insert(own.index(e), {"badlo": k, "maan": {"dikhe": 1}, "shabd": e.get("shabd", "")})
+            hidden.discard(k)
+        more = []
+        for i, e in enumerate(own):
+            maan = e.get("maan") or {}
+            if e.get("badlo") in dots and "dikhe" in maan:
+                (shown.add if maan["dikhe"] else shown.discard)(e["badlo"])
+            if e.get("badlo") in ways and isinstance(maan.get("tak"), (int, float)):
+                was, upto[e["badlo"]] = upto.get(e["badlo"]), float(maan["tak"])
+                if was is not None and upto[e["badlo"]] < was:
+                    gone = [k for k in sorted(shown) if k not in said and dots[k].get("par") == ways[e["badlo"]] and upto[e["badlo"]] <= float(dots[k]["maan"]["kshan"]) <= was]
+                    more += [(i + 1, {"badlo": k, "maan": {"dikhe": 0}, "shabd": e.get("shabd", "")}) for k in gone]
+                    shown -= set(gone)
+                    hidden |= set(gone)
+        for at, e in reversed(more):
+            own.insert(at, e)
+
+
 def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, points: list = ()) -> dict:
     """The film's fixed form for its measuring worlds: {"karo": bie.karo/1, "bane": [lines code wrote whole], "baaki":
     {line: [what is left for a maker]}, "naapne": how many lines stand in such worlds}."""
@@ -3694,15 +3751,21 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         if not said.get(name):
             baaki.update({int(r["n"]): [f"{name}: its things are not listed (saamaan)"] for r in rows})
             continue
+        bina, unki = shaakha.alag(said[name], rows)
         try:
-            got = ek_duniya(name, said[name], rows, texts, soch_form, model, points)
+            got = ek_duniya(name, bina, unki, texts, soch_form, model, points)
         except Exception as exc:                         # a world code cannot draw must not take the other worlds, or the writer's hour, with it (ph28 stopped so, 28 December 2026)
             baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
             continue
         karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
         zameen.roshni(got["n"], rows, karo["duniya"][name])
         palto(got["n"], rows, got["vastu"]["cheezein"])
+        laid = shaakha.lagao(got["vastu"], got["n"], rows, [x for x in said[name] if x.get("card") == shaakha.KADI])      # boxes that lead to one another stand as one picture, with their arrows
+        for n, word in laid:                             # "2 teer are asked for and none stand there": they stand there now
+            left = [w for w in got["baaki"].get(n) or [] if not (w.startswith(f"'{word}'") and "teer" in w)]
+            got["baaki"].pop(n, None) if not left else got["baaki"].update({n: left})
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
+        naya_raasta(got["n"], got["vastu"]["cheezein"])
         soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})
         baaki.update(got["baaki"])
         for r in rows:

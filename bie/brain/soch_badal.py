@@ -3,7 +3,8 @@
 "Aksar hum sochte hain ki shuru ki speed ko time se guna kar do: 20 × 4 = 80 m" stood on a film's board like any other working: who looked at it without the voice learned it. The form has said
 it all along ("soch ka badal: ...", and on the next line "badal ✕ se toote"), and code wrote the words as a label. Now a line of measures that tells a wrong thought has the thought over its
 picture in a cloud, in the form's own short words or else in the line's; it stays until the word that denies it and breaks there; what the thought had written on a board is struck out on that word.
-Nothing here knows of a subject: it goes by "sochte", "samajh lete", and by the form's own "badal"."""
+What is only supposed ("agar a bhi zero ho jaata, toh ball ruki reh jaati") stands in a cloud too, for its line; it is no wrong thought, and nothing breaks it.
+Nothing here knows of a subject: it goes by "sochte", "samajh lete", "agar ... hota", and by the form's own "badal"."""
 from __future__ import annotations
 
 import re
@@ -12,6 +13,7 @@ from . import vastu
 
 SOCHTE = re.compile(r"(?i)\b(?:aksar|log|hum|kai)\b[^.;]*?\b(sochte|samajhte|samajh\s+lete|maan\s+lete)\b(?:\s+hain)?(?:\s+ki)?")
 BADAL = re.compile(r"(?i)\bbadal\b[^:;]*:\s*([^,;]{2,60})")
+AGAR = re.compile(r"(?i)\b(agar\b[^;:.?]*?\b(?:hota|hoti|hote|jaata|jaati|jaate|rehta|rehti|rehte|deta|deti|dete|karta|karti|karte)\b)[^;:.?]*?\b(?:toh|to)\b[^;.?]*\b\w+(?:ta|ti|te)\s*(?:[.!]|$)")      # "agar chhat na hoti, toh paani andar aata": what is not so, and what would come of it
 INKAAR = re.compile(r"(?i)\b(?:aisa|yeh|woh)\s+(?:\w+\s+){0,2}?nahi\b|\bgalat\b|\bsach\s+nahi\b|\bsahi\s+nahi\b|\bkoi\s+matlab\s+nahi\b")
 LAMBAI = 44                                              # letters of a thought that can be read at a glance
 
@@ -51,6 +53,15 @@ def inkaar(n: int, sab: dict, texts: list) -> tuple | None:
     return None
 
 
+def agar(text: str) -> tuple:
+    """(what the line only supposes, in its own words, the word it begins on) when it tells what would be if something were not as it is; ("", "") for a condition that can come true ("agar paani girta hai, toh ...") and for one too long to be read."""
+    m = AGAR.search(text)
+    if not m:
+        return "", ""
+    words = m.group(1) if len(m.group(1)) <= LAMBAI else re.split(r"(?i),|\s+aur\s+", m.group(1))[0].strip()
+    return (words[0].upper() + words[1:], m.group(1).split()[0]) if len(words) <= LAMBAI else ("", "")
+
+
 def lagao(lines: dict, baaki: dict, rows: list, sab: list, texts: list, duniya: dict) -> None:
     """A world's measuring lines with their thoughts in clouds: {"soch": words, "shabd"} on the line that tells it, {"soch_toot": 1, "shabd"} on the word that denies it, where that line is of this world
     too. ``rows``: the form's lines of this world; ``sab``: all of them. A thought that nobody denies has no cloud: it may be true. What the form wanted inside the cloud and code could not draw is said by the cloud's words."""
@@ -60,6 +71,9 @@ def lagao(lines: dict, baaki: dict, rows: list, sab: list, texts: list, duniya: 
         text, own = texts[n - 1] if 0 < n <= len(texts) else "", lines.get(str(n))
         where = inkaar(n, all_, texts) if own and galat_soch(row, text) else None
         if not where:
+            words, start = agar(text)
+            if own and words and not any(e.get("soch") for e in own):      # "a = 0 m/s²" stood by the ball with the box beside it saying −10: nothing on the screen said that it was only supposed (2.4 g line 21, by the one who watched without the voice)
+                own.append({"soch": words, "shabd": start})
             continue
         label = next((e for e in own if str(e.get("likho") or "").startswith("“")), None)
         words = khayal(row, text) or (str(label["likho"]).strip("“”? ") if label else "")

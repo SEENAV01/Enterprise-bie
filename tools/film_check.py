@@ -98,6 +98,7 @@ def picture_problems(pictures: dict, film: dict) -> list:
                        "an analogy or a story model, such as a dam or a lab bench)")
         if p.get("grid"):
             names.update(f"{pid}-{k}" for k in (1, 2, 3, 4))
+        names.update(f"{pid}-{k}" for k in p.get("haalat") or [])      # the states of one picture (bie/brain/chitra_haalat.py)
     shots = pictures.get("shots") if isinstance(pictures.get("shots"), dict) else {}
     for shot in film.get("shots") or []:
         visual = shot.get("visual") or {}
