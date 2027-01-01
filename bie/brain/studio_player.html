@@ -2282,8 +2282,11 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}
 // a wrong idea breaks like glass: copies of the drawing in wedges fall apart and fade (or the drawing fades)
+// a word that is on its way out is gone at once where another comes in its place: "zameen" and "origin" stood on each other as "zorigin" for a second (2.4 g, 1 January 2027: the silent viewer read it so)
+function ekJagah(){const box=g=>[...g.querySelectorAll('text')].map(t=>t.getBoundingClientRect()).filter(r=>r.width),all=[...document.querySelectorAll('g.skg')],stay=all.filter(g=>!g.dataset.jaata).flatMap(box);if(!stay.length)return;
+  all.filter(g=>g.dataset.jaata).forEach(g=>{if(box(g).some(r=>stay.some(q=>q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top)))g.remove();});}
 function unsketchDo(it){if(!wsvg)return;const sel='g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]',g=wsvg.querySelector(sel)||$('ssvg').querySelector(sel);if(!g)return;
-  if(it.how==='fade'||reduced){g.style.transition='opacity 1.2s';g.style.opacity=0;setTimeout(()=>g.remove(),1300);return;}
+  if(it.how==='fade'||reduced){g.dataset.jaata=1;g.style.transition='opacity 1.2s';g.style.opacity=0;setTimeout(()=>g.remove(),1300);ekJagah();return;}
   let b;try{b=g.getBBox();}catch(e){b={x:0,y:0,width:100,height:56};}const cx=b.x+b.width/2,cy=b.y+b.height/2,R=Math.hypot(b.width,b.height),n=7,defs=wsvg.querySelector('defs')||sv('defs',{},wsvg);
   dreamEvent('glass');const crack=sv('path',{d:`M${b.x} ${cy} L${cx-R*.15} ${cy-b.height*.2} L${cx} ${cy+b.height*.15} L${cx+R*.18} ${cy-b.height*.25} L${b.x+b.width} ${cy+b.height*.1}`,class:'sk red'},wsvg);
   setTimeout(()=>{crack.remove();for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+.3,a1=(i+1)/n*Math.PI*2+.3,id='shard'+(++shardN),cp=sv('clipPath',{id},defs);
@@ -2301,7 +2304,7 @@ function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).
   (b.drop||[]).forEach(q=>{const c=[...e.children].find(c=>MK.raw(c)===q);if(!c)return;c.classList.add('lit');setTimeout(()=>{c.style.transition='opacity .8s';c.style.opacity='0';setTimeout(()=>c.remove(),850);},900);});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
   if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
-  (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='bubble')dreamEvent('pop');}));
+  (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='text')ekJagah();if(it.kind==='bubble')dreamEvent('pop');}));
   (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
   if(t.block)later(t.block.at||0,()=>blockDo(t.block));
   (t.sounds||[]).forEach(q=>later(q.at,()=>dreamEvent('sound',{what:q.kind})));

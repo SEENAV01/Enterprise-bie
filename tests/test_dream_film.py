@@ -586,6 +586,42 @@ class IconPlace(unittest.TestCase):
             self.assertLess(width, 0.06)                  # about 5 % of the width, never the flash of 13-14 %
 
 
+class OneWordInOnePlace(unittest.TestCase):
+    """Film 2.4 g, 1 January 2027: the word of the line before fades for 1.2 s, and the next line's word came in the same place on top of it."""
+
+    def test_a_word_on_its_way_out_makes_room_and_one_beside_it_fades_as_before(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "film.html"
+            path.write_text(studio_film.html({"shots": [shot()]}, PLAYER), encoding="utf-8")
+            try:
+                with sync_playwright() as play:
+                    browser = play.chromium.launch()
+                    tab = browser.new_page(viewport={"width": 1280, "height": 720})
+                    tab.goto(path.as_uri())
+                    seen = tab.evaluate("""() => {
+                        if (!wsvg) worldLayers();
+                        const likho = (id, text, x, y) => { sketchDo({id, kind: 'text', text, style: 'ink', points: [[x, y]]}); ekJagah(); };
+                        const hai = () => [...document.querySelectorAll('g.skg')].map(g => g.dataset.id).join(' ');
+                        likho('a', 'neeche', 40, 60); likho('b', 'upar', 40, 20);
+                        unsketchDo({id: 'a', how: 'fade'}); unsketchDo({id: 'b', how: 'fade'});
+                        const out = [hai()];
+                        likho('c', 'shuru', 41, 60); out.push(hai());
+                        unsketchDo({id: 'c', how: 'fade'}); out.push(hai());
+                        likho('d', 'pehle se', 70, 40); likho('e', 'wahin', 70, 40); unsketchDo({id: 'd', how: 'fade'}); out.push(hai());
+                        return out; }""")
+                    browser.close()
+            except Exception as exc:                      # no browser here
+                self.skipTest(f"no browser: {type(exc).__name__}")
+        self.assertEqual(seen, ["a b",                    # both fade, nothing came
+                                "b c",                    # the new word stands where "a" was: "a" is gone, "b" fades on
+                                "b c",                    # it fades in its turn, slowly, with nobody in its place
+                                "b c e"])                 # and one that goes after the other has come leaves at once
+
+
 if __name__ == "__main__":
     unittest.main()
 
