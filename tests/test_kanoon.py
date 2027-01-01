@@ -80,10 +80,7 @@ class InAFilm(unittest.TestCase):
         got = soch_karo.likho(form, tags, [r[0] for r in rows])
         self.assertEqual((got["baaki"], got["bane"]), ({}, [1, 2]))
         world = vastu.things(got["karo"]["duniya"][W])
-        dot, up, low = (vastu.spot(world, k) for k in ("Ek goli", "Graph: y 80", "Graph: y 60")) if vastu.spot(world, "Graph: y 80") else (vastu.spot(world, "Ek goli"), [], [])
-        self.assertTrue(dot)
-        if up:
-            self.assertTrue(up[1] < dot[1] < low[1])
+        self.assertAlmostEqual(world["Ek goli"]["maan"]["uncha"], 100 * 10 / 15, delta=0.5)
 
 
 if __name__ == "__main__":
