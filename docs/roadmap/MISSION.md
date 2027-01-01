@@ -16,7 +16,7 @@ Taaza: 1 January 2027, 22:12. Navin, 1 January 2027, 18:51: "Make a list of task
 ## Astra ke kaam, saath-saath
 
 - Kaam 42: Live tutor. Bachche ka sawaal samajh kar usi 3D, film, game ya notes ki tasveer badle, alag layer par, aur wahin jawab de. [File bhej di (1 January, 22:12)]
-- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [Aapki PDF ka intezaar]
+- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [PDF mil gayi; file taiyaar, Kaam 42 ke baad jaayegi]
 - Kaam 44: Matlab ki galti pakadna. Kitaab ka text source. "Stomata raat ko khulte hain" jaisi line pakde, sahi line par ilzaam na lagaye. [Line mein]
 - Kaam 45: Astra ka sujhav 1: visual intelligence. Har action aur uska reason bina awaaz samajh aaye. [Line mein]
 - Kaam 46: Astra ke sujhav 2 aur 3: bina haath, speed aur kharcha. Kitaab 3 se 5 din mein, aur kaam bina rukavat khud chale. [Line mein]
