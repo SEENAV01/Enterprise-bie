@@ -1,0 +1,41 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.kadi",
+ "naam": "Kadi (dabbe se dabbe tak)",
+ "kya": "an arrow from one box to another, where one thing leads to the next: a cause to what comes of it, a step to the next step, a kind to its kinds. It is told only the two boxes (\"se\", \"tak\": their names); code finds their places, and the arrow grows on its word",
+ "shabd": [
+  "shaakh",
+  "kadi",
+  "dabbon ke beech teer"
+ ],
+ "maan": {
+  "se": {"type": "text", "default": "", "max": 60, "kya": "the name of the box it leaves"},
+  "tak": {"type": "text", "default": "", "max": 60, "kya": "the name of the box it goes to"},
+  "naam": {"type": "text", "default": "", "max": 24, "kya": "a word on it, or nothing"},
+  "lamba": {"type": "number", "default": 10, "min": 0, "max": 120, "kya": "its length (code sets it)"},
+  "disha": {"type": "number", "default": 0, "min": -360, "max": 360, "kya": "its direction, 0 to the right, 90 up (code sets it)"},
+  "bana": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "how far it has grown (1: to the other box)", "dheere": true},
+  "roshan": {"type": "number", "default": 0, "min": 0, "max": 1, "kya": "lit (1) or quiet (0)"},
+  "mota": {"type": "number", "default": 0.7, "min": 0.3, "max": 2, "kya": "its thickness"},
+  "rang": {"type": "color", "default": "gold", "kya": "its colour"}
+ },
+ "hisaab": {
+  "L": "lamba * bana",
+  "a": "-disha * pi / 180",
+  "c": "cos(a)",
+  "d": "sin(a)",
+  "h": "min(L, mota * 3.4)",
+  "w": "mota * 1.8 * min(1, L / (mota * 3.4))"
+ },
+ "banao": [
+  {"kab": "roshan * (L > 0.05)", "op": 0.3, "line": ["0", "0", "L * c", "L * d"], "mota": "mota * 3.6", "rang": "rang"},
+  {"kab": "L > 0.05", "line": ["0", "0", "(L - h * 0.8) * c", "(L - h * 0.8) * d"], "mota": "mota", "rang": "rang", "chamak": 0.6},
+  {"kab": "L > 0.05", "poly": [["L * c", "L * d"], ["(L - h) * c - w * d", "(L - h) * d + w * c"], ["(L - h) * c + w * d", "(L - h) * d - w * c"]], "bhara": 1, "rang": "rang", "chamak": 0.6},
+  {"kab": "(naam_l > 0) * (bana > 0.9)", "text": "{naam}", "at": ["lamba * c / 2", "lamba * d / 2 - 1.5"], "size": 1.9, "rang": "rang"}
+ ],
+ "jagah": {
+  "beech": ["lamba * c / 2", "lamba * d / 2"],
+  "shuru": ["0", "0"],
+  "sira": ["lamba * c", "lamba * d"]
+ }
+}

@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, soch, soch_badal, soch_film, vastu, zameen
+from . import ek_pal, kata_hissa, kiski, maang, naap_aankh, saamaan, sawaal, shaakha, soch, soch_badal, soch_film, vastu, zameen
 
 SCHEMA = "bie.karo/1"
 RUKA = "code stopped on this world"      # code's own fault, not the form's: its lines go to a maker, and the writer is not asked about it
@@ -3724,14 +3724,19 @@ def likho(soch_form: dict, tags: dict, texts: list, model: dict | None = None, p
         if not said.get(name):
             baaki.update({int(r["n"]): [f"{name}: its things are not listed (saamaan)"] for r in rows})
             continue
+        bina, unki = shaakha.alag(said[name], rows)
         try:
-            got = ek_duniya(name, said[name], rows, texts, soch_form, model, points)
+            got = ek_duniya(name, bina, unki, texts, soch_form, model, points)
         except Exception as exc:                         # a world code cannot draw must not take the other worlds, or the writer's hour, with it (ph28 stopped so, 28 December 2026)
             baaki.update({int(r["n"]): [f"{RUKA}: {type(exc).__name__}: {str(exc)[:160]}"] for r in rows})
             continue
         karo["duniya"][name] = zameen.lagao(got["vastu"], {**(soch_form.get("kiska") or {}), **{str(x.get("naam")): x["kiska"] for x in said[name] if x.get("kiska")}}, model)      # a line in metres stands in its real place (NIYAM PH-10)
         zameen.roshni(got["n"], rows, karo["duniya"][name])
         palto(got["n"], rows, got["vastu"]["cheezein"])
+        laid = shaakha.lagao(got["vastu"], got["n"], rows, [x for x in said[name] if x.get("card") == shaakha.KADI])      # boxes that lead to one another stand as one picture, with their arrows
+        for n, word in laid:                             # "2 teer are asked for and none stand there": they stand there now
+            left = [w for w in got["baaki"].get(n) or [] if not (w.startswith(f"'{word}'") and "teer" in w)]
+            got["baaki"].pop(n, None) if not left else got["baaki"].update({n: left})
         jhat(got["n"], got["vastu"]["cheezein"], soch_form.get("kiska") or {}, model)
         naya_raasta(got["n"], got["vastu"]["cheezein"])
         soch_badal.lagao(got["n"], got["baaki"], rows, soch_form.get("lines") or [], texts, {x["naam"]: x["card"] for x in got["vastu"]["cheezein"]})

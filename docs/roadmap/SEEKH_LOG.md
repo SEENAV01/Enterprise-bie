@@ -9312,6 +9312,15 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 11:50 · Boxes that lead to one another (`shaakha`, card `naap.kadi`)
+
+- **Problem.** The line that sums up a cause and its two ways ("water stress do raaston se rokta hai ...") is in every subject, and BIE drew it as boxes one under another, each leaving to make room for the next. Of the blind film's 41 lines four are such, and none of them was understood.
+- **Built.** Which box leads to which is read from the form's own words ("water stress se pehli shaakh", "dono shaakhon ke teer ... par") or told by a new card that the writer names with two boxes only; code ranks them, places them (a ring where they lead back to the first), and grows each arrow on its
+  word. No picture and no AI.
+- **Tried** on the forms there are: 11.10.4 b (all four lines drawn by code, nothing left over) and d. Seen in the workspace in the film player's own drawing. The boxes of an equation (2.4 a) and the twelve of the book's Figure 11.8 have no such words, and stay as they were; a figure of the book needs its own
+  places, which is not built.
+- **Maturity:** IMPLEMENTED, with tests.
+
 ## 1 January 2027, 11:42 · The states of a heading's pictures (`chitra_haalat`)
 
 - **Problem.** The entry below: a heading's pictures, drawn once for all its films, made a film four times as fast and took its understanding from 15 lines to 7 of 41, for a pore that is always open cannot shut. How much of a book is that? Counted on heading
