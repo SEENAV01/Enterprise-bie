@@ -64,6 +64,16 @@ class TheNotesInEnglish(unittest.TestCase):
         left = [x for x in re.findall(r"'([A-Z][a-z]+(?: [a-z]+)+[?.]?)'", code)]
         self.assertEqual(left, [])
 
+    def test_the_words_of_what_code_draws_are_read_too(self):
+        from tests.test_kitab_panna import WhatCodeDrewInTheFilm as W, kachcha_film
+        html = kp.film_ka(W.FILM, W.SOCH, "f", lambda s: W.URI, heading="1 Baarish", code=kachcha_film.player_code())[0]
+        rows = pb.texts(pb.padho(html))
+        for x in ("Sadak band", "Khet doobe", "Sabzi mehngi"):
+            self.assertIn(x, rows)
+        now = pb.padho(pb.page_par(html, {x: angrezi(x) for x in rows})[0])
+        self.assertEqual([x["maan"]["naam"] for x in now["films"][0]["duniya"]["S2"]], ["water", "water water", "water water", "water water"])
+        self.assertEqual([q["dabbe"] for r in now["panna"]["rows"] for q in r["lines"] if "dabbe" in q][0], ["Baarish dabba"])      # found by its own name still
+
     def test_with_no_list_the_page_stays_as_it_was(self):
         html = page()
         self.assertEqual(pb.page_par(html, {})[0], html)

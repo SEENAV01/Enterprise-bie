@@ -9312,6 +9312,13 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 12:55 · The notes of a film that code drew had no pictures at all (job ph35-c looked at again)
+
+- **Taught by:** the notes' page of the first Physics film (2.4 g, 46 lines of a measured building, arrows and working boards), made by BIE in job ph35-c and not looked at then: every one of its 43 sentences stood over the same empty dark ground. The page took for a shot's picture the ground that code lays under its cards. The same with the four lines of boxes in film b of 11.10.4. BIE's own check said nothing, for a picture was there.
+- **Changed in BIE (IMPLEMENTED with tests, branch jaan89):** `kitab_panna.drishya_vastu`: each line that code drew is a moment of its own, drawn on the page by the film player's own code from the film's own form, with the same pictures of the places behind it (`tools/vm_claude_film.py`, `notes_page`; `zameen.hisse`). `kitab_panna.dabbon_par`: a box of the notes that tells how a picture is drawn stands over that picture, and each sentence lights the box it names. `shaakha.khadi`: boxes that the notes tell from above down stand so in the film. Rule TG-221.
+- **Measured (the two films' own runs, built again on the workspace):** 2.4 g: 43 of 43 sentences over a drawn scene (0 before), the reading and the picture in step; 11.10.4 b: the four sentences of "Dekho" over the two-branch picture (they had stood over a leaf, a cell and a plant). No fault of the page. Claude looked at 17 of their places.
+- **For next time:** a page that BIE makes is looked at before it is sent, notes too; what a check calls a picture must have something on it.
+
 ## 1 January 2027, 12:33 · The notes in English too (`panna_bhasha`), and the small reader claim by claim
 
 - **Asked by Navin** (1 January, 11:01): "screen notes mein text english mein". The film's screen was done this morning (`parda_bhasha`); the notes' page still had the form's Hinglish.

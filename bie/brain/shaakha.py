@@ -104,9 +104,27 @@ def taraf(names: list, links: list) -> list:
     return [x for x in out if x]
 
 
-def jagah(names: list, links: list) -> tuple:
+def khadi(boxes: list, links: list, chitra=()) -> list:
+    """The boxes' names in the order in which the notes tell of their picture, when they tell it from above down ("Upar water stress; baayein shaakh: band stomata ...; daayein shaakh: wilt ...; dono neeche photosynthesis kam"): a learner draws the picture in his
+    notebook as the notes say, and so it stands in the film and on the page. [] when they say nothing of it, or when the ranks are too many to stand one under another."""
+    ranks = taraf([x["naam"] for x in boxes], links)
+    if not 1 < len(ranks) < 4:
+        return []
+    for text in chitra:
+        said = list(dict.fromkeys(w for _, _, w in _kaun(str(text), boxes)))
+        if len(said) > 1 and re.match(r"(?i)\W*(?:sabse\s+)?upar\b", str(text)) and re.search(r"(?i)\b(?:neeche|baayein|baayin|daayein|daayin)\b", str(text)) and said[0] in ranks[0]:
+            return said
+    return []
+
+
+def jagah(names: list, links: list, upar_se: list = ()) -> tuple:
     """({box: (x, y) in percent}, how wide each is, how high): ranks from left to right; a ring where they lead back to the first."""
     ranks = taraf(names, links)
+    if ranks and upar_se:                                                # ranks from above down, each from left to right as they are told
+        most, high = max(len(r) for r in ranks), 9.5
+        wide, step = min(34.0, round(94 / most - 5, 1)), (NEECHE - UPAR) * 100 - high / HIGH * 100
+        at = lambda n: upar_se.index(n) if n in upar_se else len(upar_se)
+        return {n: (round(3 + 94 * (k + .5) / len(r), 2), round(UPAR * 100 + high / HIGH * 50 + i * step / (len(ranks) - 1), 2)) for i, r in enumerate(ranks) for k, n in enumerate(sorted(r, key=at))}, wide, high
     if ranks:
         wide = min(25.0, round((94 - 7.5 * (len(ranks) - 1)) / len(ranks), 1))
         most = max(len(r) for r in ranks)
@@ -140,9 +158,9 @@ def alag(things: list, rows: list) -> tuple:
     return [x for x in things if x["naam"] not in arrows], [dict(r, pal=[p for p in r.get("pal") or [] if p.get("cheez") not in arrows]) for r in rows]
 
 
-def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = ()) -> set:
+def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = (), chitra=()) -> set:
     """A world of boxes put in order, in place: its boxes stand where they belong on all its lines, its arrows are there and grow on their words, and what has come stays. Returns where an arrow was told of: {(line, word)}; nothing, and nothing changed, for a world of other things, or one in which nobody says
-    that one box leads to another. ``kadiyon``: the form's own arrows (``alag`` took them out)."""
+    that one box leads to another. ``kadiyon``: the form's own arrows (``alag`` took them out). ``chitra``: what the notes say of how the chapter's pictures are drawn (``khadi``)."""
     things = [*(spec.get("cheezein") or []), *kadiyon]
     boxes = [x for x in things if x.get("card") == DABBA]
     if len(boxes) < 2 or any(x.get("card") not in (DABBA, KADI) for x in things):
@@ -152,10 +170,13 @@ def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = ()) -> set:
     if not links:
         return set()
     names = [x["naam"] for x in boxes]
-    at, wide, high = jagah(names, links)
+    upar_se = khadi(boxes, links, chitra)
+    at, wide, high = jagah(names, links, upar_se)
     out = []
     for x in boxes:
         maan = {k: v for k, v in x["maan"].items() if k not in ("hat_x", "hat_y", "size", "chaudai", "unchai", "naam_w")}
+        if upar_se and maan.get("neeche2"):                               # a wide box holds its smaller line in one
+            maan["neeche"] = f"{maan.get('neeche') or ''} {maan.pop('neeche2')}".strip()
         small = vastu.lambai(str(maan.get("naam") or "")) * 0.6 * 2.0 > wide - 2.4      # a long word is written smaller, and its box says how long it is
         out.append({**x, "x": at[x["naam"]][0], "y": at[x["naam"]][1], "maan": {**maan, "size": 1, "chaudai": wide, "unchai": max(high, 11.0) if maan.get("neeche2") else min(high, 11.0), **({"naam_w": x["maan"]["naam_w"]} if x["maan"].get("naam_w") and small else {}), "dikhe": 0}})
     hai = {x["naam"]: x["maan"]["unchai"] for x in out}
@@ -184,6 +205,8 @@ def lagao(spec: dict, lines: dict, rows: list, kadiyon: list = ()) -> set:
                 continue
             if e.get("badlo") in names:
                 maan = {k: v for k, v in (e.get("maan") or {}).items() if k not in ("hat_x", "hat_y", "size", "chaudai", "unchai", "naam_w")}
+                if upar_se and maan.get("neeche2"):
+                    maan.update(neeche=f"{maan.get('neeche') or ''} {maan['neeche2']}".strip(), neeche2="")
                 if maan.get("dikhe") == 0 and e["badlo"] not in gone:          # it had gone to make room: there is room
                     maan.pop("dikhe")
                 if maan.get("dikhe") == 1 and e["badlo"] in shown:
