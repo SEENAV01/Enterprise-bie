@@ -1,0 +1,76 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798816781.3314383,
+ "ganit": {
+  "ready": true
+ },
+ "job": "vi1-a-chem2-understand",
+ "map_status": "passed",
+ "minutes": 105.3,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "codex": {
+   "rateLimitResetCredits.availableCount": 0,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1799374011,
+   "rateLimits.primary.usedPercent": 6,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1799374011,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  },
+  "codex-checker": {
+   "rateLimitResetCredits.availableCount": 0,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1799374010,
+   "rateLimits.primary.usedPercent": 6,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1799374010,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  }
+ },
+ "quality": {
+  "cost_usd": 0.0,
+  "cost_usd_per_page": 0.0,
+  "deeper_questions": 1117,
+  "items": 942,
+  "items_from_image": 942,
+  "items_unpacked": 805,
+  "map_passed": true,
+  "naksha_tokens_estimate": 54245,
+  "outside_answers": 1175,
+  "pages": 45,
+  "pages_passed": 45,
+  "pages_reused": 0,
+  "real_world_filled": 0,
+  "real_world_from_ai": 0,
+  "real_world_from_library": 0,
+  "real_world_needed": 0,
+  "real_world_ok": 0,
+  "teachable_items": 862,
+  "teacher_questions": 2811,
+  "terms_opened": 908,
+  "type_check": {
+   "agree": 184,
+   "code_silent": 213,
+   "differs_weak": 1,
+   "explained": 117,
+   "follows_parent": 331,
+   "role": 96
+  },
+  "why_steps": 1851
+ },
+ "results": "blindtest-results:runs/vm-vi1-a-chem2-understand-brain-understand",
+ "started_at": 1798810461.2228205,
+ "status": "ok",
+ "stop_reason": null
+}
