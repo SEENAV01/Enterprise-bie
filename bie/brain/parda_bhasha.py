@@ -10,7 +10,7 @@ import re
 MAAN = ("naam", "neeche", "neeche2", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8")      # a card's words
 DUNIYA = ("naam", "card", "mel", "enz_naam")                                            # a told world's
 CHINH = re.compile(r"[⟦⟧⟪⟫]")                                                           # what lights a piece of a written line
-SHABD = re.compile(r"[A-Za-zÀ-ž]{3,}")
+SHABD = re.compile(r"(?i)[a-zà-ž]{3,}|^(?:se|ka|ke|ki|ko|hi|to|do|ab|na|ya|is|us)$")      # a word of three letters, or one of the small ones of Hindi: "20 m (A se)"
 SIRF_CHINH = re.compile(r"^(?=.*[₀-₉0-9⁺⁻])(?:[A-Z][a-z]?[₀-₉0-9⁺⁻+−-]*)+$|^[A-Z0-9₀-₉⁺⁻+−-]{2,5}$")      # a formula or a sign: CO₂, NADP⁺, ATP; a longer word in capitals is a word
 
 

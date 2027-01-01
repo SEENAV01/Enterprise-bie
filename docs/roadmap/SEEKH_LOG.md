@@ -9312,6 +9312,16 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 11:57 · What is read on the screen is English (`parda_bhasha`)
+
+- **Navin, 1 January, 11:01:** "meri aawaj ke sath production,instant dubbingke sath ,screen notes mein text english mein".
+- **Built.** A film is made as before, with the words of its form: by these code finds its things and the voice's words. When its page is written, each text that is read (names, labels, boxes, a board's lines, questions, big words, a told world's parts) is put into the screen's language from one list. A question that
+  is a whole line is read as the line under it. What the list lacks stays as it is and is named in the build's report.
+- **Measured.** A film of 31 to 46 lines has 27 to 30 such texts; heading 11.10.4 (150 lines, four films) has 74: one message to the writer for all of them, about two thousand letters. Three finished films were put into English in the workspace, with Claude's own words for the test ("Claude's sample, not BIE output"),
+  in under a second each and with nothing built again: the same way will serve any other language of the screen.
+- **Seen in it:** an English name longer than the Hindi one lies over a number ("coming down" on the scale's 30); the film's look finds that, and the writer is told to stay as short as what stands there. Not built: the notes in English; the voice in another language (a told film's words have their moments by the voice).
+- **Maturity:** IMPLEMENTED, with tests.
+
 ## 1 January 2027, 11:50 · Boxes that lead to one another (`shaakha`, card `naap.kadi`)
 
 - **Problem.** The line that sums up a cause and its two ways ("water stress do raaston se rokta hai ...") is in every subject, and BIE drew it as boxes one under another, each leaving to make room for the next. Of the blind film's 41 lines four are such, and none of them was understood.

@@ -33,6 +33,9 @@ class WhatIsRead(unittest.TestCase):
         for no in ("CO₂", "NADP⁺", "3.5 m/s²", "?", "h (m)", "a round stone well", "andar ka naam", "Dhaara: Rassi ka safar · 2", "CO₂ aur H₂O"):      # the last is what the voice says, not what is read
             self.assertNotIn(no, got)
 
+    def test_a_small_word_is_a_word_and_a_letter_of_an_equation_is_none(self):
+        self.assertEqual([x for x in ("20 m (A se)", "t ka", "a = −g", "v₀t", "y − y₀", "PS II", "ATP", "MURJHAANA", "C₆H₁₂O₆", "x (m)") if pb.padha(x)], ["20 m (A se)", "t ka", "MURJHAANA"])
+
     def test_it_is_put_into_the_screens_language_and_nothing_else_is_touched(self):
         data = copy.deepcopy(DATA)
         got = pb.lagao(data, KOSH, {"Kuan kitna gehra hai?": "How deep is the well?"})
