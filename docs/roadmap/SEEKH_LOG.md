@@ -9312,6 +9312,29 @@ Learned: a sentence that says that something moves must be checked against the p
 - **A thing goes on its way:** where the map has a line of points from by a thing to where it goes (a rail, a slope, a stair), it goes along it and leans with it, its name rides with it, and the way itself is no longer taken for the traveller (`chhaya_film.track`, the player's `onRoad`). Seen here with the studio's own cut of the car; the real cut comes with the next run.
 - **Tokens:** a film most of whose lines its game already shows asks a maker only for what is left: those pictures, the English and the narrator's Devanagari; the places are read in a session of their own. A film wholly on its game's world asks for no picture and no places. The saving is to be measured on the next run.
 
+## 1 January 2027, 12:45 · A small reader that says whether the book says it (research register; a ready model measured, nothing trained)
+
+1. **Problem.** A wrong line of a script ("the stomata gain K⁺" for "lose") is found today by an AI that reads everything again. Navin, 1 January, 11:18 and 12:12: move that to code as far as it goes; "scuence ke daavo ki jaanch yaani verification ai ke review wala hissa jiski capability code ko dene ki soch rahe the".
+2. **Objective.** Each line of a script set against the book's own sentences, at script time, at no cost; only what it doubts goes to an AI.
+3. **Existing.** `gawah.py` (a number or a name has its witness), `paimana.py` (scales), the reviewer's AI.
+4. **Baseline.** None of these reads a sentence's sense.
+5. **References.** Natural language inference: a model says of two sentences whether one follows from the other, goes against it, or neither. `cross-encoder/nli-deberta-v3-base` (Apache-2.0; trained by its makers on SNLI and MultiNLI), 184 M weights, revision 6c749ce3.
+6. **Hypothesis.** Ready as it is, it tells a right line from one with a single fault.
+7. **Prototype and measure.** 30 lines of the passed scripts of 11.10.4 and 11.7.2 (their English), those that code could lay beside the book's sentences on the same thing, and 56 made wrong from them by code (who for whom, a name, a number, not, some for all, the opposite). Each is read beside the four nearest of the book's 573 sentences. Only our own lines: no evaluation material of Astra's.
+8. **Measured.** One second a line on one CPU, ₹0.
+
+| Rule | Wrong lines caught | Right lines accused |
+| --- | --- | --- |
+| it does not follow from the book (entailment under 0.5) | 43 of 56 | 11 of 30 |
+| it goes against the book (contradiction over 0.9) | 30 of 56 | 3 of 30 |
+
+   By kind, caught by the first rule: not 12 of 15, the opposite 8 of 10, a number 7 of 10, who for whom 6 of 10, a name 7 of 8, some for all 3 of 3.
+9. **Why it failed, where it did (each one read).** Of the 11 accused, most had no right sentence beside them (the nearest four by words were on another thing), or are no claim of the book at all ("From this you may feel the answer is simple"). Of the 13 missed, most are lines of two or three claims of which one was spoilt: the model goes by the larger part.
+10. **Limits.** 30 and 56 lines of one chapter; faults made by code are cleaner than a writer's. Good enough to point, not to judge.
+11. **Next, still without training:** one claim at a time (the slips already hold who, what, whom and which way), the figure's words among the book's sentences, and numbers and names compared by code, not by the model. Training it on pairs made from the book by code needs Navin's yes, and is asked for only if this does not do. What a Claude wrote is never training material.
+
+**Also: a test of the gates that hung on a machine's letters.** PR #724's canonical gate failed in `test_dream_film` (the long subtitle took three lines, not two). The film is right; the test's sentence was of a fixed length, and the gate's machine has wider letters (the same failure comes here with DejaVu Sans). The test now makes its sentence as long as the letters there need; it holds in five typefaces.
+
 ## 1 January 2027, 11:57 · What is read on the screen is English (`parda_bhasha`)
 
 - **Navin, 1 January, 11:01:** "meri aawaj ke sath production,instant dubbingke sath ,screen notes mein text english mein".
