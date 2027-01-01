@@ -1,0 +1,343 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.tal",
+ "naam": "Tal (x–y plane)",
+ "kya": "a plane with its two axes, one unit as long across as up: arrows and places stand on it at their true angles (a graph, whose axes have scales of their own, would bend them)",
+ "shabd": [
+  "plane",
+  "x-y plane",
+  "coordinate axes",
+  "tal"
+ ],
+ "maan": {
+  "x_se": {
+   "type": "number",
+   "default": -4,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "the least x seen"
+  },
+  "x_tak": {
+   "type": "number",
+   "default": 12,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "the most x seen"
+  },
+  "y_se": {
+   "type": "number",
+   "default": -2,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "the least y seen"
+  },
+  "y_tak": {
+   "type": "number",
+   "default": 8,
+   "min": -10000.0,
+   "max": 10000.0,
+   "kya": "the most y seen"
+  },
+  "ek": {
+   "type": "number",
+   "default": 3.6,
+   "min": 0.001,
+   "max": 60,
+   "kya": "how long one unit is on the screen, the same both ways"
+  },
+  "kadam": {
+   "type": "number",
+   "default": 1,
+   "min": 0.001,
+   "max": 10000.0,
+   "kya": "the step between its fine lines"
+  },
+  "jaali": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its fine lines are seen (1)"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its numbers are written (1)"
+  },
+  "x_naam": {
+   "type": "text",
+   "default": "x",
+   "max": 16,
+   "kya": "the name of the axis across"
+  },
+  "y_naam": {
+   "type": "text",
+   "default": "y",
+   "max": 16,
+   "kya": "the name of the axis up"
+  },
+  "dhuri": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 3,
+   "kya": "an axis that is spoken of glows: 1 x, 2 y, 3 both"
+  }
+ },
+ "hisaab": {
+  "W": "(x_tak - x_se) * ek",
+  "H": "(y_tak - y_se) * ek",
+  "L": "-W / 2",
+  "N": "H / 2",
+  "ax": "clamp(L + (0 - x_se) * ek, L, -L)",
+  "ay": "clamp(N - (0 - y_se) * ek, -N, N)",
+  "ix": "ceil(x_se / kadam - 0.0001)",
+  "iy": "ceil(y_se / kadam - 0.0001)",
+  "nx": "max(0, min(60, floor(x_tak / kadam + 0.0001) - ix + 1))",
+  "ny": "max(0, min(60, floor(y_tak / kadam + 0.0001) - iy + 1))"
+ },
+ "banao": [
+  {
+   "kab": "jaali",
+   "dohrao": {
+    "i": "i",
+    "n": "nx"
+   },
+   "mano": {
+    "x": "L + ((ix + i) * kadam - x_se) * ek"
+   },
+   "op": 0.15,
+   "line": [
+    "x",
+    "-N",
+    "x",
+    "N"
+   ],
+   "mota": 0.14,
+   "rang": "white"
+  },
+  {
+   "kab": "jaali",
+   "dohrao": {
+    "i": "i",
+    "n": "ny"
+   },
+   "mano": {
+    "y": "N - ((iy + i) * kadam - y_se) * ek"
+   },
+   "op": 0.15,
+   "line": [
+    "L",
+    "y",
+    "-L",
+    "y"
+   ],
+   "mota": 0.14,
+   "rang": "white"
+  },
+  {
+   "kab": "(round(dhuri) == 1) + (round(dhuri) == 3)",
+   "op": 0.3,
+   "line": [
+    "L",
+    "ay",
+    "-L",
+    "ay"
+   ],
+   "mota": 2.4,
+   "rang": "gold"
+  },
+  {
+   "kab": "round(dhuri) > 1",
+   "op": 0.3,
+   "line": [
+    "ax",
+    "N",
+    "ax",
+    "-N"
+   ],
+   "mota": 2.4,
+   "rang": "gold"
+  },
+  {
+   "line": [
+    "L",
+    "ay",
+    "-L + 1.4",
+    "ay"
+   ],
+   "mota": 0.3,
+   "rang": "white"
+  },
+  {
+   "line": [
+    "ax",
+    "N",
+    "ax",
+    "-N - 1.4"
+   ],
+   "mota": 0.3,
+   "rang": "white"
+  },
+  {
+   "poly": [
+    [
+     "-L + 2.8",
+     "ay"
+    ],
+    [
+     "-L + 1.2",
+     "ay - 0.75"
+    ],
+    [
+     "-L + 1.2",
+     "ay + 0.75"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "poly": [
+    [
+     "ax",
+     "-N - 2.8"
+    ],
+    [
+     "ax - 0.75",
+     "-N - 1.2"
+    ],
+    [
+     "ax + 0.75",
+     "-N - 1.2"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "text": "{x_naam}",
+   "at": [
+    "-L + 4",
+    "ay + 0.8"
+   ],
+   "size": 2.3,
+   "rang": "white",
+   "anchor": "start"
+  },
+  {
+   "text": "{y_naam}",
+   "at": [
+    "ax + 1.4",
+    "-N - 1.9"
+   ],
+   "size": 2.3,
+   "rang": "white",
+   "anchor": "start"
+  },
+  {
+   "kab": "ank",
+   "dohrao": {
+    "i": "i",
+    "n": "nx"
+   },
+   "mano": {
+    "v": "(ix + i) * kadam"
+   },
+   "text": "{v|~2}",
+   "at": [
+    "L + (v - x_se) * ek",
+    "ay + 2.3"
+   ],
+   "size": 1.6,
+   "rang": "white",
+   "op": 0.85
+  },
+  {
+   "kab": "ank",
+   "dohrao": {
+    "i": "i",
+    "n": "ny"
+   },
+   "mano": {
+    "v": "(iy + i) * kadam"
+   },
+   "text": "{v|~2}",
+   "at": [
+    "ax - 0.9",
+    "N - (v - y_se) * ek + 0.55"
+   ],
+   "size": 1.6,
+   "anchor": "end",
+   "rang": "white",
+   "op": "0.85 * (abs(v) > 0.0001)"
+  }
+ ],
+ "naksha": {
+  "X": "(v - x_se) * ek - (x_tak - x_se) * ek / 2",
+  "Y": "(y_tak - y_se) * ek / 2 - (v - y_se) * ek",
+  "XL": "-(x_tak - x_se) * ek / 2",
+  "XH": "(x_tak - x_se) * ek / 2",
+  "YL": "(y_tak - y_se) * ek / 2",
+  "YH": "-(y_tak - y_se) * ek / 2",
+  "V": "0",
+  "KH": "0",
+  "UL": "1"
+ },
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "mool": [
+   "ax",
+   "ay"
+  ],
+  "upar": [
+   "0",
+   "-N - 2"
+  ],
+  "x axis": [
+   "-L - 1",
+   "ay"
+  ],
+  "y axis": [
+   "ax",
+   "-N"
+  ]
+ },
+ "vishay": [
+  "physics"
+ ],
+ "kad": [
+  "(x_se - x_tak) * ek / 2 - 2",
+  "(y_se - y_tak) * ek / 2 - 4",
+  "(x_tak - x_se) * ek / 2 + 5",
+  "(y_tak - y_se) * ek / 2 + 2"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bdono (?:aksh|axis|axes)",
+   "bolo": "dono aksh chamkein",
+   "maan": {
+    "dhuri": 3
+   }
+  },
+  {
+   "shabd": "\\bx[ -]?(?:aksh|axis)",
+   "bolo": "x axis chamke",
+   "maan": {
+    "dhuri": 1
+   }
+  },
+  {
+   "shabd": "\\by[ -]?(?:aksh|axis)",
+   "bolo": "y axis chamke",
+   "maan": {
+    "dhuri": 2
+   }
+  }
+ ]
+}

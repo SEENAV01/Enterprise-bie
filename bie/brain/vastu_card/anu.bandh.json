@@ -1,0 +1,186 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "anu.bandh",
+ "naam": "Bandh (bond)",
+ "kya": "the pairs of electrons that two atoms share: one, two or three, as lines or as dots; between two numbers it is a partial one; code places it (saancha/lewis), never a writer",
+ "shabd": [
+  "bond",
+  "bandh",
+  "double bond",
+  "shared pair"
+ ],
+ "ghar": "tasveer",
+ "maan": {
+  "lambai": {
+   "type": "number",
+   "default": 13,
+   "min": 2,
+   "max": 90,
+   "kya": "from atom to atom"
+  },
+  "kon": {
+   "type": "number",
+   "default": 0,
+   "min": -360,
+   "max": 720,
+   "kya": "its direction in degrees"
+  },
+  "kram": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "kya": "how many pairs are shared (1.5: one whole and one partial)",
+   "dheere": true
+  },
+  "bindu": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its pairs as dots (1) or lines (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "it glows (1)"
+  }
+ },
+ "hisaab": {
+  "a": "max(0.4, lambai / 2 - 2.9)",
+  "o": "0.72 * clamp(kram - 1, 0, 1) + 0.6 * clamp(kram - 2, 0, 1)"
+ },
+ "banao": [
+  {
+   "kab": "roshan",
+   "op": 0.28,
+   "line": [
+    "-a * cos(-kon * pi / 180)",
+    "-a * sin(-kon * pi / 180)",
+    "a * cos(-kon * pi / 180)",
+    "a * sin(-kon * pi / 180)"
+   ],
+   "mota": 4,
+   "rang": "gold"
+  },
+  {
+   "kab": "(1 - bindu) * (clamp(kram, 0, 1)) > 0.02",
+   "op": "clamp(kram, 0, 1)",
+   "line": [
+    "(-a) * cos(-kon * pi / 180) - (o) * sin(-kon * pi / 180)",
+    "(-a) * sin(-kon * pi / 180) + (o) * cos(-kon * pi / 180)",
+    "(a) * cos(-kon * pi / 180) - (o) * sin(-kon * pi / 180)",
+    "(a) * sin(-kon * pi / 180) + (o) * cos(-kon * pi / 180)"
+   ],
+   "mota": 0.5,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram, 0, 1)) > 0.02",
+   "op": "clamp(kram, 0, 1)",
+   "circle": [
+    "(-0.75) * cos(-kon * pi / 180) - (o) * sin(-kon * pi / 180)",
+    "(-0.75) * sin(-kon * pi / 180) + (o) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram, 0, 1)) > 0.02",
+   "op": "clamp(kram, 0, 1)",
+   "circle": [
+    "(0.75) * cos(-kon * pi / 180) - (o) * sin(-kon * pi / 180)",
+    "(0.75) * sin(-kon * pi / 180) + (o) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - bindu) * (clamp(kram - 1, 0, 1)) > 0.02",
+   "op": "clamp(kram - 1, 0, 1)",
+   "line": [
+    "(-a) * cos(-kon * pi / 180) - (0 - o) * sin(-kon * pi / 180)",
+    "(-a) * sin(-kon * pi / 180) + (0 - o) * cos(-kon * pi / 180)",
+    "(a) * cos(-kon * pi / 180) - (0 - o) * sin(-kon * pi / 180)",
+    "(a) * sin(-kon * pi / 180) + (0 - o) * cos(-kon * pi / 180)"
+   ],
+   "mota": 0.5,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram - 1, 0, 1)) > 0.02",
+   "op": "clamp(kram - 1, 0, 1)",
+   "circle": [
+    "(-0.75) * cos(-kon * pi / 180) - (0 - o) * sin(-kon * pi / 180)",
+    "(-0.75) * sin(-kon * pi / 180) + (0 - o) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram - 1, 0, 1)) > 0.02",
+   "op": "clamp(kram - 1, 0, 1)",
+   "circle": [
+    "(0.75) * cos(-kon * pi / 180) - (0 - o) * sin(-kon * pi / 180)",
+    "(0.75) * sin(-kon * pi / 180) + (0 - o) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(1 - bindu) * (clamp(kram - 2, 0, 1)) > 0.02",
+   "op": "clamp(kram - 2, 0, 1)",
+   "line": [
+    "(-a) * cos(-kon * pi / 180) - (0) * sin(-kon * pi / 180)",
+    "(-a) * sin(-kon * pi / 180) + (0) * cos(-kon * pi / 180)",
+    "(a) * cos(-kon * pi / 180) - (0) * sin(-kon * pi / 180)",
+    "(a) * sin(-kon * pi / 180) + (0) * cos(-kon * pi / 180)"
+   ],
+   "mota": 0.5,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram - 2, 0, 1)) > 0.02",
+   "op": "clamp(kram - 2, 0, 1)",
+   "circle": [
+    "(-0.75) * cos(-kon * pi / 180) - (0) * sin(-kon * pi / 180)",
+    "(-0.75) * sin(-kon * pi / 180) + (0) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "bindu * (clamp(kram - 2, 0, 1)) > 0.02",
+   "op": "clamp(kram - 2, 0, 1)",
+   "circle": [
+    "(0.75) * cos(-kon * pi / 180) - (0) * sin(-kon * pi / 180)",
+    "(0.75) * sin(-kon * pi / 180) + (0) * cos(-kon * pi / 180)",
+    "0.42"
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ]
+ },
+ "vishay": [
+  "chemistry",
+  "physics"
+ ]
+}

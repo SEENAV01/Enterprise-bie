@@ -66,18 +66,43 @@
    "type": "color",
    "default": "gold",
    "kya": "its colour"
+  },
+  "asli": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "code's: the picture of the real thing (a ball, a car) in place of the drawn one"
+  },
+  "asli_uncha": {
+   "type": "number",
+   "default": 1,
+   "min": 0.1,
+   "max": 4,
+   "kya": "code's: how tall that picture is, its width being 1"
   }
  },
  "hisaab": {
-  "R": "max(1.3, abs(X(r) - X(0)))",
+  "chitra": "asli_l > 0.5",
+  "R": "max(1.3 + 0.5 * chitra, abs(X(r) - X(0)))",
   "cx": "X(x)",
   "cy": "Y(y)",
   "a": "0 - kon",
-  "goli": "roop < 0.5",
-  "pahiya": "(roop >= 0.5) * (roop < 1.5)",
-  "dabba": "roop >= 1.5"
+  "goli": "(roop < 0.5) * (1 - chitra)",
+  "pahiya": "((roop >= 0.5) * (roop < 1.5)) * (1 - chitra)",
+  "dabba": "(roop >= 1.5) * (1 - chitra)",
+  "lw": "2.1 * R * max(1, 1 / asli_uncha * 0.62)"
  },
  "banao": [
+  {
+   "kab": "chitra",
+   "tasveer": "@asli",
+   "box": [
+    "cx - lw / 2",
+    "cy + R - lw * asli_uncha",
+    "lw",
+    "lw * asli_uncha"
+   ]
+  },
   {
    "kab": "goli",
    "circle": [

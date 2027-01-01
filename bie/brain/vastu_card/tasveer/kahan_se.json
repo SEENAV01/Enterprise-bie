@@ -916,6 +916,136 @@
    640
   ]
  },
+ "orbital-1s": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 1, l = 0, angular part 1, 5.5 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "2f473fd960481073f4b9ed0806e43de95b95724d995f607b0fd7366f0bb0d497",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-2px": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 2, l = 1, angular part x, 12 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "3b0cb4ae51aa28562295178898b1c45e1d35d963f23467a0eef133019eb54f8d",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-2py": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 2, l = 1, angular part y, 12 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "1f42c9a274b5c145b140bebc603c17c006cb573720119eb814efc23f73abfe6a",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-2pz": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 2, l = 1, angular part z, 12 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "4cb034773bdd4c77e5cb7c6ebca7ac3b03026e8205808de290556b76b6f9596d",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-2s": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 2, l = 0, angular part 1, 14 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "36646c62ba25c9aa721b0ee1729fa20f1d4504592c3d20663136bfe3b42b5f42",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3dx2y2": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 2, angular part x2y2, 22 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "eb5e99274e7f05b22dd86d225ca17075eaa3dcb62a9222738de022b501a92193",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3dxy": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 2, angular part xy, 22 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "144d32e3ef6a15b14bc8b2bd68e1f021f97fb0687b6e0375ef4f76d3da203e33",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3dxz": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 2, angular part xz, 22 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "a4ac0d79e2f7ffa48aae9d65b6b72154b22daccd9f8919005660f26eab04588b",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3dyz": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 2, angular part yz, 22 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "a6a3f44edbc2e352cdf3b561172c1316acaf770371a0b8606998cec226f78952",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3dz2": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 2, angular part z2, 22 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "ff63710aad2169e0ed4a6dcc4f0084df51a50136dca446e8aa0bc612b6bde960",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3px": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 1, angular part x, 25 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "2609ed203599d34649ca6e3c1467180349baf10b1d597e00e6be0f5e6dc229a4",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "orbital-3s": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: |ψ|² of hydrogen's real orbital, no image model",
+  "prompt": "n = 3, l = 0, angular part 1, 27 Bohr radii to each side, added up along the line of sight; warm ψ > 0, cool ψ < 0",
+  "sha256": "f92381eba76ab76b1cd23593d8bf9389f0013c9353e5ad9ac70700d839dde0b9",
+  "size": [
+   420,
+   420
+  ]
+ },
+ "prakash-patti": {
+  "job": "tools/orbital_banao.py",
+  "maker": "BIE's own code: each column the colour of its wavelength",
+  "prompt": "380 to 750 nm from left to right",
+  "sha256": "707560e4b8f91a4692db90c2bfb236a9d7af687dde0759adec863a6c64dd3676",
+  "size": [
+   740,
+   72
+  ]
+ },
  "stoma-khula": {
   "job": "vastu-dial-a",
   "khulna": {

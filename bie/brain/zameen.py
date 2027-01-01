@@ -176,8 +176,19 @@ def naap(src: str) -> dict:
         return {"mool": 0, "lamba": round(BAAYEIN + DAAYEIN, 2), "uncha": round(top + neeche, 2), "ax": round(BAAYEIN / (BAAYEIN + DAAYEIN), 5), "gy": round(top / (top + neeche), 5)}
     se, tak = (float(v) for v in n)
     long = tak - se
-    lamba = max(1.9 * long, 20.0)
-    return {"mool": round((se + tak) / 2, 4), "lamba": round(lamba, 2), "uncha": round(0.62 * lamba, 2), "ax": 0.5, "gy": 0.6}
+    lamba = 1.9 * long if kind in manch.TAL_PAR else max(1.9 * long, 20.0)
+    high, down = (0.8, 0.62) if kind in manch.TAL_PAR else (0.62, 0.6)      # over a field things go up: its sky is taller
+    return {"mool": round((se + tak) / 2, 4), "lamba": round(lamba, 2), "uncha": round(high * lamba, 2), "ax": 0.5, "gy": down}
+
+
+def maidan_ki(field: dict, jagah: str) -> dict:
+    """The real place behind a field with its own ground (``naap.maidan``, a world that forces move): an open playground, a laboratory's table, a road. Its ground is at the field's height 0, and it is as wide as the picture however narrow the field is."""
+    m = field["maan"]
+    wide, high = float(m["x_tak"]) - float(m["x_se"]), float(m["y_tak"]) - float(m["y_se"])
+    per = min(float(m.get("chaudai", 80)) / max(wide, 1e-9), float(m.get("unchai", 42)) / max(high, 1e-9))
+    wide, mid = max(wide, 112 / per / 1.9), (float(m["x_tak"]) + float(m["x_se"])) / 2
+    src = f"{jagah}:{mid - wide / 2:.6g}:{mid + wide / 2:.6g}"
+    return {"naam": f"{field['naam']} ki jagah", "card": CARD, "par": field["naam"], "maan": {"src": src, **naap(src), "dono": 1}, "jod": {"dikhe": f"{{{field['naam']}.dikhe}}"}}
 
 
 def plate_ka(src: str) -> str:
@@ -270,7 +281,7 @@ def banao(src: str, plate):
         out = _kataar(side, wide, at + own.width, False)
         out.paste(own, (at, 0), _narm(own, max(8, own.width // 40), max(4, own.width // 60)))
     else:
-        lane = manch.road_lanes(im)["near"]
+        lane = manch.TAL_PAR[kind] if kind in manch.TAL_PAR else manch.road_lanes(im)["near"]
         across = manch.PLATE_SPAN_M[manch.JAGAH_PLATE[kind]]
         px = min(im.width / across, 2600 / size["lamba"])
         im = im.resize((round(across * px), round(across * px * im.height / im.width)), Image.LANCZOS)

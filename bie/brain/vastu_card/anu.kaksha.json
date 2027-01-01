@@ -1,0 +1,230 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "anu.kaksha",
+ "naam": "Bohr ki kaksha",
+ "kya": "the orbits of one electron round a nucleus by Bohr's rule, to scale: r = 52.9 n² / Z pm, so the second is four times as far as the first and the third nine times; the electron stands on one, goes round, climbs, falls, or (giraav) falls in to the nucleus as the old physics said",
+ "shabd": [
+  "orbit",
+  "bohr orbit",
+  "kaksha",
+  "bohr radius",
+  "stationary state"
+ ],
+ "maan": {
+  "kitni": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 5,
+   "kya": "how many orbits are drawn"
+  },
+  "z": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 10,
+   "kya": "the charge of the nucleus",
+   "dheere": true
+  },
+  "n_naap": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 5,
+   "kya": "the orbit of hydrogen that fills the drawing; the same number in two drawings is one scale"
+  },
+  "kahan": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 5,
+   "kya": "the orbit on which the electron is; between two while it climbs or falls",
+   "dheere": true
+  },
+  "kon": {
+   "type": "number",
+   "default": 40,
+   "min": -36000,
+   "max": 36000,
+   "kya": "how far round it has gone, in degrees: a greater number later and it goes round",
+   "dheere": true
+  },
+  "giraav": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how far it has fallen in to the nucleus: 0 not at all, 1 into it",
+   "dheere": true
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "each orbit's radius is written (1)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, under it"
+  },
+  "kendra_naam": {
+   "type": "text",
+   "default": "",
+   "max": 6,
+   "kya": "what is written at the nucleus: +1e, +2e"
+  }
+ },
+ "hisaab": {
+  "k": "17 / (n_naap * n_naap)",
+  "r": "k * kahan * kahan / z * (1 - giraav)",
+  "a": "kon * pi / 180"
+ },
+ "banao": [
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "kitni"
+   },
+   "mano": {
+    "n": "i + 1",
+    "q": "k * n * n / z"
+   },
+   "kab": "q < 22",
+   "circle": [
+    "0",
+    "0",
+    "q"
+   ],
+   "mota": 0.26,
+   "rang": "cyan",
+   "op": 0.75
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "kitni"
+   },
+   "mano": {
+    "n": "i + 1",
+    "q": "k * n * n / z"
+   },
+   "kab": "(q < 22) * (q - agar(i > 0, k * i * i / z, 0) > 2.3)",
+   "text": "n = {n|~0}",
+   "at": [
+    "0",
+    "0 - q + 2.1"
+   ],
+   "size": 1.5,
+   "rang": "cyan"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "kitni"
+   },
+   "mano": {
+    "n": "i + 1",
+    "q": "k * n * n / z",
+    "pm": "52.9 * n * n / z"
+   },
+   "kab": "ank * (q < 22) * (q - agar(i > 0, k * i * i / z, 0) > 2.3)",
+   "text": "{pm|~1} pm",
+   "at": [
+    "0",
+    "q + 2"
+   ],
+   "size": 1.5,
+   "rang": "white"
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "0.45"
+   ],
+   "bhara": 1,
+   "rang": "red",
+   "chamak": 1
+  },
+  {
+   "text": "{kendra_naam}",
+   "at": [
+    "k / z + 0.5",
+    "1.9"
+   ],
+   "size": 1.4,
+   "anchor": "start",
+   "rang": "red"
+  },
+  {
+   "circle": [
+    "r * cos(a)",
+    "-r * sin(a)",
+    "0.6"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "chamak": 1
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "21.6"
+   ],
+   "size": 2.4,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "electron": [
+   "r * cos(a)",
+   "-r * sin(a)"
+  ],
+  "upar": [
+   "0",
+   "-17"
+  ]
+ },
+ "vishay": [
+  "chemistry",
+  "physics"
+ ],
+ "kad": [
+  "-19",
+  "-19",
+  "19",
+  "23"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bnucleus (?:mein|ki taraf|par).*\\bgir|\\bspiral|\\bgir.*\\bnucleus",
+   "bolo": "nucleus mein gire (the old physics)",
+   "maan": {
+    "giraav": 1,
+    "kon": "kon + 1440"
+   }
+  },
+  {
+   "shabd": "n\\s*=\\s*(\\d)|\\b(\\d)(?:\\w+)? kaksha",
+   "bolo": "n = 2 (the electron goes to that orbit)",
+   "maan": {
+    "kahan": "max(m1, m2)"
+   }
+  },
+  {
+   "shabd": "\\bghoom|\\bchakkar|\\brevolv",
+   "bolo": "electron ghoome",
+   "maan": {
+    "kon": "kon + 720"
+   }
+  }
+ ]
+}

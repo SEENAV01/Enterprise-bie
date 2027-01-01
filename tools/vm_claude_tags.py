@@ -395,10 +395,10 @@ def brief_lists(lists: dict) -> str:
     return "\n\n".join(out)
 
 
-def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
+def soch_task(lists: dict, model: dict | None, example_name: str, course: str = "") -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
-    from bie.brain import patra, sawaal, soch_karo
+    from bie.brain import aatma, bal_film, lewis_film, patra, sawaal, soch_karo
     from bie.brain.saancha import gati, kanoon
     path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
     rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
@@ -412,7 +412,8 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
                        model=(SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "") + SOCH_NAAP.format(
-                           cards=soch_karo.card_suchi(), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())))
+                           cards=soch_karo.card_suchi(course), curve=GATI_CURVE if model else BINDU_CURVE, shape=GATI_SHAPE if model else BINDU_SHAPE.format(laws=kanoon.bolo())) +
+                       (bal_film.TASK if aatma.subject_of(course) in ("physics", "chemistry") else "") + (lewis_film.TASK if aatma.subject_of(course) == "chemistry" else ""))
 
 
 def banavat_task() -> str:
@@ -531,10 +532,10 @@ def read_chhaya(work: Path, films: list) -> tuple:
 
 
 def saamaan_kosh(kosh, thought: dict):
-    """The kosh with every thing of the measuring worlds that the writer listed only in a film's ``saamaan``: it is drawn by code from its card, and
+    """The kosh with every thing of the measuring worlds that the writer listed only in a film's ``saamaan`` (or named in its ``bal``): it is drawn by code from its card, and
     is known by that list. (11.6, 29 December 2026: told that an arrow stood nowhere, he listed it, and was then told seven times that the kosh
     did not know it; the rounds ran out on it and three games were never asked.)"""
-    from bie.brain import vastu
+    from bie.brain import soch_karo, vastu
     if not isinstance(kosh, dict) or not isinstance(kosh.get("vastu_kosh"), list):
         return kosh
     seen, more, cards, worlds = {str(t.get("naam") or "").strip() for t in kosh["vastu_kosh"] if isinstance(t, dict)}, [], vastu.cards(), {str(w.get("naam") or "") for w in kosh.get("duniya") or [] if isinstance(w, dict)}
@@ -546,6 +547,15 @@ def saamaan_kosh(kosh, thought: dict):
                 if card and naam not in seen and world in worlds:
                     seen.add(naam)
                     more.append({"naam": naam, "asli_shakal": card["kya"].split(";")[0][:120], "rang": "apna", "hilte_hisse": "form ke hisaab se", "duniya": world, "scale": "abstract", "asli_naap": "nahi (naap ki cheez)"})
+        for mod, world, spec in [(mod, w, x) for key, mod in soch_karo.APNE.items() if isinstance(t.get(key), dict) for w, x in t[key].items() if isinstance(x, dict) and w in worlds]:      # and every name that a run of forces, a molecule is called by in the lines
+            try:
+                called = mod.kosh_naam(spec)
+            except Exception:                            # a model that cannot stand: its own check says why
+                continue
+            for naam, kya in called.items():
+                if naam not in seen:
+                    seen.add(naam)
+                    more.append({"naam": naam, "asli_shakal": kya[:120], "rang": "apna", "hilte_hisse": "model ke hisaab se", "duniya": world, "scale": "abstract", "asli_naap": "nahi (naap ki cheez)"})
     return dict(kosh, vastu_kosh=[*kosh["vastu_kosh"], *more]) if more else kosh
 
 
@@ -1134,7 +1144,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         if vm_claude_saancha.is_motion(args.course, heading.get("title") or ""):       # its lines that no motion stands behind: stage saancha writes them first
             said = vm_claude_saancha.script_points(script, heading.get("section") or "")
             summary["bina_gati"] = {"lines": len(gati.chhoote(None, said)), "chhoote": gati.chhoote(motion, said)}
-        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name), banavat=banavat_task(),
+        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name, args.course), banavat=banavat_task(),
                     soch_files=", ".join(f"soch-{f}.json" for f in films), title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
@@ -1160,7 +1170,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 joined = chhaya.films(kosh, parts)
                 found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined
                           for m in soch.check(t, joined[f], texts[f], points[f], motion)]
-                found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in soch_karo.saamaan_problems(t, joined[f], motion)]
+                found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in [*soch_karo.saamaan_problems(t, joined[f], motion), *soch_karo.apne_problems(t, joined[f])]]
             return [kahan(p, films) for p in found]
 
         def banao() -> list:

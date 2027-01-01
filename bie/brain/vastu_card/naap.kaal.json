@@ -1,0 +1,993 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.kaal",
+ "naam": "Samay ki rekha",
+ "kya": "a line of years (or of thousands or millions of years) on which up to eight events stand, each at its own year, and come as they are told; the gap between two is counted, and the line can be seen from nearer",
+ "shabd": [
+  "timeline",
+  "samay rekha",
+  "saal",
+  "kab hua",
+  "BCE",
+  "century"
+ ],
+ "maan": {
+  "se": {
+   "type": "number",
+   "default": 1600,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year it begins with (below zero: BCE)"
+  },
+  "tak": {
+   "type": "number",
+   "default": 2000,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year it ends with"
+  },
+  "kadam": {
+   "type": "number",
+   "default": 50,
+   "min": 0.001,
+   "max": 1000000000.0,
+   "kya": "the step of its small marks"
+  },
+  "w_se": {
+   "type": "number",
+   "default": 1600,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "code's: from which year it is seen now",
+   "dheere": true
+  },
+  "w_tak": {
+   "type": "number",
+   "default": 2000,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "code's: up to which year it is seen now",
+   "dheere": true
+  },
+  "v1": {
+   "type": "number",
+   "default": 1645,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 1"
+  },
+  "v2": {
+   "type": "number",
+   "default": 1690,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 2"
+  },
+  "v3": {
+   "type": "number",
+   "default": 1735,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 3"
+  },
+  "v4": {
+   "type": "number",
+   "default": 1780,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 4"
+  },
+  "v5": {
+   "type": "number",
+   "default": 1825,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 5"
+  },
+  "v6": {
+   "type": "number",
+   "default": 1870,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 6"
+  },
+  "v7": {
+   "type": "number",
+   "default": 1915,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 7"
+  },
+  "v8": {
+   "type": "number",
+   "default": 1960,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "the year of event 8"
+  },
+  "t1": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 1 in a few words"
+  },
+  "t2": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 2 in a few words"
+  },
+  "t3": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 3 in a few words"
+  },
+  "t4": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 4 in a few words"
+  },
+  "t5": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 5 in a few words"
+  },
+  "t6": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 6 in a few words"
+  },
+  "t7": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 7 in a few words"
+  },
+  "t8": {
+   "type": "text",
+   "default": "",
+   "max": 30,
+   "kya": "event 8 in a few words"
+  },
+  "h1": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 1 is seen",
+   "dheere": true
+  },
+  "h2": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 2 is seen",
+   "dheere": true
+  },
+  "h3": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 3 is seen",
+   "dheere": true
+  },
+  "h4": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 4 is seen",
+   "dheere": true
+  },
+  "h5": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 5 is seen",
+   "dheere": true
+  },
+  "h6": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 6 is seen",
+   "dheere": true
+  },
+  "h7": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 7 is seen",
+   "dheere": true
+  },
+  "h8": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 8 is seen",
+   "dheere": true
+  },
+  "r1": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 1 is spoken of"
+  },
+  "r2": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 2 is spoken of"
+  },
+  "r3": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 3 is spoken of"
+  },
+  "r4": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 4 is spoken of"
+  },
+  "r5": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 5 is spoken of"
+  },
+  "r6": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 6 is spoken of"
+  },
+  "r7": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 7 is spoken of"
+  },
+  "r8": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: event 8 is spoken of"
+  },
+  "gap": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "code's: the gap is shown",
+   "dheere": true
+  },
+  "g1": {
+   "type": "number",
+   "default": 0,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "code's: the gap's first year"
+  },
+  "g2": {
+   "type": "number",
+   "default": 0,
+   "min": -5000000000.0,
+   "max": 5000000000.0,
+   "kya": "code's: the gap's last year"
+  },
+  "antar_ikai": {
+   "type": "text",
+   "default": "saal",
+   "max": 14,
+   "kya": "what the gap is counted in"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its small marks carry their years (1)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "written after a year: crore saal pehle"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the events' colour"
+  }
+ },
+ "hisaab": {
+  "sk": "agar(w_tak - w_se < 0.34 * (tak - se), kadam / 5, kadam)",
+  "antar": "abs(g2 - g1)",
+  "n1": "0 - v1",
+  "n2": "0 - v2",
+  "n3": "0 - v3",
+  "n4": "0 - v4",
+  "n5": "0 - v5",
+  "n6": "0 - v6",
+  "n7": "0 - v7",
+  "n8": "0 - v8"
+ },
+ "banao": [
+  {
+   "line": [
+    "-43",
+    "0",
+    "43",
+    "0"
+   ],
+   "mota": 0.45,
+   "rang": "white",
+   "op": 0.9
+  },
+  {
+   "poly": [
+    [
+     "44.6",
+     "0"
+    ],
+    [
+     "42.6",
+     "-1"
+    ],
+    [
+     "42.6",
+     "1"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "max(0, min(24, floor(w_tak / sk + 0.0001) - ceil(w_se / sk - 0.0001) + 1))"
+   },
+   "mano": {
+    "v": "(ceil(w_se / sk - 0.0001) + i) * sk",
+    "x": "-41 + 82 * (v - w_se) / max(0.001, w_tak - w_se)"
+   },
+   "line": [
+    "x",
+    "-0.8",
+    "x",
+    "0.8"
+   ],
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.7
+  },
+  {
+   "kab": "ank",
+   "dohrao": {
+    "i": "i",
+    "n": "max(0, min(24, floor(w_tak / sk + 0.0001) - ceil(w_se / sk - 0.0001) + 1))"
+   },
+   "mano": {
+    "v": "(ceil(w_se / sk - 0.0001) + i) * sk",
+    "x": "-41 + 82 * (v - w_se) / max(0.001, w_tak - w_se)"
+   },
+   "text": "{v|~0}",
+   "at": [
+    "x",
+    "2.7"
+   ],
+   "size": 1.35,
+   "rang": "white",
+   "op": 0.6
+  },
+  {
+   "kab": "gap > 0.02",
+   "op": "gap",
+   "rect": [
+    "-41 + 82 * (min(g1, g2) - w_se) / max(0.001, w_tak - w_se)",
+    "-1.1",
+    "82 * abs(g2 - g1) / max(0.001, w_tak - w_se)",
+    "2.2"
+   ],
+   "bhara": 1,
+   "rang": "gold",
+   "gol": 0.5
+  },
+  {
+   "kab": "gap > 0.5",
+   "op": "gap",
+   "text": "{antar|~0} {antar_ikai}",
+   "at": [
+    "-41 + 82 * ((g1 + g2) / 2 - w_se) / max(0.001, w_tak - w_se)",
+    "-2"
+   ],
+   "size": 2.1,
+   "rang": "gold"
+  },
+  {
+   "kab": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se))",
+    "-6.1"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r1"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r1"
+  },
+  {
+   "kab": "(h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v1 >= 0)",
+   "op": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v1|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t1_l * 0.5), 41 - min(15, t1_l * 0.5))",
+    "-8.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v1 < 0)",
+   "op": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n1|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t1_l * 0.5), 41 - min(15, t1_l * 0.5))",
+    "-8.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h1 * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t1}",
+   "at": [
+    "clamp((-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t1_l * 0.5), 41 - min(15, t1_l * 0.5))",
+    "-6.5"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se))",
+    "3.9"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r2"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r2"
+  },
+  {
+   "kab": "(h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v2 >= 0)",
+   "op": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v2|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t2_l * 0.5), 41 - min(15, t2_l * 0.5))",
+    "6.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v2 < 0)",
+   "op": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n2|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t2_l * 0.5), 41 - min(15, t2_l * 0.5))",
+    "6.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h2 * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t2}",
+   "at": [
+    "clamp((-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t2_l * 0.5), 41 - min(15, t2_l * 0.5))",
+    "8.7"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se))",
+    "-12.2"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r3"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r3"
+  },
+  {
+   "kab": "(h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v3 >= 0)",
+   "op": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v3|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t3_l * 0.5), 41 - min(15, t3_l * 0.5))",
+    "-14.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v3 < 0)",
+   "op": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n3|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t3_l * 0.5), 41 - min(15, t3_l * 0.5))",
+    "-14.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h3 * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t3}",
+   "at": [
+    "clamp((-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t3_l * 0.5), 41 - min(15, t3_l * 0.5))",
+    "-12.6"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se))",
+    "10.0"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r4"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r4"
+  },
+  {
+   "kab": "(h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v4 >= 0)",
+   "op": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v4|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t4_l * 0.5), 41 - min(15, t4_l * 0.5))",
+    "12.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v4 < 0)",
+   "op": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n4|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t4_l * 0.5), 41 - min(15, t4_l * 0.5))",
+    "12.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h4 * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t4}",
+   "at": [
+    "clamp((-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t4_l * 0.5), 41 - min(15, t4_l * 0.5))",
+    "14.8"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se))",
+    "-6.1"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r5"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r5"
+  },
+  {
+   "kab": "(h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v5 >= 0)",
+   "op": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v5|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t5_l * 0.5), 41 - min(15, t5_l * 0.5))",
+    "-8.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v5 < 0)",
+   "op": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n5|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t5_l * 0.5), 41 - min(15, t5_l * 0.5))",
+    "-8.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h5 * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t5}",
+   "at": [
+    "clamp((-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t5_l * 0.5), 41 - min(15, t5_l * 0.5))",
+    "-6.5"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se))",
+    "3.9"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r6"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r6"
+  },
+  {
+   "kab": "(h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v6 >= 0)",
+   "op": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v6|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t6_l * 0.5), 41 - min(15, t6_l * 0.5))",
+    "6.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v6 < 0)",
+   "op": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n6|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t6_l * 0.5), 41 - min(15, t6_l * 0.5))",
+    "6.5"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h6 * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t6}",
+   "at": [
+    "clamp((-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t6_l * 0.5), 41 - min(15, t6_l * 0.5))",
+    "8.7"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se))",
+    "-12.2"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r7"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r7"
+  },
+  {
+   "kab": "(h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v7 >= 0)",
+   "op": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v7|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t7_l * 0.5), 41 - min(15, t7_l * 0.5))",
+    "-14.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v7 < 0)",
+   "op": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n7|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t7_l * 0.5), 41 - min(15, t7_l * 0.5))",
+    "-14.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h7 * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t7}",
+   "at": [
+    "clamp((-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t7_l * 0.5), 41 - min(15, t7_l * 0.5))",
+    "-12.6"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  },
+  {
+   "kab": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) * 0.7",
+   "line": [
+    "(-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "(-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se))",
+    "10.0"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "circle": [
+    "(-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se))",
+    "0",
+    "0.85 + 0.5 * r8"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "chamak": "r8"
+  },
+  {
+   "kab": "(h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v8 >= 0)",
+   "op": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{v8|~0}{ikai}",
+   "at": [
+    "clamp((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t8_l * 0.5), 41 - min(15, t8_l * 0.5))",
+    "12.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "(h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02) * (v8 < 0)",
+   "op": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{n8|~0} BCE",
+   "at": [
+    "clamp((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t8_l * 0.5), 41 - min(15, t8_l * 0.5))",
+    "12.6"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  },
+  {
+   "kab": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43) > 0.02",
+   "op": "h8 * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) > -43) * ((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)) < 43)",
+   "text": "{t8}",
+   "at": [
+    "clamp((-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se)), -41 + min(15, t8_l * 0.5), 41 - min(15, t8_l * 0.5))",
+    "14.8"
+   ],
+   "size": 1.75,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "ghatna 1": [
+   "clamp(-41 + 82 * (v1 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 2": [
+   "clamp(-41 + 82 * (v2 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 3": [
+   "clamp(-41 + 82 * (v3 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 4": [
+   "clamp(-41 + 82 * (v4 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 5": [
+   "clamp(-41 + 82 * (v5 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 6": [
+   "clamp(-41 + 82 * (v6 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 7": [
+   "clamp(-41 + 82 * (v7 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ],
+  "ghatna 8": [
+   "clamp(-41 + 82 * (v8 - w_se) / max(0.001, w_tak - w_se), -45, 45)",
+   "0"
+  ]
+ },
+ "shuru": {
+  "w_se": "se",
+  "w_tak": "tak"
+ },
+ "kad": [
+  "-46",
+  "-17",
+  "46",
+  "17"
+ ],
+ "kahe": [
+  {
+   "shabd": "(-?\\d{2,10})\\s*(?:aur|se|and)\\s*(-?\\d{2,10})\\s*(?:ke beech|ka (?:antar|farq)|kitne saal)",
+   "bolo": "1774 aur 1779 ke beech (how many years lie between them)",
+   "maan": {
+    "g1": "m1",
+    "g2": "m2",
+    "gap": 1
+   }
+  },
+  {
+   "shabd": "(-?\\d{2,10})\\s*se\\s*(-?\\d{2,10})\\s*(?:tak )?(?:paas se|zoom|dekho)",
+   "bolo": "1770 se 1790 paas se (that part of the line alone)",
+   "maan": {
+    "w_se": "m1",
+    "w_tak": "m2",
+    "gap": 0
+   }
+  },
+  {
+   "shabd": "\\bpoori (?:rekha|line)|\\bsaari ghatna|\\bsab ghatna",
+   "bolo": "poori rekha (the whole line, every event on it)",
+   "maan": {
+    "w_se": "se",
+    "w_tak": "tak",
+    "gap": 0,
+    "h1": "agar(t1_l > 0, 1, 0)",
+    "h2": "agar(t2_l > 0, 1, 0)",
+    "h3": "agar(t3_l > 0, 1, 0)",
+    "h4": "agar(t4_l > 0, 1, 0)",
+    "h5": "agar(t5_l > 0, 1, 0)",
+    "h6": "agar(t6_l > 0, 1, 0)",
+    "h7": "agar(t7_l > 0, 1, 0)",
+    "h8": "agar(t8_l > 0, 1, 0)"
+   }
+  },
+  {
+   "shabd": "(-?\\d{2,10})",
+   "bolo": "1774 (the event of that year comes and glows)",
+   "pehle": {
+    "r1": "agar(abs(v1 - m1) < 0.5, 1, 0)",
+    "r2": "agar(abs(v2 - m1) < 0.5, 1, 0)",
+    "r3": "agar(abs(v3 - m1) < 0.5, 1, 0)",
+    "r4": "agar(abs(v4 - m1) < 0.5, 1, 0)",
+    "r5": "agar(abs(v5 - m1) < 0.5, 1, 0)",
+    "r6": "agar(abs(v6 - m1) < 0.5, 1, 0)",
+    "r7": "agar(abs(v7 - m1) < 0.5, 1, 0)",
+    "r8": "agar(abs(v8 - m1) < 0.5, 1, 0)"
+   },
+   "maan": {
+    "h1": "agar(abs(v1 - m1) < 0.5, 1, h1)",
+    "h2": "agar(abs(v2 - m1) < 0.5, 1, h2)",
+    "h3": "agar(abs(v3 - m1) < 0.5, 1, h3)",
+    "h4": "agar(abs(v4 - m1) < 0.5, 1, h4)",
+    "h5": "agar(abs(v5 - m1) < 0.5, 1, h5)",
+    "h6": "agar(abs(v6 - m1) < 0.5, 1, h6)",
+    "h7": "agar(abs(v7 - m1) < 0.5, 1, h7)",
+    "h8": "agar(abs(v8 - m1) < 0.5, 1, h8)"
+   }
+  }
+ ]
+}

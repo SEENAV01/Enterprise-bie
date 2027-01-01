@@ -1,0 +1,600 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "prakash.patti",
+ "naam": "Spectrum ki patti",
+ "kya": "a strip of visible light from violet (380 nm) to red (750 nm), each place in its own colour: whole (a rainbow), only its bright lines (emission), or whole with dark lines (absorption); the lines come one by one",
+ "shabd": [
+  "spectrum",
+  "emission spectrum",
+  "absorption spectrum",
+  "spectral lines",
+  "balmer series",
+  "rainbow"
+ ],
+ "maan": {
+  "khula": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "1: the whole band of colours; 0: only its lines are bright",
+   "dheere": true
+  },
+  "sokh": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "1: its lines are dark in the whole band"
+  },
+  "h1": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 1 is there (1) or not (0)",
+   "dheere": true
+  },
+  "h2": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 2 is there (1) or not (0)",
+   "dheere": true
+  },
+  "h3": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 3 is there (1) or not (0)",
+   "dheere": true
+  },
+  "h4": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 4 is there (1) or not (0)",
+   "dheere": true
+  },
+  "h5": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 5 is there (1) or not (0)",
+   "dheere": true
+  },
+  "h6": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "line 6 is there (1) or not (0)",
+   "dheere": true
+  },
+  "l1": {
+   "type": "number",
+   "default": 410.2,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 1 in nm; the lines go from short to long"
+  },
+  "l2": {
+   "type": "number",
+   "default": 434.0,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 2 in nm; the lines go from short to long"
+  },
+  "l3": {
+   "type": "number",
+   "default": 486.1,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 3 in nm; the lines go from short to long"
+  },
+  "l4": {
+   "type": "number",
+   "default": 656.3,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 4 in nm; the lines go from short to long"
+  },
+  "l5": {
+   "type": "number",
+   "default": 700,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 5 in nm; the lines go from short to long"
+  },
+  "l6": {
+   "type": "number",
+   "default": 720,
+   "min": 380,
+   "max": 750,
+   "kya": "the wavelength of line 6 in nm; the lines go from short to long"
+  },
+  "ank": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the lines' wavelengths are written (1)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 32,
+   "kya": "its name, over it"
+  }
+ },
+ "banao": [
+  {
+   "rect": [
+    "-36.5",
+    "-4",
+    "73",
+    "8"
+   ],
+   "gol": 0.7,
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "tasveer": "prakash-patti",
+   "box": [
+    "-36",
+    "-3.5",
+    "72",
+    "7"
+   ]
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l1 - 380) / 370) - 0.28 > -36)",
+   "op": "1 - khula",
+   "rect": [
+    "-36",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l1 - 380) / 370) - 0.28) - (-36))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l2 - 380) / 370) - 0.28 > (-36 + 72 * (l1 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l1 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l2 - 380) / 370) - 0.28) - ((-36 + 72 * (l1 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l3 - 380) / 370) - 0.28 > (-36 + 72 * (l2 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l2 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l3 - 380) / 370) - 0.28) - ((-36 + 72 * (l2 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l4 - 380) / 370) - 0.28 > (-36 + 72 * (l3 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l3 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l4 - 380) / 370) - 0.28) - ((-36 + 72 * (l3 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l5 - 380) / 370) - 0.28 > (-36 + 72 * (l4 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l4 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l5 - 380) / 370) - 0.28) - ((-36 + 72 * (l4 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * ((-36 + 72 * (l6 - 380) / 370) - 0.28 > (-36 + 72 * (l5 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l5 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, ((-36 + 72 * (l6 - 380) / 370) - 0.28) - ((-36 + 72 * (l5 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (36 > (-36 + 72 * (l6 - 380) / 370) + 0.28)",
+   "op": "1 - khula",
+   "rect": [
+    "(-36 + 72 * (l6 - 380) / 370) + 0.28",
+    "-3.5",
+    "max(0, (36) - ((-36 + 72 * (l6 - 380) / 370) + 0.28))",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h1)",
+   "op": "(1 - khula) * (1 - h1)",
+   "rect": [
+    "(-36 + 72 * (l1 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h2)",
+   "op": "(1 - khula) * (1 - h2)",
+   "rect": [
+    "(-36 + 72 * (l2 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h3)",
+   "op": "(1 - khula) * (1 - h3)",
+   "rect": [
+    "(-36 + 72 * (l3 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h4)",
+   "op": "(1 - khula) * (1 - h4)",
+   "rect": [
+    "(-36 + 72 * (l4 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h5)",
+   "op": "(1 - khula) * (1 - h5)",
+   "rect": [
+    "(-36 + 72 * (l5 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(1 - khula) * (1 - h6)",
+   "op": "(1 - khula) * (1 - h6)",
+   "rect": [
+    "(-36 + 72 * (l6 - 380) / 370) - 0.3",
+    "-3.5",
+    "0.6",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h1",
+   "op": "h1",
+   "rect": [
+    "(-36 + 72 * (l1 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h2",
+   "op": "h2",
+   "rect": [
+    "(-36 + 72 * (l2 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h3",
+   "op": "h3",
+   "rect": [
+    "(-36 + 72 * (l3 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h4",
+   "op": "h4",
+   "rect": [
+    "(-36 + 72 * (l4 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h5",
+   "op": "h5",
+   "rect": [
+    "(-36 + 72 * (l5 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "kab": "(khula > 0.5) * sokh * h6",
+   "op": "h6",
+   "rect": [
+    "(-36 + 72 * (l6 - 380) / 370) - 0.28",
+    "-3.5",
+    "0.56",
+    "7"
+   ],
+   "bhara": 1,
+   "rang": "#05080f"
+  },
+  {
+   "rect": [
+    "-36.5",
+    "-4",
+    "73",
+    "8"
+   ],
+   "gol": 0.7,
+   "mota": 0.22,
+   "rang": "white",
+   "op": 0.5
+  },
+  {
+   "kab": "ank * h1",
+   "op": "h1",
+   "text": "{l1|~0}",
+   "at": [
+    "(-36 + 72 * (l1 - 380) / 370)",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * h2",
+   "op": "h2",
+   "text": "{l2|~0}",
+   "at": [
+    "(-36 + 72 * (l2 - 380) / 370)",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * h3",
+   "op": "h3",
+   "text": "{l3|~0}",
+   "at": [
+    "(-36 + 72 * (l3 - 380) / 370)",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * h4",
+   "op": "h4",
+   "text": "{l4|~0}",
+   "at": [
+    "(-36 + 72 * (l4 - 380) / 370)",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * h5",
+   "op": "h5",
+   "text": "{l5|~0}",
+   "at": [
+    "(-36 + 72 * (l5 - 380) / 370)",
+    "6.1"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * h6",
+   "op": "h6",
+   "text": "{l6|~0}",
+   "at": [
+    "(-36 + 72 * (l6 - 380) / 370)",
+    "8.3"
+   ],
+   "size": 1.7,
+   "rang": "white"
+  },
+  {
+   "kab": "1 - ank",
+   "text": "380 nm",
+   "at": [
+    "-36",
+    "6.2"
+   ],
+   "size": 1.6,
+   "anchor": "start",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "kab": "1 - ank",
+   "text": "750 nm",
+   "at": [
+    "36",
+    "6.2"
+   ],
+   "size": 1.6,
+   "anchor": "end",
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "-5.6"
+   ],
+   "size": 2.2,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-4"
+  ],
+  "shuru": [
+   "-36",
+   "0"
+  ],
+  "sira": [
+   "36",
+   "0"
+  ]
+ },
+ "vishay": [
+  "chemistry",
+  "physics"
+ ],
+ "kad": [
+  "-37",
+  "-8",
+  "37",
+  "9.5"
+ ],
+ "kahe": [
+  {
+   "shabd": "\\bemission|\\bchamakti (?:line|rekha)|\\bbright line",
+   "bolo": "emission (only its bright lines)",
+   "maan": {
+    "khula": 0,
+    "sokh": 0,
+    "h1": 1,
+    "h2": 1,
+    "h3": 1,
+    "h4": 1
+   },
+   "aur": true
+  },
+  {
+   "shabd": "\\babsorption|\\bkaali (?:line|rekha)|\\bdark line",
+   "bolo": "absorption (dark lines in the whole band)",
+   "maan": {
+    "khula": 1,
+    "sokh": 1,
+    "h1": 1,
+    "h2": 1,
+    "h3": 1,
+    "h4": 1
+   },
+   "aur": true
+  },
+  {
+   "shabd": "\\bpoori patti|\\bcontinuous|\\brainbow|\\bindradhanush",
+   "bolo": "poori patti",
+   "maan": {
+    "khula": 1,
+    "sokh": 0,
+    "h1": 0,
+    "h2": 0,
+    "h3": 0,
+    "h4": 0,
+    "h5": 0,
+    "h6": 0
+   },
+   "aur": true
+  },
+  {
+   "shabd": "\\b(\\d)\\s*(?:line|rekha|lakeer)",
+   "bolo": "2 lines (the first two from the left)",
+   "maan": {
+    "h1": "agar(m1 > 0.5, 1, 0)",
+    "h2": "agar(m1 > 1.5, 1, 0)",
+    "h3": "agar(m1 > 2.5, 1, 0)",
+    "h4": "agar(m1 > 3.5, 1, 0)",
+    "h5": "agar(m1 > 4.5, 1, 0)",
+    "h6": "agar(m1 > 5.5, 1, 0)"
+   },
+   "aur": true
+  },
+  {
+   "shabd": "\\b(\\d{3})(?:\\.\\d+)?\\s*nm",
+   "bolo": "656 nm ki line (the line of that wavelength comes, the others stay as they are)",
+   "maan": {
+    "h1": "agar(abs(l1 - m1) < 3, 1, h1)",
+    "h2": "agar(abs(l2 - m1) < 3, 1, h2)",
+    "h3": "agar(abs(l3 - m1) < 3, 1, h3)",
+    "h4": "agar(abs(l4 - m1) < 3, 1, h4)",
+    "h5": "agar(abs(l5 - m1) < 3, 1, h5)",
+    "h6": "agar(abs(l6 - m1) < 3, 1, h6)"
+   },
+   "aur": true
+  },
+  {
+   "shabd": "\\bwavelength|\\bnm (?:likh|dikh)",
+   "bolo": "wavelength likhi aaye",
+   "maan": {
+    "ank": 1
+   },
+   "aur": true
+  }
+ ]
+}
