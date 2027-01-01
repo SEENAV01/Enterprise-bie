@@ -225,7 +225,16 @@ class TheWriterTellsTheStates(unittest.TestCase):
         self.assertIn("stay close against the wall", ch.sach_ke_saath("Guard cells stay shut. The central cell has shrunk: its wall pulled inward, the watery solution only half as much.", leaf))
         slack = "The two guard cells are thinner and slack; the dark pore between them is only a thin slit."              # seen from outside: nothing to say of what is in them
         self.assertEqual(ch.sach_ke_saath(slack, leaf), slack)
-        self.assertTrue(all(r["srot"] and r["sach"] for r in ch.sach()))
+        self.assertTrue(all(r["srot"] and (r.get("sach") or r.get("chhodo")) for r in ch.sach()))
+
+    def test_a_state_that_its_picture_cannot_show_truly_is_known_by_its_words(self):
+        """an1-i and an1-k, 2 January 2027: one cell of a tissue, shrunk in a picture that stays as it is, had an empty gap round it both times."""
+        tissue = "Cutaway inside a green leaf, a few plant cells side by side."
+        self.assertIn("neighbours", ch.na_bane("The central cell has shrunk: its wall pulled inward.", tissue))
+        for hai, hukm in (("The cell has shrunk, its wall folded in.", "One leaf cell seen close, on plain ground."),          # alone it can be drawn
+                          ("The guard cells lie pressed together, no slit between them.", tissue), ("The red umbrella is smaller.", "Umbrellas side by side in a shop."),
+                          ("The cell has shrunk away from its wall.", tissue + " A strong sugar solution lies round them."), ("", tissue)):
+            self.assertEqual(ch.na_bane(hai, hukm), "")
 
     def test_a_heading_in_which_nothing_painted_changes_asks_nobody(self):
         self.assertEqual(self.go([], [dict(self.PICTURE, world="Sadak")]), ({}, []))
@@ -293,6 +302,23 @@ class EachStateIsAnEditOfTheFirst(unittest.TestCase):
             said, world = self.go(painter, slips, two)
             self.assertEqual((painter.orders, len(painter.edits), said["kept"], world["haalat"][0]["naam"]), ([], 1, 1, "band"))
             self.assertEqual((two / "chitra" / "ghar-chhaata.jpg").read_bytes(), (one / "chitra" / "ghar-chhaata.jpg").read_bytes())
+
+    def test_a_state_that_cannot_be_true_in_its_picture_is_neither_drawn_nor_shown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run, one = Path(tmp) / "run", Path(tmp) / "one"
+            suchi = json.loads(json.dumps(self.SUCHI))
+            suchi["pictures"][0]["prompt"] += " Behind it a tissue of plant cells side by side."
+            suchi["pictures"][0]["haalat"].append({"naam": "sikuda", "hai": "The central cell has shrunk: its wall pulled inward."})
+            painter = Painter()
+            said, world = self.go(painter, run, one, suchi)
+            self.assertEqual((len(painter.edits), said["na_bane"], [x["k"] for x in world["haalat"]], said["baaki"]), (1, ["Chhaate ki dukaan: sikuda"], [2], {}))
+        # and one that an earlier run drew is shown by nobody: the line that goes to it stays in the state before
+        world["haalat"].append({"k": 3, "naam": "sikuda", "at": {}})
+        suchi["pictures"][0]["kab"] = {"f1": {"1": [1, 2], "2": [2, 3]}}
+        shots = [{"id": "S1", "world": "Chhaate ki dukaan", "lines": [1, 2]}]
+        got = cs.film_ke(suchi, {"worlds": {"Chhaate ki dukaan": world}}, shots, {"Chhaate ki dukaan": {"names": ["chhaata"]}}, film="f1")
+        self.assertNotIn("ghar-chhaata-3", json.dumps(got))
+        self.assertIn("ghar-chhaata-2", json.dumps(got["flips"]))
 
     def test_a_state_that_never_shows_is_left_out_and_said(self):
         with tempfile.TemporaryDirectory() as tmp:

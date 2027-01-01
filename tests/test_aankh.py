@@ -291,6 +291,37 @@ class TheEyesFindAreas(unittest.TestCase):
         self.assertNotEqual(ground.get("Aasman", {}).get("by"), "dibba")      # a plain ground is no body: its own colour finds it
         self.assertIsNone(aankh.dibbe_se(picture, [60, 2, 95, 40]))
 
+    def test_a_thing_in_two_halves_is_cut_whole_from_what_the_look_knows_of_it(self):
+        """11.10.4 b, lines 14, 15 and 23: of two guard cells one was lit, or the shut pore as the cell beside it."""
+        if not has_cv2():
+            return
+        yy, xx = np.mgrid[0:360, 0:640]
+        halves = [((xx - c) / 60) ** 2 + ((yy - 180) / 70) ** 2 < 1 for c in (265, 375)]      # two doors that touch
+        rgb = np.full((360, 640, 3), 225, np.uint8)
+        rgb[halves[0] | halves[1]] = (120, 60, 20)
+        rgb[:, 318:322] = (225, 225, 225)
+
+        class Cutter:
+            def look(self, image):
+                pass
+
+            def mask(self, inside, outside, box):
+                return (halves[0] | halves[1] if box else halves[0]), .95
+
+        world = {"at": {"Darwaze": [265 / 6.4, 50]}, "parts": [{"name": "Darwaze", "box": [32, 30.5, 68, 69.5], "inside": [[38, 50], [45, 45], [56, 45], [62, 50]], "outside": [[25, 50], [50, 20], [75, 50]]}]}
+        want = aankh.dibbe_ke(world)
+        found = aankh.areas(rgb, world["at"], cutter=Cutter(), dibbe=want)["Darwaze"]
+        self.assertEqual((found["by"], round(found["box"][0]) <= 33, round(found["box"][2]) >= 66), ("dibba", True, True))
+        alag = json.loads(json.dumps(world))                            # what stands between is known not to be of it: two bodies that stand apart
+        alag["parts"][0]["outside"] = [[50, 50], [41, 50]]
+        self.assertNotEqual(aankh.areas(rgb, world["at"], cutter=Cutter(), dibbe=aankh.dibbe_ke(alag))["Darwaze"]["by"], "dibba")
+        self.assertEqual((aankh.dibbe_ke(world, {"Darwaze": [20, 20]}), aankh.dibbe_ke({"parts": [{"name": "Darwaze", "box": [32, 30, 68, 70]}]})), ({}, {}))      # it stands elsewhere now; or nothing is known but its box
+
+    def test_an_outline_that_ran_over_in_a_later_state_is_not_kept(self):
+        was = {"Chhed": {"box": [48, 38, 52, 54]}, "Patti": {"box": [30, 20, 40, 60]}}
+        now = {"Chhed": {"box": [48, 37, 62, 55]}, "Patti": {"box": [20, 50, 60, 58]}, "Naya": {"box": [0, 0, 50, 50]}}
+        self.assertEqual(sorted(aankh.haalat_ke(now, was, {"Patti": [40, 54]})), ["Naya", "Patti"])      # the leaf lies elsewhere and otherwise now: it may
+
     def test_an_older_card_gets_its_areas_made_again(self):
         old = aankh.card(FIX / "aankh" / "mito-640.jpg", "mito", "Mitochondria", {"at": {"Intermembrane space": [84, 73]}})
         old["naksha"].pop("areas_v", None)

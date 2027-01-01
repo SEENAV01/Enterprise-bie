@@ -121,9 +121,18 @@ def sach_ke_saath(hai: str, hukm: str = "") -> str:
     """A state's order with what is true of the thing in that state (``haalat_sach.json``), once. ``hukm``: the order of the first picture, which says what is in it. A wilted leaf's cell was drawn with its contents shrunk away from a wall that stood as before (11.10.4 b, line 29): so it
     is in a strong solution, and not in a leaf that dries."""
     for row in sach():
-        if row["sach"] not in hai and re.search(rf"(?i){row['cheez']}", f"{hukm} {hai}") and re.search(rf"(?i){row['haalat']}", hai) and not re.search(rf"(?i){row['nahi']}", f"{hukm} {hai}"):
+        if row.get("sach") and row["sach"] not in hai and _lagta(row, hai, hukm):
             hai = f"{hai.rstrip()} {row['sach']}"
     return hai
+
+
+def _lagta(row: dict, hai: str, hukm: str) -> bool:
+    return bool(re.search(rf"(?i){row['cheez']}", f"{hukm} {hai}") and re.search(rf"(?i){row['haalat']}", hai) and not re.search(rf"(?i){row['nahi']}", f"{hukm} {hai}"))
+
+
+def na_bane(hai: str, hukm: str = "") -> str:
+    """Why a state cannot be drawn truly as an edit of its picture ("chhodo" in ``haalat_sach.json``), or "". A cell shrunk among neighbours that stay as they are was drawn twice with an empty gap round it."""
+    return next((row["chhodo"] for row in sach() if row.get("chhodo") and hai and _lagta(row, hai, hukm)), "")
 
 
 def naam(pid: str, k: int) -> str:

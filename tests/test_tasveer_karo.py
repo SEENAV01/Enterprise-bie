@@ -360,6 +360,25 @@ class ShownAnew(unittest.TestCase):
 
 
 
+class WhatStandsInTheWay(unittest.TestCase):
+    """11.10.4 b: a "?" lay on the glucose that it asks of (line 13), an arrow's head under three drops (line 6), and a ring round one of two guard cells."""
+    def test_words_stand_over_what_stands_there_and_an_arrow_ends_before_it(self):
+        s = {"dher": [{"what": "glucose", "size": 1.5, "kitne": 1, "spots": [[86, 34]]}, {"what": "drop", "size": 1.1, "kitne": 3, "spots": [[20, 20]]}]}
+        self.assertGreater(tk.dher_ki_unchai(s, [86, 34]), 6)
+        self.assertEqual((tk.dher_ki_unchai(s, [20, 20]), tk.dher_ki_unchai(s, [50, 50])), (0.0, 0.0))
+        self.assertTrue(7 < tk.dher_ki_bagal(s, [86, 34]) < 9)
+        self.assertEqual(tk.dher_ki_bagal(s, [20, 20]), 0.0)
+        self.assertEqual(tk.teer_ka_ant(s, [20, 60], [20, 20]), [20.0, 28.0])
+        self.assertEqual(tk.teer_ka_ant(s, [20, 60], [50, 60]), [50, 60])
+
+    def test_a_ring_holds_the_whole_of_what_it_points_at(self):
+        world = {"at": {"Darwaze": [44, 45]}, "parts": [{"id": "d", "name": "Darwaze", "box": [38, 35, 62, 55]}, {"id": "m", "name": "Maidan", "box": [0, 40, 100, 100]}]}
+        (x, y), r = tk.ghera_gol(world, "Darwaze")
+        self.assertEqual((x, y), (50.0, 45.0))
+        self.assertTrue(12 < r < 17)
+        self.assertEqual((tk.ghera_gol(world, "Maidan"), tk.ghera_gol(world, "Naya")), ((), ()))
+
+
 class WhatItLooksLike(unittest.TestCase):
     def test_energy_that_is_handed_on_is_a_spark_and_its_level_is_none(self):
         """11.5, 196 lines that BIE had not met: "energy ki chamak" goes from pigment to pigment on fourteen of them, and had no drawing."""
