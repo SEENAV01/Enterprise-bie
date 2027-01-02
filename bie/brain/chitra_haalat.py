@@ -203,12 +203,22 @@ def baar(state: dict, hukm: str = "") -> int:
 
 # ---- the picture half-way ------------------------------------------------------------------------------------------------------
 RAAH = ("The attached picture a little later, on its way to this: {hai} It has gone half of that way and no further. Every part is the very same one as in the attached picture, grows or is fixed at the same place and has the same size, and stands half-way between how it stands "
-        "there and how it will stand then: what will hang straight down hangs halfway down. No part is added, lost or exchanged for another. Everything else, every other object, its place and its size, the framing, the light and the colours, is exactly as in the attached "
+        "there and how it will stand then, its surface and its colour too: what will hang straight down hangs halfway down. No part is added, lost or exchanged for another. Everything else, every other object, its place and its size, the framing, the light and the colours, is exactly as in the attached "
         "picture. No text, letters, arrows or signs.")
 
 
-def raah_naam(pid: str, a: int, b: int) -> str:
-    return f"{pid}-{a}b{b}"
+RAAH_AAGE = " The attached picture is on that way already: in this one it must be plainly further on than there."
+RAAH_TAK = 4                # pictures half-way drawn for one change, at most: a plant whose leaves must fall from level to hanging went only so far in one (2 January 2027)
+
+
+def raah_naam(pid: str, a: int, b: int, kadi: int = 1) -> str:
+    """``kadi``: which of the pictures on the way, where it takes more than one."""
+    return f"{pid}-{a}b{b}" + (f"-{kadi}" if kadi > 1 else "")
+
+
+def raah_ke(row: dict) -> list:
+    """The names of a change's pictures half-way, in the order in which the thing goes by them."""
+    return [row["naam"], *(row.get("aur") or [])]
 
 
 def raahen(kab: dict, hain) -> list:
@@ -221,14 +231,14 @@ def raahen(kab: dict, hain) -> list:
     return out
 
 
-def raah_hukm(p: dict, a: int, b: int) -> str:
-    """The order of the picture half-way from state ``a`` to ``b``; the first state is told by the picture's own order."""
+def raah_hukm(p: dict, a: int, b: int, aage: bool = False) -> str:
+    """The order of the picture half-way from state ``a`` to ``b``; the first state is told by the picture's own order. ``aage``: it is drawn from one that is on the way already."""
     to = dict(sab(p))[b]
-    return RAAH.format(hai=str(to.get("hai") or f"{to.get('naam')}, as it was ordered at first: {p.get('prompt')}").strip())
+    return RAAH.format(hai=str(to.get("hai") or f"{to.get('naam')}, as it was ordered at first: {p.get('prompt')}").strip()) + (RAAH_AAGE if aage else "")
 
 
 def raah_se(flips: dict, maps: dict) -> dict:
-    """flips.json with the pictures half-way ("haalat_raah" of the map) put between the states whose change goes by them."""
+    """flips.json with the pictures half-way ("haalat_raah" of the map: one, or all of them in their order) put between the states whose change goes by them."""
     ways = {tuple(k.split("|")): v for w in ((maps or {}).get("worlds") or {}).values() for k, v in (w.get("haalat_raah") or {}).items()}
     if not ways or not (flips or {}).get("lines"):
         return flips
@@ -236,8 +246,9 @@ def raah_se(flips: dict, maps: dict) -> dict:
     for key, way in flips["lines"].items():
         new = list(way[:1])
         for a, b in zip(way, way[1:]):
-            half = ways.get((stem(a), stem(b))) or ways.get((stem(b), stem(a)))
-            new += [*([f"{half}.png"] if half else []), b]
+            there, back = ways.get((stem(a), stem(b))) or [], ways.get((stem(b), stem(a))) or []
+            there, back = ([x] if isinstance(x, str) else list(x) for x in (there, back))
+            new += [*(f"{half}.png" for half in there or back[::-1]), b]
         out[key] = new
     return {**flips, "lines": out}
 

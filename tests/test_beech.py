@@ -37,6 +37,27 @@ def bar(image, y):
     return out
 
 
+def pichkari(image, plate, mouth=520):
+    """A syringe that lies: a plate on a rod that goes into a barrel."""
+    out = image.copy()
+    cv2.rectangle(out, (plate, 285), (mouth + 60, 295), (150, 150, 160), -1)
+    cv2.rectangle(out, (plate - 24, 240), (plate, 340), (60, 50, 130), -1)
+    cv2.rectangle(out, (mouth, 250), (760, 330), (190, 170, 120), -1)
+    cv2.rectangle(out, (mouth, 244), (mouth + 16, 336), (90, 70, 40), -1)
+    return out
+
+
+def gamla(image, hangs):
+    """A brown pot with a plant whose two leaves stand, or hang down over its sides."""
+    out = image.copy()
+    cv2.rectangle(out, (400, 310), (540, 440), (40, 80, 170), -1)
+    for k, x in enumerate((430, 450, 470)):
+        cv2.line(out, (x, 310), (x - 40 + 40 * k, 190), (50, 140, 60), 14, cv2.LINE_AA)
+    for k, (x, y) in enumerate(((404, 330), (500, 330)) if hangs else ((380, 120), (530, 120))):
+        cv2.ellipse(out, (x, y), (26, 80), (8 if hangs else -12) * (1 - 2 * k), 0, 360, (60, 170, 70), -1, cv2.LINE_AA)
+    return out
+
+
 def bush(image, up):
     out = image.copy()
     cv2.line(out, (480, 500), (480, 150), (40, 120, 40), 16, cv2.LINE_AA)
@@ -110,6 +131,46 @@ class TheThingItselfGoes(unittest.TestCase):
             self.assertGreater(at[-1], 215)
             high = [reach(f)[1] for f in frames]
             self.assertTrue(all(y - x > -6 for x, y in zip(high, high[1:])), high)         # the ball fills, and never goes back with the bar
+
+    def test_what_slides_into_another_goes_in_as_it_is_and_its_mouth_stays(self):
+        """A pump's collar ran along its rod when both were laid on each other as one outline (11.10.4 b, line 28)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            if cv2 is None:
+                self.assertEqual(beech.banao("a", "b")[0], [])
+                return
+            out, into = put(tmp, "out.png", pichkari(ground(), 300)), put(tmp, "in.png", pichkari(ground(), 430, 510))
+            for a, b, way in ((out, into, 1), (into, out, -1)):
+                frames, note = beech.banao(a, b)
+                self.assertEqual((len(frames), note.get("sarak")), (beech.KITNE, 1))
+                plate, mouth = [], []
+                for f in frames:
+                    plate.append(int(np.where(f[320].astype(int).sum(1) < 330)[0].min()))
+                    row = f[322].astype(int)
+                    mouth.append(int(np.where((row.sum(1) < 330) & (np.arange(beech.W) > plate[-1] + 40))[0].min()))
+                    between = f[290, plate[-1] + 34:mouth[-1] - 4].astype(int)
+                    self.assertTrue((abs(between - (150, 150, 160)).max(1) < 14).all(), between)            # one straight rod between the plate and the mouth, in every frame
+                    self.assertTrue((f[270, plate[-1] + 34:mouth[-1] - 6].astype(int).sum(1) > 560).all())      # and nothing beside it
+                steps = [(y - x) * way for x, y in zip(plate, plate[1:])]
+                self.assertTrue(all(0 <= s < 14 for s in steps) and sum(steps) > 110, plate)
+                self.assertTrue(508 <= min(mouth) and max(mouth) <= 522, mouth)
+            self.assertNotIn("sarak", beech.banao(put(tmp, "c.png", bar(ground(), 120)), put(tmp, "d.png", bar(ground(), 220)))[1])      # a bar that goes as a whole goes into nothing
+            self.assertNotIn("sarak", beech.banao(put(tmp, "e.png", ball(ground(), 120, 120)), put(tmp, "f.png", ball(ground(), 170, 66)))[1])
+
+    def test_the_pot_stands_while_the_leaf_comes_to_hang_over_its_edge(self):
+        """A pot bent with the leaves that came down over it (11.10.4 b, line 26)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            if cv2 is None:
+                self.assertEqual(beech.banao("a", "b")[0], [])
+                return
+            a, b = (beech._padho(put(tmp, n, gamla(ground(), h))) for n, h in (("a.png", False), ("b.png", True)))
+            m = beech.badla(a, b)
+            one, two = beech.sharir(a, b, m)
+            stands, hangs = beech.khada(a, m, one, two), beech.khada(b, m, two, one)
+            self.assertGreater(stands[335:385, 502:526].mean(), .9)           # the side of the pot over which the leaf hangs in the other picture
+            self.assertEqual(int(stands[40:180].sum()), 0)                    # nothing of the leaves that stand
+            self.assertLess(hangs[300:390, 485:515].mean(), .05)              # nor of the one that hangs
+            early = beech.pal(a, b, beech._naapo(a, b, []))(.2)
+            self.assertTrue((abs(early[340:390, 536].astype(int) - (40, 80, 170)).max(1) < 30).all())       # it has not bent with them
 
     def test_what_cannot_be_laid_on_the_other_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

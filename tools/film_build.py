@@ -72,6 +72,7 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
 
 
 HOTE = (1.1, 2.6)        # seconds that one change takes: less is a jump, more and the eye goes elsewhere
+HOTE_PAR = 2.0           # ... and what it is given where the line has room before its word
 
 
 def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24) -> dict:
@@ -81,6 +82,9 @@ def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: 
     each = most if most > HOTE[1] else max(HOTE[0], min(most, (dur - begin - .25) / len(pairs)))
     begin = max(.15, min(max(begin, .55), dur - .1 - each * len(pairs)))      # how it was before is seen first, also where the change is the line's first word
     each = min(each, max(.5, (dur - begin) / len(pairs)))
+    if most == HOTE[1] and each < HOTE_PAR:      # its word is the line's last: it has begun by then, and is not rushed through (11.10.4 b, line 26: "dheeli padkar latak jaati hain")
+        early = min(.9, (HOTE_PAR - each) * len(pairs), max(0.0, begin - 1.2))
+        begin, each = begin - early, each + early / len(pairs)
     order += [at(keys[0])] * max(2, round(begin * fps))
     way = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)]
     for k in range(1, max(6, round(each * len(pairs) * fps)) + 1):

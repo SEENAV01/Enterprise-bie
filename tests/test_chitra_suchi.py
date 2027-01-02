@@ -58,6 +58,12 @@ class TheList(unittest.TestCase):
         self.assertNotIn("Hisaab", said)
         self.assertNotIn("WHAT THEY ARE MADE OF", cs.poochho(got, [], "Chakki", "/w"))
 
+    def test_a_place_that_bears_the_next_worlds_name_takes_nothing_of_that_world(self):
+        """The camera goes in through such a place; while it was looked for, what the next world needs was written down for the one before, and five pictures of 11.10.4 were ordered anew for it (run an1-p, 2 January 2027)."""
+        got = cs.maang({"f1": (form("f1", [("Chakki", ["Paani"], "aana-jaana", "nehar → Rasoi"), ("Rasoi", ["Paani"], "aana-jaana", "matka → gilaas")], {"Chakki": "koshika", "Rasoi": "koshika"}), LINES["f1"])})
+        self.assertLessEqual({"matka", "gilaas"}, set(got["Rasoi"]["names"]))
+        self.assertFalse({"matka", "gilaas"} & set(got["Chakki"]["names"]))
+
     def test_code_knows_what_bie_draws_itself_and_asks_for_what_will_have_to_move(self):
         rows = [("Dukaan", ["Sikke"], "aana-jaana", "galla → thaili"), ("Dukaan", ["CO₂", "Sawaal ka nishaan"], "aana-jaana", "zyada wali taraf → galla"), ("Jhilli", ["ATP"], "aana-jaana", "andar → bahar")]
         shop = form("f3", rows, {"Jhilli": "anu"})
