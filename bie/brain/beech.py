@@ -1,0 +1,507 @@
+"""What lies between two drawn states of a thing: the thing itself goes from the one to the other (2 January 2027).
+
+Why. A thing that opens, fills, droops or shrinks is drawn in two pictures, and the film went from the first to the second in a cut or in half a second of melting. Navin of that film, 2 January 2027, 09:38: "Hmara focus tha ki kriya hoti huyi dikhe jisse film jeevant lage", and of the leaf: "patti sikudne ki kriya nazar nahi aayi". Of this film's seven changes four were a plain cut, for the model that draws frames between two (``tools/film_tween.py``) melts what is far apart.
+
+How. The two pictures are one picture but for the thing (``chitra_haalat``), so what has changed shows where the thing is. In each picture the thing is found as what stands out from the ground round that place; its outline in the one is laid on its outline in the other (by place, by the way the line runs and by how it bends there); what lies inside follows the outlines of the map's own places (a cell's vacuole) and the flow between the two once they lie on each other; what has not moved is held. Then code carries the pixels: the thing of the first picture goes to the shape of the second, and only in the middle of the way, where both have one shape, does the one's skin give way to the other's. The ground behind comes from the picture in which it is seen.
+No subject is known here, and no AI is asked. A thing that does not stand free (a pore in a green skin) goes by the flow alone. Where the two cannot be laid on each other (``MEL``) nothing is made, and the caller does as before.
+
+Needs OpenCV and NumPy; without them ``banao`` gives nothing."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+W, H = 960, 540         # the flip-book's own size
+KITNE = 24              # frames between two states
+MEL = .26               # the mean cost of laying one outline on the other above which the two are not one shape going to the other (measured on 2 January 2027: the wheel .02, the cell .04, the potted plant .14 and its leaf .21 go; a whole plant whose leaves hang elsewhere .30 and .40 do not)
+BACHA = 27.0            # ... and how far in colour (Lab) the two may still be inside, once they lie on each other
+BAAR_KE = 11            # frames of one stroke of what does the work
+NISHAN = "~b"           # in a frame's name: made here, not by the model
+PHOOL, PHOOL_TAK = 5, .075      # frames in which a full thing is pressed from inside, and how far it goes out (a share of the way by which it came to be full)
+_U = lambda r: __import__("numpy").where(r > 0, r * __import__("numpy").log(r + 1e-12), 0)
+
+
+def _lab(image):
+    import cv2
+    import numpy as np
+    return cv2.cvtColor(image.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+
+
+def _k(n: int):
+    import cv2
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+
+
+def badla(a, b, far: float = 8.0):
+    """Where the two pictures differ."""
+    import cv2
+    import numpy as np
+    soft = lambda i: cv2.GaussianBlur(_lab(i), (0, 0), 1.4)
+    m = (np.linalg.norm(soft(a) - soft(b), axis=2) > far).astype(np.uint8)
+    return cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, _k(3)), cv2.MORPH_CLOSE, _k(13))
+
+
+def _bhara(m):
+    """A body with its holes filled: what lies in it is its own."""
+    import cv2
+    import numpy as np
+    out = np.zeros_like(m)
+    cv2.drawContours(out, cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, 1, -1)
+    return out
+
+
+def _zameen(image, m):
+    """The ground as it would be under that place, from what stands round it: its colour, not its grain."""
+    import cv2
+    small = cv2.resize(image, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
+    gap = cv2.dilate(cv2.resize(m, (small.shape[1], small.shape[0]), interpolation=cv2.INTER_NEAREST), _k(5))
+    return cv2.GaussianBlur(cv2.resize(cv2.inpaint(small, gap, 4, cv2.INPAINT_TELEA), (image.shape[1], image.shape[0]), interpolation=cv2.INTER_LINEAR), (0, 0), 3)
+
+
+def sharir(a, b, m) -> list:
+    """The bodies that stand out from their ground there, in the first picture and in the second, without the shade that they throw."""
+    import cv2
+    import numpy as np
+    wide = cv2.dilate(_bhara(m), _k(21))
+    ground, ring, out = _lab(_zameen(a, wide)), (cv2.dilate(wide, _k(41)) - wide) > 0, []
+    for image in (a, b):
+        d = np.linalg.norm(cv2.GaussianBlur(_lab(image), (0, 0), 1.0) - ground, axis=2)
+        far = max(9.0, float(np.percentile(d[ring], 90)) + 3) if ring.any() else 9.0
+        body = (d > far) & (wide > 0)
+        s = _lab(cv2.GaussianBlur(image, (0, 0), 1.5)) - ground             # a shade is the ground's own colour, only darker; it lies flat, and no body stands round it
+        shade = ((np.hypot(s[..., 1], s[..., 2]) < 7.5) & (s[..., 0] < -3) & (s[..., 0] > -40) & body).astype(np.uint8)
+        whole = _bhara(cv2.morphologyEx(cv2.morphologyEx((body & (shade == 0)).astype(np.uint8), cv2.MORPH_OPEN, _k(3)), cv2.MORPH_CLOSE, _k(31)))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(shade, cv2.MORPH_OPEN, _k(5)))
+        for i in range(1, n):
+            piece = lab == i
+            if st[i, 4] > 60 and st[i, 2] > 1.6 * st[i, 3] and whole[piece].mean() < .45:
+                body &= ~(cv2.dilate(piece.astype(np.uint8), _k(5)) > 0)
+        body = cv2.morphologyEx(cv2.morphologyEx(body.astype(np.uint8), cv2.MORPH_OPEN, _k(3)), cv2.MORPH_CLOSE, _k(7))
+        out.append(_bhara(body))
+    return out
+
+
+def _tukde(m, least: float = .003) -> list:
+    import cv2
+    import numpy as np
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    return [(lab == i).astype(np.uint8) for i in range(1, n) if st[i, 4] >= least * m.size]
+
+
+def _baanto(big, seeds: list) -> list:
+    """Two bodies that touch in one picture and stand apart in the other: each point goes to the one it lies nearer to, through the body."""
+    import cv2
+    import numpy as np
+    core, marks = cv2.erode(big, _k(9)), np.zeros(big.shape, np.int32)
+    for i, s in enumerate(seeds, 1):
+        marks[(s > 0) & (core > 0)] = i
+    marks[sum((s > 0).astype(int) for s in seeds) > 1] = 0
+    marks[cv2.dilate(big, _k(5)) == 0] = len(seeds) + 1
+    hill = np.clip(255 - cv2.distanceTransform(big, cv2.DIST_L2, 5) * 4, 0, 255).astype(np.uint8)
+    cv2.watershed(np.dstack([hill] * 3), marks)
+    return [_bhara(((marks == i) & (big > 0)).astype(np.uint8)) for i in range(1, len(seeds) + 1)]
+
+
+def jode(first, second) -> tuple:
+    """(pairs of one body in both pictures, how many of them have no other half)."""
+    import numpy as np
+    a, b = _tukde(first), _tukde(second)
+    over = lambda x, y: int((x & y).sum()) / max(1, min(int(x.sum()), int(y.sum())))
+    for mine, theirs in ((a, b), (b, a)):
+        for x in list(mine):
+            inside = [y for y in theirs if over(x, y) > .5 and all(over(z, y) <= over(x, y) for z in mine)]
+            if len(inside) > 1:
+                k = next(i for i, q in enumerate(mine) if q is x)
+                mine[k:k + 1] = [p for p in _baanto(x, inside) if p.any()]
+    mid = lambda m: np.array([np.where(m)[1].mean(), np.where(m)[0].mean()])
+    likely = sorted(((over(x, y) + .3 * max(0, 1 - np.linalg.norm(mid(x) - mid(y)) / (.18 * first.shape[1])), i, j) for i, x in enumerate(a) for j, y in enumerate(b)), reverse=True)
+    out, ua, ub = [], set(), set()
+    for v, i, j in likely:
+        if i in ua or j in ub or v < .1 or not .12 < a[i].sum() / b[j].sum() < 8:
+            continue
+        ua.add(i)
+        ub.add(j)
+        out.append((a[i], b[j]))
+    return out, len(a) - len(ua) + len(b) - len(ub)
+
+
+def _bantna(c, n: int):
+    """n points at even steps round a closed line."""
+    import numpy as np
+    q = np.r_[c, c[:1]]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
+    u = np.linspace(0, d[-1], n, endpoint=False)
+    return np.stack([np.interp(u, d, q[:, i]) for i in (0, 1)], 1)
+
+
+def kinara(m, n: int = 220):
+    """A body's outline, always the same way round."""
+    import cv2
+    import numpy as np
+    c = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float)
+    return _bantna(c[::-1] if cv2.contourArea(c.astype(np.float32), True) < 0 else c, n)
+
+
+def milao(p, q, keep: int = 60, slack: int = 60) -> tuple:
+    """(points of the one outline, the same points on the other, the mean cost): the cheapest walk round both together."""
+    import numpy as np
+    size = lambda c: np.sqrt(max(1e-6, np.ptp(c[:, 0]) * np.ptp(c[:, 1])))
+    unit = lambda d: d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6)
+    way = lambda c, k: unit(np.roll(c, -k, 0) - np.roll(c, k, 0))
+    bend = lambda c, k: (lambda u, v: u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0])(unit(c - np.roll(c, k, 0)), unit(np.roll(c, -k, 0) - c))
+    at = lambda c: (c - c.mean(0)) / size(c)
+    n, step = len(p), .03
+    cost = ((at(p)[:, None] - at(q)[None]) ** 2).sum(2) * 2 + (((p[:, None] - q[None]) / size(p)) ** 2).sum(2) * 2 + .25 * (1 - (way(p, 4)[:, None] * way(q, 4)[None]).sum(2)) + .45 * (bend(p, 8)[:, None] - bend(q, 8)[None]) ** 2
+    best, line = None, np.arange(n)
+    for s in range(0, n, 4):
+        if best is not None and cost[line, (line + s) % n].mean() > 6 * cost.mean():
+            continue
+        c = np.full((n + 1, n + 1), 1e9)
+        c[1:, 1:] = np.roll(cost, -s, 1)
+        g = np.full((n + 1, n + 1), 1e9)
+        g[0, 0] = 0
+        for d in range(2, 2 * n + 1):                                       # by diagonals, all of one at once
+            i = np.arange(max(1, d - n), min(n, d - 1) + 1)
+            i = i[np.abs(2 * i - d) <= slack]
+            if len(i):
+                j = d - i
+                g[i, j] = c[i, j] + np.minimum(np.minimum(g[i - 1, j - 1], g[i - 1, j] + step), g[i, j - 1] + step)
+        if best is None or g[n, n] < best[0]:
+            best = (float(g[n, n]), s, g)
+    total, s, g = best
+    i, j, walk = n, n, {}
+    while i > 0 and j > 0:
+        walk.setdefault(i - 1, []).append((j - 1 + s) % n)
+        k = int(np.argmin([g[i - 1, j - 1], g[i - 1, j] + step, g[i, j - 1] + step]))
+        i, j = (i - 1, j - 1) if k == 0 else (i - 1, j) if k == 1 else (i, j - 1)
+    pairs = [(p[x], np.mean([q[y] for y in ys], 0) if max(ys) - min(ys) < n / 2 else q[ys[len(ys) // 2]]) for x, ys in sorted(walk.items())]
+    pairs = pairs[::max(1, len(pairs) // keep)]
+    return np.array([x for x, _ in pairs]), np.array([y for _, y in pairs]), total / n
+
+
+class Chikna:
+    """The smoothest map that takes the points P to Q (a thin plate), read on a coarse grid."""
+
+    def __init__(self, p, q, lam: float = 20.0):
+        import numpy as np
+        n = len(p)
+        m = np.zeros((n + 3, n + 3))
+        m[:n, :n] = _U(((p[:, None] - p[None]) ** 2).sum(2)) + np.eye(n) * lam
+        m[:n, n] = m[n, :n] = 1
+        m[:n, n + 1:] = p
+        m[n + 1:, :n] = p.T
+        self.p, self.c = p, np.linalg.lstsq(m, np.r_[q, np.zeros((3, 2))], rcond=None)[0]
+
+    def at(self, x):
+        n = len(self.p)
+        return _U(((x[:, None] - self.p[None]) ** 2).sum(2)) @ self.c[:n] + self.c[n] + x @ self.c[n + 1:]
+
+    def grid(self, box: tuple, step: int = 6):
+        import cv2
+        import numpy as np
+        x0, y0, x1, y1 = box
+        gx, gy = np.arange(x0, x1 + step, step), np.arange(y0, y1 + step, step)
+        yy, xx = np.meshgrid(gy, gx, indexing="ij")
+        out = self.at(np.stack([xx.ravel(), yy.ravel()], 1).astype(float)).reshape(len(gy), len(gx), 2).astype(np.float32)
+        yy, xx = np.mgrid[0:y1 - y0, 0:x1 - x0].astype(np.float32) / step
+        return cv2.remap(out, xx, yy, cv2.INTER_LINEAR)
+
+
+def _box(points, shape: tuple, pad: int = 16) -> tuple:
+    import numpy as np
+    low, high = np.maximum(points.min(0) - pad, 0).astype(int), np.minimum(points.max(0) + pad, (shape[1], shape[0])).astype(int)
+    return int(low[0]), int(low[1]), int(high[0]), int(high[1])
+
+
+def _lo(image, grid, edge=None):
+    import cv2
+    return cv2.remap(image, grid[..., 0], grid[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if edge is None else cv2.BORDER_CONSTANT, borderValue=edge or 0)
+
+
+def _dis(a, b):
+    import cv2
+    f = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    f.setFinestScale(1)
+    grey = lambda i: cv2.createCLAHE(2.0, (8, 8)).apply(cv2.cvtColor(i, cv2.COLOR_BGR2GRAY))
+    return f.calc(grey(a), grey(b), None)
+
+
+def andar(a, b, ma, mb, p, q, more: int = 60) -> tuple:
+    """(points inside the first, the same inside the second, how far in colour the two still are there): found by the flow between them once their outlines lie on each other, and kept only where the flow there and back agree."""
+    import cv2
+    import numpy as np
+    half = (p + q) / 2
+    box = _box(half, ma.shape, 12)
+    ga, gb = Chikna(half, p).grid(box), Chikna(half, q).grid(box)
+    x, y = _lo(a, ga), _lo(b, gb)
+    m = (_lo(ma, ga) > 0) & (_lo(mb, gb) > 0)
+    if not m.any() or min(m.shape) < 24:
+        return np.zeros((0, 2)), np.zeros((0, 2)), 99.0
+    there, back = _dis(x, y), _dis(y, x)
+    yy, xx = np.mgrid[0:m.shape[0], 0:m.shape[1]].astype(np.float32)
+    sure = m & (np.linalg.norm(there + _lo(back, np.dstack([xx + there[..., 0], yy + there[..., 1]])), axis=2) < 3)
+    inner, step = cv2.erode(m.astype(np.uint8), _k(15)), max(14, int(np.sqrt(m.sum() / more)))
+    read = lambda g, u: cv2.remap(g, np.float32([[u[0]]]), np.float32([[u[1]]]), cv2.INTER_LINEAR)[0, 0]
+    pa, pb = [], []
+    for v in range(step // 2, m.shape[0], step):
+        for u in range(step // 2, m.shape[1], step):
+            near = (slice(max(0, v - 3), v + 4), slice(max(0, u - 3), u + 4))
+            if inner[v, u] and sure[near].mean() > .8:
+                d, z = there[near].reshape(-1, 2).mean(0) / 2, np.array([u, v], np.float32)
+                pa.append(read(ga, z - d))
+                pb.append(read(gb, z + d))
+    left = float(np.linalg.norm(_lab(x) - _lab(y), axis=2)[m].mean())
+    return np.array(pa, float).reshape(-1, 2), np.array(pb, float).reshape(-1, 2), left
+
+
+def tike(a, b, ma, mb, n: int = 40):
+    """Points of the body that have not moved: it is drawn there alike in both, with a grain that would show it if it had."""
+    import cv2
+    import numpy as np
+    d = np.linalg.norm(cv2.GaussianBlur(_lab(a), (0, 0), 1.0) - cv2.GaussianBlur(_lab(b), (0, 0), 1.0), axis=2)
+    grey = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    grain = cv2.GaussianBlur(np.abs(grey - cv2.GaussianBlur(grey, (0, 0), 4)), (0, 0), 3)
+    ys, xs = np.where((cv2.blur((d < 4).astype(np.float32), (9, 9)) > .95) & (ma > 0) & (mb > 0) & (grain > 3))
+    if len(xs) < 30:
+        return np.zeros((0, 2))
+    step, seen = max(8, int(np.sqrt(len(xs) / n))), {}
+    for x, y in zip(xs, ys):
+        seen.setdefault((x // step, y // step), (x, y))
+    return np.array(list(seen.values()), float)
+
+
+def jodi(a, b, andar_ke=()) -> dict:
+    """The two pictures laid on each other: {"hisse": [(body in the first, in the second, its points, the same points there)], "mel", "bacha", "akele"}; no ``hisse`` when nothing stands free."""
+    import cv2
+    import numpy as np
+    m = badla(a, b)
+    pairs, alone = jode(*sharir(a, b, m)) if m.any() else ([], 0)
+    out, mel, left, whole = [], 0.0, 0.0, 0
+    for ma, mb in pairs:
+        ka, kb = kinara(ma), kinara(mb)
+        p, q, cost = milao(ka, kb)
+        if cost > .5 * MEL:                                                 # it has gone to another place as a whole (a handle that is pushed down): laid on each other there
+            go = kb.mean(0) - ka.mean(0)
+            p2, q2, cost2 = milao(ka + go, kb)
+            if cost2 < .6 * cost:
+                p, q, cost = p2 - go, q2, cost2
+        for u, v in andar_ke:                                               # the map's own places inside it: a cell's vacuole
+            u, v = np.array(u, float), np.array(v, float)
+            held = lambda m_, z: np.mean([m_[min(m_.shape[0] - 1, max(0, int(y))), min(m_.shape[1] - 1, max(0, int(x)))] for x, y in z])
+            au, av = (abs(cv2.contourArea(z.astype(np.float32))) for z in (u, v))
+            if min(au, av) < 60 or held(ma, u) < .7 or held(mb, v) < .7 or not .08 < au / av < 12 or au > .8 * ma.sum():
+                continue
+            u, v = (z[::-1] if cv2.contourArea(z.astype(np.float32), True) < 0 else z for z in (u, v))
+            iu, iv, c = milao(_bantna(u, 100), _bantna(v, 100), keep=26, slack=34)
+            if c < .5:
+                p, q = np.vstack([p, iu]), np.vstack([q, iv])
+        pa, pb, bacha = andar(a, b, ma, mb, p, q)
+        still = tike(a, b, ma, mb)
+        moved = pa[np.linalg.norm(pa - pb, axis=1) > 5] if len(pa) else pa
+        if len(still) and len(moved):                                       # a dark tread is alike where it was and where it is: what goes along with its neighbours has moved
+            still = still[np.sqrt(((still[:, None] - moved[None]) ** 2).sum(2)).min(1) > 60]
+        if len(still):
+            near = np.sqrt(((p[:, None] - still[None]) ** 2).sum(2)).min(1) < 14
+            keep = ~(near & (np.linalg.norm(p - q, axis=1) > 26))           # an outline's point beside what has not moved, sent far away: a wrong match
+            p, q = np.vstack([p[keep], still]), np.vstack([q[keep], still])
+        out.append((ma, mb, np.vstack([p, pa]), np.vstack([q, pb])))
+        size = int(ma.sum() + mb.sum())
+        mel, left, whole = mel + cost * size, left + bacha * size, whole + size
+    return {"hisse": out, "mel": mel / whole if whole else None, "bacha": left / whole if whole else None, "akele": alone, "badla": m}
+
+
+_ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, x)))
+
+
+def pal(a, b, j: dict):
+    """A function: the picture at ``s`` of the way (0 the first state, 1 the second)."""
+    import cv2
+    import numpy as np
+    shape = a.shape[:2]
+    ua, ub = np.zeros(shape, np.uint8), np.zeros(shape, np.uint8)
+    for ma, mb, *_ in j["hisse"]:
+        ua, ub = ua | ma, ub | mb
+    da, db = cv2.dilate(ua, _k(7)), cv2.dilate(ub, _k(7))
+    half = (shape[1] // 2, shape[0] // 2)
+
+    def close(image, gap):                       # behind what stands there in both: closed from right beside it, its shade too
+        return cv2.resize(cv2.inpaint(cv2.resize(image, half, interpolation=cv2.INTER_AREA), cv2.resize(gap, half, interpolation=cv2.INTER_NEAREST), 5, cv2.INPAINT_TELEA), (shape[1], shape[0]), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+    fa, fb, na, nb = a.astype(np.float32), b.astype(np.float32), (da > 0)[..., None], (db > 0)[..., None]
+    shade = close(np.clip(fa - fb + 128, 0, 255).astype(np.uint8), cv2.dilate(ua | ub, _k(9))) - 128      # the light round the thing is not the same in both (its shade goes with it): what is laid in from the other picture takes this one's
+    bga, bgb = np.where(~na, fa, np.where(~nb, fb + shade, close(a, ua))), np.where(~nb, fb, np.where(~na, fa - shade, close(b, ub)))
+    soft = lambda m: cv2.GaussianBlur(cv2.erode(m, _k(3)).astype(np.float32), (0, 0), 1.0)
+    rows = [(soft(ma), soft(mb), p, q) for ma, mb, p, q in j["hisse"]]
+
+    def at(s: float, apna: dict | None = None):
+        out = bga * (1 - s) + bgb * s
+        for i, (ma, mb, p, q) in enumerate(rows):
+            z = (apna or {}).get(i, s)               # (what does the work goes by its own beat: ``baar_baar``)
+            w, r = _ease((z - .38) / .24), (1 - z) * p + z * q
+            box = _box(r, shape)
+            ga, gb = Chikna(r, p).grid(box), Chikna(r, q).grid(box)
+            alpha = (_lo(ma, ga, 0) * (1 - w) + _lo(mb, gb, 0) * w)[..., None]
+            there = (slice(box[1], box[3]), slice(box[0], box[2]))
+            out[there] = out[there] * (1 - alpha) + (_lo(fa, ga, 0) * (1 - w) + _lo(fb, gb, 0) * w) * alpha
+        return np.clip(out, 0, 255).astype(np.uint8)
+    return at
+
+
+def baar_baar(t: float, n: int) -> tuple:
+    """(how far the change has come at ``t`` of its time, where what does it stands: 0 as in the first picture, 1 as in the second), when it is done in ``n`` strokes: each stroke brings the change on by its share, and between two it goes back for the next."""
+    z = min(1.0, max(0.0, t)) * (2 * n - 1)
+    i = min(2 * n - 2, int(z))
+    f = _ease(z - i)
+    return ((i // 2 + (f if i % 2 == 0 else 1.0)) / n, f if i % 2 == 0 else 1.0 - f)
+
+
+def karne_wale(j: dict, andar_ke=()) -> set:
+    """Which bodies do the work: those in which none of the map's places lies that is told in both pictures (the wheel is named, the pump's handle beside it is not); without such a name all but the largest."""
+    import cv2
+    import numpy as np
+    held = lambda m, z: np.mean([m[min(m.shape[0] - 1, max(0, int(y))), min(m.shape[1] - 1, max(0, int(x)))] for x, y in z])
+    inside = lambda m, z: float((m & cv2.fillPoly(np.zeros_like(m), [np.array(z, np.int32)], 1)).sum()) / max(1, int(m.sum()))
+    told = {i for i, (ma, *_) in enumerate(j["hisse"]) for u, _ in andar_ke if held(ma, u) > .5 or inside(ma, u) > .5}
+    told = told or {max(range(len(j["hisse"])), key=lambda i: int(j["hisse"][i][0].sum()), default=-1)}
+    return set(range(len(j["hisse"]))) - told
+
+
+def raah(j: dict, poly: list, s: float) -> list:
+    """Where an outline of the first picture stands at ``s`` of the way, in percent: it goes with the body in which it lies."""
+    import numpy as np
+    q = np.array([(x / 100 * W, y / 100 * H) for x, y in poly], float)
+    held = lambda m: np.mean([m[min(H - 1, max(0, int(y))), min(W - 1, max(0, int(x)))] for x, y in q])
+    row = max(j["hisse"], key=lambda r: held(r[0]), default=None)
+    if row is None or held(row[0]) < .5:
+        return [[round(float(x), 1), round(float(y), 1)] for x, y in poly]
+    out = Chikna(row[2], (1 - s) * row[2] + s * row[3]).at(q)
+    return [[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in out]
+
+
+def bahav(a, b):
+    """``pal`` for a thing that does not stand free (a pore that shuts in a green skin): the flow between the two carries it. (function, how far in colour the two still are where they differ.)"""
+    import cv2
+    import numpy as np
+    m = cv2.GaussianBlur(cv2.dilate(badla(a, b), _k(25)).astype(np.float32), (0, 0), 6)[..., None]
+    there, back = (cv2.GaussianBlur(f, (0, 0), 2.5) * m for f in (_dis(a, b), _dis(b, a)))
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    here, fa, fb = np.dstack([xx, yy]), a.astype(np.float32), b.astype(np.float32)
+
+    def at(s: float):
+        w = _ease((s - .2) / .6)
+        out = _lo(fa, here + back * s) * (1 - w) + _lo(fb, here + there * (1 - s)) * w
+        return np.clip(out * m + (fa * (1 - s) + fb * s) * (1 - m), 0, 255).astype(np.uint8)
+    x, y = at(.499), _lo(fb, here + there * .5)
+    hard = badla(a, b) > 0
+    gap = np.linalg.norm(_lab(_lo(fa, here + back * .5)) - _lab(y), axis=2)
+    return at, float(gap[hard].mean()) if hard.any() else 0.0
+
+
+BAHAV_BACHA = 16.0      # above this the flow does not carry it: the two would show through each other
+
+
+def _padho(path):
+    import cv2
+    import numpy as np
+    return cv2.resize(cv2.imdecode(np.frombuffer(Path(path).read_bytes(), np.uint8), cv2.IMREAD_COLOR), (W, H), interpolation=cv2.INTER_AREA)
+
+
+_px = lambda poly: [(x / 100 * W, y / 100 * H) for x, y in poly]
+
+
+def _naapo(a, b, andar_ke) -> dict:
+    """``jodi``, from the side from which the two lie on each other better: the walk round both is not quite the same from the other."""
+    j, other = jodi(a, b, andar_ke), jodi(b, a, [(v, u) for u, v in andar_ke])
+    if other["hisse"] and (not j["hisse"] or other["mel"] + other["bacha"] / 100 < j["mel"] + j["bacha"] / 100):
+        j = dict(other, hisse=[(mb, ma, q, p) for ma, mb, p, q in other["hisse"]])
+    return j
+
+
+def ho_sakta(a_path, b_path) -> bool | None:
+    """Whether the thing can go from the one picture to the other by ``banao``; None when nobody can tell here (no OpenCV)."""
+    try:
+        import cv2  # noqa: F401
+    except ImportError:
+        return None
+    a, b = _padho(a_path), _padho(b_path)
+    j = _naapo(a, b, [])
+    return bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA) or bahav(a, b)[1] <= BAHAV_BACHA
+
+
+def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1) -> tuple:
+    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah"."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return [], {"how": "nahi", "kyun": "no OpenCV here"}
+    a, b, andar_ke = _padho(a_path), _padho(b_path), [(_px(u), _px(v)) for u, v in andar_ke]
+    j = _naapo(a, b, andar_ke)
+    note = {"mel": None if j["mel"] is None else round(j["mel"], 3), "bacha": None if j["bacha"] is None else round(j["bacha"], 1), "akele": j["akele"]}
+    if j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA:
+        at, note["how"] = pal(a, b, j), "kinara"
+        workers = karne_wale(j, andar_ke) if baar > 1 else set()
+        if workers:                                                          # stroke by stroke, as long as so many strokes take
+            kitne, whole = max(kitne, BAAR_KE * (2 * baar - 1)), at
+            note["baar"] = baar
+            at = lambda t: whole((z := baar_baar(t, baar))[0], {i: z[1] for i in workers})
+        note["raah"] = {name: [raah(j, poly, baar_baar(k / (kitne + 1), baar)[0] if workers else k / (kitne + 1)) for k in range(kitne + 2)] for name, poly in (jagah or {}).items()}
+    else:
+        at, gap = bahav(a, b)
+        note.update(how="bahav", bahav=round(gap, 1))
+        if gap > BAHAV_BACHA:
+            return [], {**note, "how": "nahi", "kyun": "the two states cannot be laid on each other"}
+    m = cv2.dilate(j["badla"], _k(41))
+    ys, xs = np.where(m > 0)
+    if not len(xs):
+        return [], {**note, "how": "nahi", "kyun": "the two are alike"}
+    note["box"] = [round(float(v), 4) for v in (xs.min() / W, ys.min() / H, (xs.max() + 1) / W, (ys.max() + 1) / H)]
+    return [at(k / (kitne + 1)) for k in range(1, kitne + 1)], note
+
+
+def phoolo(a_path, b_path, andar_ke=()) -> list:
+    """The full thing of the first picture pressed a little further by what is in it: it goes on by the way on which it came to be full from the second (a cell's wall gives under the water and comes back). [] where the two cannot be laid on each other."""
+    try:
+        import cv2  # noqa: F401
+    except ImportError:
+        return []
+    a, b = _padho(a_path), _padho(b_path)
+    j = jodi(a, b, [(_px(u), _px(v)) for u, v in andar_ke])
+    if not j["hisse"] or j["mel"] > MEL or j["bacha"] > BACHA:
+        return []
+    at = pal(a, b, j)
+    return [at(-PHOOL_TAK * k / PHOOL) for k in range(1, PHOOL + 1)]
+
+
+def likho(frames: list, out: Path, name: str, quality: int = 74, nishan: str = NISHAN) -> list:
+    """The frames as files, ``<name>~b-01.webp`` and on."""
+    import cv2
+    out.mkdir(parents=True, exist_ok=True)
+    files = []
+    for k, f in enumerate(frames, 1):
+        target = out / f"{name}{nishan}-{k:02d}.webp"
+        target.write_bytes(cv2.imencode(".webp", f, [cv2.IMWRITE_WEBP_QUALITY, quality])[1].tobytes())
+        files.append(str(target))
+    return files
+
+
+def naksha(maps: dict, a_name: str, b_name: str) -> list:
+    """The places that the map knows in both of a world's states: [(outline in the first, outline in the second)], in percent."""
+    for w in (maps.get("worlds") or {}).values():
+        seen = {str(w.get("picture") or ""): w.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for k, v in (w.get("haalat_at") or {}).items()}}
+        if a_name in seen and b_name in seen and a_name != b_name:
+            return [(seen[a_name][n]["poly"], seen[b_name][n]["poly"]) for n in seen[a_name] if (seen[b_name].get(n) or {}).get("poly") and seen[a_name][n].get("poly")]
+    return []
+
+
+def baar(maps: dict, *names) -> int:
+    """In how many strokes the change between these pictures is done ("haalat_baar" of the map)."""
+    return max([int(n) for w in (maps.get("worlds") or {}).values() for k, n in (w.get("haalat_baar") or {}).items() if k in names], default=1)
+
+
+def jagahen(maps: dict, name: str) -> dict:
+    """{a place of the map: its outline} in that picture, of those small enough to be a thing."""
+    for w in (maps.get("worlds") or {}).values():
+        seen = {str(w.get("picture") or ""): w.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for k, v in (w.get("haalat_at") or {}).items()}}
+        if name in seen:
+            return {str(n): a["poly"] for n, a in seen[name].items() if a.get("poly") and float(a.get("share") or 0) < 30}
+    return {}

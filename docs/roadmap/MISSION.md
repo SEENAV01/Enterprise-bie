@@ -1,6 +1,6 @@
 # BIE ka mission: 25 stage, ek raasta, BIE taiyaar
 
-Taaza: 2 January 2027, 08:35. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
+Taaza: 2 January 2027, 08:29. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
 
 ## Mere kaam ka order
 
@@ -71,7 +71,7 @@ Do sabse bade sawaal pehle: tasveer wali line samajh aaye, aur numerical asli du
 1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Kuchh bana hai; Chala hua raasta] Kaise: do baar bani (2 January: 26 aur 24 minute). MP4 poora, khaali screen nahi. Baaki: line 3 aur 34 mein ek shabd doosre ke upar aata hai
 1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Kuchh bana hai; Raasta khojna hai] Kaise: pehli koshish 33, doosri 36: ek line kam, goal nahi aaya. Ginti khud hilti hai: wahi film ek baithak mein 33, doosri mein 22. Isliye ek ki jagah teen dekhne wale chahiye. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
 1.9 Science ki jaanch kitaab ke saath. Poora tab: ek bhi galat line ya scene nahi. [Kuchh bana hai; Chala hua raasta] Kaise: 41 lines maine aur doosre AI (Codex) ne alag-alag padhi: koi galat line nahi. Ek scene galat: line 39 par chhoti patti "Glucose + O₂ › H₂O" likhti hai, jo wahan ki baat nahi
-1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Kuchh bana hai; Chala hua raasta] Kaise: do koshish ho gayi, film dono baar aapko di; ab aapke jawab par ruka hun
+1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Ho gaya; Chala hua raasta] Kaise: dono mile (2 January, 09:38 aur 10:16): teesri film banegi, naye tareeke se: kriya hoti hui dikhe, arrow aur meter uske saath rahen
 
 ### Stage 2: Numerical engine: sawaal asli duniya mein, hal ek kahani
 
