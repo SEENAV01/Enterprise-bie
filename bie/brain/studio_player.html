@@ -2346,6 +2346,8 @@ function khaneBhar(P,g){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(..
 // a piece of a chain of "=" that stands there unseen till its word is said (chhaya_film.barabar_tukde)
 function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.khole){const o=host.querySelector('g.skg[data-id="'+CSS.escape(it.khole)+'"]');if(o)o.querySelectorAll('[data-k="'+it.k+'"]').forEach(e=>{e.style.opacity=1;});return;}let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');g.dataset.kind=String(it.kind||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
+  // what strikes a word out is as long as the word is on this screen, in its own language ("karo10-2~k" is the word "karo10-2")
+  {const m=/^(.+)~k$/.exec(String(it.id||'')),q=m&&it.kind==='line'&&host.querySelector('g.skg[data-id="'+CSS.escape(m[1])+'"] text.skt'),b=q&&q.getBBox();if(b&&b.width){const dx=+q.dataset.dx||0,y=b.y+b.height*.56+(+q.dataset.dy||0);P.splice(0,P.length,[b.x-.8+dx,y],[b.x+b.width+.8+dx,y]);}}
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)

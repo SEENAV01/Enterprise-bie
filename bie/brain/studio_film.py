@@ -3246,7 +3246,7 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
     after = 0                                     # a chain's second meeting comes after its first one's product word
     for r in reacts:
         r = dict(r)
-        on, late = str(r.pop("on", "") or ""), float(r.pop("baad", 0) or 0)
+        on, late, kab = str(r.pop("on", "") or ""), float(r.pop("baad", 0) or 0), str(r.pop("kab", "") or "")
         if on:                                    # the form gives its own word, and how long what goes in takes to be there (bie/brain/tasveer_karo.py)
             r["delay"] = round(max(0.1, min(max(said_on(on, roman, seconds) or 0.0, late), seconds - 0.6 * float(r.get("ms") or 4000) / 1000)), 2)
             out.append(r)
@@ -3273,6 +3273,8 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
             at = min(found) / len(low) * seconds
             r["delay"] = round(max(0.3, min(at - 0.45 * ms / 1000, seconds - 0.6 * ms / 1000)), 2)
             after = min(found) + 1 if chained(reacts) else after
+        elif kab and (said := said_on(kab, roman, seconds)) is not None:      # what comes out is not named: the form's own word (11.10.4 b, line 34: it ran while the picture was still coming)
+            r["delay"] = round(max(0.1, min(said - 0.1, seconds - 0.6 * float(r.get("ms") or 4000) / 1000)), 2)
         out.append(r)
     return out
 

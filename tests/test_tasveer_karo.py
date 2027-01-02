@@ -381,6 +381,67 @@ class WhatStandsInTheWay(unittest.TestCase):
         self.assertEqual((tk.ghera_gol(world, "Maidan"), tk.ghera_gol(world, "Naya")), ((), ()))
 
 
+class WordsAndArrowsApart(unittest.TestCase):
+    """What lay on each other in the third film of 11.10.4 b's rehearsal (2 January 2027), with a well and a field of our own."""
+    def shabd(self, s):
+        return {x["text"]: x["points"][0] for x in s["sketch"] if x["kind"] == "text"}
+
+    def test_two_words_by_one_thing_stand_over_it_and_under_it(self):
+        _, s, _ = likha([{"karo": [{"likho": "geeli mitti", "par": "Khet ki mitti", "shabd": "Mitti"}, {"ginti": "Paani", "par": "Khet ki mitti", "pehle": 4, "kitne": 4, "shabd": "paani"},
+                                   {"likho": "paani kam", "par": "Khet ki mitti", "shabd": "kam"}]}])
+        w, spots = self.shabd(s[0]), [q for d in s[0]["dher"] for q in d["spots"]]
+        up, low = sorted(w.values(), key=lambda q: q[1])
+        self.assertGreater(low[1] - up[1], 5.4)
+        self.assertLess(up[1], min(q[1] for q in spots))
+        self.assertGreater(low[1], max(q[1] for q in spots))
+
+    def test_words_that_lie_on_nothing_stay_where_they_were(self):
+        s = {"sketch": [chhaya_film.sk("karo1-0", "text", [[20, 30]], "ink", "", "kuan"), chhaya_film.sk("karo1-1", "text", [[60, 30]], "ink", "", "khet")], "unsketch": []}
+        before = json.dumps(s)
+        tk.shabd_saaf([{"sentences": [s]}])
+        self.assertEqual(json.dumps(s), before)
+        s = {"roman": "Yeh kuan hai, yaani paani ka ghar.", "sketch": [chhaya_film.sk("karo1-0", "text", [[20, 30]], "ink", "kuan", "kuan"), chhaya_film.sk("karo1-1", "text", [[20, 30]], "ink", "paani", "paani ka ghar")],
+             "unsketch": [{"id": "karo1-0", "how": "fade", "on": "paani"}]}
+        before = json.dumps(s)
+        tk.shabd_saaf([{"sentences": [s]}])                              # the first goes on the word on which the second comes
+        self.assertEqual(json.dumps(s), before)
+
+    def test_what_strikes_a_word_out_goes_with_it(self):
+        sk = chhaya_film.sk
+        s = {"sketch": [sk("karo1-0", "text", [[50, 40]], "ink", "", "geela khet"), sk("karo1-1", "text", [[50, 41]], "ink", "", "sookha khet"), sk("karo1-1~k", "line", [[43, 39.7], [57, 39.7]], "red", "nahi")], "unsketch": []}
+        tk.shabd_saaf([{"sentences": [s]}])
+        at = {x["id"]: x["points"][0][1] for x in s["sketch"]}
+        self.assertGreater(abs(at["karo1-1"] - at["karo1-0"]), 5.3)
+        self.assertAlmostEqual(at["karo1-1~k"], at["karo1-1"] - 1.3, 1)
+
+    def test_an_arrow_leaves_past_the_word_over_its_thing(self):
+        khana = tk._shabd_khana({"text": "paani", "points": [[80, 69]]})
+        way = tk._shabd_ke_paar([[80, 76], [79, 15]], khana)
+        self.assertLess(way[0][1], khana[1] + 1)
+        self.assertEqual(way[1], [79, 15])
+        self.assertEqual(tk._shabd_ke_paar([[80, 76], [40, 74]], khana), [[80, 76], [40, 74]])       # it passes under the word
+        self.assertEqual(tk._shabd_ke_paar([[15, 15], [79, 15]], khana), [[15, 15], [79, 15]])
+
+    def test_a_corner_with_a_name_and_an_arrow_to_it_is_a_sign_and_nothing_meets_there(self):
+        jagah = {"Khet": {"kona": {"at": [87, 15], "ghera": [9, 9]}}}
+        badle = {"badle": ["Paani"], "ban": ["CO₂"], "par": "kona", "shabd": "paani"}
+        sign = [{"likho": "fasal", "par": "kona", "shabd": "kam"}, {"teer": ["Kuan", "kona"], "shabd": "kam"}]
+        _, s, _ = likha([{"karo": [badle, *sign]}], jagah)
+        self.assertFalse(s[0]["reacts"])
+        for rows in ([badle], [badle, sign[0]], [dict(badle, par="Khet ki mitti"), {"likho": "fasal", "par": "Khet ki mitti", "shabd": "kam"}, {"teer": ["Kuan", "Khet ki mitti"], "shabd": "kam"}]):
+            _, s, _ = likha([{"karo": rows}], jagah)
+            self.assertTrue(s[0]["reacts"], rows)
+
+    def test_what_changes_changes_on_the_forms_word_when_the_line_does_not_name_what_comes_out(self):
+        text = "Is mitti ke andar din bhar bahut si cheezein badalti rehti hain."
+        _, s, _ = likha([{"karo": [{"badle": ["Paani"], "ban": ["CO₂"], "par": "Khet ki mitti", "shabd": "badalti"}]}], texts=[text])
+        got = studio_film.timed(s[0]["reacts"], text, 6.0)[0]
+        self.assertNotIn("kab", got)
+        self.assertGreater(got["delay"], 2.0)
+        named = studio_film.timed([dict(s[0]["reacts"][0])], "Mitti mein paani se CO₂ banti hai, aur baaki cheezein badalti hain.", 6.0)[0]
+        self.assertLess(named["delay"], 2.0)                             # what comes out is named: on its name, as ever
+
+
 class WhatItLooksLike(unittest.TestCase):
     def test_energy_that_is_handed_on_is_a_spark_and_its_level_is_none(self):
         """11.5, 196 lines that BIE had not met: "energy ki chamak" goes from pigment to pigment on fourteen of them, and had no drawing."""

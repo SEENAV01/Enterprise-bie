@@ -452,7 +452,7 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
     if verb == "badle":
         at = kahan(world, e.get("par"))
         sides = [[(k, sum(cf.actor(str(y)) == k for y in side)) for k in dict.fromkeys(cf.actor(str(x)) for x in side) if k] for side in (e.get("badle") or [], e.get("ban") or [])]
-        if at and all(sides):
+        if at and all(sides) and not naam_aur_teer(row, world, e.get("par")):
             have = len(s["reacts"])
             w.reaction(s, dict(row, cheezein=[]), world, *sides)
             for r in s["reacts"][have:]:
@@ -463,6 +463,8 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
                 r["inputs"] = [dict(i, came="", **{"from": move(i["from"])}) for i in r["inputs"]]      # (its maker says from where it comes, where it matters)
                 r["outputs"] = [dict(o, to=move(o["to"]), **({} if e.get("rahe") else {"till": 0})) for o in r["outputs"]]
                 _andar_se(s, world, text, e, r, on)
+                if on and not r.get("on"):                               # when the line does not say what comes out, it happens on the form's own word, and not as the line begins
+                    r["kab"] = on
         return True
     if verb == "haalat":
         w.haalat.setdefault(int(row.get("n") or 0), []).append([naam_haalat(e["haalat"]), on, *([1] if e.get("jhat") else [])])
@@ -656,6 +658,83 @@ def saath_jaaye(shots: list) -> None:
         for s in rows:
             for x in s.get("sketch") or []:
                 x.pop("iska", None)
+
+
+def _shabd_khana(x: dict, at=None) -> list:
+    """[left, top, right, bottom] of a written word, in percent of the picture."""
+    (a, b), half = at or x["points"][0], .62 * len(str(x.get("text") or "")) + .6
+    return [a - half, b - 2.7, a + half, b + 2.7]
+
+
+def _khade_khane(s: dict) -> list:
+    """The boxes of the small things that BIE has standing in this line, as many as there are of them at most."""
+    from . import chhaya_film as cf
+    out = []
+    for d in s.get("dher") or []:
+        w, h = cf.body(d["what"]) if cf.body(d["what"])[0] else NAAP.get(d["what"], (2.4, 2.4))
+        w, h = w * float(d.get("size") or 1) / 2, h * float(d.get("size") or 1) / 2 / .5625
+        out += [[q[0] - w, q[1] - h, q[0] + w, q[1] + h] for q in (d.get("spots") or [])[:max(int(d.get("pehle") or 0), int(d.get("kitne") or 0))]]
+    return out
+
+
+def shabd_saaf(shots: list) -> None:
+    """Two words that a line puts by the same thing stand one over it and one under it, and not on each other ("leaf cell" and "many reactions" in the middle of one cell: 11.10.4 b, line 34, twice), clear of the
+    small things that stand there; and an arrow that leaves from a thing leaves past the word over it, and not through it (line 6: through "water"). Nothing moves where nothing lies on another."""
+    from . import chhaya_film as cf
+    par = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    for shot in shots:
+        if shot.get("vastu"):                                            # (a world of BIE's own things keeps its words apart itself: ``vastu.free_place``)
+            continue
+        for s in shot.get("sentences") or []:
+            gone = {u.get("id") for u in s.get("unsketch") or [] if not u.get("on")}
+            words = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("style") == "ink" and str(x.get("id") or "").startswith("karo") and x["id"] not in gone and not x.get("khole") and str(x.get("text") or "") != "?" and len(x.get("points") or []) == 1]
+            kab = lambda on: str(s.get("roman") or "").lower().find(str(on or "").lower())
+            goes = {u.get("id"): kab(u["on"]) for u in s.get("unsketch") or [] if u.get("on")}
+            saath = lambda x, y: not any(k["id"] in goes and goes[k["id"]] <= kab(z.get("on")) for k, z in ((x, y), (y, x)))      # one that goes as the other comes is never there with it ("stoma", then "stoma = muh")
+            if len(words) > 1:
+                things, kept = _khade_khane(s), []
+                clash = [x for i, x in enumerate(words) if any(par(_shabd_khana(x), _shabd_khana(y)) and saath(x, y) for j, y in enumerate(words) if j != i)]
+                for x in [w for w in words if not any(w is c for c in clash)] + clash:
+                    a, b = x["points"][0]
+                    mine, ways = [q for q in things if q[0] < _shabd_khana(x)[2] and _shabd_khana(x)[0] < q[2] and abs((q[1] + q[3]) / 2 - b) < 26], [b]
+                    if any(x is c for c in clash) and not x.get("iska"):
+                        top, low = min([q[1] for q in mine] + [b + 2.7]) - 2.9, max([q[3] for q in mine] + [b - 2.7]) + 2.9
+                        ways = [*([b] if not mine else []), top, low, top - 5.6, low + 5.6, b]
+                    fits = lambda y: 8 <= y <= cf.BAND_TOP and not any(par(_shabd_khana(x, [a, y]), _shabd_khana(k)) and saath(x, k) for k in kept)
+                    y = round(next((y for y in ways if fits(y)), b), 1)
+                    if y != b:
+                        for z in s["sketch"]:                            # what strikes it out, and the pieces of it that come later, go with it
+                            if z is x or z.get("khole") == x["id"] or z.get("id") == f"{x['id']}~k":
+                                z["points"] = [[q[0], round(q[1] + y - b, 1)] for q in z["points"]]
+                    kept.append(x)
+            for z in s.get("sketch") or []:
+                if z.get("kind") == "arrow" and str(z.get("id") or "").startswith("karo") and len(z.get("points") or []) >= 2:
+                    for x in words:
+                        z["points"] = _shabd_ke_paar(z["points"], _shabd_khana(x))
+
+
+def _shabd_ke_paar(way: list, khana: list) -> list:
+    """An arrow's points, its beginning (or its end) put past a word that lies on its way near there; as they were when none does, or when too little of the arrow would be left."""
+    way = [list(q) for q in way]
+    for _ in range(2):                                                   # the beginning, then the end
+        a, b = way[0], way[1]
+        far = math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625)
+        x0, y0, x1, y1 = khana[0] + .1 * (khana[2] - khana[0]), khana[1] + .8, khana[2] - .1 * (khana[2] - khana[0]), khana[3] - .8
+        on = [k for k in range(101) if x0 <= a[0] + (b[0] - a[0]) * k / 100 <= x1 and y0 <= a[1] + (b[1] - a[1]) * k / 100 <= y1]
+        if on and far and on[0] / 100 * far < 7:
+            k = on[-1] / 100 + 1.2 / far
+            if (1 - k) * far > 8:
+                way[0] = [round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1)]
+        way.reverse()
+    return way
+
+
+def naam_aur_teer(row: dict, world: dict, par) -> bool:
+    """This free corner of the picture, a place that the form has given itself, bears a name on this line and has an arrow to it: a sign, and no place where molecules meet (11.10.4 b, line 6: the water was split in the
+    sky by the plant, under the word "photosynthesis" and across the arrow to it)."""
+    from . import chhaya_film as cf
+    here, rows = cf.norm(par), [x for x in row.get("karo") or [] if isinstance(x, dict)]
+    return here in (world.get("apni") or {}) and any(x.get("likho") and not x.get("teer") and cf.norm(x.get("par")) == here for x in rows) and any(isinstance(x.get("teer"), list) and len(x["teer"]) == 2 and cf.norm(x["teer"][1]) == here for x in rows)
 
 
 def rang_ka(naam) -> str:

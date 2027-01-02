@@ -34,6 +34,23 @@ def khayal(row: dict, text: str) -> str:
     return after if 3 < len(after) <= LAMBAI else ""
 
 
+def kadiyan(soch: str, text: str, shabd: str = "") -> list:
+    """[[link, the line's word on which it comes], ...] of a thought that is a chain ("paani kam → kachcha maal kam → photosynthesis kam"), when the line says its links one after the other; [] else. The whole chain stood
+    there before any of it was said (11.10.4 b, line 5), and the screen was still while it was read out."""
+    links = [q.strip() for q in str(soch).split("→")]
+    if len(links) < 2 or not all(links):
+        return []
+    at, out = max(0, text.lower().find(shabd.lower())) if shabd else 0, []
+    for q in links:
+        root = re.sub(r"(?i)[aeiou]+$", "", q.split()[0].lower())          # "kachcha maal" is said as "kachche maal"
+        found = re.search(rf"(?i)(?<!\w){re.escape(root)}\w{{0,3}}(?!\w)", text[at:]) if len(root) > 2 else None
+        if not found:
+            return []
+        out.append([q if not out else "→ " + q, found.group(0)])
+        at += found.end()
+    return [[q + (" " if i < len(out) - 1 else ""), w] for i, (q, w) in enumerate(out)]
+
+
 def galat_soch(row: dict, text: str) -> bool:
     """The line tells what people wrongly think. A question is no thought yet; the form's own cloud counts, whatever the words."""
     return "?" not in text and bool(SOCHTE.search(text) or any(BADAL.search(str(p.get("dikhe") or "")) for p in row.get("pal") or []))

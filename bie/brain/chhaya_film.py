@@ -2168,6 +2168,9 @@ class Writer:
                 box, at_ = soch_badal.jagah(str(what), (lambda w, h, tries: vastu.free_place(now, w, h, tries, put + stood)) if now else lambda w, h, tries: tries[0], vastu.standing_on(now)[0] + put if now else [])
                 put.append((box[0][0], box[0][1] * vastu.HIGH / 100, box[1][0], box[1][1] * vastu.HIGH / 100))
                 s["sketch"] += [sk(sid, "cloud", box, "soch", on), sk(sid + "t", "text", [at_], "soch", on, str(what))]
+                if (links := soch_badal.kadiyan(str(what), text, str(e.get("shabd") or ""))) and not now:      # each link of the thought comes as it is said
+                    s["sketch"][-1].update(text="".join(q for q, _ in links), tukde=[q for q, _ in links])
+                    s["sketch"] += [dict(sk(f"{sid}tk{i}", "text", [at_], "soch", w), khole=sid + "t", k=i) for i, (_, w) in enumerate(links) if i]
                 if e.get("rahe"):
                     self.soch_khule += [sid, sid + "t"]
                     keep.append(sid + "t")
@@ -7301,6 +7304,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     shots = w.shots()
     w.feelings(shots)
     tasveer_karo.kone(shots)
+    tasveer_karo.shabd_saaf(shots)
     tasveer_karo.saath_jaaye(shots)
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),

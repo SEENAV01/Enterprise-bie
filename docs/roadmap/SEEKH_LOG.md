@@ -10544,3 +10544,13 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 **The count.** One viewer had given one film 33 of 41 and 22 the next time. Three now look, each alone, and two decide. They take the place of the second look at the older film; about 0.4 million tokens more for a film.
 
 **Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.
+
+## 2 January 2027, 12:15: words, arrows and a thought in the way of each other (works 1.6 and 1.7)
+
+**What was wrong.** The machine's look at the rehearsal of 11.10.4 b named five faults: two words on each other (line 34, the second time), an arrow through a word (line 6), a struck-out word told as one (line 10, no fault), and two lines on which the screen stood still (5 and 12). Looked at by eye, line 6 had one more: water was split in the sky by the plant before "photosynthesis" had been said.
+
+**What was done, for any film.** Two words by one thing stand one over and one under it, clear of what stands there; an arrow leaves past the word over its thing; a thought that is a chain comes link by link as it is said; a free corner with a name and an arrow to it is a sign, and nothing meets there; a change whose product the line does not name happens on the form's own word (NIYAM TG-255 to TG-257). The look knows a word that the line itself strikes out.
+
+**Measured.** Five faults in the rehearsal are now one: line 12, where small molecules move and the meter of stillness does not see them. On the forms of the 50 films at hand (1,788 lines) the repair of words changes two lines, both of this film; at first it changed a third one wrongly (a word that goes as the next one comes was told as standing with it), which is mended and has a test.
+
+**Limit.** The line that strikes a word out is as long as the Hinglish word, so it reaches past a shorter English one.
