@@ -718,7 +718,7 @@ PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
            "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
-           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json", "mook-baad.json", "sudhaar.json", "parda-kosh.json")
+           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json", "mook-baad.json", "sudhaar.json", "chhupa.json", "parda-kosh.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
              "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json", "parda-kosh.json")
@@ -1644,6 +1644,9 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     if (work / "karo.json").exists():                # the maker's fixed form (karo): those lines are done as written
         form_ = json.loads((work / "karo.json").read_text(encoding="utf-8"))
         karo, maps = form_.get("lines") or {}, tasveer_karo.jodo_jagah(maps, form_.get("jagah"))
+        if form_.get("se_pal"):                      # a film whose painted lines code has written from the form's moments: what no one knows by sight bears its name (NIYAM TG-243)
+            from bie.brain import chhupa, pal_karo
+            karo = chhupa.form_mein(pal_karo.naam_do(karo, shadow, maps, [str(x.get("roman") or "") for x in lines]), shadow, chhupa.padho(work))
         shadow = dict(shadow, lines=[dict(r, karo=karo[str(r.get("n"))]) if isinstance(karo.get(str(r.get("n"))), list)
                                      and not str(r.get("duniya") or "").startswith(chhaya_film.APNI) else r
                                      for r in shadow.get("lines") or []])
@@ -1780,6 +1783,24 @@ def lay_cards(work: Path, python: str, run=subprocess.run) -> dict:
     return {"from_almaari": len(report.get("almaari") or []), "new_cards": len(report.get("new") or []),
             "filled": report.get("filled") or [], "missing": report.get("missing") or [],
             "faces_by_eyes": bool(report.get("faces_by_eyes")), "sam": bool(report.get("sam"))}
+
+
+def chhupao(work: Path, python: str, run=subprocess.run) -> dict:
+    """The pictures without what the voice has not brought yet (``bie.brain.chhupa``, in the parts environment, which has OpenCV): {"hai": {name: the line on which it comes}, "baaki": {name: why it stays}}; a film is made without this step when it cannot run."""
+    try:
+        import vm_studio
+        done = run([python or sys.executable, "-B", "-m", "bie.brain.chhupa", str(work)], cwd=str(ROOT), capture_output=True, text=True, timeout=900, env=vm_studio.parts_env())
+        got = json.loads(done.stdout.strip().splitlines()[-1])
+        return {"hai": {x["naam"]: x["line"] for x in got["hai"]}, "baaki": got["baaki"]}
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
+def pehli_tasveer(pictures: dict, sid: str, folder: Path) -> str:
+    """The file of the picture on which a shot stands where no flip-book names one; ""."""
+    name = (pictures.get("shots") or {}).get(sid) or ""
+    name = Path(str(name.get("file") or name.get("picture") or "") if isinstance(name, dict) else str(name)).name
+    return next((n for n in (name, f"{name}.png", f"{name}.jpg") if name and (folder / n).is_file()), "")
 
 
 def lay_things(work: Path) -> dict:
@@ -2381,13 +2402,18 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "karo-report.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
         if form == "code" and not moved and isinstance(purani, dict) and purani.get("lines"):      # lines on painted pictures that the run before had shown anew (bie/brain/sudhaar.py) stay so while their words are the same
             from bie.brain import sudhaar
-            carried_over = sudhaar.purani_lines(purani, shadow, [x for x in (summary.get("reworded") or {}).get("lines") or []])
+            phir = sudhaar.na_samjhi(vm_studio.maybe_json(args.resume_from, "mook-baad.json") or vm_studio.maybe_json(args.resume_from, "mook.json") or {}, vm_studio.maybe_json(args.resume_from, "SUMMARY.json") or {}) if purani.get("se_pal") else []
+            carried_over = sudhaar.purani_lines(purani, shadow, [*((summary.get("reworded") or {}).get("lines") or []), *phir])
             if carried_over["lines"]:
                 here = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() else {"schema": "bie.karo/1", "duniya": {}, "lines": {}}
                 here["lines"] = {**carried_over["lines"], **(here.get("lines") or {})}
                 here["jagah"] = {**carried_over["jagah"], **(here.get("jagah") or {})}
+                if purani.get("se_pal"):
+                    here["se_pal"] = sorted({*(here.get("se_pal") or []), *(int(n) for n in purani["se_pal"] if str(n) in here["lines"])})
                 (work / "karo.json").write_text(json.dumps(here, ensure_ascii=False, indent=1), encoding="utf-8")
                 summary["sudhri_lines"] = sorted(int(k) for k in carried_over["lines"])
+                if phir:
+                    summary["phir_se_lines"] = phir
         if form == "code" and "review" not in done:     # the almaari's cards and the eyes, then the form by code
             with timed(summary, "eyes"):
                 summary["almaari"] = lay_cards(work, python, run)
@@ -2398,6 +2424,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             said_ = pal_ki_lines(work, chhaya_from, args.videos, shadow, question)
             if said_:
                 summary["pal"] = said_
+            if said_ or purani.get("se_pal"):            # what the voice has not brought yet is not in the picture yet (bie/brain/chhupa.py)
+                summary["chhupa"] = chhupao(work, python, run)
         if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
             with timed(summary, "code: form"):
                 written = code_form(work, shadow, question, passed=passed, again=again)
@@ -2419,6 +2447,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
             flips = flip_names(flips, work / "pictures")
             pictures_now = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
+            if form == "code":
+                from bie.brain import chhupa
+                if gaye := chhupa.padho(work):
+                    flips = chhupa.flips_mein(film_now, flips, gaye, lambda sid: pehli_tasveer(pictures_now, sid, work / "pictures"))
             if flips.get("lines") and python:
                 with timed(summary, f"in-between frames {rounds}"):
                     tween_pairs(flips, work / "pictures", work / "tween", python, run)

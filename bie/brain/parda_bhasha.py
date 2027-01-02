@@ -37,6 +37,9 @@ class _Do:
         self.maan["neeche"], self.maan["neeche2"] = (first, " ".join(words)) if first else (text, "")
 
 
+SUI = {"kam": "low", "zyada": "high"}
+
+
 def jagahen(data: dict):
     """Every place of a film (its form, or the data of its page) where a text is read: (the holder, its key)."""
     def har(x, keys):
@@ -142,6 +145,12 @@ def lagao(data: dict, kosh: dict, english: dict | None = None) -> dict:
     line under it. A card's word that was measured before it was changed is measured again by the card."""
     known = {**{_saaf(k): str(v) for k, v in (english or {}).items() if v}, **{_saaf(k): str(v) for k, v in (kosh or {}).items() if str(v).strip()}}
     done, bina, naye = 0, [], {x.lower() for v in known.values() for x in (v, *v.split(" = "))}      # what has been put there already
+    for shot in data.get("shots") or []:                 # the two ends of a dial, which its card brings with it: "kam" and "zyada" stood on every gauge of an English screen
+        for t in [*(shot.get("vastu") or []), *(shot.get("kona") or [])]:
+            maan = t.get("maan") or {}
+            for k, naya in SUI.items():
+                if str(maan.get(k) or "") == k:
+                    maan[k], done = naya, done + 1
     for x, k in list(jagahen(data)):
         text = str(x[k])
         told = DHAARA.match(_saaf(text))

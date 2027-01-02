@@ -311,7 +311,31 @@ class Likhne:
             se, tak = tak, self.nayi(w, row, naam, paas=tak)
         if not se or not tak or norm(se) == norm(tak):
             return []
-        return [{"raftaar": naam, "se": se, "tak": tak, "pehle": 3 if ruki or ghati else 1, "kitne": 0 if ruki else 1 if ghati else 3}]
+        return [{"raftaar": naam, "se": se, "tak": tak, "pehle": 3 if ruki or ghati else 1, "kitne": 0 if ruki else 1 if ghati else 3}, *(self.kami_ki_sui(int(row.get("n") or 0), naam, self.bol) if ghati and not ruki and not bane else [])]
+
+    def hisaab(self, p: dict, w: dict, row: dict, text: str) -> list:
+        """What goes in and what comes of it, by the line's own sum ("hisaab"): they come to the place where it happens, and there become the others. Of water that only went in and was gone one who hears nothing could not tell that it was used up (11.10.4 b, line 2); [] when
+        the line has no sum, or not all of it can be drawn."""
+        sum_ = row.get("hisaab") if isinstance(row.get("hisaab"), dict) else {}
+        before, after = ([x for naam, n in (sum_.get(k) or {}).items() for x in [str(naam)] * int(n or 0)] if isinstance(sum_.get(k), dict) else [] for k in ("pehle", "baad"))
+        naam = next((x for x in before if norm(x) == norm(p.get("cheez"))), "")
+        if not naam or not after or len(before) > 4 or len(after) > 10 or not all(self.drawn(x, w) for x in {*before, *after}):
+            return []
+        tak = self.jagah(p.get("tak"), w, row) or kahan_bola(p.get("dikhe"), w, [naam]) or next((n for n in sorted(jagahen(w), key=len, reverse=True) if norm(n) != norm(naam) and re.search(rf"(?<!\w){re.escape(norm(n))}(?!\w)", norm(row.get("duniya")))), "")
+        if not tak or norm(tak) == norm(naam):
+            return []
+        opening, mine = re.match(r"\W*([\w'-]+)", text or ""), (self.rows.get(int(row.get("n") or 0)) or {}).get("pal") or []
+        pehla = next((str(q.get("shabd") or "") for q in mine if isinstance(q, dict) and q.get("shabd") and norm(q.get("shabd")) != norm(p.get("shabd"))), "") if mine and mine[0] is not p and norm((mine[0] or {}).get("shabd")) != norm(p.get("shabd")) else ""
+        se = naam if tasveer_karo.kahan(w, naam) and norm(naam) != norm(tak) else self.nayi(w, row, naam, paas=tak)
+        return [{"chale": naam, "se": se, "tak": tak, "kitne": before.count(naam), "phir": "rahe", "shabd": pehla or (opening[1] if opening else "")}, {"badle": before, "ban": after, "par": tak}]
+
+    def kami_ki_sui(self, n: int, naam: str, text: str) -> list:
+        """A stream that has grown less behind a way that is shut already when the line begins: nothing of "more" is seen, and one molecule at a shut slit does not say that little goes through (11.10.4 b, line 21). A needle says it, by the line's own words ("paani ka udna")."""
+        way = self.haalat.get(n) or []
+        if not way or len({*way}) != 1 or not re.search(r"(?i)\b(band|shut|closed)\b", text):
+            return []
+        m = re.search(r"(?i)(?<!\w)([\w₀-₉⁺⁻]+ k[aie] [\w-]+na)(?!\w)", text)
+        return [{"paimana": (m.group(1) if m else f"{naam} ka jaana")[:24], "roop": "meter", "pehle": .85, "kitne": .15}]
 
     def teer(self, p: dict, w: dict, row: dict) -> list:
         """A thick or a thin arrow to what the moment speaks of: how much acts there. All of one line's set out from one place; with the line's own "zyada" and "kam" on them where it says both."""
@@ -362,8 +386,8 @@ class Likhne:
     def sthir(self, n: int, p: dict, w: dict) -> bool:
         """Do the drawn states of this line show what the moment says: the picture goes from one to another, or it stands in the one that the moment names ("poora bhara cell": the state "bhara")?"""
         way = self.haalat.get(n) or []
-        if len(set(way)) > 1:
-            return True
+        if len(set(way)) > 1:                            # (a meter that the picture does not have moves by none of its states: 11.10.4 b, line 23)
+            return bool(tasveer_karo.kahan(w, p.get("cheez"))) or not re.search(r"(?i)\b(meter|sui|gauge)\b", f"{p.get('cheez') or ''} {p.get('dikhe') or ''}")
         name = norm((w.get("haalat_naam") or {}).get(way[0])) if way else ""
         said = norm(f"{p.get('tak') or ''} {p.get('dikhe') or ''}").split()
         return any(len(a) > 2 and (b == a or len(a) > 3 and b[:4] == a[:4]) for a in name.split() for b in said)
@@ -696,6 +720,8 @@ class Likhne:
         if k == "tootna" and self.soch and re.search(r"(?i)\bsoch\b", naam + " " + str(p.get("dikhe") or "")):
             self.soch = ()
             return [{"soch_toot": 1}], ""
+        if k in ("tootna", "judna", "mitna") and not (k == "mitna" and not GHULE.search(f"{p.get('dikhe') or ''} {text}")) and (got := self.hisaab(p, w, row, text)):
+            return got, ""
         if k == "tootna" and self.drawn(naam, w) and GHULE.search(f"{p.get('dikhe') or ''} {text}") and not BANE.search(text):      # it is used up there; what comes of it the line does not say, and so nothing of that is shown
             tak = self.jagah(p.get("tak"), w, row) or kahan_bola(p.get("dikhe"), w, [naam]) or next((n for n in sorted(jagahen(w), key=len, reverse=True) if norm(n) != norm(naam) and re.search(rf"(?<!\w){re.escape(norm(n))}(?!\w)", norm(row.get("duniya")))), "")
             if tak:
@@ -741,6 +767,15 @@ class Likhne:
         at = naam if tasveer_karo.kahan(w, naam) else kahan_bola(p.get("dikhe"), w)
         return ([{"likho": words, "par": at}], "") if at and 0 < len(words) <= LAMBA_LIKHO else (None, f"{naam}: {p.get('dikhe')}")
 
+    def ishara(self, row: dict, p: dict) -> str:
+        """The step that a word only points at ("yahi kadam"), as the form has it ("kise": "stomata band karne ka kadam"), short enough to be read on the picture; "". What points at things, or at two of them ("dono photosystems"), is no name of the one that it lights."""
+        for word, what in ((self.rows.get(int(row.get("n") or 0)) or {}).get("kise") or {}).items():
+            if norm(word) and re.search(rf"(?<!\w){re.escape(norm(word))}(?!\w)", norm(p.get("shabd"))):
+                m = re.match(r"(?i)^(.*?\w*)ne\s+k[aie]\s+(?:kadam|kaam|tareeka)$", str(what).strip())
+                said = f"{m.group(1)}na" if m else ""
+                return said if 0 < len(said) <= LAMBA_LIKHO else ""
+        return ""
+
     # ---- one line --------------------------------------------------------------------------------------------------------------
     def line(self, row: dict, pal: list, text: str) -> tuple:
         """(the line's entries, [what could not be written]); ([], why) when its main happening is among these: then it is shown as before."""
@@ -771,15 +806,20 @@ class Likhne:
         if states:
             kiska = next((p.get("cheez") for p in pal if p.get("kriya") in ROOP and tasveer_karo.kahan(w, p.get("cheez"))), "") or next((p.get("cheez") for p in pal if tasveer_karo.kahan(w, p.get("cheez"))), "")
             out += [{"haalat": states[0], "shabd": pal[0].get("shabd") or ""}] + ([{"haalat": states[-1], "shabd": word}] if states[-1] != states[0] else [])
-            if len(out) == 1 and not any(p.get("kriya") in ROOP for p in pal):      # nothing of it changes on this line: so it stands, from the line's first word
-                out[0]["jhat"] = 1
+            if not any(p.get("kriya") in ROOP for p in pal):             # nothing of it changes on this line: so it stands, from the line's first word; and where the picture stood otherwise on the line before, that is no event of this one (a stoma that had just shut opened again before the eyes, 11.10.4 b line 15)
+                opening = re.match(r"\W*([\w'-]+)", text or "")
+                out = [{"haalat": states[-1], "shabd": opening[1] if opening and len(out) > 1 else pal[0].get("shabd") or "", "jhat": 1}]
             out[-1].update({"kiska": kiska} if kiska else {})      # where the eye is while the word is waited for
+        kiska_hai = {}
         for p, got, why in said:
             if got is None:
                 baaki.append(why)
                 continue
             main = main or p.get("kriya") == row.get("kriya") or bool(got) and row.get("kriya") in ROOP      # (no other way of showing has more for a painted thing that stays as it is)
             out += [{**e, "shabd": e.get("shabd") or p.get("shabd") or ""} for e in got]
+            kiska_hai.update({id(e): norm(p.get("cheez")) for e in out[-len(got):]} if got else {})
+            if p.get("kriya") == "chamakna" and (lit := next((e["chamke"] for e in got if "chamke" in e), "")) and not any("likho" in e for e in got) and not any(q.get("kriya") in ROOP for q in pal[:pal.index(p)]) and (kaha := self.ishara(row, p)):      # "yahi kadam": what the word points at is written on what it lights
+                out.append({"likho": kaha, "par": lit, "shabd": p.get("shabd") or ""})
         opening = re.match(r"\W*([\w'-]+)", text or "")
         out = [*({"laao": v, "shabd": opening[1] if opening else ""} for v in wapas), *(e for e in out if not ("laao" in e and e["laao"] in wapas))]
         seen = []
@@ -797,6 +837,10 @@ class Likhne:
             twin = next((f for f in seen[:seen.index(e)] if "ginti" in f and norm(f["ginti"]) != norm(e["ginti"]) and norm(f["par"]) == norm(e["par"])), None)
             if twin and not e.get("rahe") and not twin.get("rahe"):
                 e["par"] = self.nayi(w, row, f"{e['par']} par {e['ginti']}", paas=twin["par"])
+        for e in [e for e in seen if "bada" in e and not e.get("par")]:      # a big word that names a small thing which stands there already stands over that thing: over the middle of the picture it was read as the name of the large one that is painted there (11.10.4 b, lines 3 and 4)
+            at = next((f["par"] for f in (seen if e["bada"] == (was[2:] or [""])[0] else seen[:seen.index(e)]) if "ginti" in f and f.get("kitne") and norm(f["ginti"]) == kiska_hai.get(id(e), "?") and not f.get("rahe")), "")
+            if at:
+                e["par"] = at
         self.naam_aaya |= {norm(e[k]) for e in seen for k in ("likho", "bada") if k in e}
         self.bade_the = next(((int(row.get("n") or 0), here, e["bada"]) for e in seen if "bada" in e), ())
         for e in [e for e in seen if "chamke" in e][:2]:                 # what lights for the first time in the film, and is named by the line, has its name by it: a ring alone does not say what it is to one who does not know (a clock or a leaf everyone knows)
@@ -834,14 +878,16 @@ def likho(soch_form: dict, tags: dict, texts: list, maps: dict, kosh: list, flip
                 at[int(s["lines"][k])] = [tasveer_karo.naam_haalat(x) for x in way]
     rows = {int(r.get("n") or 0): r for r in tags.get("lines") or []}
     abstract = {norm(d.get("naam")) for d in tags.get("duniya") or [] if str(d.get("scale")) == "abstract"}
-    w, lines, baaki = Likhne({"worlds": tasveer_karo.naapwali(maps, tags)}, kosh, at, {int(r.get("n") or 0): {"duniya": (rows.get(int(r.get("n") or 0)) or {}).get("duniya"), "pal": r.get("pal")} for r in soch_form.get("lines") or []}), {}, {}
+    w, lines, baaki = Likhne({"worlds": tasveer_karo.naapwali(maps, tags)}, kosh, at, {int(r.get("n") or 0): {"duniya": (rows.get(int(r.get("n") or 0)) or {}).get("duniya"), "pal": r.get("pal"), "kise": r.get("kise")} for r in soch_form.get("lines") or []}), {}, {}
     for r in sorted(soch_form.get("lines") or [], key=lambda r: int(r.get("n") or 0)):
         n = int(r.get("n") or 0)
         row = rows.get(n) or {}
         place = str(row.get("duniya") or "")
-        if not 0 < n <= len(texts) or not place or norm(place) in abstract or place.startswith(chhaya_film.APNI) or sirf is not None and n not in sirf or row.get("karo"):
+        if not 0 < n <= len(texts) or not place or norm(place) in abstract or place.startswith(chhaya_film.APNI) or row.get("karo"):
             continue
         entries, why = w.line(row, [p for p in r.get("pal") or [] if isinstance(p, dict)], texts[n - 1])
+        if sirf is not None and n not in sirf:           # shown by another hand; what it leaves standing is known all the same
+            continue
         if entries:
             bad = chhaya_film.karo_problems({"jagah": w.jagahein, "lines": {str(n): entries}}, chhaya_film.clean_part_ids(maps), {**tags, "vastu_kosh": kosh}, [{"roman": t} for t in texts], sirf={n}, haalatein=drawn or {})
             if bad:
@@ -852,3 +898,31 @@ def likho(soch_form: dict, tags: dict, texts: list, maps: dict, kosh: list, flip
             baaki[n] = why
     used = {e.get(k) for es in lines.values() for e in es for k in ("par", "tak", "se", "chamke", "aaye", "jaaye")} | {x for es in lines.values() for e in es for x in [*(e.get("raah") or []), *(e.get("teer") or [])]}
     return {"lines": lines, "baaki": baaki, "jagah": {d: mine for d, names in w.jagahein.items() if (mine := {n: v for n, v in names.items() if n in used})}}
+
+
+def naam_do(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
+    """The lines of the form (``karo``: {line: its entries}) with the names of what no one knows by sight: a cell, a part of one, a large molecule that is painted there has its name pinned to it on the word on which the voice says it, and for that line (F-0a, TG-87: no name
+    before its word). Nothing is added where the line has words of its own by that thing, nor again within five lines, and never more than two."""
+    rows, kosh = {int(r.get("n") or 0): r for r in tags.get("lines") or []}, {norm(v.get("naam")): v for v in tags.get("vastu_kosh") or []}
+    worlds, out, kab = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}, dict(karo), {}      # kab: the line on which it last had its name
+    naye = sorted((str(v.get("naam")) for v in kosh.values() if str(v.get("scale")) in ANJAANI), key=len, reverse=True)
+    for n in sorted(int(k) for k in karo if str(k).isdigit()):
+        es, here = karo[str(n)], norm((rows.get(n) or {}).get("duniya"))
+        w = worlds.get(here) or {}
+        if not isinstance(es, list) or not es or not 0 < n <= len(texts) or not w.get("at") or w.get("vastu"):
+            continue
+        bole = [x for x in naye if re.search(rf"(?<!\w){re.escape(norm(x))}s?(?!\w)", norm(texts[n - 1]))]
+        likhe = [(norm(e[k]), tasveer_karo.kahan(w, e.get("par")) if e.get("par") else []) for e in es for k in ("likho", "bada", "bole", "soch", "paimana") if isinstance(e.get(k), str)]
+        kab.update({norm(x): n for x in bole if any(re.search(rf"(?<!\w){re.escape(norm(x))}(?!\w)", words) for words, at in likhe if at or words == norm(x))})      # its own words name it here (not a gauge's: "Enzymes ka kaam" says of none which it is)
+        more = []
+        for naam in bole:
+            at, key = tasveer_karo.kahan(w, naam), norm(naam)
+            if not at or not part_of(w, naam) and tasveer_karo.kya(naam, kosh, w)[0] or tasveer_karo.JAGAH_BADI.search(naam) or key in here or len(naam) > 24:
+                continue
+            if n - kab.get(key, -99) <= 5 or len(more) > 1 or any(q and abs(q[0] - at[0]) < 12 and abs(q[1] - at[1]) < 12 for _, q in likhe):
+                continue
+            more.append({"likho": naam, "par": naam, "pin": 1})
+            kab[key] = n
+        if more:
+            out[str(n)] = [*es, *more]
+    return out

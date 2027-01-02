@@ -2338,10 +2338,10 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
   else if(it.kind==='steps'){let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' H'+P[i][0]+' V'+P[i][1];skPath(d,st,g,hand);}
   // an arrow through three points bends smoothly through the middle one (job k14, L8: the two exam-swap arrows met as a
   // red rhombus of straight strokes, their heads lost in the corner where they met)
-  else if(it.kind==='arrow'&&P.length===3){const C=[2*P[1][0]-(P[0][0]+P[2][0])/2,2*P[1][1]-(P[0][1]+P[2][1])/2];
-    skPath(`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} Q${C[0].toFixed(2)} ${C[1].toFixed(2)} ${P[2][0].toFixed(2)} ${P[2][1].toFixed(2)}`,st,g,hand);
-    const a=Math.atan2(P[2][1]-C[1],P[2][0]-C[0]),r=1.8,e=P[2];
-    skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}
+  else if(it.kind==='arrow'&&P.length===3){const C=[2*P[1][0]-(P[0][0]+P[2][0])/2,2*P[1][1]-(P[0][1]+P[2][1])/2],e=P[2],a=Math.atan2(e[1]-C[1],e[0]-C[0]),m=+it.mota||0,hd=1.1+.75*m,z=m?[e[0]-Math.cos(a)*hd*.8,e[1]-Math.sin(a)*hd*.8]:e;
+    const way=skPath(`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} Q${C[0].toFixed(2)} ${C[1].toFixed(2)} ${z[0].toFixed(2)} ${z[1].toFixed(2)}`,st,g,m?false:hand);
+    if(m){way.style.strokeWidth=(.34*m).toFixed(2);const h=sv('path',{d:`M${e[0].toFixed(2)} ${e[1].toFixed(2)} L${(e[0]+Math.cos(a+2.62)*hd).toFixed(2)} ${(e[1]+Math.sin(a+2.62)*hd).toFixed(2)} L${(e[0]+Math.cos(a-2.62)*hd).toFixed(2)} ${(e[1]+Math.sin(a-2.62)*hd).toFixed(2)}Z`,fill:SKCOL[st]||'#fff','stroke-linejoin':'round'},g);h.animate([{opacity:0},{opacity:1}],{duration:250,delay:reduced?0:950,fill:'backwards'});}
+    else{const r=1.8;skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}}
   else if(it.kind==='arrow'&&it.mota){const q=P[P.length-1],o=P[P.length-2],a=Math.atan2(q[1]-o[1],q[0]-o[0]),w=.34*it.mota,hd=1.1+.75*it.mota,b=[q[0]-Math.cos(a)*hd*.8,q[1]-Math.sin(a)*hd*.8];      // how much goes that way is how thick it is
     skPath(L([...P.slice(0,-1),b]),st,g,false).style.strokeWidth=w.toFixed(2);const e=sv('path',{d:`M${q[0].toFixed(2)} ${q[1].toFixed(2)} L${(q[0]+Math.cos(a+2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a+2.62)*hd).toFixed(2)} L${(q[0]+Math.cos(a-2.62)*hd).toFixed(2)} ${(q[1]+Math.sin(a-2.62)*hd).toFixed(2)}Z`,fill:SKCOL[st]||'#fff','stroke-linejoin':'round'},g);e.animate([{opacity:0},{opacity:1}],{duration:250,delay:reduced?0:950,fill:'backwards'});}
   else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g,hand);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
@@ -2385,7 +2385,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.
   else if(it.kind==='dot')sv('circle',{cx:P[0][0],cy:P[0][1],r:.9,fill:st==='red'?'#ff6a55':st==='gold'?'#f2c75c':'#fff',class:'skdraw'},g);
   // the form's arrows and lines, for the look's check that no stroke runs through a word (tools/film_faults.py)
   if(/^(arrow|line|measure|steps)$/.test(it.kind))Array.from(g.childNodes).slice(from).forEach(n=>{if(n.tagName==='path')n.dataset.stroke='1';});
-  if(it.text){const mid=it.kind==='measure'||it.kind==='line'||!!it.mota,a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
+  if(it.text){const mid=it.kind==='measure'||it.kind==='line'||!!it.mota,a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?it.kind==='arrow'&&P.length===3?[P[1][0]+1.4,P[1][1]-.6]:[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
     const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);if(!it.tukde)MK.fill(q,it.text);else it.tukde.forEach((s,i)=>{const e=sv('tspan',i?{'data-k':i,style:'opacity:0;transition:opacity .35s'}:{},q);MK.fill(e,s);});}
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}

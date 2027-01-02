@@ -124,7 +124,11 @@ def ghera_ka(world: dict, naam) -> list:
         return oval(mine["at"], mine["ghera"]) if mine.get("ghera") else []
     poly = chhaya_film.area_of(world, naam)
     at = kahan(world, naam)
-    box = (chhaya_film.part_of(world, naam) or {}).get("box") or []      # what is known to be cut out is as large as its cut: an outline that ran over the whole leaf is not that of its guard cells (11.10.4 b lines 14 and 15)
+    part = chhaya_film.part_of(world, naam) or {}
+    if len(poly) >= 3 and tukda(poly, part):                             # one of two guard cells was lit, and one of three enzymes (11.10.4 b, lines 17 and 35): the whole of it is lit
+        x0, y0, x1, y1 = part["box"]
+        return oval([(x0 + x1) / 2, (y0 + y1) / 2], [(x1 - x0) / 2, (y1 - y0) / 2])
+    box = part.get("box") or []      # what is known to be cut out is as large as its cut: an outline that ran over the whole leaf is not that of its guard cells (11.10.4 b lines 14 and 15)
     if len(poly) >= 3 and len(box) == 4:
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
         if max(xs) - min(xs) > 1.5 * (box[2] - box[0]) + 3 or max(ys) - min(ys) > 1.5 * (box[3] - box[1]) + 3:
@@ -135,6 +139,17 @@ def ghera_ka(world: dict, naam) -> list:
         if row.get("by") == "grow" and float(row.get("share") or 0) > 12 and len(others) >= 3:
             return []
     return poly if len(poly) >= 3 and at and chhaya_film._solid(poly) >= chhaya_film.RAGGED_SOLID else []      # (a ragged scrap that ran into its neighbour is not the thing: 11.10.4's stoma with half a cell below it)
+
+
+def tukda(poly: list, part: dict) -> bool:
+    """Whether an outline is only a piece of the thing: of the points that are known to lie in it (the look's own, beside its box) a good part is outside of the outline, and the box is much wider or higher than it is."""
+    from . import chhaya_film
+    box, inside = part.get("box") or [], [q for q in part.get("inside") or [] if isinstance(q, list) and len(q) == 2]
+    if len(box) != 4 or len(inside) < 3 or (box[2] - box[0]) * (box[3] - box[1]) > 2500:
+        return False
+    xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+    small = max(xs) - min(xs) < .7 * (box[2] - box[0]) or max(ys) - min(ys) < .6 * (box[3] - box[1])
+    return small and sum(chhaya_film.in_poly(poly, q) for q in inside) <= .7 * len(inside)
 
 
 def ghera_gol(world: dict, naam) -> tuple:
@@ -169,6 +184,26 @@ def teer_ka_ant(s: dict, a, b) -> list:
         return list(b)
     k = 1 - 4.5 / far
     return [round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1)]
+
+
+def teer_alag(s: dict, a, b) -> list:
+    """The points of an arrow from a to b: straight, or bent to one side where another arrow of this line already runs from the same place the same way (11.10.4 b, line 6: the thin one lay on the thick one and ran on through its end, and the two were read as one)."""
+    vec = lambda p, q: (q[0] - p[0], (q[1] - p[1]) * .5625)
+    d = vec(a, b)
+    far = math.hypot(*d)
+    for x in s.get("sketch") or []:
+        if x.get("kind") != "arrow" or len(x.get("points") or []) < 2 or far < 12:
+            continue
+        p, q = x["points"][0], x["points"][-1]
+        e = vec(p, q)
+        if math.hypot(*vec(p, a)) > 6 or math.hypot(*e) < 8:
+            continue
+        turn = math.degrees(math.atan2(e[0] * d[1] - e[1] * d[0], e[0] * d[0] + e[1] * d[1]))
+        if abs(turn) < 22:
+            k = .24 * (1 if turn > 0 else -1 if turn < 0 else (1 if d[0] < 0 else -1))      # away from the other one; of two that lie on one another, upwards
+            mid = [(a[0] + b[0]) / 2 - k * d[1], (a[1] + b[1]) / 2 + k * d[0] / .5625]
+            return [list(a), [round(min(max(mid[0], 4), 96), 1), round(min(max(mid[1], 6), 76), 1)], list(b)]
+    return [list(a), list(b)]
 
 
 # ---- is it written as it can be shown? -------------------------------------------------------------------------------------
@@ -553,6 +588,30 @@ def kone_mein(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str,
     w.kone_khade[(cf.norm(row.get("duniya")), cf.norm(naam))] = dict(after)
     s.setdefault("kone", []).append({"naam": naam, "card": card, "maan": {**maan, **before}, "baad": after, "on": on, "x": e.get("kona") if e.get("kona") in ("left", "right") else khaali_kona(world, [x.get(k) for x in row.get("karo") or [] if isinstance(x, dict) for k in ("par", "tak", "chamke") if isinstance(x.get(k), str)]), "neeche": "?" in text,
                                      "ms": round(max(900.0, min(2400.0, 450 * cf.seconds(text))))})
+
+
+def saath_jaaye(shots: list) -> None:
+    """Words that stay for the next lines and were written by small things that BIE set there ("reactant" over the water) go when those go: on 11.10.4 b the water left, and the word stood for two more lines on a protein that had nothing to do with it."""
+    wahan = lambda q, at: abs(q[0] - at[0]) < 10 and -4 < q[1] - at[1] < 26
+    for shot in shots:
+        rows = shot.get("sentences") or []
+        for i, s in enumerate(rows[:-1]):
+            for x in s.get("sketch") or []:
+                if x.get("kind") != "text" or not str(x.get("id") or "").startswith("karo") or any(u.get("id") == x["id"] for u in s.get("unsketch") or []):
+                    continue
+                at = x["points"][0]
+                hain = lambda r: any(d.get("kitne") and any(wahan(q, at) for q in d.get("spots") or []) for d in r.get("dher") or []) or any(m.get("stay") and m.get("points") and wahan(m["points"][-1], at) for m in r.get("moves") or [])
+                rahenge = lambda r: any(m.get("stay") and "till" not in m and m.get("points") and wahan(m["points"][-1], at) for m in r.get("moves") or [])
+                if not hain(s) or rahenge(s):
+                    continue
+                for r in rows[i + 1:]:
+                    if any(u.get("id") == x["id"] for u in r.get("unsketch") or []):
+                        break
+                    if not hain(r):
+                        r.setdefault("unsketch", []).append({"id": x["id"], "how": "fade", "on": ""})
+                        break
+                    if rahenge(r):
+                        break
 
 
 def rang_ka(naam) -> str:
