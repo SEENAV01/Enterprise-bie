@@ -1,0 +1,42 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.10.4": {
+   "findings": [
+    {
+     "line": "11.10.4-k6.10",
+     "kind": "outside_wrong",
+     "says": "Aur C₃ paudhe ke stomata band hon, toh patti mein O₂ badhti hai aur photorespiration bhi badh jaata hai. Garmi aur sookha milkar use dohri maar dete hain.",
+     "why": "Stomatal closure primarily lowers internal CO₂; it does not necessarily increase the absolute O₂ concentration. The increased tendency towards photorespiration should be explained through the higher O₂-to-CO₂ ratio at RuBisCO, not an inevitable buildup of O₂.",
+     "book": "",
+     "text": "Aur C₃ paudhe ke stomata band hon, toh patti mein O₂ badhti hai aur photorespiration bhi badh jaata hai. Garmi aur sookha milkar use dohri maar dete hain.",
+     "point": "11.10.4-k6"
+    },
+    {
+     "line": "11.10.4-k7.5",
+     "kind": "misleading",
+     "says": "Bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche patti ke andar ki CO₂ thodi hi badhti hai, aur kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai.",
+     "why": "Partly closed stomata restrict CO₂ entry but do not establish that internal CO₂ must remain low after enrichment: a higher external concentration can still increase entry. Under prolonged water stress, metabolic impairment can also limit photosynthesis, so internal CO₂ cannot automatically be declared the limiting factor.",
+     "book": "p020-i11",
+     "text": "Bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche patti ke andar ki CO₂ thodi hi badhti hai, aur kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai.",
+     "point": "11.10.4-k7"
+    }
+   ],
+   "summary": "The textbook’s core points are covered, but the explanations of oxygen during stomatal closure and CO₂ enrichment under water stress need qualification.",
+   "rounds": 1,
+   "lines": 103
+  }
+ },
+ "counts": {
+  "wrong": 0,
+  "misleading": 1,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 1
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 8447,
+  "output_tokens": 403
+ }
+}
