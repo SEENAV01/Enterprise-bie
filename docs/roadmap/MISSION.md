@@ -1,6 +1,6 @@
 # BIE ka mission: 25 stage, ek raasta, BIE taiyaar
 
-Taaza: 2 January 2027, 03:27. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
+Taaza: 2 January 2027, 08:35. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
 
 ## Mere kaam ka order
 
@@ -16,7 +16,7 @@ Taaza: 2 January 2027, 03:27. Navin, 1 January 2027, 18:51: "Make a list of task
 ## Astra ke kaam, saath-saath
 
 - Kaam 42: Live tutor. Bachche ka sawaal samajh kar usi 3D, film, game ya notes ki tasveer badle, alag layer par, aur wahin jawab de. [BIE mein joda, abhi kisi film par chalu nahi. Dikhana paas; samajhna adhoora: 66 chhupe sawaalon mein 36 sahi. Aage ka tareeka baad ki list mein]
-- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [Aa gaya aur jaancha (2 January, 03:03): 95 mein 95 jawab sahi, chhupe 40 mein 40 kadam. BIE mein jud raha hai. Film ke andar chalna, circle ka zoom aur asli duniya wali kahani baaki]
+- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [Aa gaya aur jaancha (2 January, 03:03): 95 mein 95 jawab sahi, chhupe 40 mein 40 kadam. BIE mein jud gaya (05:35). Film ke andar chalna, circle ka zoom aur asli duniya wali kahani baaki]
 - Kaam 44: Matlab ki galti pakadna. Kitaab ka text source. "Stomata raat ko khulte hain" jaisi line pakde, sahi line par ilzaam na lagaye. [File bhej di (2 January, 03:25)]
 - Kaam 45: Astra ka sujhav 1: visual intelligence. Har action aur uska reason bina awaaz samajh aaye. [Line mein]
 - Kaam 46: Astra ke sujhav 2 aur 3: bina haath, speed aur kharcha. Kitaab 3 se 5 din mein, aur kaam bina rukavat khud chale. [Line mein]
@@ -67,11 +67,11 @@ Do sabse bade sawaal pehle: tasveer wali line samajh aaye, aur numerical asli du
 1.3 Tasveeron ki order list: har cheez ki jagah, uthne wali cheez alag, aur state (stomata khula ya band, patti tani ya latki). Poora tab: kisi line ki cheez bina jagah ke na ho. [Ho gaya; Raasta pata hai] Kaise: order list code ne likhi (2 January, 00:21); film ke form mein koi cheez bina jagah ke nahi
 1.4 Tasveerein banana, hisse pehchaanna. Poora tab: har naam apne hi hisse par lage. [Kuchh bana hai; Chala hua raasta] Kaise: Codex banaye, code har hisse ki boundary nikaale, galat ho to wahi tasveer dobara
 1.5 Rehearsal: film yahin bina kharch chalana, main har line dekhun. Poora tab: main har line ke aage likh sakun ki kya hota dikh raha hai. [Ho gaya; Chala hua raasta] Kaise: 41 lines ke aage likha (2 January, 03:16): meri nazar mein 35 saaf, 6 par shak. Asli faisla bina awaaz wala karega
-1.6 Jo line na dikhe, uska tareeka theek karna. Poora tab: wahi kami doosri heading ke rehearsal mein bhi na aaye. [Abhi nahi bana; Raasta pata hai] Kaise: reason ke hisaab se code badalna, phir 11.2 aur 11.5 ke bane form par bhi chala kar dekhna
-1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Abhi nahi bana; Chala hua raasta] Kaise: yeh raasta 16 minute mein chal chuka hai
-1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Abhi nahi bana; Raasta khojna hai] Kaise: sabse bada sawaal yahi hai: tasveer wali lines pehle 68 mein 11 samajh aayi. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
-1.9 Science ki jaanch kitaab ke saath. Poora tab: ek bhi galat line ya scene nahi. [Abhi nahi bana; Chala hua raasta] Kaise: main khud line-dar-line; doosra AI alag se
-1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: film dono baar aapko dikhegi, main chupchaap teesri koshish nahi karunga
+1.6 Jo line na dikhe, uska tareeka theek karna. Poora tab: wahi kami doosri heading ke rehearsal mein bhi na aaye. [Kuchh bana hai; Raasta pata hai] Kaise: aath lines ki kami saat aam niyam se theek ki (2 January); doosri headings ki 1,123 lines mein 6 badli, chhahon behtar. Do lines (3, 39) ab bhi nahi dikhti
+1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Kuchh bana hai; Chala hua raasta] Kaise: do baar bani (2 January: 26 aur 24 minute). MP4 poora, khaali screen nahi. Baaki: line 3 aur 34 mein ek shabd doosre ke upar aata hai
+1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Kuchh bana hai; Raasta khojna hai] Kaise: pehli koshish 33, doosri 36: ek line kam, goal nahi aaya. Ginti khud hilti hai: wahi film ek baithak mein 33, doosri mein 22. Isliye ek ki jagah teen dekhne wale chahiye. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
+1.9 Science ki jaanch kitaab ke saath. Poora tab: ek bhi galat line ya scene nahi. [Kuchh bana hai; Chala hua raasta] Kaise: 41 lines maine aur doosre AI (Codex) ne alag-alag padhi: koi galat line nahi. Ek scene galat: line 39 par chhoti patti "Glucose + O₂ › H₂O" likhti hai, jo wahan ki baat nahi
+1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Kuchh bana hai; Chala hua raasta] Kaise: do koshish ho gayi, film dono baar aapko di; ab aapke jawab par ruka hun
 
 ### Stage 2: Numerical engine: sawaal asli duniya mein, hal ek kahani
 
