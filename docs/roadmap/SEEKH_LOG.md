@@ -10560,3 +10560,15 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 **All 41 lines on three sheets, three moments of each.** Laid side by side they showed what no check names, for each fault lies between two lines. A large word went and came again on itself (line 4). The cell stood empty while the line said that "all of them running together" is metabolic activity (35). A chart came back with a "?" eleven lines after its answer had been taught (40). Going from the leaf's surface to its inside, the surface shrank to a box on the picture of the cell (20, 23), for the word "patti" alone was taken for the place; now the camera goes in through the place that bears the next scene's name, and out of it again. While it went in, the cell was seen with the enzymes that its line hides, for a scene was built as its picture was drawn and not as its first line has it. All five are mended for any film (NIYAM TG-259, TG-260).
 
 **Measured.** The look names one fault (line 12, as above). The three passed films are built as before, 107 lines. That a sheet of a whole film shows what its single lines do not is worth a tool of BIE's own: it goes to the list for later.
+
+## 2 January 2027, 13:36: the pictures of the third film, and a change that one picture half-way does not carry (work 1.10)
+
+**Run:** `vm-an1-n-poora-11104-brain-studio`, 8 minutes, no API key. Twenty pictures and their states were kept; what was asked for anew was drawn.
+
+**Good.** The flat tyre's pump has its handle up now, so that the pump works before the eye. The room's door has its picture half-way and shuts.
+
+**Taught.** A plant that wilts was asked for once half-way, and the picture was near the firm plant and far from the wilted one; asked again with "go a little further", it went a little further and was far still. Measured by the flow between the two (the limit is 16): firm to the first 12.6, the first to the second 9.6, the second to the wilted one 23.7. So each was a good step, and both were thrown away. A maize plant, whose thin leaves swing far, came near neither end.
+
+**Changed in BIE.** A picture half-way that is near the one it was drawn from is kept as a step, and the next one is drawn from it, told that it must be further on; four at most. They count only when the thing goes on from the last of them to the other state by itself; else all are laid aside to be looked at (NIYAM TG-250). The film goes by them in their order, from either end. `chitra_haalat.raah_ke`, `raah_se`, `tools/vm_khel_tasveer.py`; IMPLEMENTED until the next run draws by it.
+
+**Not known yet.** Whether the image model reaches the wilted plant in four steps; and the maize plant stays as it was.

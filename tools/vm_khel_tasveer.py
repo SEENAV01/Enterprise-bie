@@ -236,36 +236,41 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
             naksha()
 
     def raahen(p, there: dict) -> list:
-        """The pictures half-way, for the states that cannot be laid on each other by code (``beech.ho_sakta``: a plant whose every leaf has come to hang elsewhere). Each is kept only when the thing goes to it from the one and on to the other. [{"se", "tak", "naam", "hukm"}]"""
+        """The pictures half-way, for the states that cannot be laid on each other by code (``beech.ho_sakta``: a plant whose every leaf has come to hang elsewhere). Each is drawn from the one before it and is a step on the way when the thing goes to it from there by itself; they are
+        kept when it goes on from the last of them to the other state. One was asked to do the whole way, and a plant that wilts stopped short of it twice (2 January 2027). [{"se", "tak", "naam", "aur", "hukm"}]"""
         out = []
         for a, b in chitra_haalat.raahen(p.get("kab") or {}, there) if len(there) > 1 else []:
-            order, name = chitra_haalat.raah_hukm(p, a, b), chitra_haalat.raah_naam(p["id"], a, b)
-            sign = hashlib.sha1(f"{worlds[p['world']]['hukm']}|{order}".encode()).hexdigest()[:12]
-            was = next((x for x in before.get(p["world"], {}).get("raah") or [] if x.get("naam") == name and x.get("hukm") == sign), None)
+            sign = hashlib.sha1(f"{worlds[p['world']]['hukm']}|{chitra_haalat.raah_hukm(p, a, b)}".encode()).hexdigest()[:12]
+            was = next((x for x in before.get(p["world"], {}).get("raah") or [] if x.get("naam") == chitra_haalat.raah_naam(p["id"], a, b) and x.get("hukm") == sign), None)
             try:
                 if was:
-                    (folder / f"{name}.jpg").write_bytes(vm_studio.read_bytes(source, f"chitra/{name}.jpg"))
+                    for name in chitra_haalat.raah_ke(was):
+                        (folder / f"{name}.jpg").write_bytes(vm_studio.read_bytes(source, f"chitra/{name}.jpg"))
                     out.append(was)
                     continue
                 if ja_sakta(there[a], there[b]) is not False:      # it goes by itself, or nobody can tell here
                     continue
-                how = ""
-                for baar in range(2):
+                kadi, at, how, door, far, bani = [], there[a], "", 0, False, 0
+                while bani < chitra_haalat.RAAH_TAK and door < 2 and not far:
+                    bani, name = bani + 1, chitra_haalat.raah_naam(p["id"], a, b, len(kadi) + 1)
                     png, target = folder / f"{name}.png", folder / f"{name}.jpg"
-                    vm_studio.draw(client, order + how, png, reference=there[a])
+                    vm_studio.draw(client, chitra_haalat.raah_hukm(p, a, b, bool(kadi)) + how, png, reference=at)
                     with taala:
                         said["raah_bani"] = said.get("raah_bani", 0) + 1
                     chitra_haalat.jodo(Image.open(there[a]), Image.open(png))[0].save(target, "JPEG", quality=JPEG_QUALITY)
                     png.unlink()
-                    near, far = ja_sakta(there[a], target), ja_sakta(target, there[b])
-                    if near and far:
-                        out.append({"se": a, "tak": b, "naam": name, "hukm": sign})
-                        break
-                    target.replace(folder / f"{name}-nahi{baar + 1}.jpg")      # (to be looked at; no film asks for it)
-                    how = " An earlier picture had gone too far: stay nearer to the attached picture." if not near else " An earlier picture had gone too little: go a little further on the way."
+                    if not ja_sakta(at, target):
+                        target.replace(folder / f"{name}-nahi{door + 1}.jpg")      # (to be looked at; no film asks for it)
+                        door, how = door + 1, " An earlier picture had gone too far: stay nearer to the attached picture."
+                        continue
+                    kadi, at, how, door, far = [*kadi, name], target, "", 0, bool(ja_sakta(target, there[b]))
+                if far:
+                    out.append({"se": a, "tak": b, "naam": kadi[0], **({"aur": kadi[1:]} if kadi[1:] else {}), "hukm": sign})
                 else:
+                    for name in kadi:
+                        (folder / f"{name}.jpg").replace(folder / f"{name}-nahi.jpg")
                     with taala:
-                        said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {'near' if near else 'not near'}, {'far' if far else 'not far'}")
+                        said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {len(kadi)} on the way, {'the next one not near' if door else 'the last not near the end'}")
             except Exception as exc:
                 with taala:
                     said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {type(exc).__name__}: {str(exc)[:120]}")

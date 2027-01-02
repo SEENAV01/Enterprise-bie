@@ -368,14 +368,33 @@ class ThePictureHalfWay(unittest.TestCase):
             said, world = self.go(painter, one, two, {})
             self.assertEqual((painter.edits, world["raah"][0]["naam"], (two / "chitra" / f"{half}.jpg").exists()), ([], half, True))
 
-    def test_one_that_goes_from_neither_end_is_not_shown_and_not_asked_for_a_third_time(self):
+    def test_where_one_does_not_reach_the_next_is_drawn_from_it(self):
         a, b, half = "ghar-chhaata", "ghar-chhaata-2", "ghar-chhaata-1b2"
         with tempfile.TemporaryDirectory() as tmp:
+            one, two = Path(tmp) / "one", Path(tmp) / "two"
             painter = Painter()
-            said, world = self.go(painter, Path(tmp) / "run", Path(tmp) / "one", {(a, half): True})
-            self.assertEqual((len(painter.edits), "raah" in world, said["raah_nahi"]), (3, False, ["Chhaate ki dukaan: 1 to 2: near, not far"]))
-            self.assertIn("gone too little", painter.edits[2])
-            self.assertFalse((Path(tmp) / "one" / "chitra" / f"{half}.jpg").exists())
+            said, world = self.go(painter, Path(tmp) / "run", one, {(a, half): True, (half, f"{half}-2"): True, (f"{half}-2", b): True})
+            self.assertEqual((len(painter.edits), said["raah_bani"], said.get("raah_nahi")), (3, 2, None))
+            self.assertNotIn("on that way already", painter.edits[1])
+            self.assertIn("on that way already", painter.edits[2])
+            self.assertEqual([(r["naam"], r["aur"]) for r in world["raah"]], [(half, [f"{half}-2"])])
+            painter = Painter()                                       # the next run takes both, and a film gets them in their order, from either end
+            said, world = self.go(painter, one, two, {})
+            self.assertEqual((painter.edits, all((two / "chitra" / f"{x}.jpg").exists() for x in (half, f"{half}-2"))), ([], True))
+        maps = {"worlds": {"Chhaate ki dukaan": {"haalat_raah": {f"{a}-1|{b}": [half, f"{half}-2"]}}}}
+        self.assertEqual(ch.raah_se({"lines": {"S1|0": [f"{a}-1.png", f"{b}.png"], "S1|1": [f"{b}.png", f"{a}-1.png"]}}, maps)["lines"],
+                         {"S1|0": [f"{a}-1.png", f"{half}.png", f"{half}-2.png", f"{b}.png"], "S1|1": [f"{b}.png", f"{half}-2.png", f"{half}.png", f"{a}-1.png"]})
+
+    def test_those_that_do_not_reach_the_other_state_are_not_shown_and_no_fifth_is_asked_for(self):
+        a, half = "ghar-chhaata", "ghar-chhaata-1b2"
+        ways = {(a, half): True, (half, f"{half}-2"): True, (f"{half}-2", f"{half}-3"): True, (f"{half}-3", f"{half}-4"): True}
+        for goes, edits, why in ((ways, 5, "4 on the way, the last not near the end"), ({}, 3, "0 on the way, the next one not near")):
+            with tempfile.TemporaryDirectory() as tmp:
+                painter = Painter()
+                said, world = self.go(painter, Path(tmp) / "run", Path(tmp) / "one", goes)
+                self.assertEqual((len(painter.edits), "raah" in world, said["raah_nahi"]), (edits, False, [f"Chhaate ki dukaan: 1 to 2: {why}"]))
+                self.assertEqual("gone too far" in painter.edits[2], not goes)
+                self.assertFalse((Path(tmp) / "one" / "chitra" / f"{half}.jpg").exists())
 
     def test_where_it_goes_by_itself_or_nobody_can_tell_none_is_drawn(self):
         for answer in (True, None):
@@ -386,7 +405,7 @@ class ThePictureHalfWay(unittest.TestCase):
 
     def test_the_next_run_finds_it_in_the_run_before(self):
         p = {"id": "k", "haalat": [{"naam": "a"}, {"naam": "b", "hai": "x"}, {"naam": "c", "hai": "y"}], "kab": {"f1": {"7": [2, 1]}}}
-        self.assertEqual(vm_claude_tags._haalat_naam(p), ["k-2", "k-3", "k-2b1", "k-2b3"])
+        self.assertEqual(vm_claude_tags._haalat_naam(p), ["k-2", "k-3", *(f"k-{x}{n}" for x in ("2b1", "2b3") for n in ("", "-2", "-3", "-4"))])
         self.assertEqual(vm_claude_tags._haalat_naam({"id": "k"}), [])
 
     def test_it_is_asked_where_opencv_is(self):
@@ -444,6 +463,10 @@ class WhatDoesItIsAtWorkToo(unittest.TestCase):
         world = got["worlds"]["Pahiya"]
         self.assertEqual((world["haalat_baar"], world["haalat_raah"], "raah" in world), ({"ghar-pahiya-2": 3}, {"ghar-pahiya-2|ghar-pahiya-1": "ghar-pahiya-2b1"}, False))
         self.assertEqual(got["pictures"][0]["raah"], ["ghar-pahiya-2b1"])
+        laid["worlds"]["Pahiya"]["raah"][0]["aur"] = ["ghar-pahiya-2b1-2"]                     # and all of them where it takes more than one
+        got = cs.film_ke(suchi, laid, [{"id": "S1", "world": "Pahiya", "lines": [1]}], {"Pahiya": {"names": ["pahiya"]}}, film="f1")
+        both = ["ghar-pahiya-2b1", "ghar-pahiya-2b1-2"]
+        self.assertEqual((got["worlds"]["Pahiya"]["haalat_raah"], got["pictures"][0]["raah"]), ({"ghar-pahiya-2|ghar-pahiya-1": both}, both))
 
 
 class AFilmThatGoesOn(unittest.TestCase):
