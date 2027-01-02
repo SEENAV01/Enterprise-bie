@@ -1,0 +1,47 @@
+{
+  "schema": "bie.sudhaar/1",
+  "jagah": {
+    "PS II paas se": {
+      "paani ki jagah": {"at": [64, 82], "ghera": [6, 5]}
+    },
+    "Water stress wala paudha": {
+      "geeli mitti": {"at": [88, 76], "ghera": [8, 5]},
+      "poora paudha": {"at": [48, 35], "ghera": [28, 31]},
+      "kona": {"at": [87, 15], "ghera": [9, 9]}
+    },
+    "Patti ke andar": {
+      "beech ka cell": {"at": [51, 49], "ghera": [30, 25]},
+      "sugar ki jagah": {"at": [50, 71], "ghera": [8, 3]}
+    }
+  },
+  "lines": {
+    "3": [
+      {"likho": "raw material", "par": "paani ki jagah", "shabd": "kachche"},
+      {"ginti": "Paani", "par": "paani ki jagah", "pehle": 2, "kitne": 0, "jaaye": "PS II", "chaal": "dheema", "shabd": "jaakar"},
+      {"badle": ["Paani", "Paani"], "ban": ["O₂", "H⁺", "H⁺", "H⁺", "H⁺", "Electron", "Electron", "Electron", "Electron"], "par": "PS II", "shabd": "badal"},
+      {"bada": "REACTANTS", "shabd": "reactants"}
+    ],
+    "6": [
+      {"likho": "water", "par": "geeli mitti", "shabd": "paani"},
+      {"teer": ["geeli mitti", "poora paudha"], "mota": 3, "likho": "more effect", "shabd": "paudhe"},
+      {"chamke": "poora paudha", "shabd": "zariye"},
+      {"badle": ["Paani", "Paani"], "ban": ["O₂", "H⁺", "H⁺", "H⁺", "H⁺", "Electron", "Electron", "Electron", "Electron"], "par": "kona", "shabd": "seedhe"},
+      {"likho": "photosynthesis", "par": "kona", "shabd": "photosynthesis"},
+      {"teer": ["geeli mitti", "kona"], "mota": 1, "likho": "less effect", "shabd": "kam"}
+    ],
+    "34": [
+      {"chamke": "beech ka cell", "shabd": "cells"},
+      {"likho": "leaf cell", "par": "beech ka cell", "shabd": "cells"},
+      {"ginti": "Ghuli cheezein", "par": "beech ka cell", "pehle": 4, "kitne": 12, "chaal": "tez", "chamak": 1, "shabd": "anginat"},
+      {"badle": ["Sugar", "O₂"], "ban": ["CO₂", "Paani"], "par": "beech ka cell", "shabd": "chemical"},
+      {"likho": "many reactions", "par": "beech ka cell", "shabd": "reactions"}
+    ],
+    "39": [
+      {"badle": ["CO₂", "Paani"], "ban": ["Sugar", "O₂"], "par": "Enzymes", "shabd": "reactions"},
+      {"raftaar": "Sugar", "se": "Enzymes", "tak": "sugar ki jagah", "pehle": 3, "kitne": 1, "shabd": "dheemi"},
+      {"paimana": "photosynthesis", "roop": "meter", "pehle": 0.9, "kitne": 0.2, "shabd": "dheemi"},
+      {"likho": "slow making", "par": "sugar ki jagah", "shabd": "jaati"}
+    ]
+  },
+  "nahi": {}
+}

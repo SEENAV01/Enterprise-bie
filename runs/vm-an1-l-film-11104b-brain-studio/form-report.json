@@ -1,0 +1,304 @@
+{
+ "gaps": [],
+ "shots": 14,
+ "lines": 41,
+ "jagah": [
+  "L12: H2O ends apart ([52.5, 24.5] -> [55.9, 24.5])",
+  "L12: two H2O set off side by side, not one on the other",
+  "L12: two H2O set off side by side, not one on the other",
+  "L12: two H2O set off side by side, not one on the other",
+  "L15: the name 'Stomatal pore' keeps off the picture's parts ([50.2, 45.5] -> [50.1, 43.6])",
+  "L15: the name 'Guard cells' keeps off the picture's parts ([40.8, 47.4] -> [44.8, 38.6])",
+  "L38: the name 'Enzymes' points inside Enzymes"
+ ],
+ "karo": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41
+ ],
+ "haalat": {
+  "7": [
+   [
+    "ghar-water-stress-wala-paudha-2",
+    "poore"
+   ],
+   [
+    "ghar-water-stress-wala-paudha-1",
+    "poore"
+   ]
+  ],
+  "9": [
+   [
+    "ghar-water-stress-wala-paudha-1",
+    "kam"
+   ]
+  ],
+  "10": [
+   [
+    "ghar-water-stress-wala-paudha-1",
+    "dabaav",
+    1
+   ]
+  ],
+  "11": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "mushkil",
+    1
+   ]
+  ],
+  "12": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "pehle"
+   ]
+  ],
+  "13": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "pehle"
+   ]
+  ],
+  "14": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "darwaze"
+   ],
+   [
+    "ghar-patti-ki-sateh-3",
+    "darwaze"
+   ]
+  ],
+  "15": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "Stomatal",
+    1
+   ]
+  ],
+  "16": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "stoma",
+    1
+   ]
+  ],
+  "17": [
+   [
+    "ghar-patti-ki-sateh-1",
+    "Paani"
+   ],
+   [
+    "ghar-patti-ki-sateh-2",
+    "pichak"
+   ]
+  ],
+  "18": [
+   [
+    "ghar-patti-ki-sateh-2",
+    "sikud"
+   ],
+   [
+    "ghar-patti-ki-sateh-3",
+    "sikud"
+   ]
+  ],
+  "21": [
+   [
+    "ghar-patti-ki-sateh-3",
+    "udna",
+    1
+   ]
+  ],
+  "22": [
+   [
+    "ghar-patti-ki-sateh-3",
+    "bahar",
+    1
+   ]
+  ],
+  "23": [
+   [
+    "ghar-patti-ke-andar-1",
+    "yahi"
+   ],
+   [
+    "ghar-patti-ke-andar-2",
+    "kachcha"
+   ]
+  ],
+  "26": [
+   [
+    "ghar-sookha-gamla-1",
+    "latak"
+   ]
+  ],
+  "27": [
+   [
+    "ghar-tani-cell-1",
+    "paani"
+   ]
+  ],
+  "28": [
+   [
+    "ghar-cycle-ki-tyre-2",
+    "hawa"
+   ],
+   [
+    "ghar-cycle-ki-tyre-1",
+    "hawa"
+   ]
+  ],
+  "29": [
+   [
+    "ghar-tani-cell-1",
+    "Paani"
+   ],
+   [
+    "ghar-tani-cell-2",
+    "Paani"
+   ]
+  ],
+  "30": [
+   [
+    "ghar-sookha-gamla-1",
+    "wilt",
+    1
+   ]
+  ],
+  "31": [
+   [
+    "ghar-sookha-gamla-1",
+    "wilt"
+   ],
+   [
+    "ghar-sookha-gamla-2",
+    "wilt"
+   ]
+  ],
+  "33": [
+   [
+    "ghar-sookha-gamla-2",
+    "kam",
+    1
+   ]
+  ],
+  "35": [
+   [
+    "ghar-patti-ke-andar-2",
+    "metabolic",
+    1
+   ]
+  ],
+  "37": [
+   [
+    "ghar-patti-ke-andar-2",
+    "paani",
+    1
+   ]
+  ],
+  "38": [
+   [
+    "ghar-patti-ke-andar-2",
+    "Paani"
+   ]
+  ]
+ },
+ "banavat": {
+  "dekha": 3,
+  "shak": []
+ },
+ "raftaar": {
+  "drishya_second": 17.1,
+  "sabse_lamba": 55.3
+ },
+ "raah": {
+  "raaste": 19,
+  "andekha": 8
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S3 sentence 5: labels 'Stomatal pore' and 'Guard cells' are 7% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S1 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 3: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 1: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S13 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S9 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S10 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S1 sentence 2: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 1: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 6: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 6: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 6: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 6: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ]
+ },
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L1: PS II lights as a whole — PS II not lit",
+   "L4: 'paani' is on the screen — 'paani' not shown",
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L12: H2O gathers in patti ke andar — 0 of 6 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ }
+}

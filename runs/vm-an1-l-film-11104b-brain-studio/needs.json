@@ -1,0 +1,145 @@
+{
+ "PS II paas se": {
+  "names": [
+   "Electron",
+   "kam",
+   "kam wali taraf",
+   "lumen (neeche)",
+   "O₂",
+   "Paani",
+   "purani soch",
+   "stroma (upar)",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": true,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Water stress wala paudha": {
+  "names": [
+   "kam",
+   "kam wali taraf",
+   "Mitti",
+   "Paani",
+   "Patti",
+   "Paudha",
+   "Sugar",
+   "Tanaav ka chehra",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Patti ki sateh": {
+  "names": [
+   "bahar ki hawa",
+   "Bhaap",
+   "CO₂",
+   "Guard cells",
+   "kam",
+   "kam wali taraf",
+   "Paani",
+   "Patti",
+   "patti ke andar",
+   "Stomata",
+   "Stomatal pore",
+   "Sugar",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "pore khula ho to bhaap andar se bahar nikalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Patti ke andar": {
+  "names": [
+   "cell ke andar ka ghol",
+   "CO₂",
+   "CO₂ ka meter",
+   "Enzymes",
+   "Ghuli cheezein",
+   "Guard cells",
+   "kam",
+   "kam wali taraf",
+   "Paani",
+   "Patti ki sateh",
+   "Sugar",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Enzymes"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "ghuli cheezein paani mein tairti rahein",
+  "dive_from": "Sookha gamla",
+  "turn_after": ""
+ },
+ "Sookha gamla": {
+  "names": [
+   "dhoop (upar)",
+   "Gamle ka paudha",
+   "kam",
+   "kam wali taraf",
+   "Patti",
+   "pattiyan",
+   "Roshni",
+   "zameen",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Patti"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Tani cell": {
+  "names": [
+   "Gamle ka paudha",
+   "Patti ka cell"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Cycle ki tyre"
+ },
+ "Cycle ki tyre": {
+  "names": [
+   "Cycle ki tyre",
+   "tani tyre",
+   "tyre ki hawa"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
