@@ -7,21 +7,21 @@ Updated: 2 January 2027, 05:25 (the first try of stage 1's film: 33 of 41, goal 
 - **Work 1.7:** the film of 11.10.4 b is made (job `an1-j-film-11104b`, 26.4 minutes, Rs 0) and was given to Navin with the list of the eight lines that were not understood.
 - **Work 1.8, first of two tries:** 31 of 41 at the first look, 33 after the lines were shown anew. Not reached. Each of the eight lines' faults is mended by a general rule in code (NIYAM TG-243 to TG-247), rehearsed on all 41 lines.
 - **Next:** this PR's checks, then the second and last try (job `an1-l-film-11104b`, which goes on from the first). If 37 is not reached then, work stops and it is talked over with Navin (1.10).
-- **Merged:** #741 (04:29). **Open:** #742, Astra's Kaam 43 (limits and derivatives that are seen; every mark passed).
+- **Merged:** #741 (04:29) and #742, Astra's Kaam 43 (05:35; limits and derivatives that are seen; every mark passed).
 
 ## Earlier (2 January 2027, 03:22): stage 1, the last picture and the film's last rehearsal
 
 - **Work 1.4:** the one wrong state was drawn anew (job `an1-k-poora-11104`, 1.7 minutes) and is wrong again in the same way; it is left out for good, and the line that needed it counts the water down by BIE's own molecules (NIYAM TG-241).
 - **Works 1.5 and 1.6:** every line looked at once more as one who does not hear it; six kinds of fault mended by code (TG-242). 107 lines of three passed films are built as before; of 1,123 painted lines of six headings six are written otherwise, each better.
 - **Next:** this PR's checks, then the film's job (1.7), then the silent viewer's count (1.8, at least 37 of 41). Two tries at the most, then a talk with Navin.
-- **Merged:** #739 (02:41) and #740, Astra's Kaam 42 (03:08). Kaam 43 came at 02:59 and passes every mark; its own PR follows.
+- **Merged:** #739 (02:41) and #740, Astra's Kaam 42 (03:08). Kaam 43 came at 02:59, passes every mark and is joined by its own PR. Kaam 44 (a line whose words are all right and whose meaning is wrong) went out at 03:25; Claude's 56 hidden lines of four subjects were written first.
 
 ## Earlier (2 January 2027, 01:10): stage 1, the film rehearsed on its new pictures
 
 - **Works 1.2 to 1.4 are done but for one picture** (job `an1-i-poora-11104`, 13.5 minutes): the form is read, fifteen pictures are drawn. One state is scientifically wrong still (a leaf's cell shrinks away from its wall) and is ordered anew once this change is in.
 - **Work 1.5, the rehearsal, is done:** three times, every line looked at. Four faults found and mended (NIYAM TG-239, TG-240; `SEEKH_LOG.md`, 2 January, 01:10). The silent viewer has not judged.
 - **Next:** this PR's checks; a small job for that one picture; the film (1.7); the silent viewer's count (1.8, at least 37 of 41).
-- **Astra's Kaam 42:** its second part came at 01:46 and is joined (02:01), laid on no film yet: its showing passes, a child's own words are understood in 36 of 66 unseen questions (12 of 40 before). Another way stands in the list for later. Kaam 43 (Limits and Derivatives) is out.
+- **Astra's Kaam 42:** its second part came at 01:46 and is joined (02:01), laid on no film yet: its showing passes, a child's own words are understood in 36 of 66 unseen questions (12 of 40 before). Another way stands in the list for later. Kaam 43 (Limits and Derivatives) came at 02:59 and is joined (03:17): 95 of the chapter's 95 questions by the book's key, 40 of 40 hidden steps, 20 of 20 hidden functions; no film uses it yet (`SEEKH_LOG.md`).
 - **Navin (00:28 and 00:35):** the live 3D stoma ran at 120 frames a second on his tablet; he asked why a thing's first model takes time when its states and behaviour are in code already. The card holds its name, states and numbers, not its shape; the idea of a few basic shapes that take numbers stands in the list for later.
 
 ## Earlier (2 January 2027, 00:22): stage 1, its pictures and form are on the VM

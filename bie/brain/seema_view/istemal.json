@@ -1,0 +1,90 @@
+[
+ {
+  "baat":"Chord slope",
+  "formula":"Δs / Δt",
+  "kahan":"Robot ke wheel encoder mein pulse se nikli distance ka rate.",
+  "kyun":"Do readings ke beech ka change aur unke beech ka samay milte hain. Isi interval ki slope nikal sakte hain.",
+  "kab_nahi":"Lambi window sudden speed change ko der se dikhati hai. Wheel slip kare to wheel ki distance ko ground distance mat maano.",
+  "source":"https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/encoders-software.html",
+  "dekha":"WPILib | Encoder configuration, rate window and getting the rate",
+  "screen":["Wheel encoder","Distance between two readings gives an average speed. A long window can hide a sudden change."],
+  "view":"chord"
+ },
+ {
+  "baat":"Instantaneous velocity",
+  "formula":"v(t) = lim[h → 0] (x(t+h) − x(t))/h",
+  "kahan":"Aircraft ki ek direction mein position se us pal ki velocity samajhna.",
+  "kyun":"Do door ke positions ke beech aircraft kabhi tez aur kabhi dheere chal sakta hai. Paas ke intervals ki slopes ek value ki taraf jaayen to wahi local velocity hai.",
+  "kab_nahi":"Sirf do door ke observations se exact instantaneous velocity tay nahi hoti. Ek axis ki velocity ko poori speed bhi mat samjho.",
+  "source":"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-translations/",
+  "dekha":"NASA Glenn | Aircraft Translations, Average Velocity",
+  "screen":["Flight tracking","A plane can change speed between sightings. On a position plot, the tangent gives velocity along one axis."],
+  "view":"zoom"
+ },
+ {
+  "baat":"One-sided change",
+  "formula":"[f(x+h) − f(x)]/h, h > 0 or h < 0",
+  "kahan":"NumPy mein sensor data ki series ke pehle aur aakhri sample par slope ka estimate.",
+  "kyun":"Beech mein dono taraf readings hain. Pehle sample se pehle koi reading nahi. Boundary par available side se estimate milta hai.",
+  "kab_nahi":"Ek side ka estimate dono taraf ki limit ya derivative ka proof nahi. Uneven sampling ho to sahi time coordinates do.",
+  "source":"https://numpy.org/doc/stable/reference/generated/numpy.gradient.html",
+  "dekha":"NumPy | gradient, boundary differences and sample spacing",
+  "screen":["Sensor data","The first reading has no earlier neighbour. A one-sided estimate alone cannot prove that the two sides agree."],
+  "view":"sides"
+ },
+ {
+  "baat":"Product rule",
+  "formula":"P = VI,  P′ = V′I + VI′",
+  "kahan":"Power meter ki voltage aur current waveforms se instantaneous power ke badalne ki rate ka analysis.",
+  "kyun":"Voltage aur current dono badal sakte hain. Ek ka change doosre ki us pal ki value se multiply hota hai. Dono contributions jodte hain.",
+  "kab_nahi":"Instantaneous power ko average active power mat maano. Jump par ordinary derivative ka daava nahi. Source meter ka VI product dikhata hai. Uski slope yahaan hamara mathematical extension hai.",
+  "source":"https://www.analog.com/en/resources/app-notes/an-1137.html",
+  "dekha":"Analog Devices | AN-1137, active power calculation and instantaneous power",
+  "screen":["Power meter","For P = VI, both voltage and current can change. Their two contributions give P′. A sudden jump needs separate care."],
+  "view":"area"
+ },
+ {
+  "baat":"Small-angle limit",
+  "formula":"sin θ / θ → 1,  θ → 0 radians",
+  "kahan":"Static tilt sensor ki ek axis par acceleration a = g sin θ. Near level, θ ≈ a/g.",
+  "kyun":"Chhote angle par sin θ aur θ ka ratio 1 ke paas hota hai. Isi wajah se ek seedhi line se tilt ka andaaza lagta hai.",
+  "kab_nahi":"Bade tilt par error badhta hai. Doosri acceleration bhi sensor par ho to gravity wali assumption toot jaati hai. Radians zaroori hain.",
+  "source":"https://www.analog.com/en/resources/app-notes/an-1057.html",
+  "dekha":"Analog Devices | AN-1057, single-axis inclination and linear approximation, Figure 5",
+  "screen":["Tilt sensor","Near level, sin θ is close to θ in radians. Large tilts and extra acceleration can spoil this estimate."],
+  "view":"sector"
+ },
+ {
+  "baat":"Difference rule",
+  "formula":"e = target − measured,  e′ = target′ − measured′",
+  "kahan":"Robot ke position controller mein error ki rate se motion ko damp karna.",
+  "kyun":"Target fixed ho to uski derivative zero hai. Error ka derivative measured velocity ka ulta sign leta hai. Isse controller movement ko oppose kar sakta hai.",
+  "kab_nahi":"Moving target ki velocity ko zero nahi maan sakte. Achaanak target jump par is point ki ordinary slope nahi milti.",
+  "source":"https://docs.wpilib.org/en/latest/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+  "dekha":"WPILib | Introduction to PID, Derivative Term, constant and moving setpoints",
+  "screen":["Robot control","The error is target minus position. A moving target changes the error rate too."],
+  "view":"sides"
+ },
+ {
+  "baat":"Constant multiple rule",
+  "formula":"Q = CV,  I = Q′ = C V′  (C constant)",
+  "kahan":"Ideal capacitor mein voltage trace ki slope se current nikalna.",
+  "kyun":"Fixed capacitance par charge voltage ke saath badalta hai. Wahi voltage ho par slope alag ho to current bhi alag ho sakta hai.",
+  "kab_nahi":"C khud badal raha ho to sirf C V′ kaafi nahi hai. Leakage ya ideal voltage jump par yeh simple finite-slope model poori reading nahi deta.",
+  "source":"https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/capacitors-and-calculus/",
+  "dekha":"All About Circuits | Capacitors and Calculus, voltage rate and ammeter readings",
+  "screen":["Capacitor","For fixed capacitance, the slope of the voltage trace sets the current. Changing capacitance needs another term."],
+  "view":"chord"
+ },
+ {
+  "baat":"Limit versus a finite numerical step",
+  "formula":"h ≠ 0,  (f(x+h) − f(x))/h → f′(x)",
+  "kahan":"SciPy mein black-box function ki numerical derivative estimate karte waqt step size chunna.",
+  "kyun":"Paas ke samples se local change ka estimate milta hai. Software alag step sizes aur kai points se estimates ko compare karta hai. Formula yahan basic idea hai.",
+  "kab_nahi":"Computer par bahut chhota h bhi problem hai. x+h aur x ek hi representable number ban sakte hain. Sirf h chhota karte rehna accuracy ki guarantee nahi.",
+  "source":"https://docs.scipy.org/doc/scipy/reference/generated/scipy.differentiate.derivative.html",
+  "dekha":"SciPy | differentiate.derivative, Notes on absolute step size and precision",
+  "screen":["Numerical tools","A computer can round x + h back to x. Even with a smooth curve, a smaller numerical step is not always better."],
+  "view":"zoom"
+ }
+]
