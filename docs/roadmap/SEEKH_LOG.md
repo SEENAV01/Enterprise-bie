@@ -10495,7 +10495,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Rehearsed without the VM:** all 41 lines looked at. The silent viewer has not judged it.
 - **The gate was red once** (one of three, 06:31): a new test skipped itself where OpenCV is missing, and on the canonical gate's machine a skipped test is a failure. Claude's own slip, and the second of its kind in a night (SymPy, #742). The test now asks for the plain ImportError there; and every new or changed test is run with OpenCV, SymPy, SciPy and torch hidden before it is pushed.
 
-## 2 January 2027, 08:35: the second try of stage 1's film: 36 of 41, the goal is 37 (works 1.8 to 1.10)
+## 2 January 2027, 08:29: the second try of stage 1's film: 36 of 41, the goal is 37 (works 1.8 to 1.10)
 
 **The run** (`an1-l-film-11104b`, 23.6 minutes, 1.93 M tokens in and 41 k out, Rs 0), by the code of #743, going on from the first try: lines 4, 15, 21, 23 and 38 written anew by code. The silent viewer understood **37 of 41** at his first look. The maker then showed the four others anew (3, 6, 34, 39), and at the second look it was **36**: 6 and 34 understood now, 3 and 39 still not, and 4, 16 and 37, which nobody had touched, asked about now. What is given to a learner is the second film, so **the goal is not reached, by one line**. Work stops here and is talked over with Navin (1.10). Line by line: `kaam_register/film_11104b_natija.md`.
 

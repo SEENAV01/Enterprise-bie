@@ -1,6 +1,6 @@
 # BIE ka mission: 25 stage, ek raasta, BIE taiyaar
 
-Taaza: 2 January 2027, 08:35. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
+Taaza: 2 January 2027, 08:29. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
 
 ## Mere kaam ka order
 
