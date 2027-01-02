@@ -26,6 +26,7 @@ world needs and where. Open no other file.
   a thing that goes slowly and in stages has one between.
 - "hai": what is different from the first picture, for the image model: English, 8 to 45 words, the thing by what it looks like, its shape, size and where it lies now. Only what changes; everything else stays as it is. The change must be seen at a glance on
   a small screen: a shut pore has no slit left at all; a drooping leaf hangs straight down. No words, signs, arrows, molecules or drops: these are BIE's own.
+- A line that tells how a thing came to be so ("its leaves go limp and hang down") needs the state before it too, though no line shows the thing standing in it: the leaves firm. What is drooped from the first cannot be seen to droop.
 - What does it is at work too. When something in the picture brings the change about (a pump's handle, a lever, a hand, a flame under a pot), it stands otherwise in each state, and "hai" says how: the handle pulled right up while the tyre is flat, pressed
   down when it is full. "baar" beside "hai": how many times it works until the change is done (a pump three, a switch one; leave it out where nothing in the picture does it).
 - "kab": for each film the lines on which the state is another than on the line before it in that world: {{"<film>": {{"<line>": ["<state>"]}}}}. One state: it stands so from that line's beginning. Two: it goes from the first to the second on that line's own

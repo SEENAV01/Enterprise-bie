@@ -10521,3 +10521,26 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 11. **Joined.** `bie/brain/beech.py`, `chitra_haalat.py`, `tools/vm_khel_tasveer.py`. No film shows it until the second part is in.
 
 - **Navin's second word (10:16):** Claude had meant to take away the arrow and the needle where the thing is seen. He said no: by them the lines were understood. They stay, and go in the same moment.
+
+## 2 January 2027, 11:37: what goes on before the eye, in place of its sign alone (work 1.10, second part)
+
+**What was asked.** "Pressure ko arrow se dikha raha hai, samajh aata hai, par kaash pressure ko dikhane ki kriya hoti" (Navin, 2 January, 09:38), and that it be general. Then (10:16): the arrows and needles stay.
+
+**What was built** (`bie/brain/hote_hue.py`, and a small part in the film's page). The form of a painted line is read once more before it is shown. Vapour leaves molecule by molecule and is lost in a haze; less of it as its door shuts. Light falls side by side, and each ray is asked, as the leaf shrinks, whether the leaf is still there. An enzyme takes up and lets go, slower from its word on. A full cell is pressed from inside and comes back. What fills comes in, what empties goes out. The rules look at the words of the form, the names of the drawn states and the size at which a thing is seen; no subject is named in them.
+
+**Found by looking, and mended:**
+- Two waters came up from the lumen and two others, out of nowhere, were split at the same moment (lines 2 and 3). What goes in is now what came.
+- "raw material" was written on the protein; "reactant" stood for two lines after its water had gone.
+- Vapour went through a shut pore before the needle fell (line 21).
+- "CO₂ availability" lay on the CO₂ that it counts (line 19).
+- The maker's own "paani ki jagah", from a line that is written anew, had moved the water of the next line (two spellings of one place).
+- A film that goes on from an earlier one kept the old pictures: in a rehearsal on pretended pictures the pump's new handle and the plant half-way were not to be seen. It now takes what its heading has had drawn since (`naye_chitra`), and nothing else.
+- Claude's count of rays in the sample shown to Navin was 63, not 48 as first told; he was told so at once.
+
+**On other lines:** of 914 painted lines of six headings of Biology 11, 24 are shown otherwise. Three were wrong at first (a little vapour shown as much; vapour that is held back going out all the same; a needle that took the word of another) and were mended by what they showed. The rest stand as they were. That is the reach of these rules today: a change of state is seen in every subject, the five processes only where a line has them.
+
+**Passed films:** 11.6 c, 11.7.2 b and Physics 2.4 g, 107 lines, built with and without this: no line differs.
+
+**The count.** One viewer had given one film 33 of 41 and 22 the next time. Three now look, each alone, and two decide. They take the place of the second look at the older film; about 0.4 million tokens more for a film.
+
+**Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.

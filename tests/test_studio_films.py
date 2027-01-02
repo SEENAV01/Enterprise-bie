@@ -3476,8 +3476,9 @@ class TheBOnePlayer(unittest.TestCase):
         self.assertIn("e.textContent=lb+vs[i]", self.page)
 
     def test_a_held_input_releases_its_resting_copy(self):
-        self.assertIn("for(const x of (r.inputs||[]))if(x.held)for(const ac of actors)if(ac.kind==='move'&&ac.keep&&"
-                      "(ac.what===x.what||(x.holds||[]).includes(ac.what)))ac.freeAt=born+250;", self.page)
+        # every resting one of its kind and of what it holds goes, but where one of them rests just where it sets out, of its kind that one alone (2 January 2027: the water that came last went with the two that were split)
+        self.assertIn("mine=actors.filter(ac=>ac.kind==='move'&&ac.keep&&(ac.what===x.what||(x.holds||[]).includes(ac.what))),near=mine.filter(ac=>ac.what===x.what&&yahin(ac));"
+                      "for(const ac of near.length?[...near,...mine.filter(a=>a.what!==x.what)]:mine)ac.freeAt=born+250;", self.page)
         self.assertIn("else if(ac.freeAt&&now>=ac.freeAt)", self.page)
 
     def test_side_pictures_and_pull_outs_are_not_cuts(self):
