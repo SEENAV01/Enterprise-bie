@@ -497,6 +497,85 @@ def areas(rgb: np.ndarray, at: dict, cutter=None, dibbe: dict | None = None) -> 
     return out
 
 
+def _bhara(poly) -> float:
+    """How much of its own hull a place fills; 1 where it is not there at all."""
+    import cv2
+    q = np.float32(poly or [])
+    return 1.0 if len(q) < 3 else float(cv2.contourArea(q) / (cv2.contourArea(cv2.convexHull(q)) or 1))
+
+
+def raah_dekho(maps: dict, folder: str | Path) -> dict:
+    """The maps with what stands where in the pictures half-way of a change ("raah_at": {picture: {"areas"}}). Nobody is asked about those: they were drawn between two states whose places are known, with everything else
+    standing where it stood, so a thing in them is what looks like it does in the one or the other, in the room that it has in the two together. The three pictures are cut as one (GrabCut, its colours learnt from the two that
+    are known). A place that is not found so is left out."""
+    try:
+        import cv2
+    except ImportError:
+        return maps
+    from . import ek_zameen
+    folder, w, h = Path(folder), 480, 270
+    grid = lambda name: cv2.resize(np.ascontiguousarray(load(folder / f"{name}.png")), (w, h), interpolation=cv2.INTER_AREA)
+    fill = lambda poly: cv2.fillPoly(np.zeros((h, w), np.uint8), [np.round([(x / 100 * w, y / 100 * h) for x, y in poly]).astype(np.int32)], 1) if len(poly or []) >= 3 else np.zeros((h, w), np.uint8)
+    spread = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+    for world in (maps.get("worlds") or {}).values():
+        known = {str(world.get("picture") or ""): world.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for k, v in (world.get("haalat_at") or {}).items()}}
+        for pair, halves in (world.get("haalat_raah") or {}).items():
+            one, _, two = str(pair).partition("|")
+            if one not in known or two not in known:
+                continue
+            for half in halves if isinstance(halves, list) else [halves]:
+                if half in (world.get("raah_at") or {}):
+                    continue
+                try:
+                    strip = np.vstack([grid(one), grid(half), grid(two)])
+                    a, b, c = (cv2.GaussianBlur(cv2.cvtColor(x, cv2.COLOR_RGB2Lab).astype(np.float32), (0, 0), 2) for x in (strip[:h], strip[h:2 * h], strip[2 * h:]))
+                    from_one, from_two = (cv2.GaussianBlur(np.linalg.norm(b - x, axis=2), (0, 0), 3) for x in (a, c))      # it is drawn there as in the one, or as in the other already
+                except OSError:
+                    continue
+                new_one, new_two = (ek_zameen.badla(cv2.cvtColor(x, cv2.COLOR_RGB2BGR), cv2.cvtColor(strip[h:2 * h], cv2.COLOR_RGB2BGR), 1) for x in (strip[:h], strip[2 * h:]))
+                found = {}
+                for name in dict.fromkeys([*known[one], *known[two]]):
+                    was, will = (fill((known[p].get(name) or {}).get("poly")) for p in (one, two))
+                    room = cv2.dilate(was | will, spread)
+                    sure = cv2.erode(was & will, spread)
+                    if not room.any() or room.mean() > .7:
+                        continue
+                    like = np.where(from_one < from_two, was, will)
+                    clear = (np.minimum(from_one, from_two) < 3) & (np.maximum(from_one, from_two) > 7) & (was != will)
+                    if was.any():                     # where it stood, and the ground that will be there is not seen yet: it is the thing, also where the wall shines through it; but not what has another colour than it (the light round a flame)
+                        mine = np.median(a[was > 0], axis=0)
+                        still = (was > will) & (new_one > 0) & (new_two > 0) & (np.linalg.norm(b - mine, axis=2) < 34)
+                        gone = (was > will) & (new_two == 0)
+                        like, clear = np.where(still, 1, np.where(gone, 0, like)), clear | still | gone
+                    middle = np.where(clear, np.where(like > 0, cv2.GC_FGD, cv2.GC_BGD), np.where(like > 0, cv2.GC_PR_FGD, cv2.GC_PR_BGD))
+                    part = np.vstack([np.where(was > 0, cv2.GC_FGD, cv2.GC_BGD), np.where(sure > 0, cv2.GC_FGD, np.where(room > 0, middle, cv2.GC_BGD)),
+                                      np.where(will > 0, cv2.GC_FGD, cv2.GC_BGD)]).astype(np.uint8)
+                    try:
+                        cv2.setRNGSeed(1)
+                        cv2.grabCut(strip, part, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
+                    except cv2.error:
+                        continue
+                    got = (np.isin(part[h:2 * h], (cv2.GC_FGD, cv2.GC_PR_FGD))).astype(np.uint8)
+                    thick = max(3, min(13, int(cv2.distanceTransform(got, cv2.DIST_L2, 3).max())))      # what hangs on it by less than half its own breadth (a flame on a candle) is another thing
+                    got = cv2.morphologyEx(cv2.morphologyEx(got, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (thick, thick))), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+                    n, marks, stats, _ = cv2.connectedComponentsWithStats(got, connectivity=4)
+                    if n < 2:
+                        continue
+                    got = marks == 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+                    c = _outline(got, w, True)
+                    if c is not None and min(_bhara((known[p].get(name) or {}).get("poly")) for p in (one, two)) > .93:      # whole and plain at both ends, so on the way too: a corner that the wall shines through is not wanting
+                        c = cv2.convexHull(c)
+                        got = cv2.drawContours(np.zeros((h, w), np.uint8), [c], -1, 1, cv2.FILLED) > 0
+                    if c is None or got.mean() > 1.3 * max(was.mean(), will.mean()):
+                        continue
+                    poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c]
+                    xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+                    found[name] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(float(got.mean()) * 100, 1), "by": "beech"}
+                if found:
+                    world.setdefault("raah_at", {})[half] = {"areas": found}
+    return maps
+
+
 ZAMEEN_LEAST, ZAMEEN_PAAS = 0.006, 2.5      # a piece of the ground is at least so much of the picture, and lies so near (percent) to a body that stands in it
 
 

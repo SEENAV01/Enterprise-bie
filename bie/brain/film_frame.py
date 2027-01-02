@@ -234,6 +234,11 @@ def line_things(t: dict, layers: list) -> list:
     for m in t.get("raftaar") or []:               # what comes or goes at a rate: its whole way
         out += [near(q, *molecule_size(m.get("what"))) for q in m.get("points") or []]
     for h in t.get("hote") or []:                  # what goes on before the eye: the vapour's way, the enzymes, the thing on which light falls
+        if h.get("kya") == "ghar":                   # (its two places are the picture's own)
+            if g := h.get("sheesha"):                # (and the glass beside them)
+                out.append([g["x"] - g["r"], g["y"] - g["r"] * 1.78, g["x"] + g["r"], g["y"] + g["r"] * 2.3])
+            out += [near(q) for w in (h["a"], h["b"]) for q in (w.get("poly") or ((w.get("kabhi") or [[0, []]])[0][1]))[::4]]
+            continue
         if h.get("kya") == "kan" or h.get("box"):    # (in a near view the whole screen is the thing's own)
             out += [near(q) for q in (h["poly"][::4] if h.get("poly") else [[h["box"][0], h["box"][1]], [h["box"][0] + h["box"][2], h["box"][1] + h["box"][3]]])]
             continue

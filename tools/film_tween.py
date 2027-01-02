@@ -125,8 +125,17 @@ def khud(a_path, b_path, out: Path, maps: dict | None = None) -> tuple:
     sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
     from bie.brain import beech, chitra_haalat
     a, b = Path(a_path).stem, Path(b_path).stem
-    made, note = beech.banao(a_path, b_path, beech.naksha(maps or {}, a, b), jagah=beech.jagahen(maps or {}, a), baar=beech.baar(maps or {}, a, b), ghul=tuple(sorted((a, b))) in chitra_haalat.ghulte(maps or {}))
-    way = note.pop("raah", None)
+    kaise = (maps or {}).get("kaise") or ""       # of which kind the line's action is: "ghar" (what leaves one place arrives in another), "toot" (it breaks or falls); else a thing that bends, curls, opens or fills goes as it did
+    more = {"jagah": beech.jagahen(maps, a, 75), "wahan": beech.jagahen(maps, b, 75)} if kaise else {"jagah": beech.jagahen(maps or {}, a)}
+    if kaise == "toot":
+        more["gire"] = tuple([Path(a_path).with_name(f"{n}.png") for n in side if Path(a_path).with_name(f"{n}.png").exists()] for side in beech.kram(maps, a, b))
+    made, note = beech.banao(a_path, b_path, beech.naksha(maps or {}, a, b), **more, baar=beech.baar(maps or {}, a, b), ghul=tuple(sorted((a, b))) in chitra_haalat.ghulte(maps or {}))
+    way, clock = note.pop("raah", None), note.pop("ghadi", None)
+    for name, mark in (("pehle", "~c"), ("baad", "~d")):      # before the first state and after the last it goes round (bie/brain/khokhla.py)
+        beech.likho(note.pop(name, None) or [], out, f"{a}__{b}", nishan=mark)
+    (out / f"{a}__{b}~t.json").unlink(missing_ok=True)
+    if made and clock:
+        (out / f"{a}__{b}~t.json").write_text(json.dumps(clock), encoding="utf-8")
     if made and way:                             # where each of the map's places stands in every frame, for what has to know it (light that falls on a leaf as it shrivels)
         (out / f"{a}__{b}~b.json").write_text(json.dumps(way), encoding="utf-8")
         (out / f"{a}__{b}~k.json").write_text(json.dumps(beech.andar_kya(a_path, b_path, beech.naksha(maps or {}, a, b), beech.jagahen(maps or {}, b), beech.baar(maps or {}, a, b))), encoding="utf-8")
