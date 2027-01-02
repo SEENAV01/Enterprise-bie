@@ -379,7 +379,7 @@ def nazdeek(s: dict, cut: dict) -> None:
     h.pop("dikhe", None)
     for o in s["hote"]:
         if o.get("kya") == "kan":                        # what it works in is all round it
-            o.update(poly=[[104, -6], [104, 50], [104, 106], [50, 106], [-4, 106], [-4, 50], [-4, -6], [50, -6]], bina=[[round(cx, 1), round(cy, 1), PAAS / 2]], n=150, sab=1)
+            o.update(poly=[[104, -6], [104, 50], [104, 106], [50, 106], [-4, 106], [-4, 50], [-4, -6], [50, -6]], bina=[[round(cx, 1), round(cy, 1), PAAS / 2]], n=210, sab=1)
             for key in ("kidhar", "moti", "kabhi", "star"):
                 o.pop(key, None)
 

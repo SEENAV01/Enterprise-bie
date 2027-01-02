@@ -10669,7 +10669,7 @@ The eye is one man's work and not a blind count. Two of the four that failed in 
 | Vapour before a dark air | the pale air is found from the point to which the vapour goes, and made dark in every state of that picture | `paas_se.gehri`, `karo` |
 | The work seen from near | one enzyme cut from the picture, a quarter of the screen wide, its pocket open; what it works on comes from all sides; all in the work's own time | `paas_se.tukda`, `hote_hue.nazdeek`, the film's `hPaas` |
 
-**Measured.** By Claude's eye, moment by moment, beside the sample: all four now show their cause. It is a rehearsal by code on one heading's pictures; no silent viewer has seen it, and Navin's word is awaited. INTEGRATED, not more.
+**Measured.** By Claude's eye, moment by moment, beside the sample: all four now show their cause. It is a rehearsal by code on one heading's pictures, and no silent viewer has seen it. INTEGRATED, not more. Navin, 21:19: the sample 10, BIE's 8.5, the enzyme a little behind. Laid beside each other again, three things were behind in it and are mended: how quick the work was is seen for a second before the water goes, and the work slows with the water and not on its later word; what comes to the enzyme is one joined pair until it is parted there; and there are half as many molecules again.
 
 **Faults met on the way.** The tyre's outline from the eyes was an oval round a flat tyre, so the air stood under the ground: an outline meant for a whole body now takes the body's own edge. That edge had the hose in it, so the air ran outside it: thin things that hang on are taken off first. The guard of the frame took the near camera back to the whole picture, and rightly: the near view is now a stage of its own, not a camera.
 
