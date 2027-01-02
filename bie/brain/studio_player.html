@@ -2085,9 +2085,11 @@ function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;retu
   const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
+// the picture as its first line has it: while the camera went in, a cell was seen with what its line hides, and its door in another state (11.10.4 b, lines 20 and 23)
+function pehla(s){const c=((s.sentences||[])[0]||{}).clip;return c&&!c.overlay&&c.frames&&c.frames.length?c.frames[c.order&&c.order.length?c.order[0]:0]:'';}
 function build(i){const s=F.shots[i];$('stage').classList.toggle('napi',!!(s.vastu&&s.vastu.length));remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside||s.type==='manch'?'none':'';}follow=null;met=new Set();
   if(s.type==='manch'&&s.stage)stageBuild(s);
-  else if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
+  else if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=pehla(s)||s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
   aliveLayer(s);deepLayer(s);worldLayers();thingsBuild(s);ghatnaBuild(s);patriBuild(s);if(s.type==='diagram')textLayer();sideLayers(s);MK.fill($('key'),s.key||'');MK.fill($('sc'),s.title||'');recall(i);lastBuilt=i;ghatnaAgla(i);}
@@ -2346,6 +2348,8 @@ function khaneBhar(P,g){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(..
 // a piece of a chain of "=" that stands there unseen till its word is said (chhaya_film.barabar_tukde)
 function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;if(it.khole){const o=host.querySelector('g.skg[data-id="'+CSS.escape(it.khole)+'"]');if(o)o.querySelectorAll('[data-k="'+it.k+'"]').forEach(e=>{e.style.opacity=1;});return;}let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');g.dataset.kind=String(it.kind||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
+  // what strikes a word out is as long as the word is on this screen, in its own language ("karo10-2~k" is the word "karo10-2")
+  {const m=/^(.+)~k$/.exec(String(it.id||'')),q=m&&it.kind==='line'&&host.querySelector('g.skg[data-id="'+CSS.escape(m[1])+'"] text.skt'),b=q&&q.getBBox();if(b&&b.width){const dx=+q.dataset.dx||0,y=b.y+b.height*.56+(+q.dataset.dy||0);P.splice(0,P.length,[b.x-.8+dx,y],[b.x+b.width+.8+dx,y]);}}
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)
@@ -2456,7 +2460,7 @@ function enterShot(s,ghost,w,my,done){const at=s.enter_at||{x:50,y:50},t0=perfor
   if(s.enter==='zoom_out'){cam.to=null;cam.ox=at.x;cam.oy=at.y;cam.s=3.2;camTo(50,50,1,ms);}
   const step=now=>{if(my!==token){ghost.remove();w.style.clipPath='';return;}const u=Math.min(1,(now-t0)/ms),e=ease(u);
     if(s.enter==='from_line'){const top=at.y*(1-e),bot=(100-at.y)*(1-e);w.style.clipPath=`inset(${top.toFixed(2)}% 0 ${bot.toFixed(2)}% 0)`;cam.fade=1;ghost.style.opacity=(1-Math.max(0,(u-.6)/.4)).toFixed(3);}
-    else if(s.enter==='zoom_out'){ghost.style.transformOrigin=at.x+'% '+at.y+'%';ghost.style.transform='scale('+(1-.72*e).toFixed(3)+')';ghost.style.opacity=(1-e*e).toFixed(3);cam.fade=Math.min(1,e*1.6);}
+    else if(s.enter==='zoom_out'){ghost.style.transformOrigin=at.x+'% '+at.y+'%';ghost.style.transform='scale('+(1-.72*e).toFixed(3)+')';ghost.style.opacity=(1-e*e).toFixed(3);{const q=Math.min(1,e*6),r=(75-25*q).toFixed(1);ghost.style.webkitMaskImage=ghost.style.maskImage='radial-gradient(ellipse '+r+'% '+r+'% at 50% 50%,#000 '+(96-46*q).toFixed(1)+'%,transparent 100%)';}cam.fade=Math.min(1,e*1.6);}      // (no hard edge: it was read as a photo laid on the new one)
     else{ghost.style.transformOrigin='50% 50%';ghost.style.transform='rotate('+(90*e).toFixed(2)+'deg) scale('+(1-.35*e).toFixed(3)+')';ghost.style.opacity=(1-e).toFixed(3);cam.fade=e;}
     if(u<1)requestAnimationFrame(step);else{ghost.remove();w.style.clipPath='';cam.fade=1;done();}};requestAnimationFrame(step);}
 // ---- tall.html: the whole view speaks to the page, the close view follows it (every screen, 9 December 2026) ------

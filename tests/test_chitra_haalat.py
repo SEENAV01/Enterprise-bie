@@ -491,6 +491,7 @@ class AFilmThatGoesOn(unittest.TestCase):
             self.assertTrue((work / "pictures" / "ghar-chhaata-1b2.png").exists())
             self.assertEqual(sorted(p.name for p in (work / vm_claude_film.KEPT_JPEG).iterdir()), ["ghar-chhaata-1.jpg"])      # the new one is published as it is
             self.assertEqual(load("pictures.json")["pictures"][0]["raah"], ["ghar-chhaata-1b2"])
+            self.assertEqual((got["jaaye"], load("flips.json")["lines"]["S1|1"]), (["S1|1"], ["ghar-chhaata-1.png", "ghar-chhaata-2.png"]))      # a line on which the film's thing only stood
             for name in ("maps.json", "maps-ai.json"):
                 world = load(name)["worlds"]["Chhaate ki dukaan"]
                 self.assertEqual((world["haalat_raah"], world["haalat_at"]["ghar-chhaata-2"]["at"], world["areas"]), ({"ghar-chhaata-1|ghar-chhaata-2": "ghar-chhaata-1b2"}, {"chhaata": [50.0, 55.0]}, self.WORLD["areas"]))
@@ -506,6 +507,87 @@ class AFilmThatGoesOn(unittest.TestCase):
             self.assertEqual(got["naye"], ["ghar-chhaata-1"])
             self.assertNotIn("areas", load("maps.json")["worlds"]["Chhaate ki dukaan"])
             self.assertEqual(load("maps.json")["worlds"]["Sadak"]["picture"], "apni")
+
+
+class WhatItWasBeforeItsFirstPicture(unittest.TestCase):
+    """Of 11.10.4 b's pot the first picture showed the leaves drooped, and line 26 says that they droop: they hung from its beginning (2 January 2027). Here a wet flag on a pole."""
+    LINES = {"g1": [{"roman": "Baarish mein jhanda bheeg kar latak jaata hai."}, {"roman": "Phir woh sikud bhi jaata hai."}], "g2": [{"roman": "Khula jhanda dekho."}]}
+    FILMS = {"g1": (form("g1", [("Chhat", "roop badalna", "latak", "jhanda latke"), ("Chhat", "roop badalna", "sikud", "jhanda sikude")]), LINES["g1"]), "g2": (form("g2", [("Chhat", "dikhna", "jhanda", "jhanda")]), LINES["g2"])}
+    HAI = [{"naam": "latka"}, {"naam": "sikuda", "hai": "the wet flag is shrunk to a thin twisted strip along its pole"}]
+    TANA = {"naam": "tana", "pehle": 1, "hai": "the flag stands out dry and straight from its pole in the wind"}
+
+    def picture(self, **more):
+        return {"id": "ghar-chhat", "world": "Chhat", "prompt": "A roof, a flag hanging wet on its pole.", "haalat": json.loads(json.dumps(self.HAI)), "kab": {"g1": {"2": [1, 2]}}, **more}
+
+    def test_it_is_number_nought_and_the_others_keep_theirs(self):
+        want = ch.kaunsi(self.FILMS)
+        for states in ([self.TANA, *self.HAI], [*self.HAI, self.TANA]):
+            got, bad = ch.parkho({"worlds": [{"world": "Chhat", "haalat": states, "kab": {"g1": {"1": ["tana", "latka"], "2": ["latka", "sikuda"]}}}]}, want)
+            self.assertEqual(bad, [])
+            self.assertEqual(([s["naam"] for s in got["Chhat"]["haalat"]], got["Chhat"]["pehle"]["naam"], got["Chhat"]["kab"]), (["latka", "sikuda"], "tana", {"g1": {1: [0, 1], 2: [1, 2]}}))
+        self.assertIn("words", ch.parkho({"worlds": [{"world": "Chhat", "haalat": [{"naam": "latka"}, {"naam": "tana", "pehle": 1}], "kab": {"g1": {"1": ["tana", "latka"]}}}]}, want)[1][0])
+        p = self.picture(pehle={k: v for k, v in self.TANA.items() if k != "pehle"}, kab={"g1": {"1": [0, 1], "2": [1, 2]}})
+        self.assertEqual([k for k, _ in ch.sab(p)], [0, 1, 2])
+        self.assertEqual(ch.raahen(p["kab"], [0, 2]), [(0, 1), (1, 2)])
+        self.assertIn("hanging wet", ch.raah_hukm(p, 0, 1))
+        self.assertEqual(ch.flips("ghar-chhat", p["kab"], "g1", [{"id": "S1", "world": "Chhat", "lines": [1, 2]}], "Chhat", {0: {}, 2: {}}),
+                         ({"S1|0": ["ghar-chhat-0.png", "ghar-chhat-1.png"], "S1|1": ["ghar-chhat-1.png", "ghar-chhat-2.png"]}, {"S1": "ghar-chhat-0"}))
+
+    def test_the_writer_is_asked_once_more_and_what_is_drawn_stays(self):
+        want = ch.kaunsi(self.FILMS)
+        self.assertEqual([(x["film"], x["n"]) for x in ch.pehle_bina(want["Chhat"], self.picture())], [("g1", 1)])
+        self.assertEqual(ch.pehle_bina(want["Chhat"], self.picture(kab={"g1": {"1": [2, 1]}})), [])                  # told already
+        self.assertEqual(ch.pehle_bina(want["Chhat"], self.picture(haalat=[{"naam": "soya"}, self.HAI[1]])), [])      # the line speaks of no state of its first picture
+        pictures = [self.picture()]
+        first, _ = WriterAsk.go([{"worlds": [{"world": "Chhat", "haalat": [{"naam": "latka"}, self.HAI[1]], "kab": {"g1": {"2": ["latka", "sikuda"]}}}]}], [{k: v for k, v in self.picture().items() if k not in ("haalat", "kab")}], self.FILMS)
+        pictures[0]["haalat_hukm"] = first[2][0]["haalat_hukm"]
+        answer = {"worlds": [{"world": "Chhat", "haalat": [self.TANA, {"naam": "latka"}, {"naam": "sikuda", "hai": "other words for the very same thin twisted strip"}], "kab": {"g1": {"1": ["tana", "latka"], "2": ["tana", "sikuda"]}}}]}
+        (out, told, got), _ = WriterAsk.go([answer], pictures, self.FILMS)
+        self.assertEqual((out["phir"], out["calls"], out["haalat"]), (["Chhat"], 1, 2))
+        self.assertIn("its states are drawn: latka (as its picture was ordered); sikuda: the wet flag", told[0][0])
+        self.assertIn("because g1 1 tells", told[0][0])
+        self.assertEqual((got[0]["haalat"], got[0]["pehle"]["naam"], {str(n): v for n, v in got[0]["kab"]["g1"].items()}), (self.HAI, "tana", {"1": [0, 1], "2": [1, 2]}))
+        (out, told, _), _ = WriterAsk.go([], json.loads(json.dumps(got)), self.FILMS)
+        self.assertEqual((out["calls"], told), (0, []))
+
+    def test_a_line_after_the_first_counts_while_the_thing_stands_as_it_did(self):
+        films = {"g1": (form("g1", [("Chhat", "dikhna", "chhat", "chhat"), ("Chhat", "roop badalna", "latak", "jhanda latke"), ("Chhat", "roop badalna", "latak", "phir latke")]), [{"roman": "Yeh chhat hai."}, {"roman": "Jhanda bheeg kar latak jaata hai."}, {"roman": "Woh phir latak jaata hai."}])}
+        rows = ch.kaunsi(films)["Chhat"]
+        self.assertEqual([x["n"] for x in ch.pehle_bina(rows, self.picture(kab={}))], [2])
+        self.assertEqual(ch.pehle_bina(rows, self.picture(kab={"g1": {"1": [2]}})), [])                              # how it stands is told from the first line on
+        row = {"haalat": self.HAI, "pehle": {"naam": "tana", "hai": "x"}, "kab": {"g1": {1: [0], 2: [0, 1], 3: [1, 2]}}}
+        self.assertEqual(ch.jodo_pehle(self.picture(kab={}), row, [{"film": "g1", "n": 2}])["kab"], {"g1": {1: [0], 2: [0, 1]}})
+        for text in ("Latke jhande ke neeche koi nahi.", "Latka jhanda dekho."):                                     # how it stands is no coming to be
+            self.assertFalse(ch._hoti("latka", text))
+
+    def test_an_answer_that_adds_nothing_is_not_asked_for_again(self):
+        pictures = [self.picture(haalat_hukm="x")]
+        row = {"haalat": self.HAI, "kab": {"g1": {2: [1, 2]}}}
+        self.assertEqual(ch.jodo_pehle(pictures[0], row, [{"film": "g1", "n": 1}]), {})
+        row = {"haalat": self.HAI, "kab": {"g1": {1: [2, 1]}}}                                                       # it comes from a state that is drawn already
+        self.assertEqual({k: v for k, v in ch.jodo_pehle(pictures[0], row, [{"film": "g1", "n": 1}]).items()}, {"kab": {"g1": {1: [2, 1], "2": [1, 2]}}})
+
+    def test_a_films_line_begins_in_it_though_its_form_only_says_where_it_goes(self):
+        from bie.brain import tasveer_karo as tk
+        film = {"shots": [{"id": "S1", "sentences": [{"roman": "a"}, {"roman": "b"}]}]}
+        got = tk.haalatein(film, {1: [["f-1", "latak"]]}, {"lines": {"S1|0": ["f-0.png", "f-1.png"]}}, {"S1": "f-1"})
+        self.assertEqual((got["lines"]["S1|0"], got["par"]["S1|0"]), (["f-0.png", "f-1.png"], "latak"))
+        got = tk.haalatein(film, {1: [["f-1", "latak", 1]]}, {"lines": {"S1|0": ["f-0.png", "f-1.png"]}}, {"S1": "f-1"})      # "it stands so": no change
+        self.assertEqual(got["lines"]["S1|0"], ["f-1.png"])
+
+
+class WriterAsk:
+    """The writer asked through the tags stage, with plain answers: ((the report, what he was told, the pictures), None)."""
+    @staticmethod
+    def go(answers, pictures, films):
+        told, answers = [], list(answers)
+        with tempfile.TemporaryDirectory() as tmp:
+            def ask(task, sitting):
+                told.append((task, sitting))
+                (Path(tmp) / "haalat.json").write_text(json.dumps(answers.pop(0)), encoding="utf-8")
+                return "one", {}
+            out = vm_claude_tags.haalat_kaam(ask, Path(tmp), "Baarish", films, pictures, "zero")
+        return (out, told, pictures), None
 
 
 class TheFilmStageHasThem(unittest.TestCase):

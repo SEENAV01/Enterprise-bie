@@ -1,6 +1,7 @@
 """The fixed form on a painted picture (bie/brain/tasveer_karo.py), and the lines that told nothing shown anew (bie/brain/sudhaar.py). A well, a field and a salt pan of our own; no lesson of BIE's."""
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -379,6 +380,126 @@ class WhatStandsInTheWay(unittest.TestCase):
         self.assertEqual((x, y), (50.0, 45.0))
         self.assertTrue(12 < r < 17)
         self.assertEqual((tk.ghera_gol(world, "Maidan"), tk.ghera_gol(world, "Naya")), ((), ()))
+
+
+class WordsAndArrowsApart(unittest.TestCase):
+    """What lay on each other in the third film of 11.10.4 b's rehearsal (2 January 2027), with a well and a field of our own."""
+    def shabd(self, s):
+        return {x["text"]: x["points"][0] for x in s["sketch"] if x["kind"] == "text"}
+
+    def test_two_words_by_one_thing_stand_over_it_and_under_it(self):
+        _, s, _ = likha([{"karo": [{"likho": "geeli mitti", "par": "Khet ki mitti", "shabd": "Mitti"}, {"ginti": "Paani", "par": "Khet ki mitti", "pehle": 4, "kitne": 4, "shabd": "paani"},
+                                   {"likho": "paani kam", "par": "Khet ki mitti", "shabd": "kam"}]}])
+        w, spots = self.shabd(s[0]), [q for d in s[0]["dher"] for q in d["spots"]]
+        up, low = sorted(w.values(), key=lambda q: q[1])
+        self.assertGreater(low[1] - up[1], 5.4)
+        self.assertLess(up[1], min(q[1] for q in spots))
+        self.assertGreater(low[1], max(q[1] for q in spots))
+
+    def test_words_that_lie_on_nothing_stay_where_they_were(self):
+        s = {"sketch": [chhaya_film.sk("karo1-0", "text", [[20, 30]], "ink", "", "kuan"), chhaya_film.sk("karo1-1", "text", [[60, 30]], "ink", "", "khet")], "unsketch": []}
+        before = json.dumps(s)
+        tk.shabd_saaf([{"sentences": [s]}])
+        self.assertEqual(json.dumps(s), before)
+        s = {"roman": "Yeh kuan hai, yaani paani ka ghar.", "sketch": [chhaya_film.sk("karo1-0", "text", [[20, 30]], "ink", "kuan", "kuan"), chhaya_film.sk("karo1-1", "text", [[20, 30]], "ink", "paani", "paani ka ghar")],
+             "unsketch": [{"id": "karo1-0", "how": "fade", "on": "paani"}]}
+        before = json.dumps(s)
+        tk.shabd_saaf([{"sentences": [s]}])                              # the first goes on the word on which the second comes
+        self.assertEqual(json.dumps(s), before)
+
+    def test_what_strikes_a_word_out_goes_with_it(self):
+        sk = chhaya_film.sk
+        s = {"sketch": [sk("karo1-0", "text", [[50, 40]], "ink", "", "geela khet"), sk("karo1-1", "text", [[50, 41]], "ink", "", "sookha khet"), sk("karo1-1~k", "line", [[43, 39.7], [57, 39.7]], "red", "nahi")], "unsketch": []}
+        tk.shabd_saaf([{"sentences": [s]}])
+        at = {x["id"]: x["points"][0][1] for x in s["sketch"]}
+        self.assertGreater(abs(at["karo1-1"] - at["karo1-0"]), 5.3)
+        self.assertAlmostEqual(at["karo1-1~k"], at["karo1-1"] - 1.3, 1)
+
+    def test_an_arrow_leaves_past_the_word_over_its_thing(self):
+        khana = tk._shabd_khana({"text": "paani", "points": [[80, 69]]})
+        way = tk._shabd_ke_paar([[80, 76], [79, 15]], khana)
+        self.assertLess(way[0][1], khana[1] + 1)
+        self.assertEqual(way[1], [79, 15])
+        self.assertEqual(tk._shabd_ke_paar([[80, 76], [40, 74]], khana), [[80, 76], [40, 74]])       # it passes under the word
+        self.assertEqual(tk._shabd_ke_paar([[15, 15], [79, 15]], khana), [[15, 15], [79, 15]])
+
+    def test_a_corner_with_a_name_and_an_arrow_to_it_is_a_sign_and_nothing_meets_there(self):
+        jagah = {"Khet": {"kona": {"at": [87, 15], "ghera": [9, 9]}}}
+        badle = {"badle": ["Paani"], "ban": ["CO₂"], "par": "kona", "shabd": "paani"}
+        sign = [{"likho": "fasal", "par": "kona", "shabd": "kam"}, {"teer": ["Kuan", "kona"], "shabd": "kam"}]
+        _, s, _ = likha([{"karo": [badle, *sign]}], jagah)
+        self.assertFalse(s[0]["reacts"])
+        for rows in ([badle], [badle, sign[0]], [dict(badle, par="Khet ki mitti"), {"likho": "fasal", "par": "Khet ki mitti", "shabd": "kam"}, {"teer": ["Kuan", "Khet ki mitti"], "shabd": "kam"}]):
+            _, s, _ = likha([{"karo": rows}], jagah)
+            self.assertTrue(s[0]["reacts"], rows)
+
+    def test_what_changes_changes_on_the_forms_word_when_the_line_does_not_name_what_comes_out(self):
+        text = "Is mitti ke andar din bhar bahut si cheezein badalti rehti hain."
+        _, s, _ = likha([{"karo": [{"badle": ["Paani"], "ban": ["CO₂"], "par": "Khet ki mitti", "shabd": "badalti"}]}], texts=[text])
+        got = studio_film.timed(s[0]["reacts"], text, 6.0)[0]
+        self.assertNotIn("kab", got)
+        self.assertGreater(got["delay"], 2.0)
+        named = studio_film.timed([dict(s[0]["reacts"][0])], "Mitti mein paani se CO₂ banti hai, aur baaki cheezein badalti hain.", 6.0)[0]
+        self.assertLess(named["delay"], 2.0)                             # what comes out is named: on its name, as ever
+
+
+class FromLineToLine(unittest.TestCase):
+    """What was lost or doubled as one line gave way to the next: all 41 lines of 11.10.4 b's rehearsal laid side by side (2 January 2027). A field and a well of our own."""
+    def test_a_large_word_that_is_said_again_stays_where_it_stands(self):
+        bada = lambda shabd: {"bada": "GEELI MITTI", "par": "Khet ki mitti", "shabd": shabd}
+        _, s, _ = likha([{"karo": [bada("Mitti")]}, {"karo": [bada("paani")]}, {"karo": [{"bada": "KUAN", "shabd": "kam"}]}])
+        self.assertEqual([[(w["text"], w["do"]) for w in x["words"]] for x in s], [[("GEELI MITTI", "show")], [], [("GEELI MITTI", "gone"), ("KUAN", "show")]])
+
+    def test_what_a_line_only_gives_a_name_to_goes_on_under_the_name(self):
+        d = {"id": "a|b", "what": "dot", "spots": [[50, 50]], "pehle": 2, "kitne": 5, "chaal": [0.6, 2.4], "on": "chalti", "jaaye": [1, 1]}
+        h = {"id": "x", "kya": "kaam", "pehle": 1.0, "kitne": 0.3, "on": "dheema"}
+        naam = {"words": [{"text": "SINCHAI", "do": "show"}]}
+        def go(was, s):
+            rows = [json.loads(json.dumps(was)), json.loads(json.dumps(s))]
+            tk.chalta_rahe([{"sentences": rows}])
+            return rows[1]
+        got = go({"dher": [d], "hote": [h]}, naam)
+        self.assertEqual((got["dher"], got["hote"]), ([{"id": "a|b", "what": "dot", "spots": [[50, 50]], "pehle": 5, "kitne": 5, "chaal": [2.4, 2.4], "on": ""}], [dict(h, pehle=0.3, on="")]))
+        for s in ({"words": []}, {**naam, "moves": [{"what": "H2O"}]}, {**naam, "dher": [dict(d, id="c|d")]}):       # no name is given, or the line shows something of its own
+            self.assertEqual(go({"dher": [d]}, s).get("dher"), s.get("dher"))
+        self.assertNotIn("dher", go({"dher": [dict(d, kitne=0)]}, naam))
+
+    def test_a_question_mark_that_the_lines_between_have_answered_is_a_name(self):
+        dabba = lambda: [{"naam": "Doosra dabba", "maan": {"naam": "?"}}]
+        bol = {"thing": "Doosra dabba", "maan": {"naam": "Sookha", "neeche": "kam paani"}, "on": "sookha"}
+        def go(beech, last=bol):
+            shots = [{"place": "Chitra", "vastu": dabba(), "sentences": [{"roman": "Doosra raasta kya hai?"}]}, {"place": "Khet", "sentences": [{"roman": beech}]},
+                     {"place": "Chitra", "vastu": dabba(), "sentences": [{"roman": "Do raaste hain."}, {"roman": "Ek sookha.", "badlo": [last]}]}]
+            tk.sawaal_khula(shots)
+            return [s["vastu"][0]["maan"]["naam"] for s in (shots[0], shots[2])]
+        self.assertEqual(go("Mitti ka phatna sookha kehlata hai."), ["?", "Sookha"])
+        self.assertEqual(go("Mitti phat jaati hai."), ["?", "?"])                                                    # not said yet: it opens on its own word
+        self.assertEqual(go("Sookha.", {"thing": "Doosra dabba", "maan": {"roshan": 1}, "on": "ek"}), ["?", "?"])      # the chart never names it
+
+    def test_the_camera_goes_into_the_place_of_that_name_and_out_of_it_again(self):
+        worlds = {"Khet": JAGAH["Khet"], "Mitti ke andar": {"picture": "andar", "type": "cutaway", "at": {"Jad": [40, 40], "Mitti": [50, 8]}},
+                  "Mitti ki sateh": {"picture": "sateh", "type": "cutaway", "at": {"mitti ke andar": [51, 72], "Mitti": [29, 48], "Ghaas": [50, 30]}}}
+        rows = [{"n": i, "duniya": w, "kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": "", "dekhna": "", "cheezein": []} for i, w in enumerate(("Mitti ki sateh", "Mitti ke andar", "Mitti ki sateh"), 1)]
+        chhaya = {"duniya": [{"naam": w, "scale": "koshika"} for w in ("Mitti ki sateh", "Mitti ke andar")], "vastu_kosh": KOSH, "lines": rows}
+        film, _ = chhaya_film.write(chhaya, {"worlds": worlds}, [{"roman": "Mitti dekho."}] * 3)
+        a, b, c = film["shots"]
+        self.assertEqual((b["dive"], b["enter"]), ({"x": 51.0, "y": 72.0}, ""))                                       # "Mitti" lies in both pictures, and was taken for the way out of the one
+        self.assertEqual((c["dive"]["x"], c["enter"], c["enter_at"]), (-1, "zoom_out", {"x": 51, "y": 72}))
+
+    def test_a_scene_opens_as_its_first_line_has_it(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("im.src=pehla(s)||s.img||''", page)
+        own = next(x for x in page.splitlines() if x.startswith("function pehla("))
+        if not shutil.which("node"):                                     # where no script runs, the page is at least asked that it does so
+            return
+        shots = [{"img": "a"}, {"img": "a", "sentences": [{}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b", "c"]}}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b", "c"], "order": [1, 0]}}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b"], "overlay": True}}]}]
+        done = subprocess.run(["node", "-e", f"{own};console.log(JSON.stringify({json.dumps(shots)}.map(s=>pehla(s)||s.img)))"], capture_output=True, text=True)
+        self.assertEqual(json.loads(done.stdout), ["a", "a", "b", "c", "a"], done.stderr)
+
+    def test_a_word_stands_clear_of_the_small_things_by_it(self):
+        s = {"sketch": [chhaya_film.sk("karo1-0", "text", [[50, 38]], "ink", "", "kaam")], "unsketch": [], "dher": [{"what": "dot", "size": 1.3, "pehle": 2, "kitne": 2, "spots": [[49, 37], [51, 45]]}]}
+        tk.shabd_saaf([{"sentences": [s]}])
+        self.assertLess(s["sketch"][0]["points"][0][1], 33)
 
 
 class WhatItLooksLike(unittest.TestCase):

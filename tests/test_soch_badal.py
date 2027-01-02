@@ -27,6 +27,13 @@ class WhatTheThoughtIs(unittest.TestCase):
     def test_a_thought_that_cannot_be_read_at_a_glance_is_not_cut_short(self):
         self.assertEqual(soch_badal.khayal(row(1), SAB + " kyunki dukaan ke saamne se guzarne wale log roz utne hi hote hain"), "")
 
+    def test_each_link_of_a_chain_comes_on_its_own_word_or_all_stand_there_at_once(self):
+        line = "Aksar log sochte hain ki baarish ki kami kachche raaste ko sukha kar gaadi tez kar deti hai."
+        self.assertEqual(soch_badal.kadiyan("baarish kam→kachcha raasta sookha→gaadi tez", line, "Aksar"),
+                         [["baarish kam ", "baarish"], ["→ kachcha raasta sookha ", "kachche"], ["→ gaadi tez", "gaadi"]])
+        self.assertEqual(soch_badal.kadiyan("gaadi tez→baarish kam", line, "Aksar"), [])      # said the other way round
+        self.assertEqual(soch_badal.kadiyan("baarish kam", line), [])
+
     def test_a_question_is_no_wrong_thought_and_the_forms_cloud_is_one(self):
         self.assertTrue(soch_badal.galat_soch(row(1), SAB))
         self.assertFalse(soch_badal.galat_soch(row(1), "Log aisa kyun sochte hain?"))

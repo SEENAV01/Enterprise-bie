@@ -129,5 +129,13 @@ class TheWritersList(unittest.TestCase):
         self.assertEqual(shabd["parda"]["upar ka sira"], "English")
 
 
+
+class ALinkOfAChain(unittest.TestCase):
+    def test_its_arrow_is_no_part_of_its_words(self):
+        data = {"shots": [{"sentences": [{"sketch": [{"text": "", "tukde": ["baarish kam ", "→ raasta sookha"]}]}]}]}
+        self.assertEqual(pb.lagao(data, {"baarish kam": "less rain", "raasta sookha": "dry road"}), {"badle": 2, "bina": []})
+        self.assertEqual(data["shots"][0]["sentences"][0]["sketch"][0]["tukde"], ["less rain ", "→ dry road"])
+
+
 if __name__ == "__main__":
     unittest.main()

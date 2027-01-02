@@ -514,9 +514,9 @@ def heading_pictures(work: Path, source: str, aur: Path | None = None) -> dict:
         try:
             from PIL import Image
             import io
-            for k in p.get("haalat") or [0]:              # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
-                data = bytes_of(p) if k < 2 else vm_studio.read_bytes(kahan(n := f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg"), n)
-                Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{chitra_haalat.naam(p['id'], k) if k else p['id']}.png")
+            for k in p.get("haalat") or [None]:           # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
+                data = bytes_of(p) if k in (None, 1) else vm_studio.read_bytes(kahan(n := f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg"), n)
+                Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{p['id'] if k is None else chitra_haalat.naam(p['id'], k)}.png")
             for half in p.get("raah") or []:              # the picture half-way between two of them
                 Image.open(io.BytesIO(vm_studio.read_bytes(kahan(n := f"chitra/{half}.jpg"), n))).convert("RGB").save(work / "pictures" / f"{half}.png")
         except Exception as exc:                          # not to be had: asked for as before
@@ -895,7 +895,7 @@ def naye_chitra(work: Path, source: str) -> dict:
     for p in got["pictures"]:
         if p["id"] not in mine or not mine[p["id"]].get("haalat") or not p.get("haalat"):      # another picture stands there in this film, or one that has no states
             continue
-        for k, name in [*((k, chitra_haalat.naam(p["id"], k)) for k in p["haalat"]), *((0, h) for h in p.get("raah") or [])]:
+        for k, name in [*((k, chitra_haalat.naam(p["id"], k)) for k in p["haalat"]), *((None, h) for h in p.get("raah") or [])]:
             try:
                 new = Image.open(io.BytesIO(vm_studio.read_bytes(source, f"chitra/{p['id'] if k == 1 else name}.jpg"))).convert("RGB")
             except Exception:                            # not to be had: what the film has stays
@@ -910,6 +910,10 @@ def naye_chitra(work: Path, source: str) -> dict:
         mine[p["id"]].update({k: p[k] for k in ("haalat", "raah") if p.get(k)})
     if not naye:
         return {}
+    flips = read("flips.json") or {}
+    jaaye = {key: way for key, way in got["flips"].items() if len(way) > 1 and len((flips.get("lines") or {}).get(key) or []) < 2 and all((work / "pictures" / x).exists() for x in way)}      # on a line on which the thing only stood, the heading now knows from what state it came to be so
+    if jaaye:
+        (work / "flips.json").write_text(json.dumps({**flips, "lines": {**(flips.get("lines") or {}), **jaaye}}, ensure_ascii=False, indent=1), encoding="utf-8")
     (work / "pictures.json").write_text(json.dumps(drawn, ensure_ascii=False, indent=1), encoding="utf-8")
     from bie.brain.chhaya_film import norm
     for name in ("maps.json", "maps-ai.json"):
@@ -925,7 +929,7 @@ def naye_chitra(work: Path, source: str) -> dict:
                 w.update({k: new[k] for k in ("haalat_at", "haalat_naam", "haalat_raah", "haalat_baar") if k in new})
         if maps:
             (work / name).write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {"naye": naye}
+    return {"naye": naye, **({"jaaye": sorted(jaaye)} if jaaye else {})}
 
 
 def dusri_lines(work: Path, question: dict, mine: dict) -> dict:
