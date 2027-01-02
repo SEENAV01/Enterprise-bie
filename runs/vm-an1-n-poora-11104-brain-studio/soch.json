@@ -1,0 +1,5000 @@
+{
+ "schema": "bie.soch-heading/1",
+ "heading": "11.10.4",
+ "motion": "",
+ "films": {
+  "h11-10-4a": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-4a",
+   "baatein": [
+    {
+     "point": "11.10.4-k1",
+     "shart": "Tab sach jab jad ka kheencha saara paani sau hisse maana jaaye; reaction aur growth wala hissa usi kul paani se naapa jaata hai, zyada hissa matlab zyada paani.",
+     "kyun": [
+      {
+       "n": 13,
+       "baat": "Jad ka kheencha lagbhag saara paani transpiration mein udta hai; sugar aur growth mein bahut chhota hissa lagta hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 10,
+       "soch": "Paani kam hua to light reaction ke liye todne ko paani kam, isliye photosynthesis kam.",
+       "sach": "Sau hisson mein ek se bhi kam reaction mein lagta hai; aadha paani ho tab bhi reaction wala hissa poora mil jaata hai."
+      }
+     ],
+     "khel": {
+      "nahi": "yeh film ka overview aur yaad hai; asli khel k2 aur agli films mein"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Paani light reaction ka reactant hai, par plant ka bahut chhota hissa hi reaction mein lagta hai."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Agar sugar ke liye paani bacha hai, to water stress photosynthesis ko kaise kam karta hai? Jawab agli films mein: stomata aur wilting."
+      }
+     ]
+    },
+    {
+     "point": "11.10.4-k2",
+     "shart": "Tab tak sach jab tak stomatal pore khula ho; band pore se na CO₂ andar, na bhaap bahar.",
+     "kyun": [
+      {
+       "n": 31,
+       "baat": "Bahar ki sookhi hawa mein bhaap kam hai, isliye geeli cell walls se bhaap lagaataar bahar failti hai."
+      },
+      {
+       "n": 37,
+       "baat": "Patti se udta paani nalliyon ke paani ko upar kheenchta hai; bhaap banne mein garmi lagti hai, isliye patti thandi rehti hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 34,
+       "soch": "CO₂ ke liye alag chhed hai aur paani ke liye alag.",
+       "sach": "Ek hi stomatal pore band karo: CO₂ ka aana aur bhaap ka jaana dono ek saath ruk jaate hain."
+      },
+      {
+       "n": 31,
+       "soch": "Jad ka zyadatar paani sugar banane mein lagta hai.",
+       "sach": "Sau boondon mein lagbhag saari bhaap ban kar udti hain; ek se bhi kam sugar aur growth mein."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "Patti mein CO₂ laao, par paani kam se kam udne do.",
+      "badle": "guard cells ko ungli se khol-band karna",
+      "sahi": "pore khulte hi CO₂ andar aur bhaap bahar, dono saath; band karte hi dono rukte hain",
+      "galtiyan": [
+       {
+        "kare": "pore poora band rakh kar CO₂ maangta hai",
+        "dikhe": "CO₂ ke moti pore se takra kar lautte hain, andar ka meter neeche",
+        "wajah": "CO₂ ka bhi wahi ek darwaza hai"
+       },
+       {
+        "kare": "pore khol kar sochta hai bhaap nahi niklegi",
+        "dikhe": "bhaap ki dhaar bahar nikal padti hai, patti ka paani ghatta hai",
+        "wajah": "khula pore dono ke liye khula hai"
+       }
+      ],
+      "phir": "ab bahar ki hawa geeli ho: kya pore khulne par bhi bhaap utni hi udegi?",
+      "ganit": {
+       "nahi": "is baat ka koi graph ya formula is film mein nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Transpiration: patti se paani ka bhaap ban kar stomata se udna. CO₂ andar aur bhaap bahar ek hi pore se."
+      },
+      {
+       "khaana": "kadam",
+       "kya": "Mitti → jad → tane ki xylem → patti ki geeli cell walls → bhaap → stomatal pore → bahar ki hawa."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Transpiration ke do faayde poochhe jaate hain: paani ko upar kheenchna aur patti ko thanda rakhna."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Garmi ki pahaadi": [
+     {
+      "naam": "Graph ke axes",
+      "card": "naap.graph",
+      "maan": {
+       "x_se": 0,
+       "x_tak": 10,
+       "y_se": 0,
+       "y_tak": 10,
+       "x_naam": "garmi",
+       "y_naam": "kaam ki rate",
+       "ank": 0
+      }
+     },
+     {
+      "naam": "C₃ ki curve",
+      "card": "naap.vakra",
+      "par": "Graph ke axes"
+     },
+     {
+      "naam": "C₄ ki curve",
+      "card": "naap.vakra",
+      "par": "Graph ke axes"
+     },
+     {
+      "naam": "Choti",
+      "card": "naap.bindu",
+      "par": "Graph ke axes",
+      "saath": "C₃ ki curve",
+      "kahan": 4
+     }
+    ]
+   },
+   "gati_aur": {
+    "c3": {
+     "naam": "C₃ paudhe ka kaam garmi ke saath",
+     "points": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       10,
+       0.5
+      ]
+     ],
+     "srot": "shakl"
+    },
+    "c4": {
+     "naam": "C₄ paudhe ka kaam garmi ke saath",
+     "points": [
+      [
+       0,
+       0.5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       8.5
+      ],
+      [
+       8,
+       7
+      ],
+      [
+       10,
+       3
+      ]
+     ],
+     "srot": "shakl"
+    }
+   },
+   "kiska": {
+    "C₃ ki curve": "c3",
+    "C₄ ki curve": "c4",
+    "Choti": "c3"
+   },
+   "gehra": {
+    "h11-10-4a.k1.k1": {
+     "pehle": "Jad ka kheencha lagbhag saara paani transpiration mein udta hai; sugar aur growth mein bahut chhota hissa lagta hai.",
+     "q": "Jad jitna paani kheenchti hai, uska kitna hissa sugar banane aur badhne mein lagta hai?",
+     "baat": "Jad ka kheencha lagbhag saara paani transpiration mein bhaap ban kar udta hai; sugar aur growth mein sau mein ek se bhi kam hissa lagta hai.",
+     "aur": {
+      "q": "Jo paani kaam nahi aata, woh itna zyada bhaap ban kar kyun nikal jaata hai?",
+      "a": "CO₂ andar aane ke liye stomata khule rehne chahiye. Jo pore CO₂ ko andar aane deta hai, wahi bhaap ko bahar jaane deta hai. Bhaap ka farq CO₂ ke farq se kai guna bada hai, isliye har CO₂ molecule ke badle sau se zyada paani molecules nikalte hain.",
+      "tal": "ek pore, do raaste"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Water Balance of Plants",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k1.g1": {
+     "pehle": "Sau hisson mein ek se bhi kam reaction mein lagta hai; aadha paani ho tab bhi reaction wala hissa poora mil jaata hai.",
+     "lagta": "Kitaab khud kehti hai ki paani light reaction ka reactant hai, aur PS II par paani toot kar O₂ aur electrons deta hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k1.n1": {
+     "pehle": "Paani light reaction ka reactant hai, par plant ka bahut chhota hissa hi reaction mein lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k1.n2": {
+     "pehle": "Agar sugar ke liye paani bacha hai, to water stress photosynthesis ko kaise kam karta hai? Jawab agli films mein: stomata aur wilting.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.k1": {
+     "pehle": "Bahar ki sookhi hawa mein bhaap kam hai, isliye geeli cell walls se bhaap lagaataar bahar failti hai.",
+     "q": "Patti tak pahunchne wala lagbhag saara paani bhaap ban kar kyun ud jaata hai?",
+     "baat": "Patti ke andar ki hawa geeli cell walls se bhaap se lagbhag bhari rehti hai, bahar ki sookhi hawa mein bhaap kam; khule stomata se bhaap lagaataar bahar failti hai.",
+     "aur": {
+      "q": "Bhaap bina kisi dhakke ke bahar kaise chali jaati hai?",
+      "a": "Bhaap ke molecules bina ruke idhar-udhar bhaagte hain. Jahan molecules zyada hain, wahan se bahar jaane wale laut kar aane walon se zyada hote hain: yahi diffusion hai. Hawa patti ke paas ki geeli parat hata de to farq aur badhta hai, aur bhaap aur tez nikalti hai.",
+      "tal": "diffusion, concentration ka farq"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Water Balance of Plants",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.k2": {
+     "pehle": "Patti se udta paani nalliyon ke paani ko upar kheenchta hai; bhaap banne mein garmi lagti hai, isliye patti thandi rehti hai.",
+     "q": "Patti se bhaap udne se jad ka paani upar kaise aata hai aur patti thandi kaise rehti hai?",
+     "baat": "Patti se udta paani xylem ki nalliyon ke paani ko upar kheenchta hai; paani ko bhaap banne mein garmi lagti hai, jo patti se li jaati hai, isliye patti thandi rehti hai.",
+     "aur": {
+      "q": "Itni lambi patli paani ki dhaar kheenchne par toot kyun nahi jaati?",
+      "a": "Paani ke molecules hydrogen bonds se ek-doosre ko pakde rehte hain (cohesion) aur xylem ki deewar se bhi chipakte hain (adhesion). Patti ki cell walls se paani udta hai to wahan kheench (tension) banti hai, aur judi hui poori dhaar upar khinchti hai.",
+      "tal": "hydrogen bond, cohesion-tension"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Water Transport through the Xylem",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.g1": {
+     "pehle": "Ek hi stomatal pore band karo: CO₂ ka aana aur bhaap ka jaana dono ek saath ruk jaate hain.",
+     "lagta": "CO₂ aur paani bilkul alag cheezein hain, ek andar aati hai, doosri bahar jaati hai; alag kaam ke liye alag raasta maanna sahaj lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.g2": {
+     "pehle": "Sau boondon mein lagbhag saari bhaap ban kar udti hain; ek se bhi kam sugar aur growth mein.",
+     "lagta": "Photosynthesis ke sameekaran mein paani reactant hai, aur paudha paani peekar hi badhta dikhta hai; dono baatein sach hain.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.n1": {
+     "pehle": "Transpiration: patti se paani ka bhaap ban kar stomata se udna. CO₂ andar aur bhaap bahar ek hi pore se.",
+     "kya": "Transpiration: paudhe ke upari hisson se paani ka bhaap ban kar zyadatar patti ke stomata se udna; thoda cuticle aur tane ke lenticels se bhi. CO₂ andar aur bhaap bahar ek hi pore se.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.n2": {
+     "pehle": "Mitti → jad → tane ki xylem → patti ki geeli cell walls → bhaap → stomatal pore → bahar ki hawa.",
+     "faisla": "sahi"
+    },
+    "h11-10-4a.k2.n3": {
+     "pehle": "Transpiration ke do faayde poochhe jaate hain: paani ko upar kheenchna aur patti ko thanda rakhna.",
+     "kya": "(exam) Transpiration ke mukhya faayde poochhe jaate hain: paani aur minerals ko upar kheenchna, cells ka turgor banaye rakhna, aur patti ko thanda rakhna.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "34db03b77a6c0cb9",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "Thermometer",
+      "kism": "kyun",
+      "q": "Choti ke baad garmi badhne par kaam kyun girne lagta hai?",
+      "a": "Zyada garmi enzymes ki shakal bigaad deti hai. Shakal bigdi to enzyme apna kaam theek se nahi kar paata.",
+      "q_en": "Why does the work start falling when heat rises past the peak?",
+      "a_en": "Too much heat spoils the shape of enzymes. Once its shape is spoilt, an enzyme cannot do its work properly.",
+      "srot": "NCERT Class 11 Biology, Ch 9 Biomolecules"
+     },
+     {
+      "n": 3,
+      "cheez": "Paudha",
+      "kism": "kahan_se",
+      "q": "Paudhe mein photosynthesis kin hisson mein hoti hai?",
+      "a": "Sirf hare hisson mein, zyadatar pattiyon mein. Wahan mesophyll cells ke chloroplasts CO₂ fix karte hain.",
+      "q_en": "In which parts of the plant does photosynthesis happen?",
+      "a_en": "Only in the green parts, mainly the leaves. There the chloroplasts of the mesophyll cells fix CO₂.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 4,
+      "cheez": "Patti ka thermometer",
+      "kism": "kya",
+      "q": "Patti ke thermometer par C₄ wale paudhe kaun hote hain?",
+      "a": "C₄ kuch tropical paudhe hain. Inme mesophyll mein CO₂ fixation ka pehla product 4-carbon compound hota hai.",
+      "q_en": "Which plants are the C₄ ones on the leaf thermometer?",
+      "a_en": "C₄ are some tropical plants. In them the first product of CO₂ fixation in the mesophyll is a 4-carbon compound.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 5,
+      "cheez": "Paani",
+      "kism": "kyun",
+      "q": "Tapti garmi mein paudhe ka paani kam kyun padne lagta hai?",
+      "a": "Garmi mein mitti sookhti hai aur patti se paani tezi se bhaap banta hai. Jad utna paani wapas nahi de paati.",
+      "q_en": "Why does a plant start running short of water in scorching heat?",
+      "a_en": "In heat the soil dries and water turns to vapour fast from the leaf. The root cannot give back that much water.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 7,
+      "cheez": "Electron",
+      "kism": "kahan_gaya",
+      "q": "Paani tootne se nikla electron aage kahan jaata hai?",
+      "a": "Electron PS II ko milta hai. Wahan se PS I hote hue aakhir NADP⁺ tak jaakar NADPH banata hai.",
+      "q_en": "Where does the electron from split water go next?",
+      "a_en": "The electron goes to PS II. From there it passes through PS I and finally reaches NADP⁺, forming NADPH.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 8,
+      "cheez": "O₂",
+      "kism": "kahan_gaya",
+      "q": "Patti se nikli O₂ aakhir jaati kahan hai?",
+      "a": "O₂ patti ke chhote chhedon se bahar hawa mein jaati hai. Jeev saans mein isi O₂ ko lete hain.",
+      "q_en": "Where does the O₂ given out by the leaf finally go?",
+      "a_en": "O₂ goes out into the air through the leaf's small pores. Living things take in this O₂ when they breathe.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 12,
+      "cheez": "Jad",
+      "kism": "kya",
+      "q": "Jad ka kaunsa hissa mitti se paani sokhta hai?",
+      "a": "Mitti se jude jad ke cells paani sokhte hain. Phir yeh paani xylem se upar jaata hai.",
+      "q_en": "Which part of the root takes up water from the soil?",
+      "a_en": "The root cells in contact with the soil take up water. This water then goes up through the xylem.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 12,
+      "cheez": "Baalti",
+      "kism": "kahan_gaya",
+      "q": "Baalti ke paani ka zyadatar hissa aakhir kahan jaata hai?",
+      "a": "Zyadatar paani paudhe ke upari hisson, khaas kar pattiyon se, bhaap bankar hawa mein ud jaata hai. Ise transpiration kehte hain.",
+      "q_en": "Where does most of the bucket's water finally go?",
+      "a_en": "Most water goes off into the air as vapour from the plant's aerial parts, mainly the leaves. This is called transpiration.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 13,
+      "cheez": "Sugar",
+      "kism": "kya",
+      "q": "Sugar banane mein paani ka kya kaam hai?",
+      "a": "Light reaction mein paani toot kar electron deta hai. Ye electron NADPH banate hain, jo Calvin cycle mein sugar banane mein lagta hai.",
+      "q_en": "What is water's work in making sugar?",
+      "a_en": "In the light reaction water splits and gives electrons. These electrons form NADPH, which is used in the Calvin cycle to make sugar.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 22,
+      "cheez": "Nalliyan",
+      "kism": "kya",
+      "q": "Tane ki ye patli nalliyan kya hain?",
+      "a": "Ye xylem ki nalliyan hain. Inme jad se paani aur usme ghule minerals pattiyon tak upar jaate hain.",
+      "q_en": "What are these thin tubes in the stem?",
+      "a_en": "These are xylem tubes. Through them water and the minerals dissolved in it go up from the root to the leaves.",
+      "srot": "NCERT Class 11 Biology, Ch 6 Anatomy of Flowering Plants"
+     },
+     {
+      "n": 22,
+      "cheez": "Gamle ka paudha",
+      "kism": "agar_na",
+      "q": "Gamle ke paudhe ki mitti sookh jaaye to kya hoga?",
+      "a": "Jad ko kheenchne ke liye paani kam milega. Tab pattiyon tak kam paani pahunchega aur ve murjha sakti hain.",
+      "q_en": "What happens if the potted plant's soil dries up?",
+      "a_en": "The root will get less water to draw. Then less water reaches the leaves and they can wilt.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 23,
+      "cheez": "Guard cells",
+      "kism": "kya",
+      "q": "Guard cells ka kaam kya hai?",
+      "a": "Guard cells beech ke chhed ko kholte aur band karte hain. Paani se phoolein to chhed khulta hai, pichkein to band hota hai.",
+      "q_en": "What is the work of guard cells?",
+      "a_en": "Guard cells open and close the pore between them. When swollen with water the pore opens; when shrunken it closes.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 26,
+      "cheez": "Stomatal pore",
+      "kism": "farak",
+      "q": "Stomatal pore aur guard cells mein kya farak hai?",
+      "a": "Stomatal pore beech ka khaali chhed hai. Guard cells uske dono taraf ke do cells hain jo use khol-band karte hain.",
+      "q_en": "How is the stomatal pore different from the guard cells?",
+      "a_en": "The stomatal pore is the empty hole in the middle. The guard cells are the two cells on its sides that open and close it.",
+      "srot": "NCERT Class 11 Biology, Ch 6 Anatomy of Flowering Plants"
+     },
+     {
+      "n": 27,
+      "cheez": "Cell deewar",
+      "kism": "kya",
+      "q": "Patti ki cell deewar cell ke liye kya karti hai?",
+      "a": "Cell deewar paudhe ke cell ko majboot dhaancha aur sahara deti hai. Ye zyadatar cellulose ki bani hoti hai.",
+      "q_en": "What does the leaf's cell wall do for the cell?",
+      "a_en": "The cell wall gives the plant cell a strong frame and support. It is made mostly of cellulose.",
+      "srot": "NCERT Class 9 Science, Ch 5 The Fundamental Unit of Life"
+     },
+     {
+      "n": 28,
+      "cheez": "Bhaap",
+      "kism": "kahan_se",
+      "q": "Geeli deewar ka paani bhaap kaise ban jaata hai?",
+      "a": "Garmi paani ke kuch molecules ko itni urja deti hai ki ve hawa mein chale jaate hain. Ise evaporation kehte hain.",
+      "q_en": "How does water on the wet wall become vapour?",
+      "a_en": "Heat gives some water molecules enough energy to go off into the air. This is called evaporation.",
+      "srot": "NCERT Class 9 Science, Ch 1 Matter in Our Surroundings"
+     },
+     {
+      "n": 29,
+      "cheez": "Bhaap",
+      "kism": "agar_na",
+      "q": "Bahar ki hawa bhi geeli ho to bhaap ka kya hoga?",
+      "a": "Tab bhaap dheere udegi. Sookhi hawa mein bhaap tez udti hai, geeli hawa mein evaporation kam hota hai.",
+      "q_en": "What happens to the vapour if the outside air is also moist?",
+      "a_en": "Then the vapour goes out slowly. Vapour leaves fast into dry air; in moist air evaporation is less.",
+      "srot": "NCERT Class 9 Science, Ch 1 Matter in Our Surroundings"
+     },
+     {
+      "n": 30,
+      "cheez": "Paudha",
+      "kism": "kahan_se",
+      "q": "Kya paudha pattiyon ke alawa bhi paani bhaap banata hai?",
+      "a": "Haan, transpiration paudhe ke hawa mein khule hisson se hota hai. Par zyadatar paani pattiyon ke stomata se udta hai.",
+      "q_en": "Does the plant turn water to vapour from parts other than leaves?",
+      "a_en": "Yes, transpiration happens from the plant's parts open to the air. But most water leaves through the stomata of the leaves.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 31,
+      "cheez": "Roshni",
+      "kism": "agar_na",
+      "q": "Roshni tez ho to transpiration par kya asar padega?",
+      "a": "Transpiration badhta hai. Roshni mein stomata khulte hain aur patti garam hoti hai, isliye zyada bhaap udti hai.",
+      "q_en": "What effect does bright light have on transpiration?",
+      "a_en": "Transpiration rises. In light the stomata open and the leaf warms, so more vapour leaves.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 33,
+      "cheez": "CO₂",
+      "kism": "kyun_nahi",
+      "q": "CO₂ patti ki sateh se seedhe andar kyun nahi aa jaati?",
+      "a": "Patti ki sateh par mom jaisi cuticle parat hoti hai. Ye gas aur paani dono ko bahut kam guzarne deti hai.",
+      "q_en": "Why does CO₂ not come straight in through the leaf surface?",
+      "a_en": "The leaf surface has a waxy cuticle layer. It lets very little gas or water pass.",
+      "srot": "NCERT Class 11 Biology, Ch 6 Anatomy of Flowering Plants"
+     },
+     {
+      "n": 35,
+      "cheez": "Guard cells",
+      "kism": "kyun_nahi",
+      "q": "Guard cells bhaap ko rok kar CO₂ ko andar kyun nahi aane dete?",
+      "a": "Khula chhed ek raasta hai, chhanni nahi. Jo gas ya bhaap wahan pahunche, woh dono taraf guzar sakti hai.",
+      "q_en": "Why do guard cells not stop vapour while letting CO₂ in?",
+      "a_en": "An open pore is a passage, not a sieve. Any gas or vapour that reaches it can pass either way.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 37,
+      "cheez": "Thermometer",
+      "kism": "agar_na",
+      "q": "Transpiration ruk jaaye to tez dhoop mein patti ka kya hoga?",
+      "a": "Patti zyada garam ho jaayegi. Paani ko bhaap banne mein garmi lagti hai; bhaap na bane to woh garmi patti mein rehti hai.",
+      "q_en": "What happens to the leaf in strong sun if transpiration stops?",
+      "a_en": "The leaf gets hotter. Turning water to vapour takes heat; with no vapour that heat stays in the leaf.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "Yeh pichhli film ki yaad hai; tez aur chhoti, koi naya naap nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "garmi",
+       "cheez": "Thermometer",
+       "kriya": "bharna-khaali",
+       "dikhe": "thermometer ka paara chadhe",
+       "tak": "thermometer ka garam nishaan"
+      },
+      {
+       "shabd": "enzymes",
+       "cheez": "Enzymes",
+       "kriya": "ghoomna",
+       "dikhe": "stroma ke enzymes tez hilne lagein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [
+      "Abhi ek hi paudhe ki curve; doosri agli line mein."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "garmi badhe",
+       "cheez": "C₃ ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve upar chadhti bane",
+       "tak": "4",
+       "chuna": "shakl ki choti yahan"
+      },
+      {
+       "shabd": "choti",
+       "cheez": "Choti",
+       "kriya": "chamakna",
+       "dikhe": "choti ka bindu chamke"
+      },
+      {
+       "shabd": "girne",
+       "cheez": "C₃ ki curve",
+       "kriya": "dikhna",
+       "dikhe": "curve choti ke baad neeche utre",
+       "tak": "10"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "har paudhe",
+       "cheez": "C₄ ki curve",
+       "kriya": "dikhna",
+       "dikhe": "usi graph par doosri curve bane, choti doosri jagah",
+       "tak": "10"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "Dono curves ek hi axes aur ek hi zero par; farq sirf choti ki jagah ka."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "C₄",
+       "cheez": "C₄ ki curve",
+       "kriya": "chamakna",
+       "dikhe": "C₄ ki curve aur choti garam taraf chamke"
+      },
+      {
+       "shabd": "C₃",
+       "cheez": "C₃ ki curve",
+       "kriya": "chamakna",
+       "dikhe": "C₃ ki choti thandi taraf, neeche chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tapti garmi",
+       "cheez": "Roshni",
+       "kriya": "chamakna",
+       "dikhe": "paudhe par tez dhoop, garam lehrein"
+      },
+      {
+       "shabd": "paani bhi kam",
+       "cheez": "Baalti",
+       "kriya": "bharna-khaali",
+       "dikhe": "baalti ka paani ghat kar khatam",
+       "tak": "khaali baalti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Kaunsa raasta, abhi nahi batana; sirf shaakhon wala teer aur sawaal."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kis raaste",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "jad se dhaar patti tak, aage shaakhon wala teer aur '?'",
+       "tak": "Patti",
+       "se": "Jad"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "toot kar",
+       "cheez": "Paani",
+       "kriya": "tootna",
+       "dikhe": "PS II ke paas paani ke molecule toot-te"
+      },
+      {
+       "shabd": "electron",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "nikle electron PS II mein jaayein",
+       "tak": "PS II"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {
+      "isi": "PS II ke paas toot-ta paani"
+     },
+     "pal": [
+      {
+       "shabd": "O₂",
+       "cheez": "O₂",
+       "kriya": "aana-jaana",
+       "dikhe": "O₂ ka bulbula bane aur bahar nikle",
+       "tak": "patti ke bahar"
+      },
+      {
+       "shabd": "isi paani",
+       "cheez": "Paani",
+       "kriya": "chamakna",
+       "dikhe": "O₂ se toote paani tak teer chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [
+      "Yeh soch abhi toot-ti nahi; line 13-14 ke baad samajh aata hai ki galat hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "jawab seedha",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein seedha teer: paani → kaam"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "todne ke liye paani kam",
+       "cheez": "Paani",
+       "kriya": "ginna",
+       "dikhe": "soch ke badal mein paani ke molecule ghatein",
+       "tak": "2 molecule",
+       "chuna": "pehle se saaf kam"
+      },
+      {
+       "shabd": "kaam bhi kam",
+       "cheez": "Electron",
+       "kriya": "aana-jaana",
+       "dikhe": "electron ki dhaar patli ho",
+       "tak": "PS II"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ajeeb-si sachchai",
+       "cheez": "Paudha",
+       "kriya": "chamakna",
+       "dikhe": "poora paudha saamne, upar '!'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [
+      "Yeh jad ka kheencha saara paani hai, sirf patti ka nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kheenchti",
+       "cheez": "Jad",
+       "kriya": "aana-jaana",
+       "dikhe": "mitti ka paani jad mein chadhe",
+       "tak": "Jad",
+       "se": "Mitti"
+      },
+      {
+       "shabd": "sau hisson",
+       "cheez": "Boondein",
+       "kriya": "ginna",
+       "dikhe": "vo paani sau boondon mein bante",
+       "tak": "100 boondein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "\"Ek bhi nahi\": sugar aur badhne mein sau mein ek se bhi kam lagta hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek hissa",
+       "cheez": "Boondein",
+       "kriya": "chamakna",
+       "dikhe": "sau mein se ek boond hari chamke"
+      },
+      {
+       "shabd": "nahi lagta",
+       "cheez": "Boondein",
+       "kriya": "aana-jaana",
+       "dikhe": "hari boond ka bhi sirf tukda sugar tak pahunche, baaki bhaap bane",
+       "tak": "Sugar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "thoda kam",
+       "cheez": "Boondein",
+       "kriya": "ginna",
+       "dikhe": "neeli boondon mein se kuch hat jaayein",
+       "tak": "70 boondein",
+       "chuna": "kami saaf, par bahut bachein"
+      },
+      {
+       "shabd": "seedhi kami kam",
+       "cheez": "Sugar",
+       "kriya": "chamakna",
+       "dikhe": "sugar wali boond phir bhi poori, ✓"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bacha rehta",
+       "cheez": "Boondein",
+       "kriya": "chamakna",
+       "dikhe": "patti mein sugar wali boond bachi chamke"
+      },
+      {
+       "shabd": "rokti kaise",
+       "cheez": "Sugar",
+       "kriya": "aana-jaana",
+       "dikhe": "sugar banne chale aur beech mein ruk kar laute",
+       "tak": "Patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "teen padaav",
+       "cheez": "Paudha",
+       "kriya": "dikhna",
+       "dikhe": "paudhe par teen nishaan: paani ka safar, darwaza, patti ki shakal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "jaata kahan",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "pehle nishaan par dhaar patti tak jaaye, aage '?'",
+       "tak": "Patti",
+       "se": "Jad"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bachaati",
+       "cheez": "Guard cells",
+       "kriya": "chamakna",
+       "dikhe": "doosra nishaan: patti ka darwaza chamke, '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [
+      "Keemat kya hai, abhi nahi batana."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "keemat",
+       "cheez": "CO₂",
+       "kriya": "dikhna",
+       "dikhe": "darwaze ke bahar CO₂ ke moti, upar '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "shakal",
+       "cheez": "Gamle ka paudha",
+       "kriya": "chamakna",
+       "dikhe": "teesra nishaan: patti ki shakal chamke"
+      },
+      {
+       "shabd": "andar ke kaam",
+       "cheez": "Enzymes",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier patti ke andar ghoome, '?' khula rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poora safar",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "camera ek boond ke saath mitti se chale",
+       "tak": "Jad",
+       "se": "Mitti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kheenchti",
+       "cheez": "Jad",
+       "kriya": "aana-jaana",
+       "dikhe": "mitti se paani jad mein",
+       "tak": "Jad",
+       "se": "Mitti"
+      },
+      {
+       "shabd": "patli nalliyon",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "paani tane ki nalliyon mein upar chadhe",
+       "tak": "Patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "guard cells",
+       "cheez": "Guard cells",
+       "kriya": "dikhna",
+       "dikhe": "patti ki sateh par do rajma jaise guard cells"
+      },
+      {
+       "shabd": "stomatal pore",
+       "cheez": "Stomatal pore",
+       "kriya": "chamakna",
+       "dikhe": "beech ka chhed chamke, label: stomatal pore"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "darwaza",
+       "cheez": "Stomatal pore",
+       "kriya": "dikhna",
+       "dikhe": "label: patti ka darwaza"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {
+      "isi": "stomatal pore, patti ka darwaza"
+     },
+     "pal": [
+      {
+       "shabd": "CO₂",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ ke moti pore se andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      },
+      {
+       "shabd": "O₂",
+       "cheez": "O₂",
+       "kriya": "aana-jaana",
+       "dikhe": "O₂ ke moti pore se bahar",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {
+      "isi": "stomatal pore, patti ka darwaza"
+     },
+     "pal": [
+      {
+       "shabd": "chupchaap",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "halki bhaap pore se bahar",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "geeli",
+       "cheez": "Cell deewar",
+       "kriya": "chamakna",
+       "dikhe": "cells ki deewaron par paani ki patli parat chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bhaap",
+       "cheez": "Paani",
+       "kriya": "roop badalna",
+       "dikhe": "deewar ka paani bhaap ban kar uthe",
+       "tak": "Bhaap"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khule darwaze",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "bhaap andar se pore ke raaste bahar",
+       "tak": "bahar ki sookhi hawa",
+       "se": "patti ke andar"
+      },
+      {
+       "shabd": "ud jaati",
+       "cheez": "Bhaap",
+       "kriya": "failna",
+       "dikhe": "bahar hawa mein bhaap fail kar ojhal"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "transpiration",
+       "cheez": "Bhaap",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: TRANSPIRATION; bhaap nikalti rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [
+      "\"Lagbhag saara\": sau mein ek se bhi kam bachta hai (line 12-13 wali ginti)."
+     ],
+     "kise": {
+      "isi": "transpiration"
+     },
+     "pal": [
+      {
+       "shabd": "jitna paani",
+       "cheez": "Boondein",
+       "kriya": "ginna",
+       "dikhe": "jad se sau boondein patti tak aayein",
+       "tak": "100 boondein",
+       "chuna": "line 12 ke sau hisse"
+      },
+      {
+       "shabd": "saara",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "lagbhag saari boondein bhaap ban kar udein",
+       "tak": "bahar ki hawa",
+       "se": "Patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "udne kyun",
+       "cheez": "Guard cells",
+       "kriya": "khulna-band",
+       "dikhe": "bhaap nikle, guard cells band hone ko hilein aur phir khule rahein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "darwaza khule bina",
+       "cheez": "Guard cells",
+       "kriya": "khulna-band",
+       "dikhe": "guard cells band, pore band"
+      },
+      {
+       "shabd": "aa hi nahi",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ pore tak aaye aur band pore se laute",
+       "tak": "Stomatal pore",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {
+      "usi": "wahi stomatal pore jisse CO₂ andar aati hai"
+     },
+     "pal": [
+      {
+       "shabd": "CO₂ andar",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ pore se andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      },
+      {
+       "shabd": "bhaap bahar",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "usi pore se bhaap bahar",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kholo",
+       "cheez": "Guard cells",
+       "kriya": "khulna-band",
+       "dikhe": "guard cells khulein, pore khule"
+      },
+      {
+       "shabd": "doosre",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "khulte hi bhaap bhi nikle",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "faayda",
+       "cheez": "Bhaap",
+       "kriya": "chamakna",
+       "dikhe": "pattiyon se udti bhaap par '+' chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {
+      "yahi": "transpiration mein udta paani"
+     },
+     "pal": [
+      {
+       "shabd": "upar kheenchta",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "upar bhaap ude aur neeche se dhaar upar khinche",
+       "tak": "Patti",
+       "se": "Jad"
+      },
+      {
+       "shabd": "thanda",
+       "cheez": "Patti ka thermometer",
+       "kriya": "bharna-khaali",
+       "dikhe": "kone mein patti ke thermometer ka paara utre",
+       "tak": "beech ka nishaan",
+       "chuna": "thandak dikhe, thand nahi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pakki",
+       "cheez": "Stomatal pore",
+       "kriya": "chamakna",
+       "dikhe": "pore par roshni ka ghera"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [],
+     "kise": {
+      "dono": "CO₂ ka andar aana aur bhaap ka bahar udna"
+     },
+     "pal": [
+      {
+       "shabd": "CO₂",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ pore se andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      },
+      {
+       "shabd": "paani",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "bhaap usi pore se bahar",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      },
+      {
+       "shabd": "ek hi darwaze",
+       "cheez": "Stomatal pore",
+       "kriya": "chamakna",
+       "dikhe": "dono teer ek hi pore par, label: ek hi darwaza"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-4b": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-4b",
+   "baatein": [
+    {
+     "point": "11.10.4-k3",
+     "shart": "Water stress tab jab paudhe ko zaroorat se kam paani mile; asar do raaston se: band stomata (CO₂ kam) aur wilting (surface area aur metabolic activity kam).",
+     "kyun": [
+      {
+       "n": 18,
+       "baat": "Paani se phool kar guard cells alag hote hain to pore khulta hai; paani jaate hi woh paas aakar pore band karte hain."
+      },
+      {
+       "n": 29,
+       "baat": "Bhari cell ki pressure deewar ko taane rakhti hai; paani ghatne par pressure girta hai aur patti ko sahaara nahi milta."
+      },
+      {
+       "n": 38,
+       "baat": "Enzymes aur molecules paani mein ghul kar hi milte hain; paani kam ho to woh kam milte hain aur reactions dheemi."
+      }
+     ],
+     "galat": [
+      {
+       "n": 5,
+       "soch": "Paani kam hone se light reaction ka kachcha maal kam padta hai, isliye photosynthesis rukti hai.",
+       "sach": "Reaction ka paani bahut chhota hissa hai; stomata band hote hi CO₂ ka meter girta hai, jabki paani abhi bacha hai."
+      },
+      {
+       "n": 22,
+       "soch": "Bahar CO₂ zyada ho to patti ko CO₂ mil hi jaayegi.",
+       "sach": "Band pore ke bahar moti bhare hain, par andar bas ek-aadh pahunchta hai."
+      },
+      {
+       "n": 10,
+       "soch": "Water stress matlab paudhe ka koi tanaav ya bimaari.",
+       "sach": "Yahan stress sirf paani ki kami ka dabaav hai; paani do, haal badal jaata hai."
+      }
+     ],
+     "khel": {
+      "chaal": "rok kar dekho",
+      "lakshya": "Sookhe gamle ke paudhe ko bachao, aur dekho sugar banna kahan ruka.",
+      "badle": "mitti ka paani aur stomata ka khulna-band",
+      "sahi": "paani ghatne par stomata band karte hi bhaap rukti hai aur CO₂ ka meter girta hai; patti latakti hai to roshni kam padti hai",
+      "galtiyan": [
+       {
+        "kare": "paani kam kar ke stomata khule chhodta hai",
+        "dikhe": "bhaap udti rehti hai, cells pichak jaate hain, patti latak jaati hai",
+        "wajah": "khule pore se bacha paani bhi ud jaata hai"
+       },
+       {
+        "kare": "stomata band kar ke sochta hai sugar ab bhi utni hi banegi",
+        "dikhe": "CO₂ ka meter neeche, sugar ki dhaar patli",
+        "wajah": "band darwaza CO₂ ka bhi raasta tha"
+       }
+      ],
+      "phir": "ab paani bhara hai par stomata zabardasti band: kya sugar banegi?",
+      "ganit": {
+       "nahi": "is baat ka koi graph ya formula book mein nahi diya"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Water stress photosynthesis ko do raaston se ghataata hai: stomata band hone se CO₂ availability kam, aur wilting se leaf surface area aur metabolic activity kam."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Upar water stress; baayein shaakh: band stomata → CO₂ kam; daayein shaakh: wilt → surface area, metabolic activity kam; dono neeche photosynthesis kam."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Paani reactant hai to kya uski kami seedhe reaction rokti hai? Nahi, asar zyada plant ke zariye aata hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: 'water stress se reactant kam' likhna. Book ka jawab: stomata close, CO₂ kam; leaves wilt, surface area aur metabolic activity kam."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Do shaakhon ka chitra": [
+     {
+      "naam": "Water stress dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Water stress",
+       "neeche": "paani zaroorat se kam"
+      }
+     },
+     {
+      "naam": "Band stomata dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Band stomata",
+       "neeche": "CO₂ kam"
+      }
+     },
+     {
+      "naam": "Wilt dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Wilt",
+       "neeche": "sateh aur metabolic activity kam"
+      }
+     },
+     {
+      "naam": "Photosynthesis kam dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Photosynthesis kam",
+       "neeche": ""
+      }
+     }
+    ]
+   },
+   "gehra": {
+    "h11-10-4b.k3.k1": {
+     "pehle": "Paani se phool kar guard cells alag hote hain to pore khulta hai; paani jaate hi woh paas aakar pore band karte hain.",
+     "q": "Paani ki kami mein do guard cells ke beech ka chhed kaise band hota hai?",
+     "baat": "Paani se phool kar guard cells mud kar alag hote hain to pore khulta hai; paani jaate hi woh dheele aur seedhe hokar paas aate hain aur pore band hota hai.",
+     "aur": {
+      "q": "Phoolne par guard cells kamaan ki tarah tedhe hokar ek-doosre se door kyun hote hain?",
+      "a": "Guard cell ki deewar har jagah ek jaisi nahi: cellulose ke fibers use gol lapete rehte hain, isliye woh mota nahi, lamba hota hai. Dono cells siron par jude hain, to lambe hote hue kamaan ki tarah bahar tedhe hote hain aur beech mein pore khulta hai.",
+      "tal": "deewar ki banawat, cellulose fibers"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Stomatal Biology",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.k2": {
+     "pehle": "Bhari cell ki pressure deewar ko taane rakhti hai; paani ghatne par pressure girta hai aur patti ko sahaara nahi milta.",
+     "q": "Paani ghatne par patti dheeli hokar latak kyun jaati hai?",
+     "baat": "Paani se bhari cell andar se deewar par pressure (turgor) deti hai jo patti ko taane rakhta hai; paani ghatne par yeh pressure girta hai aur patti ko sahaara nahi milta.",
+     "aur": {
+      "q": "Cell ke andar yeh pressure banta kaise hai?",
+      "a": "Cell sap mein ghule padarth bahar se zyada hain, isliye osmosis se paani andar aata hai. Cell phoolti hai, par mazboot deewar rokti hai aur ulta dabaati hai: yahi turgor hai. Paani kam mile to andar kam aata hai, sap ghat'ta hai, deewar par dabaav chhoot jaata hai.",
+      "tal": "osmosis, turgor pressure"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Water and Plant Cells",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.k3": {
+     "pehle": "Enzymes aur molecules paani mein ghul kar hi milte hain; paani kam ho to woh kam milte hain aur reactions dheemi.",
+     "q": "Paani kam hone par patti ki cells ke andar ke kaam dheeme kyun pad jaate hain?",
+     "baat": "Cell ka paani ghate to andar ke ions aur padarth gaadhe ho jaate hain aur cell sikudti hai; enzymes ke kaam ki haalat bigadti hai, isliye metabolic activity dheemi padti hai.",
+     "aur": {
+      "q": "Gaadhe ions enzyme ka kaam kyun bigaadte hain?",
+      "a": "Enzyme ek protein hai jiska shape paani ke saath bane hydrogen bonds aur uske charges ke aapas ke kheench se tikta hai. Ions bahut badhen to yeh charges wala kheench badal jaata hai, shape aur active site thodi badalti hai, aur substrate theek se nahi baithta.",
+      "tal": "protein ka shape, charges"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Abiotic Stress",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.g1": {
+     "pehle": "Reaction ka paani bahut chhota hissa hai; stomata band hote hi CO₂ ka meter girta hai, jabki paani abhi bacha hai.",
+     "lagta": "Paani sach mein light reaction mein toot'ta hai, aur kitaab use reactant kehti hai; kachcha maal kam to kaam kam, yeh roz ki baat hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.g2": {
+     "pehle": "Band pore ke bahar moti bhare hain, par andar bas ek-aadh pahunchta hai.",
+     "lagta": "Hawa mein CO₂ hamesha rehti hai aur patti usi hawa mein hai; bahar CO₂ badhane se khule stomata wali patti ko sach mein zyada milti hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.g3": {
+     "pehle": "Yahan stress sirf paani ki kami ka dabaav hai; paani do, haal badal jaata hai.",
+     "lagta": "Roz ki bolchaal mein stress ka matlab tanaav ya bimaari hai, aur sookha paudha beemar jaisa hi dikhta hai.",
+     "sach": "Yahan stress sirf paani ki kami ki haalat hai; kami thodi der ki ho aur jaldi paani mile, to paudha phir theek ho jaata hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.n1": {
+     "pehle": "Water stress photosynthesis ko do raaston se ghataata hai: stomata band hone se CO₂ availability kam, aur wilting se leaf surface area aur metabolic activity kam.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.n2": {
+     "pehle": "Upar water stress; baayein shaakh: band stomata → CO₂ kam; daayein shaakh: wilt → surface area, metabolic activity kam; dono neeche photosynthesis kam.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.n3": {
+     "pehle": "Paani reactant hai to kya uski kami seedhe reaction rokti hai? Nahi, asar zyada plant ke zariye aata hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4b.k3.n4": {
+     "pehle": "Jaal: 'water stress se reactant kam' likhna. Book ka jawab: stomata close, CO₂ kam; leaves wilt, surface area aur metabolic activity kam.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "6d8246c5552ac1f7",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "Paani",
+      "kism": "kahan_gaya",
+      "q": "Light reaction mein kharch hua paani kya ban jaata hai?",
+      "a": "Paani toot kar O₂, protons aur electron banta hai. Electron PS II ko milte hain aur O₂ bahar jaati hai.",
+      "q_en": "What does the water used in the light reaction become?",
+      "a_en": "Water splits into O₂, protons and electrons. The electrons go to PS II and the O₂ goes out.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 4,
+      "cheez": "Roshni",
+      "kism": "farak",
+      "q": "Kya roshni bhi paani jaisa reactant hai?",
+      "a": "Nahi, roshni urja deti hai, kachcha maal nahi banti. Pigments us urja ko pakadte hain, jabki paani khud toot kar badalta hai.",
+      "q_en": "Is light also a reactant like water?",
+      "a_en": "No, light gives energy; it does not become raw material. Pigments catch that energy, while water itself splits and changes.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 5,
+      "cheez": "O₂",
+      "kism": "agar_na",
+      "q": "Photosynthesis dheemi ho to kya O₂ banna bhi kam hoga?",
+      "a": "Haan. O₂ isi kaam mein paani tootne se banti hai, to kaam dheema hua to O₂ bhi kam nikalti hai.",
+      "q_en": "If photosynthesis slows, will less O₂ be made too?",
+      "a_en": "Yes. O₂ is made by water splitting in this very work, so when the work slows less O₂ comes out.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 6,
+      "cheez": "Paudha",
+      "kism": "kya",
+      "q": "Paudhe ke liye paani aur kis kaam aata hai?",
+      "a": "Jad se aaya paani paudhe mein ghule minerals upar le jaata hai. Pattiyon se bhaap bankar udte hue yeh paani ko upar kheenchne mein bhi madad karta hai.",
+      "q_en": "What other work does water do for the plant?",
+      "a_en": "Water from the root carries dissolved minerals up the plant. Going off as vapour from the leaves, it also helps pull water upward.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 9,
+      "cheez": "Mitti",
+      "kism": "kahan_se",
+      "q": "Mitti sookhne se water stress kaise aata hai?",
+      "a": "Sookhi mitti se jad kam paani kheench paati hai. Patti se bhaap udti rehti hai, to paudhe mein paani zaroorat se kam pad jaata hai.",
+      "q_en": "How does dry soil bring water stress?",
+      "a_en": "The root can draw less water from dry soil. Vapour keeps leaving the leaf, so the plant has less water than it needs.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 12,
+      "cheez": "Bhaap",
+      "kism": "kyun",
+      "q": "Paani kam hai, phir bhi bhaap udna kyun nahi rukta?",
+      "a": "Darwaza khula hai aur bahar ki hawa sookhi hai. Jab tak darwaza khula hai, geeli deewaron se bhaap banti aur udti rehti hai.",
+      "q_en": "Water is short, so why does vapour keep leaving?",
+      "a_en": "The door is open and the outside air is dry. While the door is open, vapour keeps forming on wet walls and leaving.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 15,
+      "cheez": "Stomata",
+      "kism": "kahan_se",
+      "q": "Patti mein stomata kis sateh par zyada hote hain?",
+      "a": "Dicot pattiyon mein aksar neeche ki sateh par zyada hote hain. Neeche seedhi dhoop kam padti hai, to paani kam udta hai.",
+      "q_en": "On which surface of the leaf are stomata more?",
+      "a_en": "In dicot leaves they are usually more on the lower surface. Less direct sun falls there, so less water is lost.",
+      "srot": "NCERT Class 11 Biology, Ch 6 Anatomy of Flowering Plants"
+     },
+     {
+      "n": 18,
+      "cheez": "Stomatal pore",
+      "kism": "agar_na",
+      "q": "Stomatal pore poora nahi, aadha band ho to kya hoga?",
+      "a": "Bhaap ka udna aur CO₂ ka aana dono kam honge, par puri tarah nahi rukenge. Chhed jitna chhota, dono utne kam.",
+      "q_en": "What if the stomatal pore closes only halfway, not fully?",
+      "a_en": "Vapour loss and CO₂ entry both fall, but do not stop fully. The smaller the pore, the less of both.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 19,
+      "cheez": "CO₂",
+      "kism": "kahan_gaya",
+      "q": "Stomata band hone ke baad andar bachi CO₂ ka kya hota hai?",
+      "a": "Calvin cycle use lagaataar sugar banane mein lagata rehta hai. Nayi CO₂ na aaye to andar ki CO₂ ghatti jaati hai.",
+      "q_en": "What happens to the CO₂ left inside after the stomata close?",
+      "a_en": "The Calvin cycle keeps using it to make sugar. With no new CO₂ coming in, the CO₂ inside keeps falling.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 21,
+      "cheez": "Stomata",
+      "kism": "kyun_nahi",
+      "q": "Stomata paani ke liye band aur CO₂ ke liye khule kyun nahi reh sakte?",
+      "a": "Paani ki bhaap aur CO₂ ek hi chhed se guzarte hain. Chhed band hua to dono ka raasta ek saath band hota hai.",
+      "q_en": "Why can stomata not stay shut for water but open for CO₂?",
+      "a_en": "Water vapour and CO₂ pass through the same pore. When the pore closes, the way for both closes together.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 26,
+      "cheez": "Gamle ka paudha",
+      "kism": "kyun",
+      "q": "Gamle ka paudha dopahar mein hi zyada kyun latakta hai?",
+      "a": "Dopahar ki garmi mein pattiyon se bhaap sabse tez udti hai. Sookhi mitti se utna paani nahi aata, to pattiyan dheeli pad jaati hain.",
+      "q_en": "Why does the potted plant droop most at midday?",
+      "a_en": "In the midday heat vapour leaves the leaves fastest. Dry soil cannot send that much water, so the leaves go slack.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     },
+     {
+      "n": 27,
+      "cheez": "Patti ka cell",
+      "kism": "kyun",
+      "q": "Patti ka cell paani bharne par phat kyun nahi jaata?",
+      "a": "Cell deewar majboot hoti hai aur andar ke dabaav ko jhel leti hai. Isliye cell phatne ke bajaaye tan jaata hai.",
+      "q_en": "Why does the leaf cell not burst when it fills with water?",
+      "a_en": "The cell wall is strong and bears the pressure inside. So the cell becomes firm instead of bursting.",
+      "srot": "NCERT Class 9 Science, Ch 5 The Fundamental Unit of Life"
+     },
+     {
+      "n": 28,
+      "cheez": "Cycle ki tyre",
+      "kism": "farak",
+      "q": "Cycle ki tyre aur patti ke cell mein kya farak hai?",
+      "a": "Tyre mein hawa bhari hoti hai, cell mein paani. Dono mein andar ka dabaav bahar ki parat ko tana rakhta hai.",
+      "q_en": "How is a cycle tyre different from a leaf cell?",
+      "a_en": "A tyre is filled with air, a cell with water. In both, the pressure inside keeps the outer layer firm.",
+      "srot": "NCERT Class 9 Science, Ch 5 The Fundamental Unit of Life"
+     },
+     {
+      "n": 29,
+      "cheez": "Patti",
+      "kism": "kyun_nahi",
+      "q": "Dheeli patti seedhi khadi kyun nahi reh paati?",
+      "a": "Patti ko tana rakhne wala dabaav cells ke paani se aata tha. Paani ghata to woh sahara gaya, aur patti apne bojh se jhuk gayi.",
+      "q_en": "Why can a slack leaf not stay upright?",
+      "a_en": "The pressure that kept the leaf firm came from the cells' water. When water fell that support went, and the leaf bent under its own weight.",
+      "srot": "NCERT Class 9 Science, Ch 5 The Fundamental Unit of Life"
+     },
+     {
+      "n": 30,
+      "cheez": "Paudha",
+      "kism": "agar_na",
+      "q": "Paudhe ko phir paani mile to kya murjhaayi patti theek hogi?",
+      "a": "Aksar haan, agar zyada der na hui ho. Cells phir paani lekar tan jaate hain aur patti seedhi ho jaati hai.",
+      "q_en": "If the plant gets water again, will the wilted leaf recover?",
+      "a_en": "Usually yes, if it is not too late. The cells take in water and firm up again, and the leaf straightens.",
+      "srot": "NCERT Class 9 Science, Ch 5 The Fundamental Unit of Life"
+     },
+     {
+      "n": 33,
+      "cheez": "Roshni",
+      "kism": "agar_na",
+      "q": "Murjhaayi patti ko tez roshni mile to kya woh zyada kaam karegi?",
+      "a": "Bahut nahi. Uski kam sateh hi roshni ki taraf hai, aur band stomata se CO₂ bhi kam aati hai.",
+      "q_en": "If a wilted leaf gets bright light, will it work much more?",
+      "a_en": "Not much. Little of its surface faces the light, and little CO₂ comes in through the closed stomata.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 37,
+      "cheez": "Ghuli cheezein",
+      "kism": "kya",
+      "q": "Cell ke paani mein kaun-si ghuli cheezein hoti hain?",
+      "a": "Sugars, salts, enzymes aur doosre molecules cell ke paani mein ghule rehte hain. Paani mein ye aapas mein mil kar react kar paate hain.",
+      "q_en": "Which dissolved things are in the cell's water?",
+      "a_en": "Sugars, salts, enzymes and other molecules stay dissolved in the cell's water. In water they can meet and react.",
+      "srot": "NCERT Class 11 Biology, Ch 9 Biomolecules"
+     },
+     {
+      "n": 38,
+      "cheez": "Enzymes",
+      "kism": "kahan_se",
+      "q": "Patti ke cell mein enzymes kahan se aate hain?",
+      "a": "Cell khud apne ribosomes par enzymes banata hai. Zyadatar enzymes protein hote hain.",
+      "q_en": "Where do the enzymes in a leaf cell come from?",
+      "a_en": "The cell makes enzymes itself on its ribosomes. Most enzymes are proteins.",
+      "srot": "NCERT Class 11 Biology, Ch 8 Cell: The Unit of Life"
+     },
+     {
+      "n": 39,
+      "cheez": "Sugar",
+      "kism": "kahan_gaya",
+      "q": "Patti mein bani sugar aage kahan jaati hai?",
+      "a": "Sugar phloem se paudhe ke doosre hisson tak jaati hai. Wahan woh urja deti hai ya starch bankar jama hoti hai.",
+      "q_en": "Where does the sugar made in the leaf go next?",
+      "a_en": "Sugar goes through the phloem to other parts of the plant. There it gives energy or is stored as starch.",
+      "srot": "NCERT Class 10 Science, Ch 5 Life Processes"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "shuru",
+       "cheez": "Paani",
+       "kriya": "chamakna",
+       "dikhe": "PS II ke paas paani ka molecule chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kharch",
+       "cheez": "Paani",
+       "kriya": "tootna",
+       "dikhe": "paani toot kar electron de, molecule gayab"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kachche maal",
+       "cheez": "Paani",
+       "kriya": "dikhna",
+       "dikhe": "paani ke upar label: kachcha maal"
+      },
+      {
+       "shabd": "badal jaati",
+       "cheez": "Paani",
+       "kriya": "tootna",
+       "dikhe": "paani toot kar O₂ aur electron bane"
+      },
+      {
+       "shabd": "reactants",
+       "cheez": "Paani",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: REACTANTS"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani",
+       "cheez": "Paani",
+       "kriya": "chamakna",
+       "dikhe": "REACTANTS ke neeche 'paani' chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {
+      "isi": "light reaction ka kachcha maal, paani"
+     },
+     "pal": [
+      {
+       "shabd": "Aksar hum sochte",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein teer: paani kam → kachcha maal kam → photosynthesis kam"
+      },
+      {
+       "shabd": "aisa nahi",
+       "cheez": "Purani soch",
+       "kriya": "tootna",
+       "dikhe": "'nahi' par teer laal ✕ se toote"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Paani kharch to hota hai; par uski kami ka bada asar paudhe ke zariye aata hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paudhe par",
+       "cheez": "Paudha",
+       "kriya": "chamakna",
+       "dikhe": "poore paudhe ki taraf mota teer chamke"
+      },
+      {
+       "shabd": "seedhe photosynthesis",
+       "cheez": "Paani",
+       "kriya": "bas dikhana",
+       "dikhe": "kone mein toot-ta paani, uski taraf patla teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poore paudhe",
+       "cheez": "Paudha",
+       "kriya": "roop badalna",
+       "dikhe": "tana hua paudha thoda dheela pade",
+       "tak": "halki jhuki pattiyan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "badla haal",
+       "cheez": "Paudha",
+       "kriya": "chamakna",
+       "dikhe": "dheela paudha chamke, teer aage"
+      },
+      {
+       "shabd": "sugar",
+       "cheez": "Sugar",
+       "kriya": "aana-jaana",
+       "dikhe": "sugar banne ki dhaar patli ho kar ruke",
+       "tak": "Patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam paani",
+       "cheez": "Mitti",
+       "kriya": "bharna-khaali",
+       "dikhe": "mitti ka paani ghat kar daraarein",
+       "tak": "sookhi mitti"
+      },
+      {
+       "shabd": "water stress",
+       "cheez": "Paudha",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: WATER STRESS"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dabaav",
+       "cheez": "Mitti",
+       "kriya": "dikhna",
+       "dikhe": "label: stress = paani ki kami ka dabaav"
+      },
+      {
+       "shabd": "nahi",
+       "cheez": "Tanaav ka chehra",
+       "kriya": "mitna",
+       "dikhe": "chhota pareshan chehra ✕ ke saath mit jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "mushkil",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "pore se bhaap nikle, andar paani ki parat patli",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle se kam",
+       "cheez": "Paani",
+       "kriya": "bharna-khaali",
+       "dikhe": "patti ke andar paani ki parat patli",
+       "tak": "patli parat"
+      },
+      {
+       "shabd": "lagaataar ud",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "khule pore se bhaap lagaataar nikle",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "Jawab abhi nahi dikhana; guard cells ruk-ruk kar hilein, band na hon."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehle khud socho",
+       "cheez": "Guard cells",
+       "kriya": "khulna-band",
+       "dikhe": "guard cells thoda hilein, faisla na ho, '?'"
+      },
+      {
+       "shabd": "sugar banane",
+       "cheez": "Sugar",
+       "kriya": "bas dikhana",
+       "dikhe": "kone mein sugar par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {
+      "yahi": "patti ka apne darwaze band karna"
+     },
+     "pal": [
+      {
+       "shabd": "darwaze band",
+       "cheez": "Guard cells",
+       "kriya": "khulna-band",
+       "dikhe": "guard cells band, pore band"
+      },
+      {
+       "shabd": "bilkul yahi",
+       "cheez": "Stomatal pore",
+       "kriya": "chamakna",
+       "dikhe": "band pore par ✓"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "guard cells ke saath",
+       "cheez": "Guard cells",
+       "kriya": "chamakna",
+       "dikhe": "pore aur dono guard cells ek ghere mein"
+      },
+      {
+       "shabd": "stomata",
+       "cheez": "Stomata",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: STOMATA"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "stoma",
+       "cheez": "Stomata",
+       "kriya": "dikhna",
+       "dikhe": "ek par label: stoma"
+      },
+      {
+       "shabd": "stomata",
+       "cheez": "Stomata",
+       "kriya": "ginna",
+       "dikhe": "patti par kai stomata",
+       "tak": "6 stomata",
+       "chuna": "'kai' ek nazar mein"
+      },
+      {
+       "shabd": "muh",
+       "cheez": "Stomata",
+       "kriya": "dikhna",
+       "dikhe": "label: stoma = muh"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pichak",
+       "cheez": "Guard cells",
+       "kriya": "roop badalna",
+       "dikhe": "phule guard cells pichak kar patle",
+       "tak": "pichke guard cells"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sikud kar band",
+       "cheez": "Stomatal pore",
+       "kriya": "khulna-band",
+       "dikhe": "chhed sikud kar band"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "band",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "stomata band"
+      },
+      {
+       "shabd": "CO₂ ki availability",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ band pore se takra kar laute",
+       "tak": "Stomatal pore",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "milne ko taiyaar",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "patti ke andar CO₂ ke moti gine jaayein",
+       "tak": "2 moti",
+       "chuna": "bahar se saaf kam"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {
+      "wahi": "stomatal pore"
+     },
+     "pal": [
+      {
+       "shabd": "udna bahut kam",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "bhaap ki dhaar patli, ek-aadh kan",
+       "tak": "Stomatal pore",
+       "se": "patti ke andar"
+      },
+      {
+       "shabd": "CO₂ ka bhi",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ bhi usi band darwaze par ruke",
+       "tak": "Stomatal pore",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahar hawa",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "bahar CO₂ ke bahut moti",
+       "tak": "12 moti",
+       "chuna": "bahar bhara dikhe"
+      },
+      {
+       "shabd": "bahut kam",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "sirf ek moti andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {
+      "yahi": "stomata band karne ka kadam"
+     },
+     "pal": [
+      {
+       "shabd": "yahi kadam",
+       "cheez": "Guard cells",
+       "kriya": "chamakna",
+       "dikhe": "band guard cells chamkein"
+      },
+      {
+       "shabd": "kachcha maal",
+       "cheez": "CO₂ ka meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "andar CO₂ ka meter neeche",
+       "tak": "meter ka neecha nishaan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ ke raaste",
+       "cheez": "Band stomata dabba",
+       "kriya": "dikhna",
+       "dikhe": "water stress se pehli shaakh: band stomata, CO₂ kam"
+      },
+      {
+       "shabd": "roka",
+       "cheez": "Photosynthesis kam dabba",
+       "kriya": "dikhna",
+       "dikhe": "shaakh ka teer photosynthesis kam tak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "doosra raasta",
+       "cheez": "Wilt dabba",
+       "kriya": "dikhna",
+       "dikhe": "doosri shaakh ka khaali dabba, '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "latak",
+       "cheez": "Gamle ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "pattiyan dheeli ho kar latkein",
+       "tak": "latki pattiyan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani se bhara",
+       "cheez": "Patti ka cell",
+       "kriya": "bharna-khaali",
+       "dikhe": "cell paani se bhare",
+       "tak": "poora bhara cell"
+      },
+      {
+       "shabd": "dabaav",
+       "cheez": "Patti ka cell",
+       "kriya": "dikhna",
+       "dikhe": "andar se deewar par chhote teer"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "hawa bhari",
+       "cheez": "Cycle ki tyre",
+       "kriya": "bharna-khaali",
+       "dikhe": "tyre mein hawa bhare, tyre tan jaaye",
+       "tak": "tani tyre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani ghata",
+       "cheez": "Patti ka cell",
+       "kriya": "bharna-khaali",
+       "dikhe": "cell ka paani ghate",
+       "tak": "aadha bhara cell"
+      },
+      {
+       "shabd": "dheele",
+       "cheez": "Patti ka cell",
+       "kriya": "roop badalna",
+       "dikhe": "cell pichak kar dheela",
+       "tak": "pichka cell"
+      },
+      {
+       "shabd": "latak",
+       "cheez": "Gamle ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "kone mein patti latke",
+       "tak": "latki patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "wilt",
+       "cheez": "Gamle ka paudha",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: WILT"
+      },
+      {
+       "shabd": "murjhaana",
+       "cheez": "Gamle ka paudha",
+       "kriya": "dikhna",
+       "dikhe": "label: wilt = murjhaana"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "wilt",
+       "cheez": "Gamle ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "patti latak kar lipte",
+       "tak": "lipti patti"
+      },
+      {
+       "shabd": "surface area",
+       "cheez": "Patti",
+       "kriya": "naapna",
+       "dikhe": "khuli sateh ka naap chhota"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kitni jagah",
+       "cheez": "Patti",
+       "kriya": "naapna",
+       "dikhe": "patti ki sateh par ghera, andar rang"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam sateh",
+       "cheez": "Patti",
+       "kriya": "chamakna",
+       "dikhe": "sirf chhota hissa dhoop mein chamke"
+      },
+      {
+       "shabd": "roshni bhi kam",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kiranein sirf us hisse par, baaki patti ke paar zameen par",
+       "tak": "zameen"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "anginat",
+       "cheez": "Ghuli cheezein",
+       "kriya": "dikhna",
+       "dikhe": "cell ke andar bahut saare molecules, jagah-jagah chhoti chamak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "metabolic activity",
+       "cheez": "Enzymes",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd: METABOLIC ACTIVITY; chamak chalti rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghat",
+       "cheez": "Enzymes",
+       "kriya": "ghoomna",
+       "dikhe": "enzymes ka hilna dheema pade"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani wale maahaul",
+       "cheez": "Paani",
+       "kriya": "chamakna",
+       "dikhe": "cell ke andar paani ka ghol chamke"
+      },
+      {
+       "shabd": "ghuli cheezon",
+       "cheez": "Ghuli cheezein",
+       "kriya": "aana-jaana",
+       "dikhe": "ghuli cheezein tair kar enzymes tak",
+       "tak": "Enzymes"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Paani ghate",
+       "cheez": "Paani",
+       "kriya": "bharna-khaali",
+       "dikhe": "ghol ghate, cheezein paas-paas phansein",
+       "tak": "aadha ghol"
+      },
+      {
+       "shabd": "dheema",
+       "cheez": "Enzymes",
+       "kriya": "ghoomna",
+       "dikhe": "enzymes aur molecules dheeme"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "apni reactions",
+       "cheez": "Sugar",
+       "kriya": "aana-jaana",
+       "dikhe": "sugar ki dhaar dheemi, ek-aadh sugar bane",
+       "tak": "Sugar",
+       "se": "Enzymes"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do raaston",
+       "cheez": "Water stress dabba",
+       "kriya": "dikhna",
+       "dikhe": "water stress se do shaakhein niklein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Band stomata",
+       "cheez": "Band stomata dabba",
+       "kriya": "chamakna",
+       "dikhe": "pehli shaakh chamke: CO₂ kam"
+      },
+      {
+       "shabd": "murjhaayi patti",
+       "cheez": "Wilt dabba",
+       "kriya": "chamakna",
+       "dikhe": "doosri shaakh chamke: sateh aur andar ka kaam kam"
+      },
+      {
+       "shabd": "kam",
+       "cheez": "Photosynthesis kam dabba",
+       "kriya": "chamakna",
+       "dikhe": "dono shaakhon ke teer photosynthesis kam par"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-4c": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-4c",
+   "baatein": [
+    {
+     "point": "11.10.4-k4",
+     "shart": "Misaal tab tak theek jab tak baat ek hi darwaze ki ho; kamre ki hawa aur patti ki CO₂ dono darwaze se hi aati hain.",
+     "kyun": [
+      {
+       "n": 13,
+       "baat": "Rate us factor se bandhi hai jo sabse kam hai; CO₂ sabse kam ho to roshni badhane se Calvin cycle ko zyada CO₂ nahi milti."
+      }
+     ],
+     "galat": [
+      {
+       "n": 13,
+       "soch": "Roshni badhao to photosynthesis hamesha badhegi.",
+       "sach": "Band stomata ke peeche CO₂ kam hai: tez roshni mein bhi sugar ki dhaar wahi rehti hai."
+      }
+     ],
+     "khel": {
+      "chaal": "faisla lo",
+      "lakshya": "Garmi mein kamre ki ghutan door karo, par thandak bhi bachao.",
+      "badle": "darwaza kholna-band karna aur ek aur bulb jalana",
+      "sahi": "darwaza thoda khulte hi taazi hawa aati hai; bulb se kuch nahi badalta",
+      "galtiyan": [
+       {
+        "kare": "darwaza band rakh kar bulb jalata hai",
+        "dikhe": "kamra aur roshan, par hawa dhundhli hi, bachcha pankha jhalta rehta hai",
+        "wajah": "kami taazi hawa ki hai, roshni ki nahi"
+       },
+       {
+        "kare": "darwaza poora khol deta hai",
+        "dikhe": "taazi hawa aati hai, par neele lehre bahar nikal jaate hain, kamra garam",
+        "wajah": "ek hi darwaza dono ka raasta hai"
+       }
+      ],
+      "phir": "ab patti: paani poora mila hai. Stomata khologe to kya khona padega?",
+      "ganit": {
+       "nahi": "is misaal ka koi graph ya formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "tulna",
+       "kya": "Kamra = patti, thandak = paani, darwaza = stomata, taazi hawa = CO₂, ghutan = andar CO₂ kam, extra bulb = zyada roshni."
+      },
+      {
+       "khaana": "seedhi baat",
+       "kya": "Water stress mein stomata band hon to limiting factor andar ki CO₂ hai; roshni badhane se rate nahi badhta."
+      }
+     ]
+    },
+    {
+     "point": "11.10.4-k5",
+     "shart": "Ek garam din ka makka: lagbhag teen litre paani, jisme sau mein ek hissa, yaani 30 ml, sugar aur growth mein.",
+     "kyun": [
+      {
+       "n": 24,
+       "baat": "Paani kam milte hi paudha pehle stomata sikodta hai; isliye CO₂ ka raasta wilting se pehle hi tang ho jaata hai."
+      },
+      {
+       "n": 28,
+       "baat": "Kai din ki kami mein cells ke andar ke hisse bigad jaate hain; tab paani dene se bhi patta wapas nahi banta."
+      }
+     ],
+     "galat": [
+      {
+       "n": 21,
+       "soch": "Aadha paani mila to sugar ke liye bhi paani kam pad jaayega.",
+       "sach": "1.5 litre bhi 30 ml se 50 guna hai; phir bhi photosynthesis ghatti hai, stomata ki wajah se."
+      },
+      {
+       "n": 28,
+       "soch": "Murjhaaya patta hamesha paani se theek ho jaata hai.",
+       "sach": "Kai din ki kami ke baad peela, sookha patta paani dene par bhi nahi tanta."
+      }
+     ],
+     "khel": {
+      "chaal": "pehle socho",
+      "lakshya": "Makke ko aadhe din ka paani do; pehle bolo sugar kyun ghategi.",
+      "badle": "bottle mein paani ki matra",
+      "sahi": "chammach bhar jaata hai, par stomata sikudte hain aur CO₂ ka meter girta hai",
+      "galtiyan": [
+       {
+        "kare": "kehta hai chammach khaali rahega",
+        "dikhe": "dedh litre se chammach aaraam se bhar jaata hai, tarazu ek taraf jhuka",
+        "wajah": "sugar wala paani bahut chhota hissa hai"
+       },
+       {
+        "kare": "kehta hai kuch nahi badlega",
+        "dikhe": "dopahar mein stomata sikudte hain, patte latakte hain, sugar ki dhaar patli",
+        "wajah": "paudha paani bachaane ko stomata band karta hai"
+       }
+      ],
+      "phir": "ab teen din lagaataar dedh litre: shaam ke paani ke baad kya patte phir tanenge?",
+      "ganit": {
+       "lakshya": "Teen litre ka sau mein ek hissa aur dedh litre uska kitna guna hai, nikaalo.",
+       "badle": "bottle ke litre",
+       "sahi": "3000 ml / 100 = 30 ml; 1500 ml / 30 ml = 50"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "3 litre = 3000 ml; sau mein ek = 30 ml; 1.5 litre = 1500 ml; 1500 / 30 = 50 guna."
+      },
+      {
+       "khaana": "samay patti",
+       "kya": "Subah paani kam → stomata sikude → dopahar CO₂ kam aur patte latke → shaam paani → patte phir tane; kai din ki kami → peele, sookhe."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Murjhaaya palak paani se taaza kyun? Cells phir paani se bhar kar tan jaate hain."
+      }
+     ]
+    }
+   ],
+   "saamaan": {},
+   "gehra": {
+    "h11-10-4c.k4.k1": {
+     "pehle": "Rate us factor se bandhi hai jo sabse kam hai; CO₂ sabse kam ho to roshni badhane se Calvin cycle ko zyada CO₂ nahi milti.",
+     "q": "Patti mein CO₂ sabse kam ho to roshni badhane se photosynthesis tez kyun nahi hoti?",
+     "baat": "Rate us factor se bandhi hai jo sabse kam hai; CO₂ sabse kam ho to zyada roshni bhi Calvin cycle ko zyada CO₂ nahi de sakti.",
+     "aur": {
+      "q": "Phir zyada roshni se bana ATP aur NADPH kahan jaata hai?",
+      "a": "CO₂ kam to RuBisCO kam PGA banata hai; Calvin cycle ATP, NADPH kam kharch karti hai, kuch photorespiration leta hai. NADP⁺, ADP kam bachte hain, electrons lene wala kam milta hai; light reaction dheemi padti hai, bachi roshni zyadatar garmi, kuch fluorescence banti hai.",
+      "tal": "ATP, NADPH ki khapat"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Photosynthesis: Physiological and Ecological Considerations",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k4.g1": {
+     "pehle": "Band stomata ke peeche CO₂ kam hai: tez roshni mein bhi sugar ki dhaar wahi rehti hai.",
+     "lagta": "Roshni hi energy deti hai, aur curve ke shuru mein roshni badhane se rate sach mein seedha badhti hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k4.n1": {
+     "pehle": "Kamra = patti, thandak = paani, darwaza = stomata, taazi hawa = CO₂, ghutan = andar CO₂ kam, extra bulb = zyada roshni.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k4.n2": {
+     "pehle": "Water stress mein stomata band hon to limiting factor andar ki CO₂ hai; roshni badhane se rate nahi badhta.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.k1": {
+     "pehle": "Paani kam milte hi paudha pehle stomata sikodta hai; isliye CO₂ ka raasta wilting se pehle hi tang ho jaata hai.",
+     "q": "Paani kam milne par dopahar tak patti mein CO₂ kam kyun pahunchne lagti hai?",
+     "baat": "Paani kam milte hi stomata sikudne lagte hain, aksar patti latakne se pehle; sikude pore se CO₂ kam andar aati hai.",
+     "aur": {
+      "q": "Yeh subah nahi, dopahar tak kyun hota hai?",
+      "a": "Dopahar ki garmi aur sookhi hawa mein bhaap sabse tez udti hai. Sookhi mitti se jad utna paani nahi bhej paati, to patti mein nikalne wala paani aane wale se zyada ho jaata hai. Patti ke cells ka paani ghat'ta hai aur guard cells ka turgor girta hai.",
+      "tal": "aane aur jaane ka hisaab"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Water Balance of Plants",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.k2": {
+     "pehle": "Kai din ki kami mein cells ke andar ke hisse bigad jaate hain; tab paani dene se bhi patta wapas nahi banta.",
+     "q": "Kai din paani na mile to patte ka nuksaan paani dene par bhi wapas kyun nahi hota?",
+     "baat": "Kai din ki kami mein cells ke andar ke hisse, jaise membranes aur chlorophyll, toot jaate hain aur kuch cells mar jaate hain; tab paani dene se bhi patta wapas nahi banta.",
+     "aur": {
+      "q": "Sirf paani ki kami se membrane aur chlorophyll kaise toot'te hain?",
+      "a": "Stomata band hain, CO₂ nahi aati, par roshni aati rehti hai. Chlorophyll ki pakdi energy Calvin cycle mein kharch nahi hoti, to woh O₂ par chali jaati hai aur reactive oxygen banti hai. Yeh membranes aur chlorophyll ko todti hai; chlorophyll jaane se patta peela dikhta hai.",
+      "tal": "bachi energy, reactive oxygen"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Abiotic Stress",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.g1": {
+     "pehle": "1.5 litre bhi 30 ml se 50 guna hai; phir bhi photosynthesis ghatti hai, stomata ki wajah se.",
+     "lagta": "Sugar banane mein paani lagta hai, yeh sach hai; aur aadha paani sunkar lagta hai ki har kaam ka hissa aadha ho gaya.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.g2": {
+     "pehle": "Kai din ki kami ke baad peela, sookha patta paani dene par bhi nahi tanta.",
+     "lagta": "Thodi der murjhaaya paudha paani milte hi ghante bhar mein phir tan jaata hai; yeh sab ne roz dekha hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.n1": {
+     "pehle": "3 litre = 3000 ml; sau mein ek = 30 ml; 1.5 litre = 1500 ml; 1500 / 30 = 50 guna.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.n2": {
+     "pehle": "Subah paani kam → stomata sikude → dopahar CO₂ kam aur patte latke → shaam paani → patte phir tane; kai din ki kami → peele, sookhe.",
+     "faisla": "sahi"
+    },
+    "h11-10-4c.k5.n3": {
+     "pehle": "Murjhaaya palak paani se taaza kyun? Cells phir paani se bhar kar tan jaate hain.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "98f0c478620df9f3",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "AC",
+      "kism": "kya",
+      "q": "AC kamre mein kya karta hai?",
+      "a": "AC kamre ki garam hawa ko thanda karta hai. Isi thandak ko rokne ke liye kamre ka darwaza band rakhna padta hai.",
+      "q_en": "What does the AC do in the room?",
+      "a_en": "The AC cools the warm air of the room. To keep this cool air in, the room's door has to be kept shut.",
+      "srot": "NCERT Class 7 Science, Heat"
+     },
+     {
+      "n": 3,
+      "cheez": "Ghar ke bade",
+      "kism": "kyun",
+      "q": "Ghar ke bade darwaza band karne ko kyun kehte hain?",
+      "a": "Taaki thandi hawa bahar na nikle. Khule darwaze se thandi hawa bahar jaati hai aur garam hawa andar aati hai.",
+      "q_en": "Why do the elders say to shut the door?",
+      "a_en": "So that the cool air does not go out. Through an open door cool air goes out and warm air comes in.",
+      "srot": "NCERT Class 7 Science, Heat"
+     },
+     {
+      "n": 4,
+      "cheez": "Thandak",
+      "kism": "kahan_gaya",
+      "q": "Darwaza khula rahe to thandak kahan jaati hai?",
+      "a": "Thandak bahar nikal jaati hai. Thandi hawa darwaze se bahar jaati hai aur bahar ki garam hawa uski jagah le leti hai.",
+      "q_en": "Where does the coolness go if the door stays open?",
+      "a_en": "The coolness goes out. Cool air leaves through the door and warm air from outside takes its place.",
+      "srot": "NCERT Class 7 Science, Heat"
+     },
+     {
+      "n": 5,
+      "cheez": "Bachcha",
+      "kism": "kyun",
+      "q": "Bachche ko band kamre mein ghutan kyun lagti hai?",
+      "a": "Band kamre mein taazi hawa nahi aati. Saans lene se hawa mein O₂ ghatti hai aur CO₂ badhti jaati hai.",
+      "q_en": "Why does the child feel stuffy in the closed room?",
+      "a_en": "No fresh air comes into a closed room. Breathing lowers the O₂ in the air and keeps raising the CO₂.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 5,
+      "cheez": "Ghadi",
+      "kism": "kyun_nahi",
+      "q": "Ghutan turant kyun nahi lagti, ghadi mein ghante kyun lagte hain?",
+      "a": "Kamre mein pehle se kaafi hawa hoti hai. Saans se woh dheere-dheere kharab hoti hai, isliye ghutan kuch ghanton baad lagti hai.",
+      "q_en": "Why is the stuffiness not felt at once; why does the clock show hours?",
+      "a_en": "The room already holds plenty of air. Breathing spoils it slowly, so the stuffiness comes only after some hours.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 5,
+      "cheez": "Taazi hawa",
+      "kism": "kahan_se",
+      "q": "Taazi hawa kamre mein kahan se aati hai?",
+      "a": "Bahar se, khule darwaze ke raaste. Darwaza band ho to yeh raasta bhi band ho jaata hai.",
+      "q_en": "Where does fresh air come into the room from?",
+      "a_en": "From outside, through the open door. When the door is shut, this way is shut too.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 6,
+      "cheez": "Bhaap",
+      "kism": "kahan_gaya",
+      "q": "Patti ka paani bhaap bankar kahan jaata hai?",
+      "a": "Stomata se bahar hawa mein. Ise transpiration kehte hain; paudhe ka zyadatar paani isi tarah udta hai.",
+      "q_en": "Where does the leaf's water go as vapour?",
+      "a_en": "Out into the air through the stomata. This is called transpiration; most of a plant's water is lost this way.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 6,
+      "cheez": "Kamra",
+      "kism": "farak",
+      "q": "Kamra aur patti ek jaise kaise hain?",
+      "a": "Dono ke andar ek keemti cheez rehti hai: kamre mein thandak, patti mein paani. Aur dono ko bahar se kuch chahiye: hawa ya CO₂.",
+      "q_en": "How are the room and the leaf alike?",
+      "a_en": "Both keep something precious inside: the room its coolness, the leaf its water. And both need something from outside: air or CO₂.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 7,
+      "cheez": "Stomata",
+      "kism": "kya",
+      "q": "Stomata kya hote hain?",
+      "a": "Stomata patti ki sateh par chhote chhed hain. Inhi se CO₂ andar aati hai aur paani bhaap bankar bahar jaata hai.",
+      "q_en": "What are stomata?",
+      "a_en": "Stomata are tiny pores on the leaf's surface. Through them CO₂ comes in and water goes out as vapour.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 7,
+      "cheez": "CO₂",
+      "kism": "kyun",
+      "q": "Patti ko CO₂ kyun chahiye?",
+      "a": "CO₂ se hi patti carbohydrates banati hai, khaas kar glucose aur starch. Yeh hawa se stomata ke raaste andar aati hai.",
+      "q_en": "Why does the leaf need CO₂?",
+      "a_en": "From CO₂ the leaf makes carbohydrates, mainly glucose and starch. It comes in from the air through the stomata.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 8,
+      "cheez": "Darwaza",
+      "kism": "kyun",
+      "q": "Water stress mein stomata ka darwaza band kyun hota hai?",
+      "a": "Isse paani bachta hai. Khule stomata se paani bhaap bankar udta hai; band hone par paani kam udta hai, par CO₂ bhi kam aati hai.",
+      "q_en": "Why does the stomata's door shut under water stress?",
+      "a_en": "This saves water. Water escapes as vapour through open stomata; when they shut, less water is lost, but less CO₂ comes in too.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 8,
+      "cheez": "Paani ki dhaar",
+      "kism": "shabd",
+      "q": "Water stress ka matlab kya hai?",
+      "a": "Paudhe ko zaroorat se kam paani milna. Isse stomata band hote hain aur patte wilt hote hain.",
+      "q_en": "What does water stress mean?",
+      "a_en": "The plant getting less water than it needs. This closes the stomata and makes the leaves wilt.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 10,
+      "cheez": "Bulb",
+      "kism": "farak",
+      "q": "Bulb aur taazi hawa mein kya farak hai?",
+      "a": "Bulb roshni deta hai, hawa nahi. Ghutan hawa ki kami se hai, isliye roshni badhane se woh nahi jaati.",
+      "q_en": "How is the bulb different from fresh air?",
+      "a_en": "A bulb gives light, not air. The stuffiness comes from lack of air, so more light does not remove it.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 13,
+      "cheez": "CO₂",
+      "kism": "shabd",
+      "q": "Limiting factor ka matlab kya hai?",
+      "a": "Woh cheez jo sabse kam padkar photosynthesis ki speed rokti hai. Usi ko badhane se speed badhti hai, baaki ko badhane se nahi.",
+      "q_en": "What does limiting factor mean?",
+      "a_en": "The thing in shortest supply that holds back the speed of photosynthesis. Raising it raises the speed; raising the others does not.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 13,
+      "cheez": "Roshni",
+      "kism": "agar_na",
+      "q": "CO₂ poori ho aur roshni hi kam ho, tab?",
+      "a": "Tab roshni limiting factor hogi. Tab roshni badhane se photosynthesis tez hogi, jab tak koi doosri cheez kam na pad jaaye.",
+      "q_en": "What if CO₂ is enough and only light is low?",
+      "a_en": "Then light is the limiting factor. Then more light speeds up photosynthesis, until something else runs short.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 15,
+      "cheez": "Paani ki dhaar",
+      "kism": "agar_na",
+      "q": "Paani poora mile to stomata ka kya hoga?",
+      "a": "Stomata khule reh sakte hain. Tab CO₂ andar aati rehti hai aur patti bhi tani rehti hai.",
+      "q_en": "What happens to the stomata if water is enough?",
+      "a_en": "The stomata can stay open. Then CO₂ keeps coming in and the leaf stays firm too.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 17,
+      "cheez": "Jad",
+      "kism": "kahan_se",
+      "q": "Jad mein paani kahan se aata hai?",
+      "a": "Mitti se. Jad mitti ka paani sokhti hai, aur woh tane se hokar pattiyon tak pahunchta hai.",
+      "q_en": "Where does water in the root come from?",
+      "a_en": "From the soil. The root absorbs the soil's water, and it travels up the stem to the leaves.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 17,
+      "cheez": "Bottle",
+      "kism": "number",
+      "q": "Teen litre kitna hota hai, bottle se samjhao?",
+      "a": "Ek-ek litre ki teen bottle bhar paani. Makke ka paudha garmi ke ek din mein lagbhag itna kheench leta hai.",
+      "q_en": "How much is three litres, in bottles?",
+      "a_en": "Three one-litre bottles full of water. A maize plant draws about this much on one hot day.",
+      "srot": "NCERT Class 11 Biology, Transport in Plants"
+     },
+     {
+      "n": 18,
+      "cheez": "Chammach",
+      "kism": "number",
+      "q": "Tees millilitre do bade chammach kaise hua?",
+      "a": "Ek bada chammach lagbhag pandrah millilitre ka hota hai. Do chammach milkar lagbhag tees millilitre hue.",
+      "q_en": "How are thirty millilitres two big spoons?",
+      "a_en": "One big spoon holds about fifteen millilitres. Two spoons together make about thirty millilitres.",
+      "srot": "Standard kitchen measure: 1 tablespoon ≈ 15 mL"
+     },
+     {
+      "n": 18,
+      "cheez": "Makke ka paudha",
+      "kism": "kahan_gaya",
+      "q": "Makke ka baaki ninyaanve hissa paani kahan jaata hai?",
+      "a": "Zyadatar stomata se bhaap bankar hawa mein ud jaata hai. Isi transpiration ke kheenchaav se paani jad se upar chadhta hai.",
+      "q_en": "Where does the rest, ninety-nine parts, of the maize plant's water go?",
+      "a_en": "Mostly it escapes into the air as vapour through the stomata. The pull of this transpiration draws water up from the root.",
+      "srot": "NCERT Class 11 Biology, Transport in Plants"
+     },
+     {
+      "n": 19,
+      "cheez": "Sugar",
+      "kism": "kya",
+      "q": "Sugar banane mein paani ka kya kaam hai?",
+      "a": "Light reaction mein PS II ke paas paani toot-ta hai. Isse O₂ nikalti hai, aur protons aur electrons milte hain.",
+      "q_en": "What is water's job in making sugar?",
+      "a_en": "In the light reaction water is split at PS II. This releases O₂ and gives protons and electrons.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 22,
+      "cheez": "Tarazu",
+      "kism": "number",
+      "q": "Tarazu par pachaas guna kaise nikla?",
+      "a": "Dedh litre matlab 1500 millilitre. 1500 ko 30 se bhaag do to 50 aata hai.",
+      "q_en": "How did the scale come to fifty times?",
+      "a_en": "One and a half litres is 1500 millilitres. 1500 divided by 30 is 50.",
+      "srot": "Ganit: 1500 ÷ 30 = 50"
+     },
+     {
+      "n": 26,
+      "cheez": "Makke ka paudha",
+      "kism": "kyun",
+      "q": "Paani milte hi makke ke patte phir kyun tan jaate hain?",
+      "a": "Cells mein paani bharte hi woh phir kase ho jaate hain. Inhi kase cells ke dabaav se patta seedha khada rehta hai.",
+      "q_en": "Why do the maize leaves stand firm again once watered?",
+      "a_en": "As water fills the cells they become firm again. The pressure of these firm cells holds the leaf up.",
+      "srot": "NCERT Class 9 Science, The Fundamental Unit of Life"
+     },
+     {
+      "n": 1,
+      "cheez": "Kamra",
+      "kism": "kya",
+      "q": "Is drishya mein kamra kya dikhata hai?",
+      "a": "Kamra ek band jagah hai jiski hawa darwaze se badalti hai. Patti bhi aisi jagah hai jiski hawa stomata se badalti hai.",
+      "q_en": "What does the room stand for in this scene?",
+      "a_en": "The room is a closed space whose air changes through the door. A leaf is a space like it, whose air changes through the stomata.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 11,
+      "cheez": "Darwaza",
+      "kism": "agar_na",
+      "q": "Darwaza thoda sa khol dein to kya hoga?",
+      "a": "Thodi taazi hawa aayegi aur thodi thandak jaayegi. Stomata thode khule hon to bhi CO₂ thodi aati hai aur paani thoda udta hai.",
+      "q_en": "What if the door is opened a little?",
+      "a_en": "Some fresh air comes in and some coolness goes out. With stomata a little open, too, a little CO₂ enters and a little water is lost.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 12,
+      "cheez": "Stomata",
+      "kism": "kyun",
+      "q": "Band stomata ke peeche CO₂ kyun ghat jaati hai?",
+      "a": "Patti andar ki CO₂ carbohydrates banane mein kharch karti rehti hai. Band stomata se nayi CO₂ nahi aati, isliye woh ghat jaati hai.",
+      "q_en": "Why does CO₂ fall behind shut stomata?",
+      "a_en": "The leaf keeps using the CO₂ inside to make carbohydrates. No new CO₂ comes through shut stomata, so it falls.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 14,
+      "cheez": "Thandak",
+      "kism": "kyun",
+      "q": "Thandak ki tarah patti ke liye paani bachaana kyun zaroori hai?",
+      "a": "Paani jaane se patti wilt hoti hai, aur uski sateh aur metabolic activity ghatti hai. Isliye paani bachaana bhi zaroori hai.",
+      "q_en": "Why must the leaf save water, like the coolness?",
+      "a_en": "Losing water makes the leaf wilt, and its surface area and metabolic activity fall. So saving water matters too.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 16,
+      "cheez": "Makke ka paudha",
+      "kism": "kyun",
+      "q": "Makke ka paudha itna paani kyun kheenchta hai?",
+      "a": "Garmi mein uske patton se bahut paani bhaap bankar udta hai. Jitna udta hai, lagbhag utna jad ko mitti se kheenchna padta hai.",
+      "q_en": "Why does the maize plant draw so much water?",
+      "a_en": "In the heat much water escapes from its leaves as vapour. The root has to draw about as much from the soil as is lost.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 20,
+      "cheez": "Paani ki dhaar",
+      "kism": "number",
+      "q": "Dedh litre teen litre ka kitna hissa hai?",
+      "a": "Aadha. Teen litre ko do se bhaag do to dedh litre aata hai.",
+      "q_en": "What part of three litres is one and a half litres?",
+      "a_en": "Half. Three litres divided by two is one and a half litres.",
+      "srot": "Ganit: 3 ÷ 2 = 1.5"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghar",
+       "cheez": "Kamra",
+       "kriya": "dikhna",
+       "dikhe": "garmi ki dopahar ka ghar ka kamra"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "AC chal",
+       "cheez": "AC",
+       "kriya": "failna",
+       "dikhe": "AC se thandak ke neele lehre kamre mein failein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "aawaaz lagaate",
+       "cheez": "Ghar ke bade",
+       "kriya": "dikhna",
+       "dikhe": "bade darwaze ki or ishaara karein; bubble: Darwaza band karo!"
+      },
+      {
+       "shabd": "thandak bahar",
+       "cheez": "Thandak",
+       "kriya": "aana-jaana",
+       "dikhe": "khule darwaze se neele lehre bahar",
+       "tak": "darwaze ke bahar",
+       "se": "kamre ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "band",
+       "cheez": "Darwaza",
+       "kriya": "khulna-band",
+       "dikhe": "darwaza band ho"
+      },
+      {
+       "shabd": "ruk",
+       "cheez": "Thandak",
+       "kriya": "failna",
+       "dikhe": "neele lehre kamre ke andar hi ghoomte rahein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {
+      "usi": "wahi band darwaza jisse thandak ruki"
+     },
+     "pal": [
+      {
+       "shabd": "kuch ghanton baad",
+       "cheez": "Ghadi",
+       "kriya": "dikhna",
+       "dikhe": "ghadi ki suiyan aage badhein, hawa dhundhli"
+      },
+      {
+       "shabd": "ghutan",
+       "cheez": "Bachcha",
+       "kriya": "dikhna",
+       "dikhe": "bachcha ghutan mein pankha jhale"
+      },
+      {
+       "shabd": "taazi hawa",
+       "cheez": "Taazi hawa",
+       "kriya": "aana-jaana",
+       "dikhe": "bahar ke teer darwaze tak aakar ruke",
+       "tak": "Darwaza",
+       "se": "darwaze ke bahar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kamra patti",
+       "cheez": "Kamra",
+       "kriya": "dikhna",
+       "dikhe": "kamre ke upar patti ki parchhai, label: kamra = patti"
+      },
+      {
+       "shabd": "keemti thandak",
+       "cheez": "Thandak",
+       "kriya": "dikhna",
+       "dikhe": "lehron par label: thandak = paani"
+      },
+      {
+       "shabd": "bhaap bankar",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "kone mein patti se bhaap nikalne ko chale",
+       "tak": "Stomatal pore"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Darwaza stomata",
+       "cheez": "Darwaza",
+       "kriya": "dikhna",
+       "dikhe": "label: darwaza = stomata"
+      },
+      {
+       "shabd": "taazi hawa CO₂",
+       "cheez": "Taazi hawa",
+       "kriya": "dikhna",
+       "dikhe": "label: taazi hawa = CO₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Darwaza band",
+       "cheez": "Darwaza",
+       "kriya": "khulna-band",
+       "dikhe": "darwaza band, label: stomata band"
+      },
+      {
+       "shabd": "ghutan",
+       "cheez": "Bachcha",
+       "kriya": "dikhna",
+       "dikhe": "label: ghutan = andar CO₂ kam"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek aur bulb",
+       "cheez": "Bulb",
+       "kriya": "chamakna",
+       "dikhe": "chhat par naya bulb jale"
+      },
+      {
+       "shabd": "ghutan chali",
+       "cheez": "Bachcha",
+       "kriya": "aana-jaana",
+       "dikhe": "bachcha uthne ki koshish kare, phir pankha jhalta baithe",
+       "tak": "kursi"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bulb jalane se nahi",
+       "cheez": "Bulb",
+       "kriya": "chamakna",
+       "dikhe": "bulb jalta rahe, hawa wahi dhundhli; ✕"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "darwaza khulega",
+       "cheez": "Darwaza",
+       "kriya": "khulna-band",
+       "dikhe": "darwaza khule"
+      },
+      {
+       "shabd": "taazi hawa aayegi",
+       "cheez": "Taazi hawa",
+       "kriya": "aana-jaana",
+       "dikhe": "taazi hawa ke teer andar, dhundh chhante",
+       "tak": "kamre ke andar",
+       "se": "darwaze ke bahar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {
+      "yahi": "band darwaze se taazi hawa ka rukna"
+     },
+     "pal": [
+      {
+       "shabd": "band stomata",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "stomata band"
+      },
+      {
+       "shabd": "sabse kam",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "andar CO₂ ka bas ek moti",
+       "tak": "1 moti",
+       "chuna": "sabse kam saaf dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "Roshni ke liye bhi roshni ki matra badle, par sugar ki dhaar wahi rahe."
+     ],
+     "kise": {
+      "wahi": "band stomata ke peeche andar ki CO₂"
+     },
+     "pal": [
+      {
+       "shabd": "limiting factor",
+       "cheez": "CO₂",
+       "kriya": "dikhna",
+       "dikhe": "label: limiting factor: andar ki CO₂"
+      },
+      {
+       "shabd": "roshni badhane",
+       "cheez": "Roshni",
+       "kriya": "chamakna",
+       "dikhe": "patti par roshni tez, par andar kuch na badle"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "darwaza kholna",
+       "cheez": "Darwaza",
+       "kriya": "khulna-band",
+       "dikhe": "darwaza khule"
+      },
+      {
+       "shabd": "chinta na ho",
+       "cheez": "Thandak",
+       "kriya": "failna",
+       "dikhe": "AC chalta rahe, lehre kamre mein bhare rahein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani poora",
+       "cheez": "Paani ki dhaar",
+       "kriya": "aana-jaana",
+       "dikhe": "jad se bhari dhaar patti tak",
+       "tak": "Patti",
+       "se": "Jad"
+      },
+      {
+       "shabd": "paani poora",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "patti ke stomata khul jaayein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "asli paudhe",
+       "cheez": "Makke ka paudha",
+       "kriya": "dikhna",
+       "dikhe": "garmi ke din khet mein makke ka paudha"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "teen litre",
+       "cheez": "Bottle",
+       "kriya": "bharna-khaali",
+       "dikhe": "bottle ka paani mitti mein utre",
+       "tak": "3 litre",
+       "se": "bhari bottle",
+       "chuna": "line ke teen litre, ek din ka paani"
+      },
+      {
+       "shabd": "kheench",
+       "cheez": "Jad",
+       "kriya": "aana-jaana",
+       "dikhe": "paani mitti se jad mein",
+       "tak": "Jad",
+       "se": "Mitti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tees millilitre",
+       "cheez": "Chammach",
+       "kriya": "bharna-khaali",
+       "dikhe": "bottle ke bagal paani do chammach mein",
+       "tak": "30 ml"
+      },
+      {
+       "shabd": "do bade chammach",
+       "cheez": "Chammach",
+       "kriya": "ginna",
+       "dikhe": "do chammach, label: 30 ml",
+       "tak": "2 chammach"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "sau mein ek hissa",
+       "hisaab": "3000 ml / 100",
+       "likho": "30 ml",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "poora nahi",
+       "cheez": "Chammach",
+       "kriya": "bharna-khaali",
+       "dikhe": "chammach ka paani sugar mein jaaye, thoda bache",
+       "tak": "chammach mein bacha paani"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "dedh litre",
+       "cheez": "Bottle",
+       "kriya": "bharna-khaali",
+       "dikhe": "doosre din bottle aadhi bhari",
+       "tak": "1.5 litre"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kam pad",
+       "cheez": "Chammach",
+       "kriya": "bharna-khaali",
+       "dikhe": "dedh litre wali bottle se chammach bharne ki koshish, '?'",
+       "tak": "30 ml"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ummeed bahut kam",
+       "cheez": "Chammach",
+       "kriya": "bharna-khaali",
+       "dikhe": "chammach aaraam se bhar jaaye",
+       "tak": "30 ml"
+      },
+      {
+       "shabd": "pachaas guna",
+       "cheez": "Tarazu",
+       "kriya": "naapna",
+       "dikhe": "tarazu par dedh litre bhaari, do chammach halke; label: 50 guna"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "dedh litre tees millilitre ka kitna guna",
+       "hisaab": "1500 ml / 30 ml",
+       "likho": "50 guna",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghat jaayegi",
+       "cheez": "Makke ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "paudha thoda dhundhla, hari chamak kam",
+       "tak": "dhundhla paudha"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sikudne",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "stomata dheere sikudein"
+      },
+      {
+       "shabd": "CO₂ kam",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "dopahar tak kam moti andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "latakne",
+       "cheez": "Makke ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "patte dheele ho kar latkein",
+       "tak": "latke patte"
+      },
+      {
+       "shabd": "mud",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "dhoop mude patte ki sateh se phisal kar zameen par",
+       "tak": "zameen"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani milte hi",
+       "cheez": "Bottle",
+       "kriya": "bharna-khaali",
+       "dikhe": "shaam ko jad par paani daala jaaye",
+       "tak": "khaali bottle"
+      },
+      {
+       "shabd": "phir tan",
+       "cheez": "Makke ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "kuch ghanton mein patte phir tan",
+       "tak": "seedhe patte"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chhidakta",
+       "cheez": "Sabziwala",
+       "kriya": "aana-jaana",
+       "dikhe": "boondein palak par",
+       "tak": "Palak"
+      },
+      {
+       "shabd": "taaza",
+       "cheez": "Palak",
+       "kriya": "roop badalna",
+       "dikhe": "murjhaaya palak phir taaza",
+       "tak": "tana palak"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "peele padkar sookh",
+       "cheez": "Makke ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "patte peele, phir bhoore sookhe",
+       "tak": "sookhe patte"
+      },
+      {
+       "shabd": "wapas nahi",
+       "cheez": "Bottle",
+       "kriya": "bharna-khaali",
+       "dikhe": "paani diya, par sookhe patte na tanein; ✕",
+       "tak": "khaali bottle"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  },
+  "h11-10-4d": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h11-10-4d",
+   "baatein": [
+    {
+     "point": "11.10.4-k6",
+     "shart": "Sookhe ilaake mein, dopahar ki garmi aur paani ki kami mein.",
+     "kyun": [
+      {
+       "n": 11,
+       "baat": "C₄ mesophyll mein CO₂ pakad kar bundle sheath mein RuBisCO ke paas bhar deta hai, isliye stomata kam khol kar bhi Calvin cycle chalti hai."
+      },
+      {
+       "n": 13,
+       "baat": "Band stomata se O₂ bahar nahi jaati aur CO₂ andar nahi aati; tab RuBisCO O₂ ko zyada pakadta hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 4,
+       "soch": "Lipta patta koi bimaari hai.",
+       "sach": "Dopahar lipta patta shaam ko paani milne par khul jaata hai; yeh paani bachaane ka tareeka hai."
+      },
+      {
+       "n": 12,
+       "soch": "C₄ paudhe ko paani hi nahi chahiye.",
+       "sach": "C₄ ko bhi paani chahiye; woh sirf har sugar ke badle kam paani udaata hai."
+      }
+     ],
+     "khel": {
+      "chaal": "chhaanto",
+      "lakshya": "Rajasthan ke sookhe khet ke liye fasalein chuno.",
+      "badle": "fasalon ko sookhe ya geele khet mein rakhna",
+      "sahi": "jowar, bajra aur makka sookhe khet mein hari rehti hain",
+      "galtiyan": [
+       {
+        "kare": "dhan ko sookhe khet mein rakhta hai",
+        "dikhe": "dopahar mein patte lipat kar bhoore ho jaate hain, baali khaali",
+        "wajah": "C₃ dhan ke band stomata mein CO₂ kam aur photorespiration zyada"
+       },
+       {
+        "kare": "makka ko sookhe khet se hata deta hai",
+        "dikhe": "sookha khet khaali rehta hai, jabki makka wahan chal sakta tha",
+        "wajah": "makka C₄ hai, kam paani mein CO₂ jama kar leta hai"
+       }
+      ],
+      "phir": "ab khet mein sinchai mil gayi: dhan ko kahan rakhoge?",
+      "ganit": {
+       "nahi": "book is baat ka koi number ya graph nahi deti"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Patte lipatna water stress ki nishaani: surface area kam, transpiration kam, par light absorption bhi kam."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "C₄: thode khule stomata par bhi RuBisCO ke paas CO₂ zyada. C₃: band stomata mein O₂ badhti, photorespiration badhta."
+      },
+      {
+       "khaana": "naksha",
+       "kya": "Bharat ke dry tropical regions, jaise Rajasthan: jowar, bajra, makka jaisi C₄ fasalein."
+      }
+     ]
+    },
+    {
+     "point": "11.10.4-k7",
+     "shart": "Jab stomata zyadatar band hon, limiting factor patti ke andar ki CO₂ hai, bahar ki nahi.",
+     "kyun": [
+      {
+       "n": 24,
+       "baat": "Guard cells paani ki kami ko sabse pehle mehsoos karte hain; patti latakne se pehle hi pore sikud jaata hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 25,
+       "soch": "Jab tak patti seedhi hai, photosynthesis par koi asar nahi.",
+       "sach": "Seedhi patti ke neeche magnifier: stomata sikude hain, andar CO₂ ke moti kam."
+      },
+      {
+       "n": 17,
+       "soch": "Greenhouse mein CO₂ badhaoge to paudha zaroor zyada sugar banayega.",
+       "sach": "Paani na mila to band stomata ke peeche andar ki CO₂ thodi hi badhti hai."
+      }
+     ],
+     "khel": {
+      "chaal": "galti pakdo",
+      "lakshya": "Greenhouse ke malik ka plan jaancho: tamatar kyun nahi badhe?",
+      "badle": "plan ka kaunsa kadam galat hai, us par ungli",
+      "sahi": "'paani nahi diya' par ungli: nal khulta hai, stomata khulte hain, andar CO₂ ka meter chadhta hai",
+      "galtiyan": [
+       {
+        "kare": "aur CO₂ badhane ko kehta hai",
+        "dikhe": "bahar ka meter aur upar, par andar ke moti wahi ek-aadh",
+        "wajah": "band stomata bahar ki CO₂ ko andar nahi aane dete"
+       },
+       {
+        "kare": "roshni badhane ko kehta hai",
+        "dikhe": "lamp jalte hain, pattiyan phir bhi dheeli, sugar ki dhaar wahi",
+        "wajah": "limiting factor andar ki CO₂ hai"
+       }
+      ],
+      "phir": "ab khet ki seedhi pattiyon wala paudha: kya uske stomata poore khule hain?",
+      "ganit": {
+       "nahi": "is paheli ka koi graph ya formula nahi"
+      }
+     },
+     "notes": [
+      {
+       "khaana": "doubt",
+       "kya": "Pattiyan seedhi hain to kya water stress nahi? Stomata pehle hi sikud chuke hote hain; CO₂ ka raasta pehle tang hota hai."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: water stress mein bahar CO₂ badhane ka faayda maan lena. Andar ki CO₂ limiting rehti hai."
+      }
+     ]
+    },
+    {
+     "point": "11.10.4-k8",
+     "shart": "",
+     "kyun": [],
+     "galat": [],
+     "khel": {
+      "nahi": "yeh poori heading ki dohraai hai; khel pichhli baaton mein ho chuke"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Water ka effect as a factor zyada plant ke through aata hai: stomata close → CO₂ availability kam; leaves wilt → surface area aur metabolic activity kam."
+      },
+      {
+       "khaana": "table",
+       "kya": "Chaar factors: light, CO₂, temperature, water; har ek photosynthesis ki rate ko alag tareeke se rokta hai."
+      }
+     ]
+    }
+   ],
+   "saamaan": {
+    "Do shaakhon ka chitra": [
+     {
+      "naam": "Water stress dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Water stress",
+       "neeche": "paani zaroorat se kam"
+      }
+     },
+     {
+      "naam": "Band stomata dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Band stomata",
+       "neeche": "CO₂ kam"
+      }
+     },
+     {
+      "naam": "Wilt dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Wilt",
+       "neeche": "sateh aur metabolic activity kam"
+      }
+     },
+     {
+      "naam": "Photosynthesis kam dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Photosynthesis kam",
+       "neeche": ""
+      }
+     }
+    ],
+    "Chaar factor": [
+     {
+      "naam": "Roshni dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Roshni",
+       "neeche": ""
+      }
+     },
+     {
+      "naam": "CO₂ dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "CO₂",
+       "neeche": ""
+      }
+     },
+     {
+      "naam": "Garmi dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Garmi",
+       "neeche": ""
+      }
+     },
+     {
+      "naam": "Paani dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Paani",
+       "neeche": ""
+      }
+     },
+     {
+      "naam": "Kadam dabba",
+      "card": "naap.dabba",
+      "maan": {
+       "naam": "Photosynthesis ke kadam",
+       "neeche": "light reaction, Calvin cycle"
+      }
+     }
+    ]
+   },
+   "gehra": {
+    "h11-10-4d.k6.k1": {
+     "pehle": "C₄ mesophyll mein CO₂ pakad kar bundle sheath mein RuBisCO ke paas bhar deta hai, isliye stomata kam khol kar bhi Calvin cycle chalti hai.",
+     "q": "C₄ paudha har sugar ke badle C₃ paudhe se kam paani kaise udaata hai?",
+     "baat": "C₄ mesophyll mein CO₂ pakad kar bundle sheath mein RuBisCO ke paas CO₂ bhar deta hai, isliye stomata kam khol kar bhi Calvin cycle tez chalti hai aur bhaap kam udti hai.",
+     "aur": {
+      "q": "Stomata kam khule hon to bhi mesophyll CO₂ kaise pakad leta hai?",
+      "a": "Mesophyll mein CO₂ ko PEP carboxylase pakadta hai, bicarbonate ke roop mein. Yeh O₂ ko nahi pakadta aur bahut kam CO₂ par bhi tez kaam karta hai. Isliye patti ke andar CO₂ kaafi kam ho tab bhi fixation chalti rehti hai.",
+      "tal": "PEP carboxylase ki pakad"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Photosynthesis: The Carbon Reactions (C₄ cycle)",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.k2": {
+     "pehle": "Band stomata se O₂ bahar nahi jaati aur CO₂ andar nahi aati; tab RuBisCO O₂ ko zyada pakadta hai.",
+     "q": "C₃ paudhe ke stomata band hon to photorespiration kyun badh jaata hai?",
+     "baat": "Band stomata se CO₂ andar nahi aati aur photosynthesis ki O₂ bahar nahi jaati; patti mein CO₂ ke muqable O₂ badhti hai, to RuBisCO RuBP par O₂ zyada jodta hai.",
+     "aur": {
+      "q": "RuBisCO kabhi CO₂ ki jagah O₂ ko kyun jod deta hai?",
+      "a": "Dono molecules ek hi active site par RuBP se judte hain. RuBisCO CO₂ ko kai guna zyada pasand karta hai, par hawa mein O₂ CO₂ se sau guna se zyada hai. Garmi mein pasand ghat'ti hai aur CO₂ kam ghulti hai, to O₂ ki baari badhti hai.",
+      "tal": "ek active site, pasand aur matra"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Photosynthesis: The Carbon Reactions (photorespiration)",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.g1": {
+     "pehle": "Dopahar lipta patta shaam ko paani milne par khul jaata hai; yeh paani bachaane ka tareeka hai.",
+     "lagta": "Bimaari mein bhi patte sikudte aur lipatte hain, aur dopahar ka lipta makka dekhne mein dukhi paudhe jaisa lagta hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.g2": {
+     "pehle": "C₄ ko bhi paani chahiye; woh sirf har sugar ke badle kam paani udaata hai.",
+     "lagta": "C₄ paudhe sookhe, garam ilaakon mein achhe ugte hain aur C₃ se kam paani mein kaam chala lete hain.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.n1": {
+     "pehle": "Patte lipatna water stress ki nishaani: surface area kam, transpiration kam, par light absorption bhi kam.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.n2": {
+     "pehle": "C₄: thode khule stomata par bhi RuBisCO ke paas CO₂ zyada. C₃: band stomata mein O₂ badhti, photorespiration badhta.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k6.n3": {
+     "pehle": "Bharat ke dry tropical regions, jaise Rajasthan: jowar, bajra, makka jaisi C₄ fasalein.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k7.k1": {
+     "pehle": "Guard cells paani ki kami ko sabse pehle mehsoos karte hain; patti latakne se pehle hi pore sikud jaata hai.",
+     "q": "Paani ki kami mein patti latakne se pehle hi stomata kyun sikud jaate hain?",
+     "baat": "Guard cells ka turgor thodi si kami se hi girne lagta hai, aur sookhti jad ABA naam ka sandesh bhejti hai; isliye patti latakne se pehle pore sikud jaata hai.",
+     "aur": {
+      "q": "Jad ka sandesh patti ke guard cells tak kaise pahunchta hai?",
+      "a": "Sookhti mitti mein jad ABA hormone zyada banati hai; yeh xylem ke paani ke saath upar patti tak jaata hai. Guard cell par ABA lagte hi K⁺ aur doosre ions bahar nikalte hain, osmosis se paani bhi bahar jaata hai, turgor girta hai aur pore band.",
+      "tal": "ABA, ions, osmosis"
+     },
+     "srot": "Taiz & Zeiger, Plant Physiology, ch. Stomatal Biology",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k7.g1": {
+     "pehle": "Seedhi patti ke neeche magnifier: stomata sikude hain, andar CO₂ ke moti kam.",
+     "lagta": "Murjhaana hi paani ki kami ka sabse pehla dikhne wala nishaan hai; stomata aankh se dikhte nahi.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k7.g2": {
+     "pehle": "Paani na mila to band stomata ke peeche andar ki CO₂ thodi hi badhti hai.",
+     "lagta": "Greenhouse mein CO₂ badhane se paani wale paudhon mein sugar sach mein badhti hai, aur kisaan yeh karte bhi hain.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k7.n1": {
+     "pehle": "Pattiyan seedhi hain to kya water stress nahi? Stomata pehle hi sikud chuke hote hain; CO₂ ka raasta pehle tang hota hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k7.n2": {
+     "pehle": "Jaal: water stress mein bahar CO₂ badhane ka faayda maan lena. Andar ki CO₂ limiting rehti hai.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k8.n1": {
+     "pehle": "Water ka effect as a factor zyada plant ke through aata hai: stomata close → CO₂ availability kam; leaves wilt → surface area aur metabolic activity kam.",
+     "faisla": "sahi"
+    },
+    "h11-10-4d.k8.n2": {
+     "pehle": "Chaar factors: light, CO₂, temperature, water; har ek photosynthesis ki rate ko alag tareeke se rokta hai.",
+     "faisla": "sahi"
+    }
+   },
+   "shak": {
+    "lines": "08630e45db8d4e38",
+    "sawaal": [
+     {
+      "n": 2,
+      "cheez": "Fasal ke patte",
+      "kism": "kyun",
+      "q": "Fasal ke patte dopahar ko hi kyun lipatte hain?",
+      "a": "Dopahar mein dhoop aur garmi sabse tez hoti hai, isliye paani sabse zyada udta hai. Paani kam ho to isi samay patte lipatte hain.",
+      "q_en": "Why do the crop leaves roll up at midday?",
+      "a_en": "Sun and heat are strongest at midday, so most water is lost then. When water is short, leaves roll at this time.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 5,
+      "cheez": "Bhaap",
+      "kism": "kyun",
+      "q": "Lipti patti se bhaap kam kyun udti hai?",
+      "a": "Lipatne se khuli sateh ghatti hai. Kam stomata seedhe hawa ke saamne rehte hain, isliye kam paani bhaap banta hai.",
+      "q_en": "Why does less vapour leave a rolled leaf?",
+      "a_en": "Rolling lowers the open surface. Fewer stomata face the air directly, so less water turns to vapour.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 5,
+      "cheez": "Roshni",
+      "kism": "agar_na",
+      "q": "Roshni kam pakdi gayi to sugar ka kya hoga?",
+      "a": "Sugar kam banegi. Kam roshni se light reaction kam ATP aur NADPH banata hai, jo Calvin cycle ko chahiye.",
+      "q_en": "What happens to sugar if less light is caught?",
+      "a_en": "Less sugar is made. With less light the light reaction makes less ATP and NADPH, which the Calvin cycle needs.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 6,
+      "cheez": "Kisan",
+      "kism": "shabd",
+      "q": "Kisan ki sinchai ka matlab kya hai?",
+      "a": "Fasal ko samay par paani dena. Kisan naali, nal ya kuein se khet tak paani pahunchata hai.",
+      "q_en": "What does the farmer's irrigation mean?",
+      "a_en": "Giving water to the crop on time. The farmer brings water to the field by channels, taps or wells.",
+      "srot": "NCERT Class 8 Science, Crop Production and Management"
+     },
+     {
+      "n": 6,
+      "cheez": "Naali",
+      "kism": "kya",
+      "q": "Khet ki naali ka kya kaam hai?",
+      "a": "Naali sinchai ka paani khet tak le jaati hai. Isse mitti mein paani bana rehta hai aur jadein use kheench paati hain.",
+      "q_en": "What is the field channel's job?",
+      "a_en": "The channel carries irrigation water to the field. This keeps water in the soil for the roots to draw.",
+      "srot": "NCERT Class 8 Science, Crop Production and Management"
+     },
+     {
+      "n": 6,
+      "cheez": "Baali",
+      "kism": "kyun",
+      "q": "Baali mein daane bharte samay paani zaroori kyun hai?",
+      "a": "Daane pattiyon mein bani sugar se bharte hain, jo wahan starch banti hai. Paani kam ho to photosynthesis ghatti hai aur daane kam bharte hain.",
+      "q_en": "Why is water needed while grains fill in the ear?",
+      "a_en": "Grains fill with sugar made in the leaves, stored there as starch. Short of water, photosynthesis falls and grains fill less.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 7,
+      "cheez": "Bharat ka naksha",
+      "kism": "kahan_se",
+      "q": "Bharat ke naksha mein garam sookhe ilaake kahan hain?",
+      "a": "Jaise Rajasthan aur Gujarat ke kuch hisse. Wahan garmi zyada aur baarish kam hoti hai.",
+      "q_en": "Where on India's map are the hot dry regions?",
+      "a_en": "For example parts of Rajasthan and Gujarat. There it is very hot and rain is scanty.",
+      "srot": "NCERT Class 9 Geography, Climate"
+     },
+     {
+      "n": 10,
+      "cheez": "RuBisCO",
+      "kism": "kya",
+      "q": "RuBisCO kya karta hai?",
+      "a": "RuBisCO ek enzyme hai jo CO₂ ko RuBP se jodta hai. Isse 3-carbon PGA ke do molecules bante hain.",
+      "q_en": "What does RuBisCO do?",
+      "a_en": "RuBisCO is an enzyme that joins CO₂ to RuBP. This forms two molecules of 3-carbon PGA.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 10,
+      "cheez": "Stomata",
+      "kism": "kyun_nahi",
+      "q": "C₄ paudhe ko stomata poore kyun nahi kholne padte?",
+      "a": "Uska pump thodi CO₂ ko bhi RuBisCO ke paas jama kar deta hai. Isliye thode khule stomata kaafi hote hain.",
+      "q_en": "Why does a C₄ plant not need its stomata fully open?",
+      "a_en": "Its pump gathers even a little CO₂ near RuBisCO. So slightly open stomata are enough.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 12,
+      "cheez": "Jowar",
+      "kism": "farak",
+      "q": "Jowar aur gehun ki photosynthesis mein kya farak hai?",
+      "a": "Jowar C₄ paudha hai, gehun C₃. Jowar mein CO₂ ka pehla product 4-carbon compound hai, gehun mein 3-carbon PGA.",
+      "q_en": "How does sorghum's photosynthesis differ from wheat's?",
+      "a_en": "Sorghum is a C₄ plant, wheat C₃. In sorghum CO₂'s first product is a 4-carbon compound, in wheat 3-carbon PGA.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 12,
+      "cheez": "Makke ka paudha",
+      "kism": "kyun_nahi",
+      "q": "Makke ke paudhe mein photorespiration kam kyun hota hai?",
+      "a": "Bundle sheath mein CO₂ bahut zyada hoti hai. Tab RuBisCO O₂ ki jagah zyadatar CO₂ ko hi jodta hai.",
+      "q_en": "Why is photorespiration low in the maize plant?",
+      "a_en": "CO₂ is very high in the bundle sheath. Then RuBisCO mostly joins CO₂ instead of O₂.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 13,
+      "cheez": "O₂",
+      "kism": "kahan_se",
+      "q": "Patti mein badhne wali O₂ kahan se aati hai?",
+      "a": "Light reaction mein paani tootne se. Band stomata se yeh O₂ bahar kam nikal paati hai, isliye patti mein jama hoti hai.",
+      "q_en": "Where does the O₂ building up in the leaf come from?",
+      "a_en": "From water split in the light reaction. Little of it escapes through shut stomata, so it gathers in the leaf.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 13,
+      "cheez": "RuBisCO",
+      "kism": "shabd",
+      "q": "Photorespiration ka matlab kya hai?",
+      "a": "Jab RuBisCO CO₂ ki jagah O₂ jod deta hai. Isse sugar nahi banti, isliye yeh wasteful reaction hai.",
+      "q_en": "What does photorespiration mean?",
+      "a_en": "When RuBisCO joins O₂ instead of CO₂. No sugar is made from it, so it is a wasteful reaction.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 14,
+      "cheez": "Mitti",
+      "kism": "agar_na",
+      "q": "Mitti mein paani hi na ho to kya hoga?",
+      "a": "Jadein paani nahi kheench paayengi. Stomata band honge aur pattiyan murjha jaayengi, isliye photosynthesis ghategi.",
+      "q_en": "What happens if the soil has no water at all?",
+      "a_en": "The roots cannot draw water. The stomata will close and the leaves will wilt, so photosynthesis falls.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 16,
+      "cheez": "Greenhouse",
+      "kism": "kya",
+      "q": "Greenhouse kya hota hai?",
+      "a": "Sheeshe ya plastic ka ghar jisme paudhe ugaaye jaate hain. Wahan garmi, roshni aur CO₂ ko sambhala ja sakta hai.",
+      "q_en": "What is a greenhouse?",
+      "a_en": "A glass or plastic house where plants are grown. Heat, light and CO₂ can be controlled there.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 16,
+      "cheez": "Tamatar",
+      "kism": "kyun",
+      "q": "Greenhouse mein tamatar ke liye CO₂ kyun badhaate hain?",
+      "a": "Zyada CO₂ se tamatar ki photosynthesis aur paidaawar badh sakti hai, jab paani aur roshni poore hon.",
+      "q_en": "Why is CO₂ raised for tomatoes in a greenhouse?",
+      "a_en": "More CO₂ can raise the tomatoes' photosynthesis and yield, when water and light are enough.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 16,
+      "cheez": "Nal",
+      "kism": "agar_na",
+      "q": "Nal se roz paani dete to tamatar ka kya hota?",
+      "a": "Stomata khule rehte aur badhi CO₂ andar aati. Tab badhi CO₂ ka faayda tamatar ko milta.",
+      "q_en": "What if the tomatoes were watered daily from the tap?",
+      "a_en": "The stomata would stay open and the extra CO₂ would come in. Then the tomatoes would gain from it.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 19,
+      "cheez": "Patti",
+      "kism": "farak",
+      "q": "Patti ke bahar aur andar ki CO₂ alag kyun hai?",
+      "a": "Andar CO₂ stomata se aati hai aur patti use kharch karti rehti hai. Stomata zyadatar band hon to andar kam hi pahunchti hai.",
+      "q_en": "Why is the CO₂ outside the leaf different from inside?",
+      "a_en": "CO₂ enters through the stomata and the leaf keeps using it. With stomata mostly shut, little reaches inside.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 24,
+      "cheez": "Gamle ka paudha",
+      "kism": "kya",
+      "q": "Gamle ke paudhe mein water stress kaise pehchaanein?",
+      "a": "Mitti sookhi ho aur dopahar ko patte dheele padein, to paani kam hai. Stomata usse pehle hi sikud chuke hote hain.",
+      "q_en": "How can water stress be spotted in a potted plant?",
+      "a_en": "If the soil is dry and leaves go limp at midday, water is short. The stomata have narrowed before that.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 29,
+      "cheez": "Paani",
+      "kism": "kahan_gaya",
+      "q": "Patti tak aaya baaki paani kahan jaata hai?",
+      "a": "Zyadatar stomata se bhaap bankar ud jaata hai. Photosynthesis mein ek pratishat se bhi kam lagta hai.",
+      "q_en": "Where does the rest of the water reaching the leaf go?",
+      "a_en": "Most escapes as vapour through the stomata. Less than one per cent is used in photosynthesis.",
+      "srot": "NCERT Class 11 Biology, Transport in Plants"
+     },
+     {
+      "n": 34,
+      "cheez": "Enzymes",
+      "kism": "shabd",
+      "q": "Patti ki metabolic activity ka matlab kya hai?",
+      "a": "Cells ke andar chalne wale saare reactions, jaise sugar banana. Inhe enzymes chalaate hain, aur murjhaayi patti mein yeh dheeme pad jaate hain.",
+      "q_en": "What does the leaf's metabolic activity mean?",
+      "a_en": "All the reactions going on in its cells, like making sugar. Enzymes run them, and in a wilted leaf they slow down.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 39,
+      "cheez": "Darwaza",
+      "kism": "farak",
+      "q": "Kamre ka darwaza aur stomata kaise alag hain?",
+      "a": "Darwaza ek hota hai, par patti mein bahut saare stomata hote hain. Har stoma do guard cells se khulta aur band hota hai.",
+      "q_en": "How are the room's door and the stomata different?",
+      "a_en": "There is one door, but a leaf has very many stomata. Each stoma opens and closes by two guard cells.",
+      "srot": "NCERT Class 10 Science, Life Processes"
+     },
+     {
+      "n": 39,
+      "cheez": "Taazi hawa",
+      "kism": "farak",
+      "q": "Kya taazi hawa aur CO₂ ek hi cheez hain?",
+      "a": "Nahi. Hawa mein zyadatar nitrogen aur O₂ hoti hai, CO₂ bahut thodi; patti usi thodi CO₂ ko leti hai.",
+      "q_en": "Are fresh air and CO₂ the same thing?",
+      "a_en": "No. Air is mostly nitrogen and O₂, with very little CO₂; the leaf takes in that little CO₂.",
+      "srot": "NCERT Class 6 Science, Air Around Us"
+     },
+     {
+      "n": 1,
+      "cheez": "Fasal ke patte",
+      "kism": "kya",
+      "q": "Khet mein paani ki kami ka asar kahan dikhta hai?",
+      "a": "Fasal ke patton par. Paani kam ho to stomata band hote hain aur patte wilt hote hain.",
+      "q_en": "Where does lack of water show in the field?",
+      "a_en": "On the crop's leaves. When water is short the stomata close and the leaves wilt.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 3,
+      "cheez": "Kisan",
+      "kism": "kyun",
+      "q": "Kisan lipatne ko paani ki kami kyun maante hain?",
+      "a": "Kyunki patte paani kam hone par lipatte hain. Paani milne par yeh lipte patte phir khul jaate hain.",
+      "q_en": "Why do farmers take rolling as a sign of water shortage?",
+      "a_en": "Because the leaves roll when water is short. Once watered, the rolled leaves open again.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Water Balance of Plants"
+     },
+     {
+      "n": 4,
+      "cheez": "Patti",
+      "kism": "kyun",
+      "q": "Lipatne se patti ki khuli sateh kyun ghatti hai?",
+      "a": "Gol lipatne par patti ka ek hissa andar mud jaata hai. Us hisse tak hawa aur dhoop seedhe nahi pahunchti.",
+      "q_en": "Why does rolling lower the leaf's open surface?",
+      "a_en": "When it rolls, part of the leaf turns inward. Air and sunlight do not reach that part directly.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Water Balance of Plants"
+     },
+     {
+      "n": 11,
+      "cheez": "Sugar",
+      "kism": "farak",
+      "q": "C₃ aur C₄ mein CO₂ ka pehla product kaise alag hai?",
+      "a": "C₄ mein pehla product mesophyll mein 4-carbon compound hai. C₃ mein RuBisCO se seedhe 3-carbon PGA banta hai.",
+      "q_en": "How does CO₂'s first product differ in C₃ and C₄?",
+      "a_en": "In C₄ the first product, in the mesophyll, is a 4-carbon compound. In C₃, RuBisCO forms 3-carbon PGA directly.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 15,
+      "cheez": "Greenhouse",
+      "kism": "farak",
+      "q": "Greenhouse aur khule khet mein kya farak hai?",
+      "a": "Greenhouse ki hawa band rehti hai, isliye uski CO₂ badhaayi ja sakti hai. Khule khet ki hawa ki CO₂ badalna mushkil hai.",
+      "q_en": "How is a greenhouse different from an open field?",
+      "a_en": "A greenhouse's air is enclosed, so its CO₂ can be raised. Changing the CO₂ of an open field's air is hard.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Photosynthesis: Physiological and Ecological Considerations"
+     },
+     {
+      "n": 18,
+      "cheez": "CO₂",
+      "kism": "kahan_gaya",
+      "q": "Bahar badhaayi CO₂ kahan reh jaati hai?",
+      "a": "Zyadatar patti ke bahar hawa mein hi. Zyadatar band stomata use andar aane ka raasta kam dete hain.",
+      "q_en": "Where does the added CO₂ outside stay?",
+      "a_en": "Mostly in the air outside the leaf. The mostly shut stomata give it little way in.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 21,
+      "cheez": "Mitti",
+      "kism": "kya",
+      "q": "Pattiyan seedhi hon, tab bhi mitti dekhna kyun zaroori?",
+      "a": "Mitti sookhi ho to paani ki kami shuru ho chuki hai. Pattiyan tab bhi seedhi dikh sakti hain.",
+      "q_en": "Why check the soil even when the leaves stand straight?",
+      "a_en": "If the soil is dry, water shortage has already begun. The leaves can still look straight then.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Water Balance of Plants"
+     },
+     {
+      "n": 23,
+      "cheez": "Paani",
+      "kism": "kyun_nahi",
+      "q": "Thodi paani ki kami mein patti kyun nahi latakti?",
+      "a": "Patti tab latakti hai jab uske cells ka paani kaafi ghat jaaye. Thodi kami mein woh seedhi rehti hai, par stomata sikud chuke hote hain.",
+      "q_en": "Why does the leaf not droop when water is a little short?",
+      "a_en": "A leaf droops when its cells lose a lot of water. With a little shortage it stays straight, but the stomata have narrowed.",
+      "srot": "Taiz & Zeiger, Plant Physiology, Water Balance of Plants"
+     },
+     {
+      "n": 25,
+      "cheez": "Hari patti",
+      "kism": "agar_na",
+      "q": "Hari seedhi patti mein bhi photosynthesis kam ho sakti hai?",
+      "a": "Haan. Stomata sikud jaayein to CO₂ kam aati hai, aur photosynthesis ghat jaati hai.",
+      "q_en": "Can photosynthesis fall even in a green, straight leaf?",
+      "a_en": "Yes. If the stomata narrow, less CO₂ comes in, and photosynthesis falls.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 26,
+      "cheez": "CO₂",
+      "kism": "shabd",
+      "q": "CO₂ ka raasta matlab kya?",
+      "a": "Hawa se stomata ke chhedon se hokar patti ke andar tak ka raasta. Stomata sikudne se yeh raasta sankara hota hai.",
+      "q_en": "What does the path of CO₂ mean?",
+      "a_en": "The way from the air through the stomatal pores into the leaf. Narrowing stomata make this way narrow.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 28,
+      "cheez": "Paani",
+      "kism": "kahan_gaya",
+      "q": "Light reaction mein paani ka kya hota hai?",
+      "a": "Paani PS II ke paas toot-ta hai. Isse O₂ aur protons nikalte hain, aur electrons PS II ko milte hain.",
+      "q_en": "What happens to water in the light reaction?",
+      "a_en": "Water is split at PS II. This releases O₂ and protons, and electrons go to PS II.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 31,
+      "cheez": "Stomata",
+      "kism": "agar_na",
+      "q": "Water stress mein stomata band na hon to kya hoga?",
+      "a": "Paani udta rahega aur patti jaldi murjhaayegi. Tab uski sateh aur metabolic activity ghategi.",
+      "q_en": "What if stomata did not close under water stress?",
+      "a_en": "Water would keep escaping and the leaf would wilt sooner. Then its surface area and metabolic activity would fall.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 32,
+      "cheez": "CO₂",
+      "kism": "shabd",
+      "q": "CO₂ ki availability ka matlab kya?",
+      "a": "Patti ke andar kaam ke liye kitni CO₂ mil rahi hai. Band stomata se yeh kam ho jaati hai.",
+      "q_en": "What does CO₂ availability mean?",
+      "a_en": "How much CO₂ the leaf has inside for its work. Shut stomata lower it.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 33,
+      "cheez": "Patti",
+      "kism": "shabd",
+      "q": "Patti ka wilt hona matlab kya?",
+      "a": "Patti ka dheela padkar murjha jaana. Paani ki kami se patti tani nahi rehti aur latak jaati hai.",
+      "q_en": "What does a leaf wilting mean?",
+      "a_en": "The leaf going limp and withering. Short of water, the leaf does not stay firm and droops.",
+      "srot": "kitaab"
+     },
+     {
+      "n": 37,
+      "cheez": "Stomata",
+      "kism": "kyun",
+      "q": "Patti ka stomata band karna kaise kaam ka hai?",
+      "a": "Isse paani bachta hai aur patti jaldi nahi murjhaati. Keemat yeh hai ki CO₂ kam aati hai aur sugar kam banti hai.",
+      "q_en": "How is shutting stomata useful to the leaf?",
+      "a_en": "It saves water and the leaf does not wilt soon. The cost is that less CO₂ enters and less sugar is made.",
+      "srot": "kitaab"
+     }
+    ]
+   },
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [],
+     "kise": {
+      "yahi": "water stress se band stomata aur wilt ki baat"
+     },
+     "pal": [
+      {
+       "shabd": "khet",
+       "cheez": "Fasal ke patte",
+       "kriya": "dikhna",
+       "dikhe": "sookhe ke din ka makke aur dhan ka khet, tez dhoop"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 2,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "gol lipat",
+       "cheez": "Fasal ke patte",
+       "kriya": "roop badalna",
+       "dikhe": "dopahar ko patte lambai mein gol lipte",
+       "tak": "lipte patte"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "pehchaante",
+       "cheez": "Kisan",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "kisan lipta patta haath mein le kar dekhe"
+      },
+      {
+       "shabd": "pakki nishaani",
+       "cheez": "Fasal ke patte",
+       "kriya": "chamakna",
+       "dikhe": "lipta patta chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "khuli sateh",
+       "cheez": "Fasal ke patte",
+       "kriya": "naapna",
+       "dikhe": "khuli sateh ka naap lipne par chhota"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 5,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paani kam udta",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "lipte patte se bhaap ke kam teer",
+       "tak": "bahar ki hawa",
+       "se": "Fasal ke patte"
+      },
+      {
+       "shabd": "roshni bhi kam",
+       "cheez": "Roshni",
+       "kriya": "aana-jaana",
+       "dikhe": "kiranein lipte patte ke paas se zameen par",
+       "tak": "zameen"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sinchai",
+       "cheez": "Naali",
+       "kriya": "aana-jaana",
+       "dikhe": "naali se paani khet mein",
+       "tak": "khet",
+       "se": "Naali"
+      },
+      {
+       "shabd": "daane bhar",
+       "cheez": "Baali",
+       "kriya": "bharna-khaali",
+       "dikhe": "baali mein daane bharein",
+       "tak": "bhari baali"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "garam aur sookhe",
+       "cheez": "Bharat ka naksha",
+       "kriya": "chamakna",
+       "dikhe": "naksha par garam sookhe ilaake roshan"
+      },
+      {
+       "shabd": "dry tropical regions",
+       "cheez": "Bharat ka naksha",
+       "kriya": "dikhna",
+       "dikhe": "label: dry tropical regions"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "kaam kaise",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ thode khule stomata tak aaye aur ruk jaaye",
+       "tak": "Stomata",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ pump",
+       "cheez": "CO₂",
+       "kriya": "le jaana",
+       "dikhe": "mesophyll se CO₂ dhakel kar bundle sheath mein",
+       "tak": "Bundle sheath cell",
+       "se": "Mesophyll cell"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 10,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "thode-se khule",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "stomata zara se khule"
+      },
+      {
+       "shabd": "CO₂ ka dher",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "RuBisCO ke paas CO₂ ke moti jama",
+       "tak": "10 moti",
+       "chuna": "dher saaf dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "har sugar",
+       "cheez": "Sugar",
+       "kriya": "dikhna",
+       "dikhe": "ek sugar bane"
+      },
+      {
+       "shabd": "kam paani",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "us sugar ke saath stomata se bhaap ke thode teer",
+       "tak": "bahar ki hawa",
+       "se": "patti ke andar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [],
+     "kise": {
+      "isi": "C₄ ka apna CO₂ pump, kam paani mein CO₂ jama karna"
+     },
+     "pal": [
+      {
+       "shabd": "Jowar, bajra aur makka",
+       "cheez": "Jowar",
+       "kriya": "dikhna",
+       "dikhe": "sookhe khet mein jowar, bajra aur makka ki kataarein"
+      },
+      {
+       "shabd": "achhi chalti",
+       "cheez": "Bajra",
+       "kriya": "chamakna",
+       "dikhe": "fasalein hari lahlahati chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "stomata band",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "C₃ patti ke stomata band"
+      },
+      {
+       "shabd": "O₂ badhti",
+       "cheez": "O₂",
+       "kriya": "ginna",
+       "dikhe": "andar O₂ ke moti badhein",
+       "tak": "10 moti",
+       "chuna": "badhna saaf dikhe"
+      },
+      {
+       "shabd": "photorespiration",
+       "cheez": "RuBisCO",
+       "kriya": "pakadna-chhodna",
+       "dikhe": "RuBisCO O₂ pakde; label: photorespiration badha"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Garmi aur sookha",
+       "cheez": "Roshni",
+       "kriya": "chamakna",
+       "dikhe": "tez dhoop aur sookhi daraar wali mitti"
+      },
+      {
+       "shabd": "dohri maar",
+       "cheez": "Fasal ke patte",
+       "kriya": "roop badalna",
+       "dikhe": "dhan ke patte latak kar bhoore",
+       "tak": "latke patte"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "paheli",
+       "cheez": "Greenhouse",
+       "kriya": "dikhna",
+       "dikhe": "sheeshe ka greenhouse, andar tamatar, '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ badha",
+       "cheez": "Greenhouse ka CO₂ meter",
+       "kriya": "bharna-khaali",
+       "dikhe": "meter ki sui oonchi par",
+       "tak": "meter ka ooncha nishaan"
+      },
+      {
+       "shabd": "paani dena bhool",
+       "cheez": "Nal",
+       "kriya": "bas dikhana",
+       "dikhe": "band nal, mitti mein daraarein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "faayda",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ ke moti tamatar ki patti tak jaayein aur laut aayein",
+       "tak": "Tamatar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahut kam faayda",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ pore tak aaye, ek-aadh hi andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      },
+      {
+       "shabd": "zyadatar band",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "zyadatar stomata band"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Bahar CO₂",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "bahar CO₂ ke moti bahut",
+       "tak": "20 moti",
+       "chuna": "bahut bhara dikhe"
+      },
+      {
+       "shabd": "thodi hi badhti",
+       "cheez": "CO₂",
+       "kriya": "ginna",
+       "dikhe": "andar moti ek se do",
+       "tak": "2 moti",
+       "se": "1 moti",
+       "chuna": "badhe par kam rahe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [],
+     "kise": {
+      "yahi": "band stomata ke peeche patti ke andar ki CO₂"
+     },
+     "pal": [
+      {
+       "shabd": "limiting factor",
+       "cheez": "CO₂",
+       "kriya": "dikhna",
+       "dikhe": "label: limiting factor: andar ki CO₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "seedhi khadi",
+       "cheez": "Fasal ke patte",
+       "kriya": "dikhna",
+       "dikhe": "paudhe ki saari pattiyan seedhi khadi, koi nahi latki"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "koi asar nahi",
+       "cheez": "Fasal ke patte",
+       "kriya": "bas dikhana",
+       "dikhe": "seedhi pattiyon par '?'"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Nahi",
+       "cheez": "Stomata",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier seedhi patti par, neeche sikude stomata dikhein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [
+      "Kram: pehle stomata sikudte hain, baad mein patti latakti hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "latakne se pehle",
+       "cheez": "Fasal ke patte",
+       "kriya": "bas dikhana",
+       "dikhe": "patti abhi seedhi khadi"
+      },
+      {
+       "shabd": "sikud jaate",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "seedhi patti ke neeche stomata sikudein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Aksar hum sochte",
+       "cheez": "Purani soch",
+       "kriya": "dikhna",
+       "dikhe": "soch ke badal mein seedhi patti: sab theek"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Par",
+       "cheez": "Purani soch",
+       "kriya": "mitna",
+       "dikhe": "soch ka badal laal ✕ ke saath mite"
+      },
+      {
+       "shabd": "sankara",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ patle raaste se bas ek-aadh andar",
+       "tak": "patti ke andar",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek saath jod",
+       "cheez": "Water stress dabba",
+       "kriya": "dikhna",
+       "dikhe": "poori kahani ka chitra: water stress beech mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "reactants",
+       "cheez": "Paani",
+       "kriya": "dikhna",
+       "dikhe": "toot-te paani par label: reactants"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sau mein ek",
+       "cheez": "Boondein",
+       "kriya": "chamakna",
+       "dikhe": "sau boondon mein ek hari boond chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "seedhe reaction ko kam",
+       "cheez": "Photosynthesis kam dabba",
+       "kriya": "dikhna",
+       "dikhe": "kone se patla teer photosynthesis kam tak"
+      },
+      {
+       "shabd": "poore paudhe",
+       "cheez": "Water stress dabba",
+       "kriya": "chamakna",
+       "dikhe": "water stress se mote teer dono shaakhon mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "band",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "stomata band"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Paani bachta",
+       "cheez": "Bhaap",
+       "kriya": "aana-jaana",
+       "dikhe": "bhaap band pore par ruke",
+       "tak": "Stomatal pore",
+       "se": "patti ke andar"
+      },
+      {
+       "shabd": "availability",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ bhi band pore par ruke",
+       "tak": "Stomatal pore",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "wilt",
+       "cheez": "Gamle ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "pattiyan latkein",
+       "tak": "latki pattiyan"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "surface area",
+       "cheez": "Patti",
+       "kriya": "naapna",
+       "dikhe": "latki patti ki khuli sateh ka naap chhota"
+      },
+      {
+       "shabd": "metabolic activity",
+       "cheez": "Enzymes",
+       "kriya": "ghoomna",
+       "dikhe": "kone mein patti ke enzymes dheeme"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "sugar bhar ka paani",
+       "cheez": "Boondein",
+       "kriya": "chamakna",
+       "dikhe": "patti mein hari boond bachi chamke"
+      },
+      {
+       "shabd": "kyun ruka",
+       "cheez": "Sugar",
+       "kriya": "aana-jaana",
+       "dikhe": "sugar banne chale aur ruk jaaye",
+       "tak": "Patti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 36,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "stomata band",
+       "cheez": "Stomata",
+       "kriya": "khulna-band",
+       "dikhe": "paani bachaane ko patti khud stomata band kare"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "CO₂ ka raasta",
+       "cheez": "CO₂",
+       "kriya": "aana-jaana",
+       "dikhe": "CO₂ band pore se laut jaaye",
+       "tak": "Stomatal pore",
+       "se": "bahar ki hawa"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [],
+     "kise": {
+      "dono": "patti ki sateh aur andar ka kaam"
+     },
+     "pal": [
+      {
+       "shabd": "murjha",
+       "cheez": "Gamle ka paudha",
+       "kriya": "roop badalna",
+       "dikhe": "patti murjha kar latke",
+       "tak": "latki patti"
+      },
+      {
+       "shabd": "dono dheeme",
+       "cheez": "Enzymes",
+       "kriya": "ghoomna",
+       "dikhe": "sateh chhoti, andar enzymes dheeme"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 39,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "darwaza band",
+       "cheez": "Darwaza",
+       "kriya": "khulna-band",
+       "dikhe": "kone mein AC wale kamre ka darwaza band"
+      },
+      {
+       "shabd": "taazi hawa bhi ruk",
+       "cheez": "Taazi hawa",
+       "kriya": "aana-jaana",
+       "dikhe": "taazi hawa darwaze par aakar ruke",
+       "tak": "Darwaza",
+       "se": "darwaze ke bahar"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [],
+     "kise": {
+      "chaaron": "roshni, CO₂, garmi, paani"
+     },
+     "pal": [
+      {
+       "shabd": "roshni",
+       "cheez": "Roshni dabba",
+       "kriya": "dikhna",
+       "dikhe": "pehla dabba: roshni"
+      },
+      {
+       "shabd": "CO₂",
+       "cheez": "CO₂ dabba",
+       "kriya": "dikhna",
+       "dikhe": "doosra dabba: CO₂"
+      },
+      {
+       "shabd": "garmi",
+       "cheez": "Garmi dabba",
+       "kriya": "dikhna",
+       "dikhe": "teesra dabba: garmi"
+      },
+      {
+       "shabd": "paani",
+       "cheez": "Paani dabba",
+       "kriya": "dikhna",
+       "dikhe": "chautha dabba: paani"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "saare kadam",
+       "cheez": "Kadam dabba",
+       "kriya": "dikhna",
+       "dikhe": "chaaron ke peeche photosynthesis ke kadam dhundhle dikhen"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 42,
+     "ankahi": [],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ek hari patti",
+       "cheez": "Hari patti",
+       "kriya": "dikhna",
+       "dikhe": "camera bahar: hari patti par bada '?', khula rahe"
+      }
+     ],
+     "maan": []
+    }
+   ]
+  }
+ }
+}
