@@ -10495,7 +10495,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Rehearsed without the VM:** all 41 lines looked at. The silent viewer has not judged it.
 - **The gate was red once** (one of three, 06:31): a new test skipped itself where OpenCV is missing, and on the canonical gate's machine a skipped test is a failure. Claude's own slip, and the second of its kind in a night (SymPy, #742). The test now asks for the plain ImportError there; and every new or changed test is run with OpenCV, SymPy, SciPy and torch hidden before it is pushed.
 
-## 2 January 2027, 08:35: the second try of stage 1's film: 36 of 41, the goal is 37 (works 1.8 to 1.10)
+## 2 January 2027, 08:29: the second try of stage 1's film: 36 of 41, the goal is 37 (works 1.8 to 1.10)
 
 **The run** (`an1-l-film-11104b`, 23.6 minutes, 1.93 M tokens in and 41 k out, Rs 0), by the code of #743, going on from the first try: lines 4, 15, 21, 23 and 38 written anew by code. The silent viewer understood **37 of 41** at his first look. The maker then showed the four others anew (3, 6, 34, 39), and at the second look it was **36**: 6 and 34 understood now, 3 and 39 still not, and 4, 16 and 37, which nobody had touched, asked about now. What is given to a learner is the second film, so **the goal is not reached, by one line**. Work stops here and is talked over with Navin (1.10). Line by line: `kaam_register/film_11104b_natija.md`.
 
@@ -10505,3 +10505,41 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Line 3:** the products of water fall where the water had come from, onto its words. **Line 37:** the dissolved things stand under the water, not among it.
 - **The second AI's reading (1.9)** took half a minute on a way that stood ready (`stage: reviewer`, Codex, blind, Rs 0). None of this film's 41 lines. Two of the same heading's later films: k6.10 ("patti mein O₂ badhti hai": it is the ratio of O₂ to CO₂ that rises) and k7.5 (that the CO₂ inside stays low when more is given outside is too sure). It named the same two on 5 December. To be looked at when those films are made (stage 7).
 - **The last rehearsal told true:** the merged code's rehearsal was byte for byte the one that had been looked at, and the film's lines but for the maker's four are it.
+
+## 2 January 2027, 10:45: the thing itself goes from one drawn state to the other (work 1.10; experiment record)
+
+1. **Problem.** Navin of the film of 11.10.4 b (09:38): its lines are understood and it is not alive: "kriya hoti huyi dikhe". A tyre filled and no one pumped; a leaf had shrivelled and was not seen to.
+2. **Objective.** A change of state is seen going on, in any subject, from the two pictures that BIE has drawn already.
+3. **What was there.** The image model FILM draws frames between two pictures; what moves far melts, and a guard then shows a plain cut.
+4. **Baseline.** Of this film's seven changes of state four were a cut; the others took half a second.
+5. **Known.** Outline matching by the cheapest walk round both (dynamic time warping), thin-plate splines, dense flow (DIS), image morphing (Beier and Neely 1992; Wolberg). Nothing of this is claimed as new.
+6. **Hypothesis.** The two pictures differ only in the thing. So what has changed shows where it is, its outline in the one can be laid on its outline in the other, and its own pixels can be carried over.
+7. **The experiment.** Seventeen pairs of three chapters, by one code without a name of a subject in it. Limits set by these pairs: outline cost .26, colour left over 27.
+8. **Result.** Twelve go (a wheel, a cell, a potted plant, a pore twice, a field, a seed twice, a frog, a potato twice, a cell's inside). Five are refused: a whole plant whose every leaf has come to hang elsewhere (three pairs), a pore from wide open to shut in one step (its way goes through a third picture, which goes), a door. Two to seven seconds a pair, no AI, Rs 0.
+9. **Failures on the way.** The wheel's rubber was taken for its shade; two bodies that touch in one picture stuck together; a handle pushed down as a whole was not known as itself until it was laid there first; a pale rim of the other picture's floor stood round the flat tyre until the ground took the light of its own picture.
+10. **Limits.** A joint (a leaf on its stalk) is not known as one. Hence the picture half-way (TG-250), which is judged by the same code from both ends. It is not proven yet: the first are drawn in the next picture job.
+11. **Joined.** `bie/brain/beech.py`, `chitra_haalat.py`, `tools/vm_khel_tasveer.py`. No film shows it until the second part is in.
+
+- **Navin's second word (10:16):** Claude had meant to take away the arrow and the needle where the thing is seen. He said no: by them the lines were understood. They stay, and go in the same moment.
+
+## 2 January 2027, 11:37: what goes on before the eye, in place of its sign alone (work 1.10, second part)
+
+**What was asked.** "Pressure ko arrow se dikha raha hai, samajh aata hai, par kaash pressure ko dikhane ki kriya hoti" (Navin, 2 January, 09:38), and that it be general. Then (10:16): the arrows and needles stay.
+
+**What was built** (`bie/brain/hote_hue.py`, and a small part in the film's page). The form of a painted line is read once more before it is shown. Vapour leaves molecule by molecule and is lost in a haze; less of it as its door shuts. Light falls side by side, and each ray is asked, as the leaf shrinks, whether the leaf is still there. An enzyme takes up and lets go, slower from its word on. A full cell is pressed from inside and comes back. What fills comes in, what empties goes out. The rules look at the words of the form, the names of the drawn states and the size at which a thing is seen; no subject is named in them.
+
+**Found by looking, and mended:**
+- Two waters came up from the lumen and two others, out of nowhere, were split at the same moment (lines 2 and 3). What goes in is now what came.
+- "raw material" was written on the protein; "reactant" stood for two lines after its water had gone.
+- Vapour went through a shut pore before the needle fell (line 21).
+- "CO₂ availability" lay on the CO₂ that it counts (line 19).
+- The maker's own "paani ki jagah", from a line that is written anew, had moved the water of the next line (two spellings of one place).
+- Claude's count of rays in the sample shown to Navin was 63, not 48 as first told; he was told so at once.
+
+**On other lines:** of 914 painted lines of six headings of Biology 11, 24 are shown otherwise. Three were wrong at first (a little vapour shown as much; vapour that is held back going out all the same; a needle that took the word of another) and were mended by what they showed. The rest stand as they were. That is the reach of these rules today: a change of state is seen in every subject, the five processes only where a line has them.
+
+**Passed films:** 11.6 c, 11.7.2 b and Physics 2.4 g, 107 lines, built with and without this: no line differs.
+
+**The count.** One viewer had given one film 33 of 41 and 22 the next time. Three now look, each alone, and two decide. They take the place of the second look at the older film; about 0.4 million tokens more for a film.
+
+**Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.
