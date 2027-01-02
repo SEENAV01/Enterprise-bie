@@ -250,7 +250,33 @@ def do_ghar_bharo(h: dict, keys: list, clip: dict, folder: Path) -> bool:
             h["hokar"] = [[t, round(sum(p[0] for p in q) / len(q), 1), round((sum(p[1] for p in q) / len(q) if where.get("naam") else min(p[1] for p in q)) - high, 1)] for t, q in way[:: max(1, len(way) // 16)]] if way else None
             if not h["hokar"]:
                 h.pop("hokar")
+    sheesha_lagao(h, begin, len(clip["kahan"]) / clip["fps"], [p for _, q in raaste(str(h.get("par") or ""), keys, clip, folder) for p in q])
     return True
+
+
+def sheesha_lagao(h: dict, begin: float, lamba: float, pura: list = ()) -> None:
+    """What is bound in something solid is seen in a round glass beside the thing (``bie/brain/anu_sheesha.py``), and no grain lies on the thing itself. The glass stands at the side where more is free; its small ring goes along with the place where it happens."""
+    from bie.brain import anu_sheesha
+    got = anu_sheesha.chalao(h.get("parivaar") or "", str(h.get("par") or ""), max(lamba, h["T"] + .6), begin, max(begin + 1, h["T"] - .2))
+    if not got:
+        return
+    r, up, side = 16.5, 33.0, 0
+    way = h["b"].get("kabhi") if h["parivaar"] in ("zang",) else h["a"].get("kabhi") or h["b"].get("kabhi")
+    thing = [*pura] or [p for _, q in way for p in q]
+    x0, x1 = min(p[0] for p in thing), max(p[0] for p in thing)
+    low = min(p[1] for p in thing)
+    right = 100 - x1 >= x0 - 4
+    x = round(min(98.5 - r, max(x1 + r + 5, 80.0)) if right else max(1.5 + r, min(x0 - r - 5, 20.0)), 1)
+    if x1 - x0 > 55:                                   # the thing goes all across: the glass stands over it, its names beside it
+        r = round(max(10.5, min(r, (low - 5) / 3.56)), 1)
+        up, x, side = round(3 + r * 1.78, 1), 62.0 if right else 38.0, 1 if right else -1
+    near = lambda q: min(q, key=lambda p: (p[0] - x) ** 2 + ((p[1] - up) * .5625) ** 2)
+    ring, last = [], None
+    for t, q in way[:: max(1, len(way) // 12)]:
+        p = near(q)
+        last = p if last is None else [last[0] + (p[0] - last[0]) * .6, last[1] + (p[1] - last[1]) * .6]
+        ring.append([t, round(last[0], 1), round(last[1], 1)])
+    h["sheesha"] = {**got, "x": x, "y": up, "r": r, **({"bagal": side} if side else {}), "chhalla": ring if len(ring) > 1 else [*ring, [ring[0][0] + 1, *ring[0][1:]]]}
 
 
 def _naap(poly: list) -> float:

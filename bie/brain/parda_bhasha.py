@@ -102,6 +102,9 @@ def jagahen(data: dict):
                         for i, y in enumerate(x["tukde"]):
                             if isinstance(y, str) and y.strip():
                                 yield x["tukde"], i
+            for x in s.get("hote") or []:                   # the names under the round glass (bie/brain/anu_sheesha.py)
+                for y in (x.get("sheesha") or {}).get("kunji") or []:
+                    yield from har(y, ("naam",))
             for name in ("badlo", "ungli"):
                 for x in s.get(name) or []:
                     yield from card(x.get("maan") or {})

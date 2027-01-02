@@ -512,6 +512,7 @@ def raah_dekho(maps: dict, folder: str | Path) -> dict:
         import cv2
     except ImportError:
         return maps
+    from . import ek_zameen
     folder, w, h = Path(folder), 480, 270
     grid = lambda name: cv2.resize(np.ascontiguousarray(load(folder / f"{name}.png")), (w, h), interpolation=cv2.INTER_AREA)
     fill = lambda poly: cv2.fillPoly(np.zeros((h, w), np.uint8), [np.round([(x / 100 * w, y / 100 * h) for x, y in poly]).astype(np.int32)], 1) if len(poly or []) >= 3 else np.zeros((h, w), np.uint8)
@@ -531,6 +532,7 @@ def raah_dekho(maps: dict, folder: str | Path) -> dict:
                     from_one, from_two = (cv2.GaussianBlur(np.linalg.norm(b - x, axis=2), (0, 0), 3) for x in (a, c))      # it is drawn there as in the one, or as in the other already
                 except OSError:
                     continue
+                new_one, new_two = (ek_zameen.badla(cv2.cvtColor(x, cv2.COLOR_RGB2BGR), cv2.cvtColor(strip[h:2 * h], cv2.COLOR_RGB2BGR), 1) for x in (strip[:h], strip[2 * h:]))
                 found = {}
                 for name in dict.fromkeys([*known[one], *known[two]]):
                     was, will = (fill((known[p].get(name) or {}).get("poly")) for p in (one, two))
@@ -540,7 +542,11 @@ def raah_dekho(maps: dict, folder: str | Path) -> dict:
                         continue
                     like = np.where(from_one < from_two, was, will)
                     clear = (np.minimum(from_one, from_two) < 3) & (np.maximum(from_one, from_two) > 7) & (was != will)
-                    like = np.where((was > will) & (from_two > 4.5) & (from_one > 4.5), 1, like)      # where it stood there is not yet the ground that will be there: it is the thing, however much is seen through it
+                    if was.any():                     # where it stood, and the ground that will be there is not seen yet: it is the thing, also where the wall shines through it; but not what has another colour than it (the light round a flame)
+                        mine = np.median(a[was > 0], axis=0)
+                        still = (was > will) & (new_one > 0) & (new_two > 0) & (np.linalg.norm(b - mine, axis=2) < 34)
+                        gone = (was > will) & (new_two == 0)
+                        like, clear = np.where(still, 1, np.where(gone, 0, like)), clear | still | gone
                     middle = np.where(clear, np.where(like > 0, cv2.GC_FGD, cv2.GC_BGD), np.where(like > 0, cv2.GC_PR_FGD, cv2.GC_PR_BGD))
                     part = np.vstack([np.where(was > 0, cv2.GC_FGD, cv2.GC_BGD), np.where(sure > 0, cv2.GC_FGD, np.where(room > 0, middle, cv2.GC_BGD)),
                                       np.where(will > 0, cv2.GC_FGD, cv2.GC_BGD)]).astype(np.uint8)

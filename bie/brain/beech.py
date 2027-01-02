@@ -438,6 +438,8 @@ def jodi(a, b, andar_ke=()) -> dict:
     """The two pictures laid on each other: {"hisse": [(body in the first, in the second, its points, the same points there)], "mel", "bacha", "akele"}; no ``hisse`` when nothing stands free."""
     import cv2
     import numpy as np
+
+    from . import parat
     m = badla(a, b)
     bodies = sharir(a, b, m) if m.any() else None
     slide, rest = sarak(a, b, m, bodies) if bodies else [], m
@@ -455,6 +457,15 @@ def jodi(a, b, andar_ke=()) -> dict:
                 p, q, cost = p2 - go, q2, cost2
         for u, v in andar_ke:                                               # the map's own places inside it: a cell's vacuole
             u, v = np.array(u, float), np.array(v, float)
+            hull = cv2.convexHull(u.astype(np.float32))[:, 0].astype(float)
+            go = parat.wahi(a, b, hull) if cv2.contourArea(hull.astype(np.float32)) < .6 * ma.sum() else None
+            if go is not None:                                              # it is the same there: it goes as it is, and nothing of it is pulled
+                low, high = hull.min(0), hull.max(0)
+                grid = np.stack(np.meshgrid(np.linspace(low[0], high[0], 9), np.linspace(low[1], high[1], 9)), -1).reshape(-1, 2)
+                mine = np.vstack([_bantna(hull, 40), np.array([z for z in grid if cv2.pointPolygonTest(hull.astype(np.float32), (float(z[0]), float(z[1])), False) > 0]).reshape(-1, 2)])
+                off = np.array([cv2.pointPolygonTest(hull.astype(np.float32), (float(z[0]), float(z[1])), True) for z in p]) < -6
+                p, q = np.vstack([p[off], mine]), np.vstack([q[off], mine + go])
+                continue
             held = lambda m_, z: np.mean([m_[min(m_.shape[0] - 1, max(0, int(y))), min(m_.shape[1] - 1, max(0, int(x)))] for x, y in z])
             au, av = (abs(cv2.contourArea(z.astype(np.float32))) for z in (u, v))
             if min(au, av) < 60 or held(ma, u) < .7 or held(mb, v) < .7 or not .08 < au / av < 12 or au > .8 * ma.sum():
@@ -810,7 +821,16 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
     if front and not walks:
         flow = bahav(a, b)
         front = flow[1] > FRONT[2]
-    if front:                                                                # it stays where it is, and is eaten away, wetted, rusted, or spreads
+    things = []
+    if jagah and baar <= 1 and not j["sarak"] and not (walks and j["mel"] <= FRONT[0]):      # what stands on its own goes on its own (bie/brain/parat.py)
+        from . import parat
+        px = lambda d: {n: _px(q) for n, q in (d or {}).items()}
+        things = parat.cheezein(a, b, px(jagah), px(wahan))
+    if things:
+        shares = [k / (kitne + 1) for k in range(kitne + 2)]
+        (at, note["raah"]), note["how"] = parat.alag(a, b, things, px(jagah), px(wahan), shares), "parat"
+        note["cheezein"] = {c["naam"]: "wahi" if c["wahi"] else "roop" for c in things}
+    elif front:                                                              # it stays where it is, and is eaten away, wetted, rusted, or spreads
         (at, come, wide), note["how"] = failao(a, b, other), "failao"
         names, shares = dict.fromkeys([*(jagah or {}), *(wahan or {})]), [k / (kitne + 1) for k in range(kitne + 2)]
         note["raah"] = {name: way for name in names if (way := kinare(come, wide, *(_px(x[name]) if (x or {}).get(name) else None for x in (jagah, wahan)), shares))}

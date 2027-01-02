@@ -145,4 +145,4 @@ def _ghar_me(areas: dict, naam: str, poly: list) -> str:
 
 def dikhao(s: dict, e: dict, sid: str, on: str) -> None:
     """The entry put into its line of the film ("hote"); the outlines through the change come with the picture itself (``tools/film_build.py``)."""
-    s.setdefault("hote", []).append({"id": sid, "kya": "ghar", "par": e["ghar"], "on": on, "n": 150, **{k: e[k] for k in ("what", "what2", "a", "b", "gire", "uthe", "garmi", "safar", "hokar") if k in e}})
+    s.setdefault("hote", []).append({"id": sid, "kya": "ghar", "par": e["ghar"], "parivaar": e["parivaar"], "on": on, "n": 150, **{k: e[k] for k in ("what", "what2", "a", "b", "gire", "uthe", "garmi", "safar", "hokar") if k in e}})
