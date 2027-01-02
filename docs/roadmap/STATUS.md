@@ -10,6 +10,8 @@ Updated: 2 January 2027, 14:27 (the third film's pictures: pump and door done; a
 - **Astra's Kaam 44** (a script's line against the book's own text, stage 8): on 56 lines that he had not seen, from four subjects, the right place was found for 44 of 48, no right line was blamed, "the book does not say" 6 of 8; of 24 wrong lines 7 were caught, and 20 were asked for. His code sends back answers of the reading AI that were right, when the book's sentence holds no word of denial. Not joined to BIE; a second part (44b) is given. Claude played the reader and wrote the lines, so these numbers are a first look, not a proof.
 - **The pictures, 13:36:** the pump's handle is up and the door has its picture half-way. The plant that wilts came too short of its end twice; now each picture on the way is drawn from the one before it, four at most (TG-250).
 - **Two rehearsals on the VM's pictures, 14:27:** a pump's rod goes into its barrel as it is (TG-261); a pot stands while its leaves come down over it, and the change is given its time (TG-262). A fault of this morning's own, by which a run ordered five pictures anew, is found and mended (`SEEKH_LOG.md`).
+- **Astra's Kaam 44b** (16:12): on 30 fresh lines 10 of 12 wrong ones caught, no right one blamed; on the shelf for stage 8 (`bie/brain/saboot.py`).
+- **Astra's Kaam 45 and 45b:** twenty processes drawn by code; nineteen for drawn worlds and six over photographs are on the shelf (`bie/brain/chalti_kriya.py`). Kaam 46 is given: a whole book in 72 hours, without a hand.
 - **Next:** as below: the checks, the pictures on the VM, the third film.
 
 ## Earlier (2 January 2027, 11:37): stage 1, the third film's second part: what goes on before the eye
