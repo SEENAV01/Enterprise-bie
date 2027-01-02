@@ -71,7 +71,7 @@ Do sabse bade sawaal pehle: tasveer wali line samajh aaye, aur numerical asli du
 1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Kuchh bana hai; Chala hua raasta] Kaise: do baar bani (2 January: 26 aur 24 minute). MP4 poora, khaali screen nahi. Baaki: line 3 aur 34 mein ek shabd doosre ke upar aata hai
 1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Kuchh bana hai; Raasta khojna hai] Kaise: pehli koshish 33, doosri 36: ek line kam, goal nahi aaya. Ginti khud hilti hai: wahi film ek baithak mein 33, doosri mein 22. Isliye ek ki jagah teen dekhne wale chahiye. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
 1.9 Science ki jaanch kitaab ke saath. Poora tab: ek bhi galat line ya scene nahi. [Kuchh bana hai; Chala hua raasta] Kaise: 41 lines maine aur doosre AI (Codex) ne alag-alag padhi: koi galat line nahi. Ek scene galat: line 39 par chhoti patti "Glucose + O₂ › H₂O" likhti hai, jo wahan ki baat nahi
-1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Kuchh bana hai; Chala hua raasta] Kaise: do koshish ho gayi, film dono baar aapko di; ab aapke jawab par ruka hun
+1.10 Do koshish mein 37 na aaye to rukna. Poora tab: aapki haan, ya milkar tay kiya naya tareeka. [Ho gaya; Chala hua raasta] Kaise: dono mile (2 January, 09:38 aur 10:16): teesri film banegi, naye tareeke se: kriya hoti hui dikhe, arrow aur meter uske saath rahen
 
 ### Stage 2: Numerical engine: sawaal asli duniya mein, hal ek kahani
 

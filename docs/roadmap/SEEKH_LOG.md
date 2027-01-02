@@ -10505,3 +10505,19 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Line 3:** the products of water fall where the water had come from, onto its words. **Line 37:** the dissolved things stand under the water, not among it.
 - **The second AI's reading (1.9)** took half a minute on a way that stood ready (`stage: reviewer`, Codex, blind, Rs 0). None of this film's 41 lines. Two of the same heading's later films: k6.10 ("patti mein O₂ badhti hai": it is the ratio of O₂ to CO₂ that rises) and k7.5 (that the CO₂ inside stays low when more is given outside is too sure). It named the same two on 5 December. To be looked at when those films are made (stage 7).
 - **The last rehearsal told true:** the merged code's rehearsal was byte for byte the one that had been looked at, and the film's lines but for the maker's four are it.
+
+## 2 January 2027, 10:45: the thing itself goes from one drawn state to the other (work 1.10; experiment record)
+
+1. **Problem.** Navin of the film of 11.10.4 b (09:38): its lines are understood and it is not alive: "kriya hoti huyi dikhe". A tyre filled and no one pumped; a leaf had shrivelled and was not seen to.
+2. **Objective.** A change of state is seen going on, in any subject, from the two pictures that BIE has drawn already.
+3. **What was there.** The image model FILM draws frames between two pictures; what moves far melts, and a guard then shows a plain cut.
+4. **Baseline.** Of this film's seven changes of state four were a cut; the others took half a second.
+5. **Known.** Outline matching by the cheapest walk round both (dynamic time warping), thin-plate splines, dense flow (DIS), image morphing (Beier and Neely 1992; Wolberg). Nothing of this is claimed as new.
+6. **Hypothesis.** The two pictures differ only in the thing. So what has changed shows where it is, its outline in the one can be laid on its outline in the other, and its own pixels can be carried over.
+7. **The experiment.** Seventeen pairs of three chapters, by one code without a name of a subject in it. Limits set by these pairs: outline cost .26, colour left over 27.
+8. **Result.** Twelve go (a wheel, a cell, a potted plant, a pore twice, a field, a seed twice, a frog, a potato twice, a cell's inside). Five are refused: a whole plant whose every leaf has come to hang elsewhere (three pairs), a pore from wide open to shut in one step (its way goes through a third picture, which goes), a door. Two to seven seconds a pair, no AI, Rs 0.
+9. **Failures on the way.** The wheel's rubber was taken for its shade; two bodies that touch in one picture stuck together; a handle pushed down as a whole was not known as itself until it was laid there first; a pale rim of the other picture's floor stood round the flat tyre until the ground took the light of its own picture.
+10. **Limits.** A joint (a leaf on its stalk) is not known as one. Hence the picture half-way (TG-250), which is judged by the same code from both ends. It is not proven yet: the first are drawn in the next picture job.
+11. **Joined.** `bie/brain/beech.py`, `chitra_haalat.py`, `tools/vm_khel_tasveer.py`. No film shows it until the second part is in.
+
+- **Navin's second word (10:16):** Claude had meant to take away the arrow and the needle where the thing is seen. He said no: by them the lines were understood. They stay, and go in the same moment.
