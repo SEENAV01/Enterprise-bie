@@ -223,6 +223,9 @@ def _lo(image, grid, edge=None):
 EKTARFA = .8          # of what has changed, this much at least goes one way (from the one stuff to the other) where a thing is eaten away, wetted, rusted or spreads and stays where it is (.80 to 1.0 in 18 pairs of pictures; a stick that bends, leaves that hang .51 to .69: as much comes as goes; 2 January 2027)
 
 
+FRONT = (.1, 12.5, 5.0)      # where the thing's own outline goes as well as this, or its inside lies so near, or the flow carries it so closely, no front is asked
+
+
 def _doosri_cheez(a, b):
     """Where the two pictures are of other stuff, and not only a little otherwise."""
     import cv2
@@ -295,7 +298,7 @@ def _kab(a, b, m, rough: float = .3):
         if k > 1 and st[1:, 4].max() >= max(3, .03 * rim[p].sum()):         # a few places that look so by chance are no source beside a whole side that is one
             begin(np.isin(part, [j for j in range(1, k) if st[j, 4] >= .3 * st[1:, 4].max()]))
             continue
-        seam = rim & p & (old < .5 * new)
+        seam = rim & p & (old < .2 * new)
         if seam.sum() and seam.sum() < .8 * (rim & p).sum():
             away = cv2.distanceTransform((~seam).astype(np.uint8), cv2.DIST_L2, 5)
             begin(p & (away >= np.percentile(away[p], 93)))
@@ -337,7 +340,35 @@ def failao(a, b, m, soft: float = .07) -> tuple:
     def at(s: float):
         v = (come(s) * edge + s * (1 - edge))[..., None]
         return np.clip(fa * (1 - v) + fb * v, 0, 255).astype(np.uint8)
-    return at, lambda s: ((come(s) > .5) & (wide > 0)).astype(np.uint8)
+    return at, lambda s: (come(s) > .5).astype(np.uint8)
+
+
+def _saath(line, was):
+    """The same closed line, begun at that point of it at which it lies best on the line before."""
+    import numpy as np
+    if was is None:
+        return line
+    k = min(range(0, len(line), 2), key=lambda k: float(np.abs(np.roll(line, -k, 0) - was).sum()))
+    return np.roll(line, -k, 0)
+
+
+def kinare(come, here, there, shares: list, n: int = 48) -> list:
+    """The outline of a place at each of these shares of the way, in percent, where it changes by a front (``failao``): what of it was there stands until the front comes, what of it is new is there when it has come. ``here``, ``there``: its outline in the first picture and in the second (pixels), or None where it is not there."""
+    import cv2
+    import numpy as np
+    fill = lambda q: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(q).astype(np.int32)], 1) if q is not None and len(q) >= 3 else np.zeros((H, W), np.uint8)
+    a, b, out, was = fill(here), fill(there), [], None
+    for s in shares:
+        c = come(s)
+        m = cv2.morphologyEx((a & b) | (a & (1 - b) & (1 - c)) | ((1 - a) & b & c), cv2.MORPH_OPEN, _k(3))
+        was = _saath(kinara(m, n), was) if m.sum() > 60 else None if was is None else was.mean(0) + (was - was.mean(0)) * .5
+        out.append(was)
+    first = next((q for q in out if q is not None), None)
+    if first is None:
+        return []
+    k = next(i for i, q in enumerate(out) if q is not None)
+    small = first.mean(0) + (first - first.mean(0)) * .1
+    return [[[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in (small if i < k else q)] for i, q in enumerate(out)]
 
 
 def _dis(a, b):
@@ -672,6 +703,35 @@ def raah(j: dict, poly: list, s: float) -> list:
     return [[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in out]
 
 
+def raah_tak(j: dict, here: list, there, shares: list, gaya: bool = False) -> list:
+    """``raah`` at each of these shares. Where the thing's own walk does not bring the outline to where it is known to be in the second picture (``there``, percent; the water round an ice, which is no part of the ice), the one outline goes straight over into the other. ``gaya``: in the second picture it is gone: it dwindles to its foot."""
+    import cv2
+    import numpy as np
+    if gaya and not there:
+        foot = (sum(q[0] for q in here) / len(here), max(q[1] for q in here))
+        return [[[round(x + (foot[0] - x) * s * .97, 1), round(y + (foot[1] - y) * s * .97, 1)] for x, y in here] for s in shares]
+    way = [raah(j, here, s) for s in shares]
+    if not there:
+        return way
+    fill = lambda q: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(_px(q)).astype(np.int32)], 1)
+    a, b = fill(way[-1]), fill(there)
+    if (a & b).sum() > .6 * (a | b).sum():
+        return way
+    a, b = _bantna(np.array(_px(here), float), 48), _bantna(np.array(_px(there), float), 48)
+    if cv2.contourArea(a.astype(np.float32), True) * cv2.contourArea(b.astype(np.float32), True) < 0:
+        b = b[::-1]
+    b = _saath(b, a)
+    return [[[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in a * (1 - s) + b * s] for s in shares]
+
+
+def _gaya(other, poly: list) -> bool:
+    """Whether of a place that nobody found in the second picture a good part is otherwise there."""
+    import cv2
+    import numpy as np
+    m = cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(_px(poly)).astype(np.int32)], 1)
+    return bool(m.sum()) and float(other[m > 0].mean()) > .5
+
+
 def bahav(a, b):
     """``pal`` for a thing that does not stand free (a pore that shuts in a green skin): the flow between the two carries it. (function, how far in colour the two still are where they differ.)"""
     import cv2
@@ -725,8 +785,8 @@ def ho_sakta(a_path, b_path) -> bool | str | None:
     return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
-def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False) -> tuple:
-    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah"; ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
+def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False, wahan: dict | None = None) -> tuple:
+    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah" (``wahan``: the same in the second); ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
     try:
         import cv2
         import numpy as np
@@ -735,7 +795,17 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
     a, b, andar_ke = _padho(a_path), _padho(b_path), [(_px(u), _px(v)) for u, v in andar_ke]
     j = _naapo(a, b, andar_ke)
     note = {"mel": None if j["mel"] is None else round(j["mel"], 3), "bacha": None if j["bacha"] is None else round(j["bacha"], 1), "akele": j["akele"]}
-    if j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA:
+    walks, flow = bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA), None
+    other = _doosri_cheez(a, b)
+    front = not (walks and (j["mel"] <= FRONT[0] or j["bacha"] <= FRONT[1])) and not j["sarak"] and other.any() and ektarfa(a, b, other) >= EKTARFA
+    if front and not walks:
+        flow = bahav(a, b)
+        front = flow[1] > FRONT[2]
+    if front:                                                                # it stays where it is, and is eaten away, wetted, rusted, or spreads
+        (at, come), note["how"] = failao(a, b, other), "failao"
+        names = dict.fromkeys([*(jagah or {}), *(wahan or {})])
+        note["raah"] = {name: way for name in names if (way := kinare(come, *(_px(x[name]) if (x or {}).get(name) else None for x in (jagah, wahan)), [k / (kitne + 1) for k in range(kitne + 2)]))}
+    elif walks:
         at, note["how"] = pal(a, b, j), "kinara"
         note.update({"sarak": len(j["sarak"])} if j["sarak"] else {})
         workers = karne_wale(j, andar_ke) if baar > 1 else set()
@@ -743,9 +813,10 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
             kitne, whole = max(kitne, BAAR_KE * (2 * baar - 1)), at
             note["baar"] = baar
             at = lambda t: whole((z := baar_baar(t, baar))[0], {i: z[1] for i in workers})
-        note["raah"] = {name: [raah(j, poly, baar_baar(k / (kitne + 1), baar)[0] if workers else k / (kitne + 1)) for k in range(kitne + 2)] for name, poly in (jagah or {}).items()}
+        shares = [baar_baar(k / (kitne + 1), baar)[0] if workers else k / (kitne + 1) for k in range(kitne + 2)]
+        note["raah"] = {name: raah_tak(j, poly, (wahan or {}).get(name), shares, wahan is not None and name not in wahan and _gaya(badla(a, b, 4.0), poly)) for name, poly in (jagah or {}).items()}
     else:
-        at, gap = bahav(a, b)
+        at, gap = flow or bahav(a, b)
         note.update(how="bahav", bahav=round(gap, 1))
         if gap > BAHAV_BACHA and ghul:
             kitne, note["how"] = GHUL_KE, "ghul"

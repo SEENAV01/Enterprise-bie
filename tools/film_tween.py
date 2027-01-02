@@ -125,7 +125,7 @@ def khud(a_path, b_path, out: Path, maps: dict | None = None) -> tuple:
     sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
     from bie.brain import beech, chitra_haalat
     a, b = Path(a_path).stem, Path(b_path).stem
-    made, note = beech.banao(a_path, b_path, beech.naksha(maps or {}, a, b), jagah=beech.jagahen(maps or {}, a), baar=beech.baar(maps or {}, a, b), ghul=tuple(sorted((a, b))) in chitra_haalat.ghulte(maps or {}))
+    made, note = beech.banao(a_path, b_path, beech.naksha(maps or {}, a, b), jagah=beech.jagahen(maps or {}, a), wahan=beech.jagahen(maps or {}, b), baar=beech.baar(maps or {}, a, b), ghul=tuple(sorted((a, b))) in chitra_haalat.ghulte(maps or {}))
     way = note.pop("raah", None)
     if made and way:                             # where each of the map's places stands in every frame, for what has to know it (light that falls on a leaf as it shrivels)
         (out / f"{a}__{b}~b.json").write_text(json.dumps(way), encoding="utf-8")
