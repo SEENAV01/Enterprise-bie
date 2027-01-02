@@ -6,6 +6,8 @@ picture itself. No thing is named: what has changed is found from the colour, a 
 """
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 
 KHURDURA = 3.0                              # how much roughness counts beside colour
@@ -108,6 +110,8 @@ def karo(folder: str | Path, maps: dict) -> dict:
     except ImportError:
         return {}
     folder, done = Path(folder), {}
+    mark = folder / "ek-zameen.json"
+    seen = json.loads(mark.read_text(encoding="utf-8")) if mark.exists() else {}
     for world, w in ((maps or {}).get("worlds") or {}).items():
         halves = [x for v in (w.get("haalat_raah") or {}).values() for x in (v if isinstance(v, list) else [v])]
         names = list(dict.fromkeys([str(w.get("picture") or ""), *map(str, w.get("haalat_at") or {}), *map(str, halves)]))
@@ -115,10 +119,15 @@ def karo(folder: str | Path, maps: dict) -> dict:
         if len(names) < 2 or not files[0].exists():
             continue
         files = [f for f in files if f.exists()]
+        sign = lambda: {f.name: hashlib.sha1(f.read_bytes()).hexdigest()[:16] for f in files}
+        if all(seen.get(k) == v for k, v in sign().items()):      # once done it is done: a picture that is written again has its ways made again
+            continue
         images = [cv2.imread(str(f)) for f in files]
         new, told = ek(images)
         for f, was, now in zip(files[1:], images[1:], new[1:]):
             if now is not was:
                 cv2.imwrite(str(f), now)
         done[world] = {f.stem: t for f, t in zip(files[1:], told)}
+        seen.update(sign())
+        mark.write_text(json.dumps(seen), encoding="utf-8")
     return done

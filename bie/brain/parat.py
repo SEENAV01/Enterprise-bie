@@ -22,8 +22,10 @@ def wahi(a, b, poly):
         return None
     far = (max(16, round(.6 * (x1 - x0))), max(16, round(.6 * (y1 - y0))))
     X0, Y0, X1, Y1 = max(0, x0 - far[0]), max(0, y0 - far[1]), min(W, x1 + far[0]), min(H, y1 + far[1])
-    m = cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(poly).astype(np.int32)], 1)[y0:y1, x0:x1]
     see = lambda i: cv2.GaussianBlur(i, (0, 0), 1.2).astype(np.float32)
+    x0, y0, x1, y1 = max(0, x0 - 6), max(0, y0 - 6), min(W, x1 + 6), min(H, y1 + 6)      # with a little of what is round it: a black ball is known by its round
+    X0, Y0, X1, Y1 = min(X0, x0), min(Y0, y0), max(X1, x1), max(Y1, y1)
+    m = cv2.dilate(cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(poly).astype(np.int32)], 1), _k(11))[y0:y1, x0:x1]
     piece = see(a)[y0:y1, x0:x1]
     if piece[m > 0].std() < 7:                         # a plain thing is alike wherever it lies
         return None

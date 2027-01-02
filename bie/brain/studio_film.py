@@ -3011,7 +3011,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev", "lau", "raftaar", "hote"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev", "lau", "raftaar", "hote", "jal"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
                 #                                                                       ungli: what stands there lights as it is said
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)

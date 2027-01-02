@@ -9,6 +9,7 @@ Needs OpenCV and NumPy; without them ``banao`` gives nothing."""
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 W, H = 960, 540         # the flip-book's own size
@@ -261,9 +262,9 @@ def ektarfa(a, b, m) -> float:
     return there / (there + back) if there else 0.0
 
 
-def _kab(a, b, m, rough: float = .3):
+def _kab(a, b, m, rough: float = .3, se=None):
     """When each changed place changes (0..1 of the time): a front that moves on. What is new comes from where it stands already: a place at the edge is its source when what lies beside it now looks as the place will look, and not as it looks. Where it stands nowhere yet, it begins as far as may be from what is still as it was;
-    a spot with that all round it, in its own middle. As much changes in every moment as in any other."""
+    a spot with that all round it, in its own middle. As much changes in every moment as in any other. ``se``: the place of what does it (the water that eats at a bank): it begins where that touches it."""
     import heapq
 
     import cv2
@@ -292,8 +293,12 @@ def _kab(a, b, m, rough: float = .3):
             when[y, x] = 0
             heapq.heappush(heap, (0.0, int(y), int(x)))
     n, piece = cv2.connectedComponents(sm)
+    side = None if se is None else cv2.dilate((_chhota(se.astype(np.float32)) > .5).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
     for i in range(1, n):
         p = piece == i
+        if side is not None and (p & side).any() and not (p & ~side).sum() < .2 * p.sum():
+            begin(p & side)
+            continue
         k, part, st, _ = cv2.connectedComponentsWithStats(cv2.dilate((seed & p).astype(np.uint8), np.ones((3, 3), np.uint8)) & p.astype(np.uint8))
         if k > 1 and st[1:, 4].max() >= max(3, .03 * rim[p].sum()):         # a few places that look so by chance are no source beside a whole side that is one
             begin(np.isin(part, [j for j in range(1, k) if st[j, 4] >= .3 * st[1:, 4].max()]))
@@ -325,12 +330,12 @@ def _kab(a, b, m, rough: float = .3):
     return cv2.GaussianBlur(cv2.resize(share, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2)
 
 
-def failao(a, b, m, soft: float = .07) -> tuple:
+def failao(a, b, m, soft: float = .07, se=None) -> tuple:
     """(a function: the picture at ``s`` of the way, where what is new has come as far as ``s``; a function: that part as a mask). For what stays where it is and is eaten away, wetted, rusted, or spreads; ``m``: where the two are of other stuff. What else differs between the two goes over slowly."""
     import cv2
     import numpy as np
     wide = cv2.dilate(m, _k(7))
-    when, edge = _kab(a, b, wide), cv2.GaussianBlur(wide.astype(np.float32), (0, 0), 2.5)
+    when, edge = _kab(a, b, wide, se=se), cv2.GaussianBlur(wide.astype(np.float32), (0, 0), 2.5)
     fa, fb = a.astype(np.float32), b.astype(np.float32)
 
     def come(s: float):
@@ -800,12 +805,15 @@ def ho_sakta(a_path, b_path) -> bool | str | None:
     return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
+NADI = re.compile(r"(?i)\b(?:nadi|nadiya\w*|dhaara?|river|stream|samudra|samundar|sea|nahar|canal|jharna)\b")      # water that flows
+
+
 def _hissa(poly: list) -> float:
     """How much of the picture a place is, in percent."""
     return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, [*poly[1:], poly[0]]))) / 200
 
 
-def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False, wahan: dict | None = None) -> tuple:
+def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False, wahan: dict | None = None, gire: tuple | None = None) -> tuple:
     """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah" (``wahan``: the same in the second); ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
     try:
         import cv2
@@ -821,17 +829,31 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
     if front and not walks:
         flow = bahav(a, b)
         front = flow[1] > FRONT[2]
-    things = []
-    if jagah and baar <= 1 and not j["sarak"] and not (walks and j["mel"] <= FRONT[0]):      # what stands on its own goes on its own (bie/brain/parat.py)
+    things, fell = [], None
+    if gire is not None and not (walks and j["mel"] <= FRONT[0]):                                                     # what breaks off falls (bie/brain/tukde.py); ``gire``: the states before the two, and after them
+        from . import tukde
+        fell = tukde.jode(a, b, *([_padho(p) for p in ps] for ps in gire), {n: _px(q) for n, q in (jagah or {}).items()})
+        taken = None if fell else tukde.bahta(a, b, *([_padho(p) for p in ps] for ps in gire), next((np.array(_px(q)) for n, q in (jagah or {}).items() if NADI.search(n)), None))
+        if taken:
+            at, note["how"], fell = tukde.bahao(a, b, taken), "baha", {"baha": 1}
+            note["raah"] = {n: [(jagah or {}).get(n) or q] * (kitne + 2) for n, q in {**(wahan or {}), **(jagah or {})}.items()}
+    if fell and "baha" not in fell:
+        kitne, at, note["how"], note["tukde"] = tukde.KITNE, tukde.girao(a, b, fell), "tukde", len(fell["tukde"])
+        shares = [k / (kitne + 1) for k in range(kitne + 2)]
+        note["raah"] = tukde.raah(fell, jagah or {}, wahan or {}, shares)
+    elif not fell and jagah and baar <= 1 and not j["sarak"] and not (walks and j["mel"] <= FRONT[0]):      # what stands on its own goes on its own (bie/brain/parat.py)
         from . import parat
         px = lambda d: {n: _px(q) for n, q in (d or {}).items()}
         things = parat.cheezein(a, b, px(jagah), px(wahan))
-    if things:
+    if fell:
+        pass
+    elif things:
         shares = [k / (kitne + 1) for k in range(kitne + 2)]
         (at, note["raah"]), note["how"] = parat.alag(a, b, things, px(jagah), px(wahan), shares), "parat"
         note["cheezein"] = {c["naam"]: "wahi" if c["wahi"] else "roop" for c in things}
     elif front:                                                              # it stays where it is, and is eaten away, wetted, rusted, or spreads
-        (at, come, wide), note["how"] = failao(a, b, other), "failao"
+        eats = next((_px(q) for n, q in (jagah or {}).items() if NADI.search(n)), None) if gire is not None else None
+        (at, come, wide), note["how"] = failao(a, b, other, se=None if eats is None else cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(eats).astype(np.int32)], 1)), "failao"
         names, shares = dict.fromkeys([*(jagah or {}), *(wahan or {})]), [k / (kitne + 1) for k in range(kitne + 2)]
         note["raah"] = {name: way for name in names if (way := kinare(come, wide, *(_px(x[name]) if (x or {}).get(name) else None for x in (jagah, wahan)), shares))}
         note["raah"]["~naya"] = kinare(come, wide, None, None, shares)
@@ -1030,6 +1052,18 @@ def naksha(maps: dict, a_name: str, b_name: str) -> list:
         if a_name in seen and b_name in seen and a_name != b_name:
             return [(seen[a_name][n]["poly"], seen[b_name][n]["poly"]) for n in seen[a_name] if (seen[b_name].get(n) or {}).get("poly") and seen[a_name][n].get("poly")]
     return []
+
+
+def kram(maps: dict, a_name: str, b_name: str) -> tuple:
+    """(the states of the same picture that come before the two, those that come after them), from the map's ways through the pictures half-way: what the two are seen against."""
+    for w in (maps.get("worlds") or {}).values():
+        for pair, v in (w.get("haalat_raah") or {}).items():
+            one, _, two = str(pair).partition("|")
+            way = [one, *map(str, v if isinstance(v, list) else [v]), two]
+            if a_name in way and b_name in way:
+                i, k = way.index(a_name), way.index(b_name)
+                return (way[:i], way[k + 1:]) if i < k else (way[:k], way[i + 1:])
+    return (), ()
 
 
 def baar(maps: dict, *names) -> int:

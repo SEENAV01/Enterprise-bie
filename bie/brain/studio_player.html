@@ -2199,11 +2199,23 @@ const TWEEN_FPS=24;let clip=null;
 // is drawn on a moving story stays seen (round four: a thought cloud and a red line were hidden under the clip)
 function clipCanvas(){let c=$('world').querySelector('canvas.clipc');if(!c){c=el('canvas','clipc');const first=$('world').querySelector('.part, svg.wsvg');
     first?$('world').insertBefore(c,first):$('world').appendChild(c);}return c;}
-function flip(frames,fps,overlay,done,hold,order){const my=token,c=clipCanvas(),ims0=frames.map(u=>{const m=new Image();m.src=u;return m;}),ims=order&&order.length?order.map(i=>ims0[Math.max(0,Math.min(ims0.length-1,i))]):ims0;clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold};}
+function flip(frames,fps,overlay,done,hold,order,jal){const my=token,c=clipCanvas(),ims0=frames.map(u=>{const m=new Image();m.src=u;return m;}),ims=order&&order.length?order.map(i=>ims0[Math.max(0,Math.min(ims0.length-1,i))]):ims0;clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold,jal};}
 function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;return;}const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(C.c.width!==w||C.c.height!==h){C.c.width=w;C.c.height=h;}const k=Math.max(0,Math.floor((now-C.t0)/1000*C.fps)),ctx=C.c.getContext('2d');
-  if(k>=C.ims.length){if(!C.hold){ctx.clearRect(0,0,w,h);clip=null;if(C.done)C.done();}else{const m=C.ims[C.ims.length-1];if(m.complete&&m.naturalWidth){ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}}return;}
-  const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
+  if(k>=C.ims.length){if(!C.hold){ctx.clearRect(0,0,w,h);clip=null;if(C.done)C.done();}else{const m=C.ims[C.ims.length-1];if(m.complete&&m.naturalWidth){ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);jalBahe(ctx,m,w,h,(now-C.t0)/1000,C.jal);}}return;}
+  const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);jalBahe(ctx,m,w,h,(now-C.t0)/1000,C.jal);}
+// A river in the picture flows (t.jal, tools/film_build.py: its outline as the picture changes, and which way it goes): its own waves are carried along, the near ones quicker than the far, in two turns that take over from each other so that none is seen to begin again.
+let jalC=null;
+function jalBahe(c,m,w,h,t,jal){if(!jal||!jal.length)return;const sw=m.naturalWidth/w,sh=m.naturalHeight/h;if(!jalC)jalC=document.createElement('canvas');if(jalC.width!==w||jalC.height!==h){jalC.width=w;jalC.height=h;}const q0=jalC.getContext('2d');q0.globalCompositeOperation='source-over';q0.globalAlpha=1;q0.clearRect(0,0,w,h);
+  jal.forEach(d=>{const P=gRoop(d,t);if(!P||P.length<3)return;let y0=101,y1=-1;P.forEach(p=>{y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});y0=Math.max(0,y0)/100*h;y1=Math.min(100,y1)/100*h;if(y1-y0<8)return;const T=1.5,raah=()=>{q0.beginPath();P.forEach((p,i)=>i?q0.lineTo(p[0]/100*w,p[1]/100*h):q0.moveTo(p[0]/100*w,p[1]/100*h));q0.closePath();};
+    q0.save();raah();q0.clip();
+    for(let k=0;k<2;k++){const f=((t/T+k*.5)%1+1)%1;q0.globalAlpha=k?1-Math.abs(2*f-1):1;
+      for(let y=y0;y<y1;){const z=(y-y0)/(y1-y0),s=Math.max(2,Math.round(h*(.004+.010*z))),dx=d.taraf*w*(.004+.017*z)*(f-.5)*2+w*.0012*(.3+z)*Math.sin(2.1*t+y*.09),dy=h*.0016*(.3+z)*Math.sin(1.7*t+y*.05+k);
+        const sx=Math.max(0,-dx),q=w-Math.abs(dx);q0.drawImage(m,sx*sw,Math.max(0,(y-dy))*sh,q*sw,Math.min(s+1,h-y)*sh,Math.max(0,dx),y,q,Math.min(s+1,h-y));y+=s;}}
+    q0.restore();q0.globalAlpha=1;
+    // close to its banks, and to what stands in it, it is left as it is: what is carried along there would be the bank
+    const near=P.map((p,i)=>[p,P[(i+1)%P.length]]).filter(([a,b])=>!((a[0]>98&&b[0]>98)||(a[0]<2&&b[0]<2)||(a[1]>98&&b[1]>98)));q0.globalCompositeOperation='destination-out';q0.lineCap='round';[[.052,.35],[.040,.6],[.028,1]].forEach(([b,al])=>{q0.strokeStyle=`rgba(0,0,0,${al})`;q0.lineWidth=w*b;q0.beginPath();near.forEach(([a,e])=>{q0.moveTo(a[0]/100*w,a[1]/100*h);q0.lineTo(e[0]/100*w,e[1]/100*h);});q0.stroke();});q0.globalCompositeOperation='source-over';});
+  c.drawImage(jalC,0,0);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
 // the picture as its first line has it: while the camera went in, a cell was seen with what its line hides, and its door in another state (11.10.4 b, lines 20 and 23)
@@ -2567,7 +2579,7 @@ function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).
   // an answered question leaves the board: it glows once and fades (job ph13d, 2.1d line 12)
   (b.drop||[]).forEach(q=>{const c=[...e.children].find(c=>MK.raw(c)===q);if(!c)return;c.classList.add('lit');setTimeout(()=>{c.style.transition='opacity .8s';c.style.opacity='0';setTimeout(()=>c.remove(),850);},900);});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
-  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
+  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order,t.jal));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='text')ekJagah();if(it.kind==='bubble')dreamEvent('pop');}));
   (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
   if(t.block)later(t.block.at||0,()=>blockDo(t.block));

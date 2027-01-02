@@ -1548,7 +1548,7 @@ def aage(out: Path, known: dict, raah: Path, a: str, b: str) -> None:
 
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
     """FILM's in-between frames for every pair the flip-books play (in the parts environment), listed in tween.json."""
-    pairs = []
+    pairs, falls = [], {(a, b) for key in flips.get("toot") or [] for way in [(flips.get("lines") or {}).get(key) or []] for a, b in zip(way, way[1:])}
     for frames in (flips.get("lines") or {}).values():
         for a, b in zip(frames, frames[1:]):
             if (a, b) not in pairs and (b, a) not in pairs and a != b:
@@ -1578,6 +1578,9 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
             made[key] = earlier.get("files") or []
             aage(out, known, raah, a, b)
             continue
+        if raah.exists() and bool(known.get("toot")) != ((a, b) in falls):      # a line that tells of breaking: its pictures may be parted by a fall
+            known["toot"] = (a, b) in falls
+            raah.write_text(json.dumps(known), encoding="utf-8")
         try:
             done = run([python, str(ROOT / "tools" / "film_tween.py"), str(out), str(TWEEN_FRAMES), str(folder / a),
                         str(folder / b), *(["--trust", ",".join(flips.get("trust") or [])] if flips.get("trust") else []),
@@ -1759,6 +1762,12 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         by_half = chitra_haalat.raah_se(flips, maps)
         if by_half != flips:
             flips = by_half
+            (work / "flips.json").write_text(json.dumps(flips, ensure_ascii=False, indent=1), encoding="utf-8")
+    if isinstance(flips, dict) and flips.get("lines"):      # what breaks and falls, by the words of its line (bie/brain/tukde.py)
+        from bie.brain import do_ghar
+        falls = [f"{s['id']}|{k}" for s in film["shots"] for k, x in enumerate(s.get("sentences") or []) if do_ghar.toota(str(x.get("roman") or "")) and len(flips["lines"].get(f"{s['id']}|{k}") or []) > 1]
+        if falls != (flips.get("toot") or []):
+            flips = dict(flips, toot=falls)
             (work / "flips.json").write_text(json.dumps(flips, ensure_ascii=False, indent=1), encoding="utf-8")
     if (work / "manch.json").exists():               # the scenes' shots on the photo-look manch (bie/brain/manch.py)
         from bie.brain import manch
@@ -2555,6 +2564,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     flips = chhupa.flips_mein(film_now, flips, gaye, lambda sid: pehli_tasveer(pictures_now, sid, work / "pictures"))
             if form == "code" and (work / "maps.json").exists():      # pale vapour is not seen before a pale sky (bie/brain/paas_se.py)
                 from bie.brain import paas_se
+                from bie.brain import ek_zameen              # what does not change in a picture's states stands still (Navin, 2 January 2027)
+                if one := ek_zameen.karo(work / "pictures", json.loads((work / "maps.json").read_text(encoding="utf-8"))):
+                    summary["ek_zameen"] = one
                 if dark := paas_se.karo(work / "pictures", film_now, json.loads((work / "maps.json").read_text(encoding="utf-8"))):
                     summary["gehri_hawa"] = dark
             if flips.get("lines") and python:

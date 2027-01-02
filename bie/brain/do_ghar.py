@@ -39,6 +39,15 @@ def pehchaano(text: str) -> dict:
     return min(found, key=lambda f: f[0])[1] if found else {}
 
 
+TOOT = re.compile(r"(?i)\b(?:toot\w*|tod\w*|gir(?:na|ne|ta|ti|te|kar|a|i|e|ega|egi)\b|gir\s+(?:ja|pad|ga)\w*|dhas\w*|dhah\w*|dheh\w*|khisak\w*|chatak\w*|bikhar\w*|break\w*|broke\w*|snap\w*|crack\w*|collaps\w*|fall\w*|fell|landslide\w*|crumbl\w*|fractur\w*)")
+
+
+def toota(text: str) -> bool:
+    """Whether the line tells of something that breaks or comes down: then pieces of it may have fallen from one of its states to the next (bie/brain/tukde.py), as where a river eats at its bank."""
+    hit = TOOT.search(str(text or ""))
+    return bool(hit and not _NAHI.search(text[max(0, hit.start() - 8):hit.end() + 14])) or pehchaano(text).get("naam") == "katna"
+
+
 KAN = re.compile(r"(?i)\b(?:kan|kano\w*|molecules?|anu(?:on)?|atoms?|ions?|particles?|daan[ae]|daanon|grains?)\b")
 PAANI = re.compile(r"(?i)\b(?:barf|paani|bhaap|os|ice|water|steam|vapou?r|snow|jal)\b")
 BAHTI = re.compile(r"(?i)\b(?:nadi|dhaara?|river|stream|leher\w*|lahar\w*|samudra|sea|paani|water|hawa|wind)\b")
@@ -71,14 +80,14 @@ def _hawa(poly: list) -> list:
 
 
 def form(rows: list, kosh: dict, world: dict, text: str) -> list:
-    """The entries of a line with the two homes of what it tells ({"ghar": the thing, "a": {...}, "b": {...}, ...}), when the line's picture changes, its words are of one of ``PARIVAAR``, and grains belong into this picture: the world is as small as they are, or the line names them, or what moves is grains to the eye too (earth, sand)."""
+    """The entries of a line with the two homes of what it tells ({"ghar": the thing, "a": {...}, "b": {...}, ...}), when the line's picture changes, its words are of one of ``PARIVAAR``, and grains belong into this picture: the world is as small as they are, or the line names them."""
     from . import hote_hue, tasveer_karo
     from .chhaya_film import spoken
     fam = pehchaano(text)
     states = [tasveer_karo.naam_haalat(e["haalat"]) for e in rows if e.get("haalat")]
     if not fam or len(set(states)) < 2 or any(e.get("ghar") for e in rows):
         return rows
-    if (world.get("naap") or "") in tasveer_karo.DIKHTI and "daana" not in (fam["a"], fam["b"]) and not KAN.search(text):
+    if (world.get("naap") or "") in tasveer_karo.DIKHTI and not KAN.search(text):
         return rows
     was, now = _at(world, states[0]), _at(world, states[-1])
     size = lambda d, k: hote_hue.rakba(d[k]) if k in d else 0.0

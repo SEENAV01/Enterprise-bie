@@ -43,7 +43,7 @@ def _p(base: Path, value) -> Path:
     return path if path.is_absolute() else base / path
 
 
-def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: float | None = None, lamba: bool = False) -> dict:
+def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: float | None = None, lamba: bool = False, gire: float | None = None) -> dict:
     """The key frames in turn with the in-between frames from each to the next (a pair backwards plays its frames
     backwards: a head that turns and turns back), the first and last key held longest, so the whole lasts the line.
     ``par``: the second at which the voice says that it changes: until then the first stands, and it goes to the last without a stop (1 January 2027: a change came in the middle of its line, whatever word that was). ``lamba``: what it is filled with is seen to come in (a crowd): it takes its time, where the line has it."""
@@ -60,7 +60,7 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
         return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
     pairs = list(zip(keys, keys[1:]))
     if any("~b-" in Path(f).name for a, b in pairs for f in mid(a, b)):      # the thing itself goes (bie/brain/beech.py): as long as such a thing takes, not as long as there are frames
-        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par, lamba=lamba)
+        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par, lamba=lamba, gire=gire)
     moving = sum(len(mid(a, b)) for a, b in pairs)
     hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
     first = None if par is None or len(keys) < 2 else max(2, min(round(par * fps), round(dur * fps) - moving - 2 * len(keys)))
@@ -77,7 +77,7 @@ HOTE_LAMBA = 3.4         # ... and at most where what comes in, or goes out, is 
 HOTE_PAR = 2.0           # ... and what it is given where the line has room before its word
 
 
-def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24, lamba: bool = False) -> dict:
+def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24, lamba: bool = False, gire: float | None = None) -> dict:
     """``flipbook`` for a change that goes on before the eye: from its word it sets in slowly, runs and comes to rest (2 January 2027: a leaf had shrivelled in a cut, a wheel was blown up in half a second)."""
     begin = .2 * dur if par is None else par
     top = HOTE_LAMBA if lamba else HOTE[1]
@@ -90,6 +90,25 @@ def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: 
         begin, each = begin - early, each + early / len(pairs)
     order += [at(keys[0])] * max(2, round(begin * fps))
     way, kahan = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)], [0] * len(order)
+    from bie.brain import tukde
+    falls = next((i for i, (a, b) in enumerate(pairs) if len(mid(a, b)) == tukde.KITNE), None)
+    if falls is not None:                                # it breaks on the word that says so, and falls as quickly as things fall (bie/brain/tukde.py); what came before has the time until then, and what comes after the rest
+        start = sum(len(mid(a, b)) + 1 for a, b in pairs[:falls])
+        go, left = round(tukde.SHURU * (tukde.KITNE + 1)), (1 - tukde.SHURU) * (tukde.KITNE + 1) / 24
+        after = len(way) - 1 - (start + tukde.KITNE + 1)
+        when = min(max(gire or 0, begin + .9 * falls + .35), dur - left - .25 - 1.3 * (len(pairs) - 1 - falls))
+        begin = min(begin, when - .9 * falls - .35)
+        end = min(dur - .25, when + left + 2.8 * (len(pairs) - 1 - falls))
+        knots = [(begin, 0), (when - .3, start), (when, start + go), (when + left, start + tukde.KITNE + 1), (max(end, when + left + .01), start + tukde.KITNE + 1 + after)]
+        kahan, order = [], []
+        for i in range(round(dur * fps)):
+            t = i / fps
+            k = max((n for n, q in enumerate(knots) if q[0] <= t), default=0)
+            a, b = knots[k], knots[min(k + 1, len(knots) - 1)]
+            s = min(1.0, max(0.0, (t - a[0]) / (b[0] - a[0]))) if b[0] > a[0] else 0.0
+            kahan.append(round(a[1] + (b[1] - a[1]) * s))
+            order.append(at(way[kahan[-1]]))
+        return {"frames": frames, "order": order, "fps": fps, "overlay": False, "kahan": kahan}
     for k in range(1, max(6, round(each * len(pairs) * fps)) + 1):
         s = k / max(6, round(each * len(pairs) * fps))
         kahan.append(round((s if most > top else s * s * (3 - 2 * s)) * (len(way) - 1)))
@@ -212,6 +231,20 @@ def _sidha(line: list, was: list | None, n: int = 48) -> list:
     if was:
         k = min(range(n), key=lambda k: sum(abs(out[(i + k) % n][0] - was[i][0]) + abs(out[(i + k) % n][1] - was[i][1]) for i in range(0, n, 4)))
         out = out[k:] + out[:k]
+    return out
+
+
+def behta(keys: list, clip: dict, folder: Path) -> list:
+    """The waters of a line's picture that flow: [{"kabhi": [[second, outline]], "taraf": which way}]. A river whose bank gives way and that stands still itself has done nothing (Navin, 2 January 2027)."""
+    from bie.brain.beech import NADI
+    names = {n for f in folder.glob("*~b.json") if Path(f).name.split("__")[0] in {Path(k).stem for k in keys} for n in json.loads(f.read_text(encoding="utf-8")) if NADI.search(n)}
+    out = []
+    for naam in sorted(names):
+        way = raaste(naam, keys, clip, folder)
+        if way:
+            step = max(1, len(way) // 20)
+            mid = sum(p[0] for p in way[-1][1]) / len(way[-1][1])
+            out.append({"kabhi": [[t, q] for i, (t, q) in enumerate(way) if i % step == 0 or i == len(way) - 1], "taraf": 1 if mid >= 50 else -1})
     return out
 
 
@@ -488,10 +521,14 @@ def build(spec_path: Path) -> dict:
             on, line = str((spec.get("flip_par") or {}).get(key) or ""), next((s["sentences"][k] for s in film["shots"] if s["id"] == sid), {})
             text = samay.Bola.of(line.get("roman", ""), line.get("voice") or "")
             keys = [_p(base, f) for f in frames]
-            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None, lamba=any(h.get("kya") == "kan" and h.get("on") for h in line.get("hote") or []))
+            from bie.brain import do_ghar
+            breaks = do_ghar.TOOT.search(str(line.get("roman") or ""))
+            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None, gire=studio_film.said_on(breaks.group(0), text, seconds[(sid, k)]) if breaks else None, lamba=any(h.get("kya") == "kan" and h.get("on") for h in line.get("hote") or []))
             push = (spec.get("phool") or {}).get(key)
             if push:                                     # the wall goes out under what presses on it, and comes back, again and again
                 clips[(sid, k)] = dabta(clips[(sid, k)], sorted((_p(base, "tween")).glob(f"{push[0]}~p-*.webp")), studio_film.said_on(push[2], text, seconds[(sid, k)]) if push[2] else None, seconds[(sid, k)], vm_studio.image_uri)
+            if flows := behta(keys, clips[(sid, k)], base / "tween"):
+                line["jal"] = flows
             for h in line.get("hote") or []:
                 if h.get("kya") == "kaam" and keys[0].stem.endswith("-bina") and not keys[-1].stem.endswith("-bina"):      # it is not seen at work before it is seen (bie/brain/chhupa.py)
                     h["dikhe"] = studio_film.said_on(on, text, seconds[(sid, k)]) or 0
