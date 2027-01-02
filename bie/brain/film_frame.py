@@ -234,6 +234,9 @@ def line_things(t: dict, layers: list) -> list:
     for m in t.get("raftaar") or []:               # what comes or goes at a rate: its whole way
         out += [near(q, *molecule_size(m.get("what"))) for q in m.get("points") or []]
     for h in t.get("hote") or []:                  # what goes on before the eye: the vapour's way, the enzymes, the thing on which light falls
+        if h.get("kya") == "kan" or h.get("box"):    # (in a near view the whole screen is the thing's own)
+            out += [near(q) for q in (h["poly"][::4] if h.get("poly") else [[h["box"][0], h["box"][1]], [h["box"][0] + h["box"][2], h["box"][1] + h["box"][3]]])]
+            continue
         out += [near(q, 4, 5) for q in ([h["se"], h["muh"], h["tak"]] if h.get("muh") else [[j[0], j[1] - 9] for j in h["jagah"]] + [j[:2] for j in h["jagah"]] if h.get("jagah") else [p for q in h.get("poly") or [] for p in (q, [max(2, q[0] - 20 * h["disha"][0]), max(3, q[1] - 20 * h["disha"][1] / .5625)])])]      # (and the light as it comes)
     for d in t.get("dher") or []:                  # what is counted or heaped in this line: three drops put in the free corner were cut by a lean to the plant beside them (11.10.4 b, line 6, 1 January 2027)
         wide, high = heap_size(d, len(d.get("spots") or []))

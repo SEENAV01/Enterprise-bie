@@ -10640,3 +10640,38 @@ The eye is one man's work and not a blind count. Two of the four that failed in 
 **Research given out.** Navin, 16:12: before Kaam 46, Kaam 45's aim is to be reached ("innovation ya invention kare jo nhi ho raha uske liye"), for a thing that changes its form holds much of every book: its material, state, texture, properties and behaviour. Astra has Kaam 45c: one engine without the name of any thing in it, a card for each material, and heat, water or force as the cause. Prior work is named in the order (PhysMotion, arXiv 2411.17189; shape morphing by a differentiable material point method, arXiv 2409.15746), and his own review comes before his code.
 
 **The baseline for it, measured today.** BIE's own way was given only the first and the last of four pictures, and its frames were held against the two between them (0: the same; 1: no nearer than the nearer end). Three sets that Astra has: the potted plant .86 and .94, the seed .87 and .81, the tyre .90 and .77. A plain dissolve: .88 to 1.00. So over a wide gap BIE's way is only a little better than a dissolve, and it is the pictures on the way that carry it. Share of the changed part that shows both pictures at once, in the worst frame: .37, .59 and .41 (a dissolve: 1.0).
+
+## 2 January 2027, 18:50: the third film of 11.10.4 b, 34 of 41, and what it lacked beside the sample (works 1.10 and 1.11)
+
+**Runs:** `vm-an1-r-poora-11104-brain-studio` (the plant of line 7 by four pictures) and `vm-an1-o-film-11104b-brain-studio` (the film: 25.6 minutes of steps, 2.8 million tokens read and 58 thousand written, Claude and Codex plans, Rs 0). The MP4 is 251 s, has no blank screen, and its sound is whole.
+
+**Measured.** Three silent viewers, two of whom must agree: 34 of 41, the goal is 37 (each alone 32, 35 and 35). Not understood: 3, 6, 15, 21, 22, 37, 38. Of the lines in which the thing itself changes 11 of 13 were understood, of those about molecules 12 of 18. Where a change had an infographic beside it (7, 23, 29, 31) all four were.
+
+**The sample beside it.** In the morning Claude had made five of these actions by hand, as a sample. Navin passed it (20:26, `NIYAM.md` section 3). Laid beside the film: the leaf equal, the tyre without its air, the cell half (no water seen to come in), the vapour weak, the enzyme a failure (no water seen to grow less). The film had the change of the thing, and not what causes it.
+
+**Not explained yet.** Run `an1-r` drew the plant's four pictures anew, though the pictures that `an1-q` had laid aside should have been judged first (`vm_khel_tasveer._pehle_ki`). Played again here, from the folder and from its address, they are found and used. To be looked at with the next run of pictures.
+
+## 2 January 2027, 21:05: the cause is seen with the change: crowds, a near view, a dark air (works 1.10 and 1.11; experiment record)
+
+**Problem.** As above: what comes in, goes out or is used up was missing from the film's actions.
+
+**Baseline.** Film V3, lines 21, 28, 29 and 38, and the sample that Navin passed.
+
+**Hypothesis.** The particles that are the cause must be as many as there is of the stuff, come in and go out by a way that is there in the picture, and be tied to the change of the picture second by second, by code, without the name of any thing.
+
+**Changed in BIE.**
+
+| | How | Where |
+|---|---|---|
+| Water or air in a place is a crowd | each particle has its mark; as the amount passes it, it comes in by the wall or goes out; what is left goes slower; it goes round what stands there | `hote_hue._bheed`, the film's "kan" |
+| The crowd goes with the picture | the outline of the place and how far the change has come, second by second, from the in-between pictures themselves | `beech.raah`, `andar_kya`, `film_build.bharta` |
+| What leads into the thing is found in the picture | the barrel from the mouth into which the handle slides, the hose as the cheapest way through what is painted; a tyre's hollow from where its black ends | `beech.naali`, `nali`, `khaal` |
+| Vapour before a dark air | the pale air is found from the point to which the vapour goes, and made dark in every state of that picture | `paas_se.gehri`, `karo` |
+| The work seen from near | one enzyme cut from the picture, a quarter of the screen wide, its pocket open; what it works on comes from all sides; all in the work's own time | `paas_se.tukda`, `hote_hue.nazdeek`, the film's `hPaas` |
+
+**Measured.** By Claude's eye, moment by moment, beside the sample: all four now show their cause. It is a rehearsal by code on one heading's pictures; no silent viewer has seen it, and Navin's word is awaited. INTEGRATED, not more.
+
+**Faults met on the way.** The tyre's outline from the eyes was an oval round a flat tyre, so the air stood under the ground: an outline meant for a whole body now takes the body's own edge. That edge had the hose in it, so the air ran outside it: thin things that hang on are taken off first. The guard of the frame took the near camera back to the whole picture, and rightly: the near view is now a stage of its own, not a camera.
+
+**Astra's Kaam 45c and 45d** (judged 17:15 and 19:20). One engine with a card for each material: 15 of 15 hidden cards behave rightly. Two pictures and a skeleton carry plants well (his four of four by numbers, three of four by eye), and tear what is no plant (a cell, a seed): of six pairs of ours that he had not seen none was good. Kept as research; a guard that says what is rooted and what is closed is needed before it is joined.
+

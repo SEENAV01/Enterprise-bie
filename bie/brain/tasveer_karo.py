@@ -721,6 +721,10 @@ def chalta_rahe(shots: list) -> None:
     for shot in shots:
         rows = shot.get("sentences") or []
         for was, s in zip(rows, rows[1:]):
+            own = {h.get("par") for h in s.get("hote") or [] if h.get("kya") == "kan"}
+            bhari = [{**{k: v for k, v in h.items() if k not in ("yahin", "star", "kabhi", "aaye")}, "pehle": h["kitne"], "on": ""} for h in was.get("hote") or [] if h.get("kya") == "kan" and h.get("kitne") and h.get("par") not in own]
+            if bhari:      # water that fills a cell is there in the next line too, whatever that line shows
+                s["hote"] = [*bhari, *(s.get("hote") or [])]
             if any(s.get(k) for k in ("dher", "hote", "raftaar", "moves", "reacts", "acts", "jeev", "lau", "badlo", "grows", "fuses", "cycles", "ask")) or not any(w.get("do") == "show" for w in s.get("words") or []):
                 continue
             last = lambda x: x[1] if isinstance(x, list) and len(x) == 2 else x
@@ -728,7 +732,7 @@ def chalta_rahe(shots: list) -> None:
             for d in dher:
                 for k in ("aaye", "jaaye"):
                     d.pop(k, None)
-            hote = [{**h, "pehle": h.get("kitne"), "on": ""} for h in was.get("hote") or [] if h.get("kya") in ("kaam", "bhaap") and h.get("kitne")]
+            hote = [{**h, "pehle": h.get("kitne"), "on": ""} for h in was.get("hote") or [] if h.get("kya") in ("kaam", "bhaap", "kan") and h.get("kitne")]
             s.update({**({"dher": dher} if dher else {}), **({"hote": hote} if hote else {})})
 
 

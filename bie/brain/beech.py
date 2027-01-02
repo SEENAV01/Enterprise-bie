@@ -536,13 +536,18 @@ def karne_wale(j: dict, andar_ke=()) -> set:
 
 
 def raah(j: dict, poly: list, s: float) -> list:
-    """Where an outline of the first picture stands at ``s`` of the way, in percent: it goes with the body in which it lies."""
+    """Where an outline of the first picture stands at ``s`` of the way, in percent: it goes with the body in which it lies. An outline that is meant for the whole of that body takes the body's own edge (the eyes had drawn an oval round a flat tyre, and carried along it was no tyre: the air stood under the ground)."""
+    import cv2
     import numpy as np
     q = np.array([(x / 100 * W, y / 100 * H) for x, y in poly], float)
     held = lambda m: np.mean([m[min(H - 1, max(0, int(y))), min(W - 1, max(0, int(x)))] for x, y in q])
     row = max(j["hisse"], key=lambda r: held(r[0]), default=None)
     if row is None or held(row[0]) < .5:
         return [[round(float(x), 1), round(float(y), 1)] for x, y in poly]
+    mine = cv2.fillPoly(np.zeros(row[0].shape, np.uint8), [np.round(q).astype(np.int32)], 1)
+    if (mine & row[0]).sum() > .7 * (mine | row[0]).sum():
+        whole = cv2.morphologyEx(row[0].astype(np.uint8), cv2.MORPH_OPEN, _k(25))      # (without a hose that hangs on it)
+        q = kinara(whole if whole.any() else row[0], 48)
     out = Chikna(row[2], (1 - s) * row[2] + s * row[3]).at(q)
     return [[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in out]
 
@@ -646,6 +651,114 @@ def phoolo(a_path, b_path, andar_ke=()) -> list:
         return []
     at = pal(a, b, j)
     return [at(-PHOOL_TAK * k / PHOOL) for k in range(1, PHOOL + 1)]
+
+
+def khaal(image, poly: list, most: float = .14) -> float:
+    """How thick the coat of one colour is that lies just inside an outline (the black of a tyre round its bright rim), in percent of the picture's width; 0 where the thing is no ring: what is in it then is in all of it."""
+    import numpy as np
+    look = _lab(image)
+    q = np.array(_px(poly), float)
+    ring = np.vstack([q, q[:1]])
+    far = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]
+    u = np.linspace(0, far[-1], 120, endpoint=False)
+    p = np.stack([np.interp(u, far, ring[:, 0]), np.interp(u, far, ring[:, 1])], 1)
+    way = np.roll(p, -2, 0) - np.roll(p, 2, 0)
+    inward = np.stack([-way[:, 1], way[:, 0]], 1)
+    inward /= np.linalg.norm(inward, axis=1)[:, None] + 1e-9
+    inward *= np.sign(((q.mean(0) - p) * inward).sum(1))[:, None]
+    at = lambda k, r: look[int(np.clip(p[k, 1] + inward[k, 1] * r, 0, H - 1)), int(np.clip(p[k, 0] + inward[k, 0] * r, 0, W - 1))]
+    coat = np.median([at(k, r) for k in range(len(p)) for r in (6, 9, 12)], axis=0)
+    thick = [next((r for r in range(8, int(most * W)) if all(np.linalg.norm(at(k, r + z) - coat) > 22 for z in (0, 2, 4, 6))), 0) for k in range(len(p))]
+    found = [r for r in thick if r]
+    return round(float(np.median(found)) / W * 100, 2) if len(found) > .7 * len(p) and np.percentile(found, 80) < 1.6 * np.percentile(found, 20) else 0.0
+
+
+def nali(image, start: tuple, goal) -> list:
+    """The way that leads from a point to the thing in the mask ``goal`` through what is painted there and not through the open ground (a pump's barrel and its hose), in its middle: [[x, y, its half width], ...] in percent, [] when nothing leads to it."""
+    import heapq
+
+    import cv2
+    import numpy as np
+    small = cv2.resize(image, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+    off = np.clip(np.linalg.norm(_lab(small) - _lab(cv2.medianBlur(small, 121)), axis=2) / 35, 0, 1)      # how unlike the ground round it
+    wide = cv2.distanceTransform(cv2.morphologyEx((off > .22).astype(np.uint8), cv2.MORPH_CLOSE, _k(5)), cv2.DIST_L2, 5)
+    cost, end = (1 + 5 / (1 + np.minimum(wide, 3))) / (.04 + off), cv2.resize(goal.astype(np.uint8), (W // 2, H // 2), interpolation=cv2.INTER_NEAREST) > 0
+    best, came = np.full(cost.shape, np.inf), {}
+    first = (int(np.clip(start[1] / 2, 0, H // 2 - 1)), int(np.clip(start[0] / 2, 0, W // 2 - 1)))
+    best[first], heap, last = 0.0, [(0.0, first)], None
+    while heap:
+        d, (y, x) = heapq.heappop(heap)
+        if d > best[y, x]:
+            continue
+        if end[y, x]:
+            last = (y, x)
+            break
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)):
+            b = (y + dy, x + dx)
+            if 0 <= b[0] < H // 2 and 0 <= b[1] < W // 2 and (new := d + cost[b] * (1.41 if dy and dx else 1)) < best[b]:
+                best[b], came[b] = new, (y, x)
+                heapq.heappush(heap, (new, b))
+    way = [last] if last else []
+    while way and way[-1] in came:
+        way.append(came[way[-1]])
+    way = way[::-1]
+    if len(way) < 8 or np.mean([off[p] < .2 for p in way]) > .25:            # it went over the open ground: nothing leads there
+        return []
+    pts = np.array([(x, y) for y, x in way], float)
+    pts = np.stack([np.convolve(np.pad(pts[:, i], 4, mode="edge"), np.ones(9) / 9, mode="valid") for i in (0, 1)], 1)
+    half = np.array([wide[y, x] for y, x in way])
+    half = np.minimum(np.convolve(np.pad(half, 4, mode="edge"), np.ones(9) / 9, mode="valid"), 1.4 * np.median(half))
+    return [[round(float(pts[k, 0]) / (W // 2) * 100, 1), round(float(pts[k, 1]) / (H // 2) * 100, 1), round(float(half[k]) / (W // 2) * 100, 2)] for k in [*range(0, len(pts) - 1, max(1, len(pts) // 28)), len(pts) - 1]]
+
+
+def naali(way: list, g: dict | None) -> tuple:
+    """(the way, up to which point of it lies the barrel): what slides in goes straight through a mouth, and as far as the way goes on in that line behind the mouth it is the barrel, as wide as its mouth; there what is pushed on waits, and the way runs in its middle. (the way as it is, 0) where nothing slides."""
+    import numpy as np
+    if not g or len(way) < 4:
+        return way, 0
+    ys, xs = np.where(g["chauda"] > 0)
+    side = xs * g["way"][1] - ys * g["way"][0]
+    mid, half = float(np.median(side)), float(np.ptp(side)) / 2
+    at = lambda u: (u * g["way"][0] + mid * g["way"][1], u * g["way"][1] - mid * g["way"][0])
+    off = lambda p: p[0] / 100 * W * g["way"][1] - p[1] / 100 * H * g["way"][0] - mid
+    along = lambda p: p[0] / 100 * W * g["way"][0] + p[1] / 100 * H * g["way"][1]
+    last = next((i for i, p in enumerate(way) if abs(off(p)) > 1.1 * half), len(way)) - 1
+    begin = g["munh"][1] + 14
+    if last < 2 or along(way[last]) - begin < 3 * half:
+        return way, 0
+    steps, thin = max(4, last), 1.2 * sorted(p[2] for p in way[last + 1:] or way)[len(way[last + 1:] or way) // 4]      # (where the hose lies along the edge of the floor it is no wider than elsewhere)
+    line = [at(begin + (along(way[last]) - begin) * k / steps) for k in range(steps + 1)]
+    return [[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1), round(.8 * half / W * 100, 2)] for x, y in line] + [[p[0], p[1], min(p[2], thin)] for p in way[last + 1:]], steps
+
+
+def andar_kya(a_path, b_path, andar_ke=(), jagah: dict | None = None, baar: int = 1) -> dict:
+    """What is to be known of a thing that fills or empties between two pictures, for the crowd in it (``hote_hue``, "bheed"): {"baar": in how many strokes, "moti": {a place: how thick its coat is, where it is a ring}, "aaye": the way from what does the work to the thing}."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return {}
+    b, pairs = _padho(b_path), [(_px(u), _px(v)) for u, v in andar_ke]
+    out = {"baar": baar, "moti": {n: t for n, poly in (jagah or {}).items() if hote_bada(poly) and (t := khaal(b, poly))}}
+    if baar > 1:
+        j = _naapo(_padho(a_path), b, pairs)
+        works = karne_wale(j, pairs)
+        big = max((i for i in range(len(j["hisse"])) if i not in works), key=lambda i: int(j["hisse"][i][1].sum()), default=None)
+        if works and big is not None:
+            hand = np.clip(sum((j["hisse"][i][0] | j["hisse"][i][1]).astype(int) for i in works), 0, 1)
+            ys, xs = np.where(hand > 0)
+            slides = next((g for g in j["sarak"] if g.get("hissa") in works), None)
+            foot = (float(np.median(xs[ys > ys.max() - 6])), float(ys.max()))
+            if slides:                                   # right behind the mouth into which it goes
+                my, mx = np.where(slides["chauda"] > 0)
+                foot = (float(mx.mean()), float(my.mean()) + slides["munh"][1] - slides["munh"][0])
+            way, barrel = naali(nali(b, foot, cv2.erode(j["hisse"][big][1].astype(np.uint8), _k(25))), slides)      # (a hose that runs on into the thing is no thing)
+            out.update({"aaye": way, **({"naali": barrel} if barrel else {})} if way else {})
+    return out
+
+
+def hote_bada(poly: list) -> bool:
+    return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, [*poly[1:], poly[0]]))) / 200 > 2.5
 
 
 def likho(frames: list, out: Path, name: str, quality: int = 74, nishan: str = NISHAN) -> list:

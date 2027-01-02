@@ -2537,6 +2537,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 from bie.brain import chhupa
                 if gaye := chhupa.padho(work):
                     flips = chhupa.flips_mein(film_now, flips, gaye, lambda sid: pehli_tasveer(pictures_now, sid, work / "pictures"))
+            if form == "code" and (work / "maps.json").exists():      # pale vapour is not seen before a pale sky (bie/brain/paas_se.py)
+                from bie.brain import paas_se
+                if dark := paas_se.karo(work / "pictures", film_now, json.loads((work / "maps.json").read_text(encoding="utf-8"))):
+                    summary["gehri_hawa"] = dark
             if flips.get("lines") and python:
                 with timed(summary, f"in-between frames {rounds}"):
                     tween_pairs(flips, work / "pictures", work / "tween", python, run)
