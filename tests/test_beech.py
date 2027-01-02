@@ -47,6 +47,17 @@ def pichkari(image, plate, mouth=520):
     return out
 
 
+def gamla(image, hangs):
+    """A brown pot with a plant whose two leaves stand, or hang down over its sides."""
+    out = image.copy()
+    cv2.rectangle(out, (400, 310), (540, 440), (40, 80, 170), -1)
+    for k, x in enumerate((430, 450, 470)):
+        cv2.line(out, (x, 310), (x - 40 + 40 * k, 190), (50, 140, 60), 14, cv2.LINE_AA)
+    for k, (x, y) in enumerate(((404, 330), (500, 330)) if hangs else ((380, 120), (530, 120))):
+        cv2.ellipse(out, (x, y), (26, 80), (8 if hangs else -12) * (1 - 2 * k), 0, 360, (60, 170, 70), -1, cv2.LINE_AA)
+    return out
+
+
 def bush(image, up):
     out = image.copy()
     cv2.line(out, (480, 500), (480, 150), (40, 120, 40), 16, cv2.LINE_AA)
@@ -144,6 +155,22 @@ class TheThingItselfGoes(unittest.TestCase):
                 self.assertTrue(508 <= min(mouth) and max(mouth) <= 522, mouth)
             self.assertNotIn("sarak", beech.banao(put(tmp, "c.png", bar(ground(), 120)), put(tmp, "d.png", bar(ground(), 220)))[1])      # a bar that goes as a whole goes into nothing
             self.assertNotIn("sarak", beech.banao(put(tmp, "e.png", ball(ground(), 120, 120)), put(tmp, "f.png", ball(ground(), 170, 66)))[1])
+
+    def test_the_pot_stands_while_the_leaf_comes_to_hang_over_its_edge(self):
+        """A pot bent with the leaves that came down over it (11.10.4 b, line 26)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            if cv2 is None:
+                self.assertEqual(beech.banao("a", "b")[0], [])
+                return
+            a, b = (beech._padho(put(tmp, n, gamla(ground(), h))) for n, h in (("a.png", False), ("b.png", True)))
+            m = beech.badla(a, b)
+            one, two = beech.sharir(a, b, m)
+            stands, hangs = beech.khada(a, m, one, two), beech.khada(b, m, two, one)
+            self.assertGreater(stands[335:385, 502:526].mean(), .9)           # the side of the pot over which the leaf hangs in the other picture
+            self.assertEqual(int(stands[40:180].sum()), 0)                    # nothing of the leaves that stand
+            self.assertLess(hangs[300:390, 485:515].mean(), .05)              # nor of the one that hangs
+            early = beech.pal(a, b, beech._naapo(a, b, []))(.2)
+            self.assertTrue((abs(early[340:390, 536].astype(int) - (40, 80, 170)).max(1) < 30).all())       # it has not bent with them
 
     def test_what_cannot_be_laid_on_the_other_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

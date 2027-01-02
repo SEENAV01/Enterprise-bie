@@ -241,6 +241,10 @@ class InTheFlipBook(unittest.TestCase):
         self.assertTrue(film_build.HOTE[0] <= end - begin <= film_build.HOTE[1] + .1, (begin, end))
         seen = [book["frames"][k] for k in book["order"]]
         self.assertEqual((seen[0], seen[-1]), ("a.png", "b.png"))
+        # and where its word is the line's last, it has begun by then and is not rushed through (11.10.4 b, line 26)
+        late = film_build.flipbook(["a.png", "b.png"], {("a", "b"): way}, 6.6, self.uri, par=5.2)
+        begin, end = (next(i for i, k in enumerate(late["order"]) if (k if z else k == late["order"][-1])) / 24 for z in (1, 0))
+        self.assertTrue(4.2 <= begin < 4.6 and end - begin > 1.5, (begin, end))
         back = film_build.flipbook(["b.png", "a.png"], {("a", "b"): way}, 4.0, self.uri, par=1.0)
         self.assertEqual([back["frames"][k] for k in back["order"]][-1], "a.png")
         # stroke by stroke it takes as long as its strokes

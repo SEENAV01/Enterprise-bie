@@ -15,6 +15,7 @@ W, H = 960, 540         # the flip-book's own size
 KITNE = 24              # frames between two states
 MEL = .26               # the mean cost of laying one outline on the other above which the two are not one shape going to the other (measured on 2 January 2027: the wheel .02, the cell .04, the potted plant .14 and its leaf .21 go; a whole plant whose leaves hang elsewhere .30 and .40 do not)
 BACHA = 27.0            # ... and how far in colour (Lab) the two may still be inside, once they lie on each other
+MUSHKIL = .17           # ... and above which it goes, but is seen twice for a moment on its way (the firm potted plant to the drooping one .21)
 BAAR_KE = 11            # frames of one stroke of what does the work
 NISHAN = "~b"           # in a frame's name: made here, not by the model
 PHOOL, PHOOL_TAK = 5, .075      # frames in which a full thing is pressed from inside, and how far it goes out (a share of the way by which it came to be full)
@@ -326,6 +327,35 @@ def jodi(a, b, andar_ke=()) -> dict:
     return {"hisse": out, "mel": mel / whole if whole else None, "bacha": left / whole if whole else None, "akele": alone, "badla": m, "sarak": slide}
 
 
+def khada(image, m, mine, other):
+    """What of a body stands in this picture though it lies in the changed place: the edge of a pot over which a leaf has come to hang. It is a strip along what is alike in both (``m`` is where they differ), of that one's colour, and in the other picture something stands there too."""
+    import cv2
+    import numpy as np
+    lab, same = _lab(cv2.GaussianBlur(image, (0, 0), 1.2)), m == 0
+    steep = np.sqrt(sum(cv2.Sobel(lab[..., k], cv2.CV_32F, *d, ksize=3) ** 2 for k in range(3) for d in ((1, 0), (0, 1)))) / 8
+    flat = ((mine > 0) & (steep < KHADA[0])).astype(np.uint8)
+    n, piece, st, _ = cv2.connectedComponentsWithStats(flat, connectivity=4)
+    stands, goes = np.zeros_like(flat), np.zeros_like(flat)
+    for i in range(1, n):
+        x, y, w, h, size = st[i]
+        if size < 40:
+            continue
+        part = (slice(max(0, y - 8), y + h + 8), slice(max(0, x - 8), x + w + 8))
+        it = (piece[part] == i).astype(np.uint8)
+        rim = cv2.dilate(it, _k(3)) - it
+        near = (cv2.dilate(it, _k(13)) > 0) & same[part]
+        alike = near & (np.linalg.norm(lab[part] - np.median(lab[part][it > 0], axis=0), axis=2) < KHADA[1])
+        beside = float((cv2.dilate(alike.astype(np.uint8), _k(13)) > 0)[rim > 0].mean())
+        (stands if beside > KHADA[2] and (other[part] > 0)[it > 0].mean() > .9 else goes)[part][it > 0] = 1
+    if not stands.any() or stands.sum() > KHADA[3] * (stands.sum() + goes.sum()):      # (a wheel is mostly the wall that is seen between its spokes: what lies on that goes with the wheel)
+        return np.zeros_like(stands)
+    far = lambda q: cv2.distanceTransform((q == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    return ((mine > 0) & (far(stands) < np.minimum(far(goes), 9))).astype(np.uint8)
+
+
+KHADA = (3.0, 16.0, .33, .35)    # a step in colour from one pixel to the next that is an edge; how far in colour it may be from what stands beside it; how much of its rim must lie along that; and how much of a body may stand
+
+
 _ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, x)))
 
 
@@ -422,7 +452,9 @@ def pal(a, b, j: dict):
     import numpy as np
     shape = a.shape[:2]
     ua, ub = np.zeros(shape, np.uint8), np.zeros(shape, np.uint8)
-    for ma, mb, *_ in j["hisse"]:
+    sliding = {g["hissa"] for g in j.get("sarak") or []}
+    hisse = [(ma, mb, p, q) if i in sliding else (ma & (khada(a, j["badla"], ma, mb) == 0), mb & (khada(b, j["badla"], mb, ma) == 0), p, q) for i, (ma, mb, p, q) in enumerate(j["hisse"])]      # what stands is ground to what goes
+    for ma, mb, *_ in hisse:
         ua, ub = ua | ma, ub | mb
     da, db = cv2.dilate(ua, _k(7)), cv2.dilate(ub, _k(7))
     slide = {g["hissa"]: dict(g) for g in j.get("sarak") or []}
@@ -442,7 +474,7 @@ def pal(a, b, j: dict):
     shade = close(np.clip(fa - fb + 128, 0, 255).astype(np.uint8), cv2.dilate(ua | ub, _k(9))) - 128      # the light round the thing is not the same in both (its shade goes with it): what is laid in from the other picture takes this one's
     bga, bgb = np.where(~xa, fa, np.where(~nb, fb + shade, close(a, ua if not slide else da | ka))), np.where(~xb, fb, np.where(~na, fa - shade, close(b, ub if not slide else db | kb)))
     soft = lambda m: cv2.GaussianBlur(cv2.erode(m, _k(3)).astype(np.float32), (0, 0), 1.0)
-    rows = [(soft(ma), soft(mb), p, q) for ma, mb, p, q in j["hisse"]]
+    rows = [(soft(ma), soft(mb), p, q) for ma, mb, p, q in hisse]
     here = np.dstack(np.meshgrid(np.arange(shape[1]), np.arange(shape[0]))).astype(np.float32)
 
     def andar_jaye(out, g: dict, z: float, s: float):
@@ -553,15 +585,18 @@ def _naapo(a, b, andar_ke) -> dict:
     return j
 
 
-def ho_sakta(a_path, b_path) -> bool | None:
-    """Whether the thing can go from the one picture to the other by ``banao``; None when nobody can tell here (no OpenCV)."""
+def ho_sakta(a_path, b_path) -> bool | str | None:
+    """Whether the thing can go from the one picture to the other by ``banao``: True, False, or "mushkil" when it goes but a picture half-way would carry it better; None when nobody can tell here (no OpenCV)."""
     try:
         import cv2  # noqa: F401
     except ImportError:
         return None
     a, b = _padho(a_path), _padho(b_path)
     j = _naapo(a, b, [])
-    return bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA) or bahav(a, b)[1] <= BAHAV_BACHA
+    walks = bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA)
+    if walks and j["mel"] <= MUSHKIL:
+        return True
+    return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
 def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1) -> tuple:

@@ -396,6 +396,15 @@ class ThePictureHalfWay(unittest.TestCase):
                 self.assertEqual("gone too far" in painter.edits[2], not goes)
                 self.assertFalse((Path(tmp) / "one" / "chitra" / f"{half}.jpg").exists())
 
+    def test_where_it_goes_but_not_well_one_is_tried_and_none_is_missed(self):
+        a, b, half = "ghar-chhaata", "ghar-chhaata-2", "ghar-chhaata-1b2"
+        for goes, edits, got in (({(a, b): "mushkil", (a, half): True, (half, b): True}, 2, [half]), ({(a, b): "mushkil", (a, half): True, (half, b): "mushkil"}, 4, [half]), ({(a, b): "mushkil"}, 3, [])):
+            with tempfile.TemporaryDirectory() as tmp:
+                painter = Painter()
+                said, world = self.go(painter, Path(tmp) / "run", Path(tmp) / "one", goes)
+                self.assertEqual((len(painter.edits), [r["naam"] for r in world.get("raah") or []]), (edits, got))
+                self.assertEqual([x.split(":")[1] for x in said.get("raah_nahi") or []], [] if got else [" 1 to 2 (it goes, but not well)"])
+
     def test_where_it_goes_by_itself_or_nobody_can_tell_none_is_drawn(self):
         for answer in (True, None):
             with tempfile.TemporaryDirectory() as tmp, mock.patch.object(beech, "ho_sakta", lambda a, b: answer):

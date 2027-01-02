@@ -149,7 +149,7 @@ def phir_se_dekho(source: str, pid: str, target: Path) -> bool:
         return False
 
 
-def ja_sakta(a, b) -> bool | None:
+def ja_sakta(a, b) -> bool | str | None:
     """``beech.ho_sakta``, asked where OpenCV is: here, or in the environment in which the films' parts are cut; None when it is in neither."""
     import vm_studio
     from bie.brain import beech
@@ -237,7 +237,7 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
 
     def raahen(p, there: dict) -> list:
         """The pictures half-way, for the states that cannot be laid on each other by code (``beech.ho_sakta``: a plant whose every leaf has come to hang elsewhere). Each is drawn from the one before it and is a step on the way when the thing goes to it from there by itself; they are
-        kept when it goes on from the last of them to the other state. One was asked to do the whole way, and a plant that wilts stopped short of it twice (2 January 2027). [{"se", "tak", "naam", "aur", "hukm"}]"""
+        kept when it goes on from the last of them to the other state. Where it goes by itself but is seen twice for a moment ("mushkil") they are tried too, and it goes by itself when none is had. One was asked to do the whole way, and a plant that wilts stopped short of it twice (2 January 2027). [{"se", "tak", "naam", "aur", "hukm"}]"""
         out = []
         for a, b in chitra_haalat.raahen(p.get("kab") or {}, there) if len(there) > 1 else []:
             sign = hashlib.sha1(f"{worlds[p['world']]['hukm']}|{chitra_haalat.raah_hukm(p, a, b)}".encode()).hexdigest()[:12]
@@ -248,10 +248,11 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                         (folder / f"{name}.jpg").write_bytes(vm_studio.read_bytes(source, f"chitra/{name}.jpg"))
                     out.append(was)
                     continue
-                if ja_sakta(there[a], there[b]) is not False:      # it goes by itself, or nobody can tell here
+                khud = ja_sakta(there[a], there[b])
+                if khud in (True, None):                           # it goes by itself, or nobody can tell here
                     continue
                 kadi, at, how, door, far, bani = [], there[a], "", 0, False, 0
-                while bani < chitra_haalat.RAAH_TAK and door < 2 and not far:
+                while bani < chitra_haalat.RAAH_TAK and door < 2 and far is not True:
                     bani, name = bani + 1, chitra_haalat.raah_naam(p["id"], a, b, len(kadi) + 1)
                     png, target = folder / f"{name}.png", folder / f"{name}.jpg"
                     vm_studio.draw(client, chitra_haalat.raah_hukm(p, a, b, bool(kadi)) + how, png, reference=at)
@@ -263,14 +264,14 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                         target.replace(folder / f"{name}-nahi{door + 1}.jpg")      # (to be looked at; no film asks for it)
                         door, how = door + 1, " An earlier picture had gone too far: stay nearer to the attached picture."
                         continue
-                    kadi, at, how, door, far = [*kadi, name], target, "", 0, bool(ja_sakta(target, there[b]))
+                    kadi, at, how, door, far = [*kadi, name], target, "", 0, ja_sakta(target, there[b])
                 if far:
                     out.append({"se": a, "tak": b, "naam": kadi[0], **({"aur": kadi[1:]} if kadi[1:] else {}), "hukm": sign})
                 else:
                     for name in kadi:
                         (folder / f"{name}.jpg").replace(folder / f"{name}-nahi.jpg")
                     with taala:
-                        said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {len(kadi)} on the way, {'the next one not near' if door else 'the last not near the end'}")
+                        said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}{' (it goes, but not well)' if khud else ''}: {len(kadi)} on the way, {'the next one not near' if door else 'the last not near the end'}")
             except Exception as exc:
                 with taala:
                     said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {type(exc).__name__}: {str(exc)[:120]}")
