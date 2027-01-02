@@ -1,6 +1,6 @@
 # BIE ka mission: 25 stage, ek raasta, BIE taiyaar
 
-Taaza: 1 January 2027, 22:12. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
+Taaza: 2 January 2027, 03:27. Navin, 1 January 2027, 18:51: "Make a list of tasks (at the minute level) in order cover everything ... we will not move to the next task till we achieve the goal of one task". Page: artifact "BIE ka mission". 19:33 par unhone poocha ki kya jawab CTO ki haisiyat se aur saaf raaste ke saath hai; isliye har kaam ke aage kaise aur raaste ka haal joda. Order 1 January, 20:23 se 22:02 ki baat se badla (pehle Physics, Maths, Chemistry, Biology; Astra saath-saath). Ek samay ek hi stage khula; order sirf Navin ki haan se badle. Abhi khula: stage 1. Navin, 22:02: "kaam shuru karo".
 
 ## Mere kaam ka order
 
@@ -16,15 +16,15 @@ Taaza: 1 January 2027, 22:12. Navin, 1 January 2027, 18:51: "Make a list of task
 ## Astra ke kaam, saath-saath
 
 - Kaam 42: Live tutor. Bachche ka sawaal samajh kar usi 3D, film, game ya notes ki tasveer badle, alag layer par, aur wahin jawab de. [BIE mein joda, abhi kisi film par chalu nahi. Dikhana paas; samajhna adhoora: 66 chhupe sawaalon mein 36 sahi. Aage ka tareeka baad ki list mein]
-- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [File bhej di (2 January, 01:53)]
-- Kaam 44: Matlab ki galti pakadna. Kitaab ka text source. "Stomata raat ko khulte hain" jaisi line pakde, sahi line par ilzaam na lagaye. [Line mein]
+- Kaam 43: Maths: Limits and Derivatives. Har formula ka asli istemal aur reason, steps ek kahani, aur Maths ke tools BIE ke format mein. [Aa gaya aur jaancha (2 January, 03:03): 95 mein 95 jawab sahi, chhupe 40 mein 40 kadam. BIE mein jud raha hai. Film ke andar chalna, circle ka zoom aur asli duniya wali kahani baaki]
+- Kaam 44: Matlab ki galti pakadna. Kitaab ka text source. "Stomata raat ko khulte hain" jaisi line pakde, sahi line par ilzaam na lagaye. [File bhej di (2 January, 03:25)]
 - Kaam 45: Astra ka sujhav 1: visual intelligence. Har action aur uska reason bina awaaz samajh aaye. [Line mein]
 - Kaam 46: Astra ke sujhav 2 aur 3: bina haath, speed aur kharcha. Kitaab 3 se 5 din mein, aur kaam bina rukavat khud chale. [Line mein]
 - Kaam 47: Physics ke tools. Vector, wave, meter, slope, gas ke particles, instrument padhna. [Line mein]
 - Kaam 48: Chemistry ke tools. Bond, molecule ka 3D shape, periodic table, lab. [Line mein]
 - Kaam 49: Biology ke tools. Ghumane wale 3D hisse, life cycle, classification, size scale, jeev ki chaal. [Line mein]
-- Kaam 50: Economics ka ek chapter. Kahani, duniya, game, asli numbers. [Aapki PDF ka intezaar]
-- Kaam 51: History ka ek chapter. Kahani, map, timeline, kaise pata chala. [Aapki PDF ka intezaar]
+- Kaam 50: Economics ka ek chapter. Kahani, duniya, game, asli numbers. [Line mein]
+- Kaam 51: History ka ek chapter. Kahani, map, timeline, kaise pata chala. [Line mein]
 - Kaam 52: Geography ka ek chapter. Map, zameen ka badalna, mausam. [Line mein]
 - Kaam 53: Chhota tez voice model. Sirf research, kisi aur ki free awaaz par. Aapki recording Astra ko nahi jaayegi. [Line mein]
 
@@ -62,11 +62,11 @@ Do sabse bade sawaal pehle: tasveer wali line samajh aaye, aur numerical asli du
 - Navin dekhenge: Yeh film, chahe pehli koshish achhi ho ya kharab. Saath mein kaunsi line samajh aayi, kaunsi nahi.
 - Purani lists ke 50 kaam isi mein.
 
-1.1 Pichhli do koshishon ki har line ka reason likhna. Poora tab: 41 lines ke aage ek-ek reason. [Kuchh bana hai; Chala hua raasta] Kaise: dono filmon ki jaanch ka record hai; line, kya dikha, kya samjha gaya, teenon saath rakh kar
-1.2 Form dobara jaanchna: har line par kaun, kya, kis shabd par. Poora tab: code koi kami na bataye. [Kuchh bana hai; Chala hua raasta] Kaise: wahi form, aaj ki jaanch se; writer sirf woh line badle jo code pakde
-1.3 Tasveeron ki order list: har cheez ki jagah, uthne wali cheez alag, aur state (stomata khula ya band, patti tani ya latki). Poora tab: kisi line ki cheez bina jagah ke na ho. [Kuchh bana hai; Raasta pata hai] Kaise: naya code aaj bana hai jo order list mein jagah aur state khud likhta hai; pehli baar isi par chalega
+1.1 Pichhli do koshishon ki har line ka reason likhna. Poora tab: 41 lines ke aage ek-ek reason. [Ho gaya; Chala hua raasta] Kaise: 41 lines ke reason record mein hain (1 January, 22:58)
+1.2 Form dobara jaanchna: har line par kaun, kya, kis shabd par. Poora tab: code koi kami na bataye. [Ho gaya; Chala hua raasta] Kaise: aaj ki jaanch se dobara padha gaya (2 January, 00:35); code ne koi kami nahi batayi
+1.3 Tasveeron ki order list: har cheez ki jagah, uthne wali cheez alag, aur state (stomata khula ya band, patti tani ya latki). Poora tab: kisi line ki cheez bina jagah ke na ho. [Ho gaya; Raasta pata hai] Kaise: order list code ne likhi (2 January, 00:21); film ke form mein koi cheez bina jagah ke nahi
 1.4 Tasveerein banana, hisse pehchaanna. Poora tab: har naam apne hi hisse par lage. [Kuchh bana hai; Chala hua raasta] Kaise: Codex banaye, code har hisse ki boundary nikaale, galat ho to wahi tasveer dobara
-1.5 Rehearsal: film yahin bina kharch chalana, main har line dekhun. Poora tab: main har line ke aage likh sakun ki kya hota dikh raha hai. [Kuchh bana hai; Chala hua raasta] Kaise: asli form aur asli tasveer par film yahan banti hai, studio se pehle
+1.5 Rehearsal: film yahin bina kharch chalana, main har line dekhun. Poora tab: main har line ke aage likh sakun ki kya hota dikh raha hai. [Ho gaya; Chala hua raasta] Kaise: 41 lines ke aage likha (2 January, 03:16): meri nazar mein 35 saaf, 6 par shak. Asli faisla bina awaaz wala karega
 1.6 Jo line na dikhe, uska tareeka theek karna. Poora tab: wahi kami doosri heading ke rehearsal mein bhi na aaye. [Abhi nahi bana; Raasta pata hai] Kaise: reason ke hisaab se code badalna, phir 11.2 aur 11.5 ke bane form par bhi chala kar dekhna
 1.7 Asli film banana. Poora tab: film aur MP4 poore, khaali screen nahi, har kaam apne shabd par. [Abhi nahi bana; Chala hua raasta] Kaise: yeh raasta 16 minute mein chal chuka hai
 1.8 Bina awaaz dekhne wale ki jaanch; jo na samjhe sirf woh line ek baar dobara. Poora tab: 41 mein 37 ya zyada. [Abhi nahi bana; Raasta khojna hai] Kaise: sabse bada sawaal yahi hai: tasveer wali lines pehle 68 mein 11 samajh aayi. Plan B: wahi baat tasveer ki jagah code se bani cheez se, jo 50 mein 45 samajh aati hai
@@ -123,7 +123,7 @@ Physics, Maths, Chemistry, Biology. Har tool banega, ek chhote film hisse mein d
 - Purani lists ke 8 kaam isi mein.
 
 4.1 Class 11 ki kitaab padh kar suchi: kya dikhana hai, kaunsa tareeka. Poora tab: har chapter ki har baat ke aage tareeka. [Abhi nahi bana; Chala hua raasta] Kaise: chaar kitaabon par yahi kiya
-4.2 Hisaab aur proof ki jaanch. Poora tab: galat kadam 10 mein 9 pakde. [Kuchh bana hai; Raasta khojna hai] Kaise: hisaab aur algebra code se pakka; lamba proof code akela nahi jaanch sakta. Plan B: proof ko chhote kadam, har kadam alag
+4.2 Hisaab aur proof ki jaanch. Poora tab: galat kadam 10 mein 9 pakde. [Kuchh bana hai; Raasta khojna hai] Kaise: hisaab aur algebra code se pakka; limit aur derivative ke kadam niyam ke saath jaanche jaate hain (Kaam 43: chhupe 19 galat mein 19 pakde); lamba proof code akela nahi jaanch sakta. Plan B: proof ko chhote kadam, har kadam alag
 4.3 Sahi jyamiti: cone, circle, line, doori. Poora tab: har naap code se. [Abhi nahi bana; Raasta pata hai] Kaise: jyamiti ki library
 4.4 Graph jo formula se bane aur haath se badle. Poora tab: kisi bhi input par sahi. [Kuchh bana hai; Raasta pata hai] Kaise: curve ka code
 4.5 Hal kadam dar kadam, likhai ki tarah. Poora tab: har kadam jaancha. [Kuchh bana hai; Raasta pata hai] Kaise: board ka card hai, likhai jodni hai

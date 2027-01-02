@@ -107,6 +107,41 @@
    "min": 0,
    "max": 1,
    "kya": "it glows while it is spoken of (1) or not (0)"
+  },
+  "growth": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "show two changing sides and their common corner"
+  },
+  "u": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 10000.0,
+   "kya": "length or added length in model units"
+  },
+  "v": {
+   "type": "number",
+   "default": 3,
+   "min": 0,
+   "max": 10000.0,
+   "kya": "length or added length in model units"
+  },
+  "du": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 10000.0,
+   "kya": "length or added length in model units"
+  },
+  "dv": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 10000.0,
+   "kya": "length or added length in model units"
   }
  },
  "hisaab": {
@@ -120,7 +155,7 @@
  },
  "banao": [
   {
-   "kab": "whole * seedha",
+   "kab": "(1 - growth) * (whole * seedha)",
    "op": 0.42,
    "poly": [
     [
@@ -174,14 +209,15 @@
     ]
    ],
    "bhara": 1,
-   "rang": "rang"
+   "rang": "rang",
+   "kab": "(1 - growth) * (1)"
   },
   {
    "dohrao": {
     "i": "i",
     "n": "n"
    },
-   "kab": "1 - whole",
+   "kab": "(1 - growth) * (1 - whole)",
    "op": 0.42,
    "mano": {
     "a": "se + i * h",
@@ -213,7 +249,7 @@
     "i": "i",
     "n": "n"
    },
-   "kab": "1 - whole",
+   "kab": "(1 - growth) * (1 - whole)",
    "mano": {
     "a": "se + i * h",
     "v": "y0 + m * (a + h * kahan) + c * pow(a + h * kahan, 2) + d * pow(a + h * kahan, 3)"
@@ -240,7 +276,7 @@
    "rang": "rang"
   },
   {
-   "kab": "roshan",
+   "kab": "(1 - growth) * (roshan)",
    "line": [
     "X(se)",
     "Y(0)",
@@ -252,7 +288,7 @@
    "chamak": 1
   },
   {
-   "kab": "roshan",
+   "kab": "(1 - growth) * (roshan)",
    "line": [
     "X(tak)",
     "Y(0)",
@@ -264,7 +300,7 @@
    "chamak": 1
   },
   {
-   "kab": "roshan",
+   "kab": "(1 - growth) * (roshan)",
    "curve": {
     "i": "u",
     "se": "se",
@@ -278,7 +314,7 @@
    "chamak": 1
   },
   {
-   "kab": "roshan",
+   "kab": "(1 - growth) * (roshan)",
    "line": [
     "X(se)",
     "Y(0)",
@@ -290,7 +326,7 @@
    "chamak": 1
   },
   {
-   "kab": "1 - ank",
+   "kab": "(1 - growth) * (1 - ank)",
    "text": "{naam}",
    "at": [
     "X(um)",
@@ -300,7 +336,7 @@
    "rang": "white"
   },
   {
-   "kab": "ank * (naam_l > 0) * (1 - badal)",
+   "kab": "(1 - growth) * (ank * (naam_l > 0) * (1 - badal))",
    "text": "{naam} = {kul|~2} {ikai}",
    "at": [
     "X(um)",
@@ -310,7 +346,7 @@
    "rang": "white"
   },
   {
-   "kab": "ank * (naam_l == 0) * (1 - badal) * (1 - plus * (kul > 0))",
+   "kab": "(1 - growth) * (ank * (naam_l == 0) * (1 - badal) * (1 - plus * (kul > 0)))",
    "text": "{kul|~2} {ikai}",
    "at": [
     "X(um)",
@@ -320,7 +356,7 @@
    "rang": "white"
   },
   {
-   "kab": "ank * (naam_l == 0) * (1 - badal) * plus * (kul > 0)",
+   "kab": "(1 - growth) * (ank * (naam_l == 0) * (1 - badal) * plus * (kul > 0))",
    "text": "+{kul|~2} {ikai}",
    "at": [
     "X(um)",
@@ -328,6 +364,224 @@
    ],
    "size": 2.4,
    "rang": "white"
+  },
+  {
+   "poly": [
+    [
+     "X(0)",
+     "Y(0)"
+    ],
+    [
+     "X(u)",
+     "Y(0)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(0)",
+     "Y(v)"
+    ]
+   ],
+   "rang": "#285368",
+   "op": 1,
+   "bhara": 1,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(0)",
+     "Y(0)"
+    ],
+    [
+     "X(u)",
+     "Y(0)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(0)",
+     "Y(v)"
+    ]
+   ],
+   "rang": "#0f2431",
+   "mota": 0.25,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(u)",
+     "Y(0)"
+    ],
+    [
+     "X(u+du)",
+     "Y(0)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ]
+   ],
+   "rang": "#58dccc",
+   "op": 1,
+   "bhara": 1,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(u)",
+     "Y(0)"
+    ],
+    [
+     "X(u+du)",
+     "Y(0)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ]
+   ],
+   "rang": "#0f2431",
+   "mota": 0.25,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(0)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v+dv)"
+    ],
+    [
+     "X(0)",
+     "Y(v+dv)"
+    ]
+   ],
+   "rang": "#ffbd68",
+   "op": 1,
+   "bhara": 1,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(0)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(u)",
+     "Y(v+dv)"
+    ],
+    [
+     "X(0)",
+     "Y(v+dv)"
+    ]
+   ],
+   "rang": "#0f2431",
+   "mota": 0.25,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v+dv)"
+    ],
+    [
+     "X(u)",
+     "Y(v+dv)"
+    ]
+   ],
+   "rang": "#f887a0",
+   "op": 1,
+   "bhara": 1,
+   "kab": "growth"
+  },
+  {
+   "poly": [
+    [
+     "X(u)",
+     "Y(v)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v)"
+    ],
+    [
+     "X(u+du)",
+     "Y(v+dv)"
+    ],
+    [
+     "X(u)",
+     "Y(v+dv)"
+    ]
+   ],
+   "rang": "#0f2431",
+   "mota": 0.25,
+   "kab": "growth"
+  },
+  {
+   "line": [
+    "X(0)",
+    "Y(v)",
+    "X(u+du)",
+    "Y(v)"
+   ],
+   "rang": "white",
+   "mota": 0.26,
+   "kab": "growth",
+   "tapka": [
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "line": [
+    "X(u)",
+    "Y(0)",
+    "X(u)",
+    "Y(v+dv)"
+   ],
+   "rang": "white",
+   "mota": 0.26,
+   "kab": "growth",
+   "tapka": [
+    0.8,
+    0.6
+   ]
   }
  ],
  "jagah": {

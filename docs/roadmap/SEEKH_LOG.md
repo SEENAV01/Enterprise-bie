@@ -10453,3 +10453,23 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Passed before, and built again:** 11.6 c, 11.7.2 b and Physics 2.4 g: 107 lines, none differs.
 - **On other headings (work 1.6):** of 1,123 painted lines of six headings six are written otherwise, and each says more than it did; two of them are in headings that this was not made for (11.2: HYPOTHESIS stays over the man who put it; 11.3: a "?" by the tomato).
 - **The silent viewer has not judged.** The film's job is next (1.7), then its count (1.8, at least 37 of 41).
+
+## 2 January 2027, 03:17: Astra's Kaam 43: a limit and a derivative that are seen, and a step of maths that is checked by its rule
+
+**Joined (IMPLEMENTED with tests; no film of BIE uses it yet):** `saancha/seema.py` (from one formula: both one-sided limits, the limit or none, hole and jump, the chord's slope at every h, the tangent, the points of every picture), `seema_kadam.py` (each written step: is it equal to the one before, was the named rule the one that was used, was the rule allowed here; "pata nahi" when it cannot tell), `seema_prashn.py` (answers to questions given as data), `seema_demo.py` with `seema_view/` (five pictures and two stories in BIE's own player, moved by hand), and six of BIE's cards that can do more (`naap.graph`, `vakra`, `jeeva`, `board`, `kshetra`, `tikona`).
+
+**Looked at by Claude, on a paper that Astra had not seen:**
+
+| | asked | got |
+|---|---|---|
+| the chapter's 95 questions against the book's own key (89 by code, 6 read by eye) | 90, none wrong | 95, none wrong |
+| 40 hidden steps, 19 wrong and 21 right | 9 of 10, at most 1 right one blamed | 40, none blamed |
+| 20 hidden functions: left, right, limit | | 20 |
+| its own 60, first run | 27 of 30, none blamed | 29 of 30 and 29 of 30 right ones known, none blamed |
+| 34 lines as a child writes them (Claude's, made afterwards) | | 29 judged rightly, 4 "pata nahi", **1 right line blamed** |
+
+- **The one blamed:** "sin 3x/3x = 1", without brackets, was read as (sin 3x / 3) x. What stands so can be read in two ways; the one in which the line holds is meant now, and it is wrong only when it is wrong in both. Limits at π and π/2 are read too. The same 34 give 32 and 2 now (a known paper: no proof).
+- **Nothing that was passed is drawn otherwise:** 106 lines of four earlier films (Physics 2.4 g, two of Physics, one of 11.10.4) drawn with the old and the new cards: no line differs (`sud/card_milao.py`, outside BIE).
+- **Changed on joining:** its tests lie in `tests/toolbox/`, since SymPy is an extra that only the toolbox lane installs (the first push put them among the canonical ones and the gate went red: nobody had looked where SymPy is installed; the studio machine needs it too before a film can use this). Its data stand with its view and not at the root of the repository; the chapter's question list is not in the public repository, twenty questions of our own stand in the tests.
+- **Left open:** in the circle's picture the three areas cannot be told apart once the angle is small (it needs the zoom that the second picture has); the falling stone's world is a small drawing beside a large graph, so the question is not yet led by the world; the pictures move on a page of their own and not as lines of a film; no learner has seen it.
+

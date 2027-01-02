@@ -1,0 +1,417 @@
+{
+ "cards": {
+  "axis": "naap.graph",
+  "curve": "naap.vakra",
+  "chord": "naap.jeeva",
+  "point": "naap.bindu",
+  "area": "naap.kshetra",
+  "triangle": "naap.tikona",
+  "board": "naap.board",
+  "mark": "naap.gola"
+ },
+ "smooth": [
+  [
+   "x²",
+   "x**2",
+   1.4,
+   1.35
+  ],
+  [
+   "x³",
+   "x**3",
+   0.8,
+   1.18
+  ],
+  [
+   "sin x",
+   "sin(x)",
+   0.85,
+   1.4
+  ],
+  [
+   "cos x",
+   "cos(x)",
+   0.55,
+   1.6
+  ],
+  [
+   "1 / x",
+   "1/x",
+   1.55,
+   1.04
+  ],
+  [
+   "√x",
+   "sqrt(x)",
+   1.25,
+   1.16
+  ],
+  [
+   "x² − 2x",
+   "x**2-2*x",
+   1,
+   1.6
+  ],
+  [
+   "x³ − x",
+   "x**3-x",
+   0,
+   1.55
+  ],
+  [
+   "x² + x",
+   "x**2+x",
+   0.35,
+   1.48
+  ],
+  [
+   "2x − 1",
+   "2*x-1",
+   1,
+   1.65
+  ]
+ ],
+ "sides": [
+  [
+   "x²",
+   "x**2",
+   1,
+   1.65
+  ],
+  [
+   "(x² − 4) / (x − 2)",
+   "(x**2-4)/(x-2)",
+   2,
+   1.5
+  ],
+  [
+   "x + 2   |   5 − x",
+   "Piecewise((x+2,x<1),(5-x,True))",
+   1,
+   1.6
+  ],
+  [
+   "|x| / x",
+   "Abs(x)/x",
+   0,
+   1.5
+  ],
+  [
+   "|x|",
+   "Abs(x)",
+   0,
+   1.45
+  ],
+  [
+   "x² with a new point",
+   "Piecewise((x**2,Ne(x,1)),(4,True))",
+   1,
+   1.3
+  ],
+  [
+   "sin x / x",
+   "sin(x)/x",
+   0,
+   2.55
+  ],
+  [
+   "2x + 3   |   3(x + 1)",
+   "Piecewise((2*x+3,x<=0),(3*(x+1),True))",
+   0,
+   1.4
+  ],
+  [
+   "x² − 1   |   −x² − 1",
+   "Piecewise((x**2-1,x<=1),(-x**2-1,True))",
+   1,
+   1.1
+  ],
+  [
+   "cos x",
+   "cos(x)",
+   0,
+   2.0
+  ]
+ ],
+ "products": [
+  [
+   "x",
+   "x",
+   3
+  ],
+  [
+   "x-1",
+   "x-2",
+   5
+  ],
+  [
+   "x",
+   "x+1",
+   3
+  ],
+  [
+   "2*x",
+   "x",
+   2
+  ],
+  [
+   "x+2",
+   "x+1",
+   2
+  ],
+  [
+   "x+1",
+   "x-1",
+   3
+  ],
+  [
+   "x",
+   "2*x+1",
+   2
+  ],
+  [
+   "2*x+1",
+   "x+2",
+   2
+  ],
+  [
+   "3*x",
+   "2*x",
+   1
+  ],
+  [
+   "x+3",
+   "x",
+   3
+  ]
+ ],
+ "views": [
+  {
+   "type": "chord",
+   "title": "Chord",
+   "heading": "From a chord to a tangent",
+   "why": "Bring the moving dot closer. Does the slope settle on both sides?",
+   "bol": "Ek point ko wahi rakho. Doosre ko dono taraf se paas laao. Chord ki slope kis value ke paas jaati hai?"
+  },
+  {
+   "type": "zoom",
+   "title": "Zoom",
+   "heading": "Why does a line fit?",
+   "why": "Zoom in around the fixed dot. Compare the curve with its tangent.",
+   "bol": "Dono axes ko ek saath zoom karo. Paas se curve aur tangent mein kitna antar bacha?"
+  },
+  {
+   "type": "sides",
+   "title": "Limit",
+   "heading": "Do both sides meet?",
+   "why": "Follow the two dots. A hollow ring marks an excluded point.",
+   "bol": "Dono taraf se ek hi input ke paas aao. Height milti hai ya alag reh jaati hai?"
+  },
+  {
+   "type": "area",
+   "title": "Area",
+   "heading": "Two strips and a corner",
+   "why": "Watch the two strips and the little corner as the side grows.",
+   "bol": "Side badhi toh do strips mili. Unke beech ke kone ko bhi gino."
+  },
+  {
+   "type": "sector",
+   "title": "Circle",
+   "heading": "Squeeze the ratio",
+   "why": "Compare three areas on a unit circle. Shrink the angle in radians.",
+   "bol": "Chhota triangle sector ke andar hai, aur sector bade triangle ke andar. Angle kam karo."
+  }
+ ],
+ "stories": [
+  {
+   "type": "trace",
+   "title": "Falling stone",
+   "heading": "How fast at {a} seconds?",
+   "model": {
+    "schema": "bie.seema/1",
+    "id": "girta-patthar",
+    "f": {
+     "likho": "4.9*t**2",
+     "var": "t",
+     "se": 0,
+     "tak": 4
+    },
+    "poocho": {
+     "kya": "dhaal",
+     "par": 2
+    },
+    "duniya": {
+     "cheez": "stone",
+     "x": "Time (s)",
+     "y": "Fall (m)"
+    },
+    "reasons": [
+     "Ek pal ki speed ke liye do paas ke pal lo.",
+     "Interval zero nahi hai, isliye common h kaat sakte hain.",
+     "Ab h ko zero ke paas le jaao."
+    ],
+    "source": "kitaab/kemh112.pdf, introduction to changes in distance"
+   },
+   "guess": "How does its speed compare with the average so far?",
+   "choices": [
+    {
+     "label": "Slower",
+     "case": "less"
+    },
+    {
+     "label": "About the same",
+     "case": "equal"
+    },
+    {
+     "label": "Faster",
+     "case": "more"
+    }
+   ],
+   "units": "m/s",
+   "steps": [
+    [
+     "A camera sees a stone fall. It records distance, but we need speed at one instant.",
+     "Camera ne distance dekhi. Humein theek {a} second par neeche ki taraf speed chahiye.",
+     "s(t) = {f} m",
+     "drop"
+    ],
+    [
+     "One reading gives distance. Use the whole fall to get an average speed.",
+     "Sirf distance se speed nahi milti. Pehle poore waqt ki average speed dekho.",
+     "{y} m ÷ {a} s = {avg} m/s",
+     "average"
+    ],
+    [
+     "A long interval hides the change. Measure a shorter one ending at the same instant.",
+     "Poore waqt ki average ne badlaav chhupa diya. Ab aakhri chhote interval ki slope dekho.",
+     "({y} − {prior}) / {span} = {near} m/s",
+     "near"
+    ],
+    [
+     "Compare an earlier and a later reading. Keep h nonzero.",
+     "h zero nahi hai. Pehle aur baad ke pal paas laao. Dono slopes kahan milti hain?",
+     "[s({a} + h) − s({a})] / h",
+     "close"
+    ],
+    [
+     "Open the square and subtract the old distance. Both remaining terms contain h.",
+     "Square khol kar purani distance ghatao. Bache hue dono terms mein h common hai.",
+     "Δs = {linear}h + {extra}h²",
+     "expand"
+    ],
+    [
+     "The interval is still nonzero. Divide both terms by h to get the slope.",
+     "h abhi zero nahi hai. Har term ko h se baanto. Ab extra term ko chhota hote dekho.",
+     "Δs / h = {slopeExpr}",
+     "divide"
+    ],
+    [
+     "As h approaches zero, only one term remains. Test the speed on the next short drop.",
+     "h zero ke paas jaata hai toh extra term mitne lagti hai. Is speed se agle chhote interval mein giri doori ka andaaza lagaao.",
+     "v({a}) = {speed} m/s ↓",
+     "check"
+    ]
+   ],
+   "check": "This speed is {comparison} the average over the whole fall so far.",
+   "bottom": "From rest, with air resistance ignored.",
+   "test": "Predicted drop = speed × h. Compare the two distances in metres."
+  },
+  {
+   "type": "growth",
+   "title": "Growing rectangle",
+   "heading": "How fast does area grow?",
+   "source": "12.2.4(ii)",
+   "model": {
+    "schema": "bie.seema/1",
+    "id": "badhta-aayat",
+    "f": {
+     "likho": "(x-1)*(x-2)",
+     "var": "x",
+     "se": 2,
+     "tak": 7
+    },
+    "poocho": {
+     "kya": "dhaal",
+     "par": 5
+    },
+    "duniya": {
+     "cheez": "rectangle",
+     "x": "Length parameter (cm)",
+     "y": "Area (cm²)"
+    },
+    "reasons": [
+     "Pehle naya area aur purana area ghataao.",
+     "Common h ko nonzero interval par kaato.",
+     "Interval ko zero ke paas le jaao."
+    ]
+   },
+   "guess": "As both sides grow, what matters most for a very small change?",
+   "choices": [
+    {
+     "label": "The old area",
+     "case": "old"
+    },
+    {
+     "label": "The two strips",
+     "case": "linear"
+    },
+    {
+     "label": "The corner alone",
+     "case": "corner"
+    }
+   ],
+   "units": "cm²/cm",
+   "sides": [
+    "x-1",
+    "x-2"
+   ],
+   "steps": [
+    [
+     "A rectangular panel grows. Both sides gain the same length. How quickly does its area change?",
+     "Dono sides barabar badhi. Area kitni tezi se badhega?",
+     "A(x) = {f}",
+     "show"
+    ],
+    [
+     "Keep the old panel. Measure just the new strips.",
+     "Purana area wahi chhodo. Ek strip ki lambai pehli side hai aur doosri ki doosri side.",
+     "Strips = {u}h + {v}h",
+     "strips"
+    ],
+    [
+     "The small corner belongs to neither strip. Account for it once.",
+     "Dono strips ke baahar bacha kona ek hi baar jodo.",
+     "ΔA = {u}h + {v}h + h²",
+     "corner"
+    ],
+    [
+     "Divide by the nonzero increase h. The two strip lengths add up to the slope as h approaches zero.",
+     "Har term ko h se baanto. h zero nahi hai. Dono sides jodo, phir h ko zero ke paas le jaao.",
+     "ΔA / h = {rule} + h",
+     "close"
+    ],
+    [
+     "Check the next panel. The prediction misses only a tiny square.",
+     "Agla area seedha naap kar dekho. Farak utna hi hai jitna chhota kona.",
+     "A′({a}) = {speed} cm²/cm",
+     "check"
+    ]
+   ],
+   "check": "The strips give the linear change. The gap equals the corner.",
+   "bottom": "Both lengths grow by h.",
+   "test": "Predicted gain = slope × h. Compare the two areas in cm²."
+  }
+ ],
+ "angles": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ]
+}

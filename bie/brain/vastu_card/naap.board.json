@@ -145,6 +145,13 @@
    "type": "color",
    "default": "gold",
    "kya": "the light's colour"
+  },
+  "beech": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "centre one short, live equation on a clean line"
   }
  },
  "hisaab": {
@@ -157,7 +164,7 @@
  },
  "banao": [
   {
-   "kab": "takhta > 0",
+   "kab": "(takhta > 0) * (1 - beech)",
    "rect": [
     "x0",
     "y0",
@@ -253,7 +260,7 @@
    "op": 1
   },
   {
-   "kab": "panktiyan >= 1",
+   "kab": "(1 - beech) * (panktiyan >= 1)",
    "mano": {
     "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p1_l)))"
    },
@@ -491,6 +498,16 @@
    ],
    "mota": 0.45,
    "rang": "red"
+  },
+  {
+   "kab": "beech",
+   "text": "{p1}",
+   "at": [
+    0,
+    "aks * 0.33"
+   ],
+   "size": "min(aks,(chaudai-3)/max(1,p1_l*0.64))",
+   "rang": "rang"
   }
  ],
  "jagah": {
