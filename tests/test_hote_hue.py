@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +115,8 @@ class VapourLightAndWork(unittest.TestCase):
         rows = [("Simta chhaata roshni bhi kam rokta hai", "aana-jaana", [{"haalat": "chhat-2", "shabd": "simta", "jhat": 1}, {"chale": "Roshni", "se": "Suraj", "tak": "zameen", "kitne": 4}, {"chale": "Roshni", "se": "Suraj", "tak": "Chhaata", "kitne": 2, "shabd": "roshni"}])]
         (got,) = form("Chhat", rows)
         self.assertEqual([e["haalat"] for e in got if e.get("haalat")], ["chhat-1", "chhat-2"])
+        with mock.patch.dict(MAPS["worlds"]["Chhat"], {"haalat_naam": {"chhat-0": "naya", **MAPS["worlds"]["Chhat"]["haalat_naam"]}}):                             # and not as it was before its first picture
+            self.assertEqual([e["haalat"] for e in form("Chhat", rows)[0] if e.get("haalat")], ["chhat-1", "chhat-2"])
         rays = [e for e in got if e.get("kirnein")]
         self.assertEqual((len(rays), rays[0]["kirnein"], rays[0]["shabd"], any(e.get("chale") for e in got)), (1, "Chhaata", "", False))
         (s,), _ = likha("Chhat", [(rows[0][0], rows[0][1], got)])

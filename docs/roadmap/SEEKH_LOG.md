@@ -10545,7 +10545,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 
 **Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.
 
-## 2 January 2027, 12:15: words, arrows and a thought in the way of each other (works 1.6 and 1.7)
+## 2 January 2027, 12:25: words, arrows and a thought in the way of each other (works 1.6 and 1.7)
 
 **What was wrong.** The machine's look at the rehearsal of 11.10.4 b named five faults: two words on each other (line 34, the second time), an arrow through a word (line 6), a struck-out word told as one (line 10, no fault), and two lines on which the screen stood still (5 and 12). Looked at by eye, line 6 had one more: water was split in the sky by the plant before "photosynthesis" had been said.
 
@@ -10554,3 +10554,5 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 **Measured.** Five faults in the rehearsal are now one: line 12, where small molecules move and the meter of stillness does not see them. On the forms of the 50 films at hand (1,788 lines) the repair of words changes two lines, both of this film; at first it changed a third one wrongly (a word that goes as the next one comes was told as standing with it), which is mended and has a test.
 
 **Limit.** The line that strikes a word out is as long as the Hinglish word, so it reaches past a shorter English one.
+
+**A thing that stands as it is said to become.** "Uski pattiyan dheeli padkar latak jaati hain" (line 26) was spoken over leaves that hung already: the heading's picture was ordered drooped, and a picture's states could only come after its first one. Now there may be one before it. Code finds such lines by the root of the state's name and what follows it ("latki": "latak jaati"; "khule darwaze se" is none): in the headings whose pictures have states these are three lines of 11.10.4 (b 26, b 27, d 2) and none of 11.1, 11.2, 11.3, 11.5 and 11.6.1. The writer is asked for these alone, and the states that are drawn keep their words and their pictures. Rehearsed on a pretended firm leaf: the line begins with it, and it comes down on "latak". The real picture is still to be drawn.

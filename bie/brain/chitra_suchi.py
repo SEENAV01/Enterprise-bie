@@ -322,7 +322,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         if lost:                                                     # a name of a later form
             out["baaki"][world] = "its picture was not asked for " + ", ".join(lost)[:120]
             continue
-        told = {k: str(s.get("hai") or "") for k, s in enumerate(p.get("haalat") or [], 1)}
+        told = {k: str(s.get("hai") or "") for k, s in chitra_haalat.sab(p)}
         states = {int(s["k"]): s for s in there.get("haalat") or [] if not chitra_haalat.na_bane(told.get(int(s["k"]), ""), str(p.get("prompt") or ""))}      # one that is not true in this picture is shown by nobody, though an earlier run drew it
         ways, opens = chitra_haalat.flips(p["id"], {film: {**saath.get(world, {}), **{int(n): way for n, way in ((p.get("kab") or {}).get(film) or {}).items()}}}, film, shots, world, states)
         there = {k: v for k, v in there.items() if k not in ("haalat", "raah")}
@@ -330,11 +330,11 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
             rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False})
             continue
         there = {**there, "picture": chitra_haalat.naam(p["id"], 1), "haalat_at": {chitra_haalat.naam(p["id"], k): {"at": upar_rakho(s.get("at") or {})} for k, s in states.items()}}
-        there["haalat_naam"] = {chitra_haalat.naam(p["id"], k): str(s.get("naam") or "") for k, s in enumerate(p.get("haalat") or [], 1) if k == 1 or k in states}      # what each is called: a sentence of the notes that says it is read over it
+        there["haalat_naam"] = {chitra_haalat.naam(p["id"], k): str(s.get("naam") or "") for k, s in chitra_haalat.sab(p) if k == 1 or k in states}      # what each is called: a sentence of the notes that says it is read over it
         half = [r for r in laid[norm(world)].get("raah") or [] if int(r["se"]) in {1, *states} and int(r["tak"]) in {1, *states}]
-        works = {chitra_haalat.naam(p["id"], k): n for k, s in enumerate(p.get("haalat") or [], 1) if k in states and (n := chitra_haalat.baar(s, str(p.get("prompt") or ""))) > 1}
+        works = {chitra_haalat.naam(p["id"], k): n for k, s in chitra_haalat.sab(p) if k in states and (n := chitra_haalat.baar(s, str(p.get("prompt") or ""))) > 1}
         there.update({**({"haalat_raah": {f"{chitra_haalat.naam(p['id'], r['se'])}|{chitra_haalat.naam(p['id'], r['tak'])}": r["naam"] for r in half}} if half else {}), **({"haalat_baar": works} if works else {})})
-        for k, s in enumerate(p.get("haalat") or [], 1):           # in this state nothing goes on behind the lines
+        for k, s in chitra_haalat.sab(p):                          # in this state nothing goes on behind the lines
             if s.get("ruka") and (k == 1 or k in states):
                 there["haalat_at"].setdefault(chitra_haalat.naam(p["id"], k), {"at": {}})["ruka"] = 1
         rakho(world, there, {"id": p["id"], "prompt": p["prompt"], "grid": False, "haalat": [1, *sorted(states)], **({"raah": [r["naam"] for r in half]} if half else {})})

@@ -209,7 +209,8 @@ def form_mein(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
             mine, now, changes = [*goes, *(e for e in mine if not e.get("haalat"))], stands, True
         mine = _kirnein(mine, kosh, seen, world)
         if any(e.get("kirnein") for e in mine) and KAM.search(text) and len(names) > 1 and not changes:      # fewer than before: before is seen first
-            earlier = next((p for p in names if p != now and p.rsplit("-", 1)[0] == now.rsplit("-", 1)[0] and int(p.rsplit("-", 1)[-1]) < int(now.rsplit("-", 1)[-1])), "") if re.search(r"-\d+$", now) else ""
+            number = lambda p: int(p.rsplit("-", 1)[-1])
+            earlier = max((p for p in names if p != now and p.rsplit("-", 1)[0] == now.rsplit("-", 1)[0] and number(p) < number(now)), key=number, default="") if re.search(r"-\d+$", now) else ""      # the state just before it, and not the first of all
             if earlier:
                 on = next(e for e in mine if e.get("kirnein"))
                 mine = [{"haalat": earlier, "shabd": on["shabd"]}, {"haalat": now, "shabd": goes[0].get("shabd") if goes else on["shabd"], "kiska": on["kirnein"]}, *[dict(e, shabd="") if e is on else e for e in mine if not e.get("haalat")]]      # (the light falls from the line's beginning, and is seen to miss what shrinks away from it)

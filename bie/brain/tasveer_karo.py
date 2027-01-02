@@ -357,6 +357,8 @@ def haalatein(film: dict, said: dict, flips: dict, base: dict, likhi=()) -> dict
             start = now or base.get(sid) or ""
             if want:
                 start = want[0][0] if len(want) > 1 or not now and len(want[0]) > 2 else start or (was[0] if was else want[0][0])
+                if not now and len(want) == 1 and len(want[0]) < 3 and start == want[0][0] and len(was) > 1 and was[-1] == start:      # the form says where it goes, the plan from where: the leaves that hang at the line's end were firm as it began
+                    start = was[0]
                 way = [start]
                 for state, *_ in want[1:] if len(want) > 1 else want:
                     way += raasta(way[-1], state)[1:]

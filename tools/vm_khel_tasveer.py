@@ -195,7 +195,7 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
     def haalatein(p):
         """The states of one picture, each drawn as an edit of the first (bie/brain/chitra_haalat.py), looked at beside it, and drawn once more with the reason when the change cannot be seen in it. One that does not come is left out, and the film stays in the state before it."""
         world, first, rows = p["world"], folder / f"{p['id']}.jpg", []
-        for k, state in enumerate(p.get("haalat") or [], 1):
+        for k, state in chitra_haalat.sab(p):
             hai, name = state.get("hai"), chitra_haalat.naam(p["id"], k)
             if not hai:
                 continue
