@@ -52,8 +52,19 @@ TOOT = re.compile(r"(?i)\b(?:toot\w*|tod\w*|gir(?:na|ne|ta|ti|te|kar|a|i|e|ega|e
 
 def toota(text: str) -> bool:
     """Whether the line tells of something that breaks or comes down: then pieces of it may have fallen from one of its states to the next (bie/brain/tukde.py), as where a river eats at its bank."""
-    hit = TOOT.search(str(text or ""))
-    return bool(hit and not _NAHI.search(text[max(0, hit.start() - 8):hit.end() + 14])) or pehchaano(text).get("naam") == "katna"
+    return bool(toot_shabd(text)) or pehchaano(text).get("naam") == "katna"
+
+
+GIRNA = re.compile(r"(?i)^(?:gir|fall|fell)")
+KYA_GIRA = re.compile(r"(?i)\b(?:paani|water|baarish|barish|varsha|rain\w*|boond\w*|drops?|barf|snow|dhaara?|jharna|roshni|prakash|light|kiran\w*|rays?|taapmaan|tap\w*|temperature|dabaav|dabav|pressure|star|level|dar|rate|maatra|amount|ph|keemat|price|voltage|current|speed|gati)\b[^.;,।]{0,12}$")
+
+
+def toot_shabd(text: str) -> str:
+    """The word at which something breaks or comes down; "" when nothing does. Water that runs into a pail falls, and a temperature falls: that is none (3 January 2027: a stick under a pail broke on "paani girta hai", the line's first words). Where a line tells of breaking and of falling, it is the breaking."""
+    text = str(text or "")
+    hits = [m for m in TOOT.finditer(text) if not _NAHI.search(text[max(0, m.start() - 8):m.end() + 14]) and not (GIRNA.match(m.group(0)) and KYA_GIRA.search(text[max(0, m.start() - 30):m.start()]))]
+    best = next((m for m in hits if not GIRNA.match(m.group(0))), hits[0] if hits else None)
+    return best.group(0) if best else ""
 
 
 KAN = re.compile(r"(?i)\b(?:kan|kano\w*|molecules?|anu(?:on)?|atoms?|ions?|particles?|daan[ae]|daanon|grains?)\b")

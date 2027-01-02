@@ -2574,11 +2574,18 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 changing = {str(s.get("place") or "") for s in film_now["shots"] for key in [*(flips.get("ghar") or []), *(flips.get("toot") or [])] if key.split("|")[0] == s["id"]}
                 if one := ek_zameen.karo(work / "pictures", json.loads((work / "maps.json").read_text(encoding="utf-8")), changing):
                     summary["ek_zameen"] = one
+                if flips.get("toot"):                        # a rod that bends under its load and breaks stays one thing (bie/brain/jhukna.py)
+                    from bie.brain import jhukna
+                    if one := jhukna.karo(work / "pictures", json.loads((work / "maps.json").read_text(encoding="utf-8")), [[f.rsplit(".", 1)[0] for f in flips["lines"][k]] for k in flips["toot"] if k in flips["lines"]]):
+                        summary["jhukna"] = [{k: x[k] for k in ("raah", "danda", "kitna", "toota", "latka")} for x in one]
                 if dark := paas_se.karo(work / "pictures", film_now, json.loads((work / "maps.json").read_text(encoding="utf-8"))):
                     summary["gehri_hawa"] = dark
             if flips.get("lines") and python:
                 with timed(summary, f"in-between frames {rounds}"):
                     tween_pairs(flips, work / "pictures", work / "tween", python, run)
+                from bie.brain import jhatka                 # a thing that is swapped for another picture of itself at one stroke (Navin, 3 January 2027)
+                if found := jhatka.padho(work, flips):
+                    summary["jhatke"] = found
             if form == "code" and chhaya_from:
                 parda_ghar(work, chhaya_from)
             spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",

@@ -112,5 +112,14 @@ class NothingVanishes(unittest.TestCase):
         self.assertGreater(states[3].count(2), .9 * n)                       # and come to the other
 
 
+class Toot(unittest.TestCase):
+    def test_the_word_at_which_it_breaks(self):
+        for text, word in (("Balti mein paani girta hai to bojh badhta hai. Jab bojh had se aage nikalta hai, lakdi beech se toot jaati hai.", "toot"),
+                           ("Phir upar ka tukda apne wazan se toot kar girta hai.", "toot"), ("Pathar upar se girta hai.", "girta"), ("The rock falls and cracks.", "cracks"),
+                           ("Raat mein taapmaan girta hai.", ""), ("Patte par roshni girti hai.", ""), ("Baarish girti hai.", ""), ("Lakdi nahi tooti.", ""), ("The temperature falls at night.", "")):
+            self.assertEqual(do_ghar.toot_shabd(text), word, text)
+            self.assertEqual(do_ghar.toota(text), bool(word), text)
+
+
 if __name__ == "__main__":
     unittest.main()

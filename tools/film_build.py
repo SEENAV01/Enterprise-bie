@@ -522,8 +522,8 @@ def build(spec_path: Path) -> dict:
             text = samay.Bola.of(line.get("roman", ""), line.get("voice") or "")
             keys = [_p(base, f) for f in frames]
             from bie.brain import do_ghar
-            breaks = do_ghar.TOOT.search(str(line.get("roman") or ""))
-            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None, gire=studio_film.said_on(breaks.group(0), text, seconds[(sid, k)]) if breaks else None, lamba=any(h.get("kya") == "kan" and h.get("on") for h in line.get("hote") or []))
+            breaks = do_ghar.toot_shabd(str(line.get("roman") or ""))
+            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None, gire=studio_film.said_on(breaks, text, seconds[(sid, k)]) if breaks else None, lamba=any(h.get("kya") == "kan" and h.get("on") for h in line.get("hote") or []))
             push = (spec.get("phool") or {}).get(key)
             if push:                                     # the wall goes out under what presses on it, and comes back, again and again
                 clips[(sid, k)] = dabta(clips[(sid, k)], sorted((_p(base, "tween")).glob(f"{push[0]}~p-*.webp")), studio_film.said_on(push[2], text, seconds[(sid, k)]) if push[2] else None, seconds[(sid, k)], vm_studio.image_uri)

@@ -820,6 +820,10 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
         import numpy as np
     except ImportError:
         return [], {"how": "nahi", "kyun": "no OpenCV here"}
+    if gire is not None:                                     # a rod that bends under a load and breaks is the first picture's all the way (bie/brain/jhukna.py)
+        from . import jhukna, tukde
+        if got := jhukna.beech_me(a_path, b_path, jagah or {}, wahan or {}, tukde.KITNE, tukde.SHURU):
+            return got
     a, b, andar_ke = _padho(a_path), _padho(b_path), [(_px(u), _px(v)) for u, v in andar_ke]
     j = _naapo(a, b, andar_ke, wahi=wahan is not None)
     note = {"mel": None if j["mel"] is None else round(j["mel"], 3), "bacha": None if j["bacha"] is None else round(j["bacha"], 1), "akele": j["akele"]}

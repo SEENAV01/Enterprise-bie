@@ -10707,3 +10707,27 @@ The eye is one man's work and not a blind count. Two of the four that failed in 
 **Prior work.** The parts are known: fronts by fast marching, colour models shared by several pictures (GrabCut), thin-plate warps, Langevin dynamics with a Lennard-Jones-like force, difference mattes, water by moving its own texture in two turns. No review of whether their joining here is new has been made, and nothing is called an invention.
 
 **What it taught for the whole.** A picture of four moments in one drawing fits itself far better than four drawings; most of what looks "made by AI" was a thing that moved though it had no cause to, or a picture that could not be.
+
+## 3 January 2027, 00:24: one thing, one picture: a stick that bends and breaks, a bank that falls (work 1.10; experiment record)
+
+**Problem.** Navin, 23:09, of a stick under a ball and a river bank, made a second time: the weight, the cord and the stick "morph", as Mitchell's faces did; the bank is cut with no water striking it and rolls down all at once.
+
+**Baseline.** Between two states of a picture the in-between code finds how the one form goes over into the other and melts the two drawings on the way (`beech`), or cuts pieces and lets them fall (`tukde`). Both show two drawings of one thing.
+
+**Hypothesis.** The eye forgives a wrong curve and does not forgive bark that swims. So the first drawing's own points are kept all the way, and only geometry moves them, by a law; the later drawings are measured, not shown.
+
+**Other ways thought of.** Warping the later drawings onto the first point by point (it fails where the painter drew other bark); a generated video (no money for it, and no law in it); a rod drawn in three dimensions (no longer the picture's own).
+
+**The experiment.** A beam on two supports with its load in the middle (Euler and Bernoulli): w(u) = d(3u - 4u^3); its one free number d is read from each later state as the bend at which the rod's own colours lie best. What hangs goes down by d, undeformed. When it breaks, the halves are the first picture's, turned about the edges of the supports, ever quicker; only the torn ends are the last picture's. What no picture shows behind it is taken from beside. A pail that fills shows the cause: the water's height is read from the states and rises between them, and the bend goes with it. In the bank four waves strike, each takes a little of the foot, then a crack runs down, the very piece leans, falls and is half sunk.
+
+**Measured.** The stick: "perfect" (23:41), from a sample set by hand; BIE's own code then made the same from the outlines of the first and the last picture alone, on both pictures (bends of 24 and 72 points, 34.5 and 78; halves at 55 and 57, 62 and 67 degrees). The bank: passed at 00:08, "perfect" at 00:15.
+
+**What he felt and no machine had seen.** At 7.3 seconds of the bank "a slight state change, a microsecond". Each picture compared with the next showed it at once: 47 of 128 places changed in one step, 21 of 255 where it was strongest, and not before nor after. The bank that only stood there came from another of its drawings from that moment on. With that mended 15 places were left (the roots' edge), and then none. The measure is now a check of every run (`jhatka`). Of film 11.10.4 b's 32 changing lines it names one (a plant that wilts, where the last little of its way melts in few pictures); the packing of pictures alone makes steps of up to 4, which are not named.
+
+**Faults met on the way.** The stone under the rod was cut out with it (told apart by its colours now); the handle of the pail was lost (an edge that joins what hangs to the rod belongs to it); "paani girta hai" was read as the moment of breaking (water that falls and a temperature that falls are none); the torn end lay a hand's breadth beside its half in a drawn test.
+
+**Limits.** A rod on two supports, loaded in its middle, seen from the side. The colours of rod and support have to differ. The time between states is the line's, not the load's. The bank is a sample: where it hollows, cracks and is struck was set by Claude. INTEGRATED in rehearsal, not run on the VM.
+
+**Prior work.** The beam's law is of the eighteenth century; cutting a picture into layers and moving them by physics is known in film and in research on making single pictures move. Nothing here is called an invention.
+
+**What it taught for the whole.** Ask of every change: what stays the same thing? That part keeps one drawing. This holds for a leaf that wilts and a tyre that fills too, which still go the older way; they passed, and are to be looked at again with this question.
