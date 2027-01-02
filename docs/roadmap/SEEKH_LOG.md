@@ -10545,7 +10545,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 
 **Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.
 
-## 2 January 2027, 12:25: words, arrows and a thought in the way of each other (works 1.6 and 1.7)
+## 2 January 2027, 12:40: words, arrows and a thought in the way of each other, and what was lost between two lines (works 1.6 and 1.7)
 
 **What was wrong.** The machine's look at the rehearsal of 11.10.4 b named five faults: two words on each other (line 34, the second time), an arrow through a word (line 6), a struck-out word told as one (line 10, no fault), and two lines on which the screen stood still (5 and 12). Looked at by eye, line 6 had one more: water was split in the sky by the plant before "photosynthesis" had been said.
 
@@ -10556,3 +10556,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 **Limit.** The line that strikes a word out is as long as the Hinglish word, so it reaches past a shorter English one.
 
 **A thing that stands as it is said to become.** "Uski pattiyan dheeli padkar latak jaati hain" (line 26) was spoken over leaves that hung already: the heading's picture was ordered drooped, and a picture's states could only come after its first one. Now there may be one before it. Code finds such lines by the root of the state's name and what follows it ("latki": "latak jaati"; "khule darwaze se" is none): in the headings whose pictures have states these are three lines of 11.10.4 (b 26, b 27, d 2) and none of 11.1, 11.2, 11.3, 11.5 and 11.6.1. The writer is asked for these alone, and the states that are drawn keep their words and their pictures. Rehearsed on a pretended firm leaf: the line begins with it, and it comes down on "latak". The real picture is still to be drawn.
+
+**All 41 lines on three sheets, three moments of each.** Laid side by side they showed what no check names, for each fault lies between two lines. A large word went and came again on itself (line 4). The cell stood empty while the line said that "all of them running together" is metabolic activity (35). A chart came back with a "?" eleven lines after its answer had been taught (40). Going from the leaf's surface to its inside, the surface shrank to a box on the picture of the cell (20, 23), for the word "patti" alone was taken for the place; now the camera goes in through the place that bears the next scene's name, and out of it again. While it went in, the cell was seen with the enzymes that its line hides, for a scene was built as its picture was drawn and not as its first line has it. All five are mended for any film (NIYAM TG-259, TG-260).
+
+**Measured.** The look names one fault (line 12, as above). The three passed films are built as before, 107 lines. That a sheet of a whole film shows what its single lines do not is worth a tool of BIE's own: it goes to the list for later.

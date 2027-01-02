@@ -1416,6 +1416,10 @@ class Writer:
                 dive = {"x": float(came["at"][0]), "y": float(came["at"][1])}
                 analogy = analogy or bool(prev.get("analogy"))
                 aside = aside or prev["aside"]
+            elif i and prev is not None and not aside and not abstract and not prev["aside"] and not prev.get("abstract"):      # the picture before has a place of this very name ("patti ke andar" on the leaf's surface): the camera goes in there
+                there = (self.world(prev["world"]).get("at") or {})
+                way = next((points_of(v) for k, v in there.items() if norm(k) == norm(run["world"])), [])
+                dive = {"x": float(way[0][0]), "y": float(way[0][1])} if way else dive
             turn = 0
             turned = w.get("turned") or {}
             if first and prev is not None and norm(prev["world"]) in [norm(x) for x in turned.get("after") or []]:
@@ -1445,7 +1449,8 @@ class Writer:
                 # back out of a close-up of a thing this picture holds ("FNR, stroma side" into the thylakoid): the
                 # camera pulls out from that thing, one world, not a cut (job b1, S2)
                 close = re.split(r"\s*[,(]\s*|\s+(?:paas se|kareeb se|ka model|ke andar)\b", prev["world"])[0].strip()
-                there = self.find(w, close) if close and close != run["world"] else []
+                own = next((points_of(v) for k, v in (w.get("at") or {}).items() if norm(k) == norm(prev["world"])), [])      # this picture has a place of that very name: out of there
+                there = own or (self.find(w, close) if close and close != run["world"] else [])
                 if there and norm(close) != norm(run["world"]):
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(there[0][0]), "y": round(there[0][1])}
             if not turn:
@@ -1672,7 +1677,9 @@ class Writer:
         self.pending_arrows = []            # (word, thing, on): an analogy's "= name" pointing at its part, drawn when settled
         self.background(s, row, world, duniya)
         self.scale_numbers(s, world)
-        s["words"] += [{"text": t, "do": "gone", "on": "", "x": x, "y": y, "parts": [], "to": [], "colour": ""} for t, x, y in self.big_here]      # a large word of the form's goes with its line, whoever writes the next ("REACTANTS" stood through the next two)
+        phir = {str(e["bada"]) for e in row.get("karo") or [] if isinstance(e, dict) and e.get("bada")}
+        self.big_same = {t: (x, y) for t, x, y in self.big_here if t in phir}      # said again on this line: it stays where it stands ("REACTANTS" went and came on itself: 11.10.4 b, line 4)
+        s["words"] += [{"text": t, "do": "gone", "on": "", "x": x, "y": y, "parts": [], "to": [], "colour": ""} for t, x, y in self.big_here if t not in phir]      # a large word of the form's goes with its line, whoever writes the next ("REACTANTS" stood through the next two)
         self.big_here = []
         if row.get("karo"):
             return self.by_karo(s, row, world, text, word, kaam)
@@ -2141,8 +2148,12 @@ class Writer:
                     for q in sorted((z["points"][0] for z in s["sketch"] if z.get("kind") == "text"), key=lambda q: -q[1]):
                         y = min(y, q[1] - 7) if abs(q[0] - at[0]) < half + 6 and 0 <= q[1] - y + 6 < 12 else y
                     x, y = (round(min(max(at[0], 2 + half), 98 - half), 1), round(y, 1)) if y >= 9 else (50, 14)
-                s["words"].append({"text": str(what), "do": "show", "on": on, "x": x, "y": y, "parts": [], "to": [],
-                                   "colour": ""})
+                stood = self.big_same.get(str(what))
+                if stood:
+                    x, y = stood
+                else:
+                    s["words"].append({"text": str(what), "do": "show", "on": on, "x": x, "y": y, "parts": [], "to": [],
+                                       "colour": ""})
                 if not e.get("rahe"):
                     self.big_here.append((str(what), x, y))
             elif verb in ("teer", "naap") and isinstance(what, list) and len(what) == 2:
@@ -7304,6 +7315,8 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     shots = w.shots()
     w.feelings(shots)
     tasveer_karo.kone(shots)
+    tasveer_karo.chalta_rahe(shots)
+    tasveer_karo.sawaal_khula(shots)
     tasveer_karo.shabd_saaf(shots)
     tasveer_karo.saath_jaaye(shots)
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear

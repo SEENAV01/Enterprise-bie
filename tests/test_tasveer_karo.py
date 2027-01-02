@@ -1,6 +1,7 @@
 """The fixed form on a painted picture (bie/brain/tasveer_karo.py), and the lines that told nothing shown anew (bie/brain/sudhaar.py). A well, a field and a salt pan of our own; no lesson of BIE's."""
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -440,6 +441,65 @@ class WordsAndArrowsApart(unittest.TestCase):
         self.assertGreater(got["delay"], 2.0)
         named = studio_film.timed([dict(s[0]["reacts"][0])], "Mitti mein paani se CO₂ banti hai, aur baaki cheezein badalti hain.", 6.0)[0]
         self.assertLess(named["delay"], 2.0)                             # what comes out is named: on its name, as ever
+
+
+class FromLineToLine(unittest.TestCase):
+    """What was lost or doubled as one line gave way to the next: all 41 lines of 11.10.4 b's rehearsal laid side by side (2 January 2027). A field and a well of our own."""
+    def test_a_large_word_that_is_said_again_stays_where_it_stands(self):
+        bada = lambda shabd: {"bada": "GEELI MITTI", "par": "Khet ki mitti", "shabd": shabd}
+        _, s, _ = likha([{"karo": [bada("Mitti")]}, {"karo": [bada("paani")]}, {"karo": [{"bada": "KUAN", "shabd": "kam"}]}])
+        self.assertEqual([[(w["text"], w["do"]) for w in x["words"]] for x in s], [[("GEELI MITTI", "show")], [], [("GEELI MITTI", "gone"), ("KUAN", "show")]])
+
+    def test_what_a_line_only_gives_a_name_to_goes_on_under_the_name(self):
+        d = {"id": "a|b", "what": "dot", "spots": [[50, 50]], "pehle": 2, "kitne": 5, "chaal": [0.6, 2.4], "on": "chalti", "jaaye": [1, 1]}
+        h = {"id": "x", "kya": "kaam", "pehle": 1.0, "kitne": 0.3, "on": "dheema"}
+        naam = {"words": [{"text": "SINCHAI", "do": "show"}]}
+        def go(was, s):
+            rows = [json.loads(json.dumps(was)), json.loads(json.dumps(s))]
+            tk.chalta_rahe([{"sentences": rows}])
+            return rows[1]
+        got = go({"dher": [d], "hote": [h]}, naam)
+        self.assertEqual((got["dher"], got["hote"]), ([{"id": "a|b", "what": "dot", "spots": [[50, 50]], "pehle": 5, "kitne": 5, "chaal": [2.4, 2.4], "on": ""}], [dict(h, pehle=0.3, on="")]))
+        for s in ({"words": []}, {**naam, "moves": [{"what": "H2O"}]}, {**naam, "dher": [dict(d, id="c|d")]}):       # no name is given, or the line shows something of its own
+            self.assertEqual(go({"dher": [d]}, s).get("dher"), s.get("dher"))
+        self.assertNotIn("dher", go({"dher": [dict(d, kitne=0)]}, naam))
+
+    def test_a_question_mark_that_the_lines_between_have_answered_is_a_name(self):
+        dabba = lambda: [{"naam": "Doosra dabba", "maan": {"naam": "?"}}]
+        bol = {"thing": "Doosra dabba", "maan": {"naam": "Sookha", "neeche": "kam paani"}, "on": "sookha"}
+        def go(beech, last=bol):
+            shots = [{"place": "Chitra", "vastu": dabba(), "sentences": [{"roman": "Doosra raasta kya hai?"}]}, {"place": "Khet", "sentences": [{"roman": beech}]},
+                     {"place": "Chitra", "vastu": dabba(), "sentences": [{"roman": "Do raaste hain."}, {"roman": "Ek sookha.", "badlo": [last]}]}]
+            tk.sawaal_khula(shots)
+            return [s["vastu"][0]["maan"]["naam"] for s in (shots[0], shots[2])]
+        self.assertEqual(go("Mitti ka phatna sookha kehlata hai."), ["?", "Sookha"])
+        self.assertEqual(go("Mitti phat jaati hai."), ["?", "?"])                                                    # not said yet: it opens on its own word
+        self.assertEqual(go("Sookha.", {"thing": "Doosra dabba", "maan": {"roshan": 1}, "on": "ek"}), ["?", "?"])      # the chart never names it
+
+    def test_the_camera_goes_into_the_place_of_that_name_and_out_of_it_again(self):
+        worlds = {"Khet": JAGAH["Khet"], "Mitti ke andar": {"picture": "andar", "type": "cutaway", "at": {"Jad": [40, 40], "Mitti": [50, 8]}},
+                  "Mitti ki sateh": {"picture": "sateh", "type": "cutaway", "at": {"mitti ke andar": [51, 72], "Mitti": [29, 48], "Ghaas": [50, 30]}}}
+        rows = [{"n": i, "duniya": w, "kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": "", "dekhna": "", "cheezein": []} for i, w in enumerate(("Mitti ki sateh", "Mitti ke andar", "Mitti ki sateh"), 1)]
+        chhaya = {"duniya": [{"naam": w, "scale": "koshika"} for w in ("Mitti ki sateh", "Mitti ke andar")], "vastu_kosh": KOSH, "lines": rows}
+        film, _ = chhaya_film.write(chhaya, {"worlds": worlds}, [{"roman": "Mitti dekho."}] * 3)
+        a, b, c = film["shots"]
+        self.assertEqual((b["dive"], b["enter"]), ({"x": 51.0, "y": 72.0}, ""))                                       # "Mitti" lies in both pictures, and was taken for the way out of the one
+        self.assertEqual((c["dive"]["x"], c["enter"], c["enter_at"]), (-1, "zoom_out", {"x": 51, "y": 72}))
+
+    def test_a_scene_opens_as_its_first_line_has_it(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("im.src=pehla(s)||s.img||''", page)
+        own = next(x for x in page.splitlines() if x.startswith("function pehla("))
+        if not shutil.which("node"):                                     # where no script runs, the page is at least asked that it does so
+            return
+        shots = [{"img": "a"}, {"img": "a", "sentences": [{}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b", "c"]}}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b", "c"], "order": [1, 0]}}]}, {"img": "a", "sentences": [{"clip": {"frames": ["b"], "overlay": True}}]}]
+        done = subprocess.run(["node", "-e", f"{own};console.log(JSON.stringify({json.dumps(shots)}.map(s=>pehla(s)||s.img)))"], capture_output=True, text=True)
+        self.assertEqual(json.loads(done.stdout), ["a", "a", "b", "c", "a"], done.stderr)
+
+    def test_a_word_stands_clear_of_the_small_things_by_it(self):
+        s = {"sketch": [chhaya_film.sk("karo1-0", "text", [[50, 38]], "ink", "", "kaam")], "unsketch": [], "dher": [{"what": "dot", "size": 1.3, "pehle": 2, "kitne": 2, "spots": [[49, 37], [51, 45]]}]}
+        tk.shabd_saaf([{"sentences": [s]}])
+        self.assertLess(s["sketch"][0]["points"][0][1], 33)
 
 
 class WhatItLooksLike(unittest.TestCase):

@@ -693,9 +693,9 @@ def shabd_saaf(shots: list) -> None:
             kab = lambda on: str(s.get("roman") or "").lower().find(str(on or "").lower())
             goes = {u.get("id"): kab(u["on"]) for u in s.get("unsketch") or [] if u.get("on")}
             saath = lambda x, y: not any(k["id"] in goes and goes[k["id"]] <= kab(z.get("on")) for k, z in ((x, y), (y, x)))      # one that goes as the other comes is never there with it ("stoma", then "stoma = muh")
-            if len(words) > 1:
+            if words:
                 things, kept = _khade_khane(s), []
-                clash = [x for i, x in enumerate(words) if any(par(_shabd_khana(x), _shabd_khana(y)) and saath(x, y) for j, y in enumerate(words) if j != i)]
+                clash = [x for i, x in enumerate(words) if any(par(_shabd_khana(x), _shabd_khana(y)) and saath(x, y) for j, y in enumerate(words) if j != i) or not x.get("iska") and any(par(_shabd_khana(x), q) for q in things)]
                 for x in [w for w in words if not any(w is c for c in clash)] + clash:
                     a, b = x["points"][0]
                     mine, ways = [q for q in things if q[0] < _shabd_khana(x)[2] and _shabd_khana(x)[0] < q[2] and abs((q[1] + q[3]) / 2 - b) < 26], [b]
@@ -713,6 +713,37 @@ def shabd_saaf(shots: list) -> None:
                 if z.get("kind") == "arrow" and str(z.get("id") or "").startswith("karo") and len(z.get("points") or []) >= 2:
                     for x in words:
                         z["points"] = _shabd_ke_paar(z["points"], _shabd_khana(x))
+
+
+def chalta_rahe(shots: list) -> None:
+    """A line that only gives what goes on its name ("un sabke chalne ko metabolic activity kehte hain") has it going on under the name: what the line before set going on this picture goes on, as fast as it went at last. The cell stood empty under the large word
+    (11.10.4 b, line 35). A line that shows something of its own begins anew, as ever."""
+    for shot in shots:
+        rows = shot.get("sentences") or []
+        for was, s in zip(rows, rows[1:]):
+            if any(s.get(k) for k in ("dher", "hote", "raftaar", "moves", "reacts", "acts", "jeev", "lau", "badlo", "grows", "fuses", "cycles", "ask")) or not any(w.get("do") == "show" for w in s.get("words") or []):
+                continue
+            last = lambda x: x[1] if isinstance(x, list) and len(x) == 2 else x
+            dher = [{**d, "pehle": d["kitne"], "on": "", **({"chaal": [last(d["chaal"])] * 2} if d.get("chaal") else {})} for d in was.get("dher") or [] if d.get("kitne") and not d.get("phoote")]
+            for d in dher:
+                for k in ("aaye", "jaaye"):
+                    d.pop(k, None)
+            hote = [{**h, "pehle": h.get("kitne"), "on": ""} for h in was.get("hote") or [] if h.get("kya") in ("kaam", "bhaap") and h.get("kitne")]
+            s.update({**({"dher": dher} if dher else {}), **({"hote": hote} if hote else {})})
+
+
+def sawaal_khula(shots: list) -> None:
+    """A box that stood as "?" when the film left its chart has its name when the film comes back to it, if the name has been said since: the lines between have answered (11.10.4 b, line 40: "water stress blocks by two ways" was said over a "?", eleven lines after
+    "wilt" had been taught). What stands under the name still comes on its own word."""
+    for j, shot in enumerate(shots):
+        was = next((i for i in range(j - 1, -1, -1) if shots[i].get("place") == shot.get("place") and shots[i].get("vastu")), None)
+        for t in (shot.get("vastu") or []) if was is not None else []:
+            if str((t.get("maan") or {}).get("naam") or "") != "?":
+                continue
+            naam = next((str(b["maan"]["naam"]) for s in shot.get("sentences") or [] for b in s.get("badlo") or [] if b.get("thing") == t.get("naam") and str((b.get("maan") or {}).get("naam") or "?") != "?"), "")
+            said = " ".join(str(s.get("roman") or "") for x in shots[was + 1:j] for s in x.get("sentences") or [])
+            if naam and re.search(rf"(?i)(?<!\w){re.escape(naam)}(?!\w)", said):
+                t["maan"]["naam"] = naam
 
 
 def _shabd_ke_paar(way: list, khana: list) -> list:
