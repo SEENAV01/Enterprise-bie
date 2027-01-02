@@ -727,7 +727,8 @@ def tasveer_kaam(work: Path, out: Path, course: str, before: str = "", *, client
 
 def _haalat_naam(picture: dict) -> list:
     from bie.brain import chitra_haalat
-    return [chitra_haalat.naam(picture["id"], k) for k, h in enumerate(picture.get("haalat") or [], 1) if h.get("hai")]
+    have = [k for k, h in chitra_haalat.sab(picture) if h.get("hai")]
+    return [*(chitra_haalat.naam(picture["id"], k) for k in have), *(chitra_haalat.raah_naam(picture["id"], a, b, kadi) for a, b in (chitra_haalat.raahen(picture.get("kab") or {}, have) if have else []) for kadi in range(1, chitra_haalat.RAAH_TAK + 1))]      # and those half-way between two of them
 
 
 def _khel_naam(source: Path) -> list:
@@ -1064,10 +1065,13 @@ def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sittin
     want = {w: rows for w, rows in chitra_haalat.kaunsi(films).items() if chitra_haalat.norm(w) in by}
     sign = {w: hashlib.sha1(json.dumps([[x["film"], x["n"], x["bol"], x["dekhna"]] for x in rows], ensure_ascii=False).encode()).hexdigest()[:12] for w, rows in want.items()}
     left = {w: rows for w, rows in want.items() if by[chitra_haalat.norm(w)].get("haalat_hukm") != sign[w]}
+    # and a world whose states are drawn, when a line tells how the thing came to be as its first picture shows it and no state before it was told: asked once more, and nothing that is drawn changes
+    phir = {w: lines for w, rows in want.items() if w not in left and not by[chitra_haalat.norm(w)].get("haalat_phir") and (lines := chitra_haalat.pehle_bina(rows, by[chitra_haalat.norm(w)]))}
+    left = {w: rows for w, rows in want.items() if w in left or w in phir}
     out, bad = {"worlds": len(want), "asked": len(left), "calls": 0}, []
     if not want:
         return {}
-    task = chitra_haalat.poochho(left, {w: by[chitra_haalat.norm(w)]["prompt"] for w in left}, title, work, {w: str((by[chitra_haalat.norm(w)].get("need") or {}).get("flow") or "") for w in left}) if left else ""
+    task = chitra_haalat.poochho(left, {w: by[chitra_haalat.norm(w)]["prompt"] for w in left}, title, work, {w: str((by[chitra_haalat.norm(w)].get("need") or {}).get("flow") or "") for w in left}, {w: (by[chitra_haalat.norm(w)], lines) for w, lines in phir.items()}) if left else ""
     got: dict = {}
     while task and out["calls"] < 2:
         (work / "haalat.json").unlink(missing_ok=True) if not out["calls"] else None
@@ -1078,14 +1082,17 @@ def haalat_kaam(ask, work: Path, title: str, films: dict, pictures: list, sittin
     (work / "haalat.json").unlink(missing_ok=True)
     for w, row in got.items():
         p = by[chitra_haalat.norm(w)]
-        for k in ("haalat", "kab", "ek_hi"):
+        if w in phir:
+            p.update(chitra_haalat.jodo_pehle(p, row, phir[w]), haalat_phir=1)
+            continue
+        for k in ("haalat", "kab", "ek_hi", "pehle", "haalat_phir"):
             p.pop(k, None)
         p.update(row, haalat_hukm=sign[w])
     for p in pictures:                                    # and of those that stand: a state whose order says more now is drawn again
-        for state in p.get("haalat") or []:
+        for _, state in chitra_haalat.sab(p):
             if state.get("hai"):
                 state["hai"] = chitra_haalat.sach_ke_saath(state["hai"], str(p.get("prompt") or ""))
-    return {**out, "haalat": sum(len(p.get("haalat") or []) - 1 for p in pictures if p.get("haalat")), **({"baaki": bad[:40]} if bad else {})}
+    return {**out, **({"phir": sorted(phir)} if phir else {}), "haalat": sum(len(chitra_haalat.sab(p)) - 1 for p in pictures if p.get("haalat")), **({"baaki": bad[:40]} if bad else {})}
 
 
 def run_tags(args, *, run=None, binary: str = "") -> dict:

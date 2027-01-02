@@ -10522,6 +10522,45 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 
 - **Navin's second word (10:16):** Claude had meant to take away the arrow and the needle where the thing is seen. He said no: by them the lines were understood. They stay, and go in the same moment.
 
+## 2 January 2027, 11:37: what goes on before the eye, in place of its sign alone (work 1.10, second part)
+
+**What was asked.** "Pressure ko arrow se dikha raha hai, samajh aata hai, par kaash pressure ko dikhane ki kriya hoti" (Navin, 2 January, 09:38), and that it be general. Then (10:16): the arrows and needles stay.
+
+**What was built** (`bie/brain/hote_hue.py`, and a small part in the film's page). The form of a painted line is read once more before it is shown. Vapour leaves molecule by molecule and is lost in a haze; less of it as its door shuts. Light falls side by side, and each ray is asked, as the leaf shrinks, whether the leaf is still there. An enzyme takes up and lets go, slower from its word on. A full cell is pressed from inside and comes back. What fills comes in, what empties goes out. The rules look at the words of the form, the names of the drawn states and the size at which a thing is seen; no subject is named in them.
+
+**Found by looking, and mended:**
+- Two waters came up from the lumen and two others, out of nowhere, were split at the same moment (lines 2 and 3). What goes in is now what came.
+- "raw material" was written on the protein; "reactant" stood for two lines after its water had gone.
+- Vapour went through a shut pore before the needle fell (line 21).
+- "CO₂ availability" lay on the CO₂ that it counts (line 19).
+- The maker's own "paani ki jagah", from a line that is written anew, had moved the water of the next line (two spellings of one place).
+- A film that goes on from an earlier one kept the old pictures: in a rehearsal on pretended pictures the pump's new handle and the plant half-way were not to be seen. It now takes what its heading has had drawn since (`naye_chitra`), and nothing else.
+- Claude's count of rays in the sample shown to Navin was 63, not 48 as first told; he was told so at once.
+
+**On other lines:** of 914 painted lines of six headings of Biology 11, 24 are shown otherwise. Three were wrong at first (a little vapour shown as much; vapour that is held back going out all the same; a needle that took the word of another) and were mended by what they showed. The rest stand as they were. That is the reach of these rules today: a change of state is seen in every subject, the five processes only where a line has them.
+
+**Passed films:** 11.6 c, 11.7.2 b and Physics 2.4 g, 107 lines, built with and without this: no line differs.
+
+**The count.** One viewer had given one film 33 of 41 and 22 the next time. Three now look, each alone, and two decide. They take the place of the second look at the older film; about 0.4 million tokens more for a film.
+
+**Not done.** The potted plant of line 26 stands drooped from the start: its picture has no firm state. A joint is not known as one. No learner and no silent viewer has seen any of this yet: it is a rehearsal looked at by Claude.
+
+## 2 January 2027, 12:40: words, arrows and a thought in the way of each other, and what was lost between two lines (works 1.6 and 1.7)
+
+**What was wrong.** The machine's look at the rehearsal of 11.10.4 b named five faults: two words on each other (line 34, the second time), an arrow through a word (line 6), a struck-out word told as one (line 10, no fault), and two lines on which the screen stood still (5 and 12). Looked at by eye, line 6 had one more: water was split in the sky by the plant before "photosynthesis" had been said.
+
+**What was done, for any film.** Two words by one thing stand one over and one under it, clear of what stands there; an arrow leaves past the word over its thing; a thought that is a chain comes link by link as it is said; a free corner with a name and an arrow to it is a sign, and nothing meets there; a change whose product the line does not name happens on the form's own word (NIYAM TG-255 to TG-257). The look knows a word that the line itself strikes out.
+
+**Measured.** Five faults in the rehearsal are now one: line 12, where small molecules move and the meter of stillness does not see them. On the forms of the 50 films at hand (1,788 lines) the repair of words changes two lines, both of this film; at first it changed a third one wrongly (a word that goes as the next one comes was told as standing with it), which is mended and has a test.
+
+**Limit.** The line that strikes a word out is as long as the Hinglish word, so it reaches past a shorter English one.
+
+**A thing that stands as it is said to become.** "Uski pattiyan dheeli padkar latak jaati hain" (line 26) was spoken over leaves that hung already: the heading's picture was ordered drooped, and a picture's states could only come after its first one. Now there may be one before it. Code finds such lines by the root of the state's name and what follows it ("latki": "latak jaati"; "khule darwaze se" is none): in the headings whose pictures have states these are three lines of 11.10.4 (b 26, b 27, d 2) and none of 11.1, 11.2, 11.3, 11.5 and 11.6.1. The writer is asked for these alone, and the states that are drawn keep their words and their pictures. Rehearsed on a pretended firm leaf: the line begins with it, and it comes down on "latak". The real picture is still to be drawn.
+
+**All 41 lines on three sheets, three moments of each.** Laid side by side they showed what no check names, for each fault lies between two lines. A large word went and came again on itself (line 4). The cell stood empty while the line said that "all of them running together" is metabolic activity (35). A chart came back with a "?" eleven lines after its answer had been taught (40). Going from the leaf's surface to its inside, the surface shrank to a box on the picture of the cell (20, 23), for the word "patti" alone was taken for the place; now the camera goes in through the place that bears the next scene's name, and out of it again. While it went in, the cell was seen with the enzymes that its line hides, for a scene was built as its picture was drawn and not as its first line has it. All five are mended for any film (NIYAM TG-259, TG-260).
+
+**Measured.** The look names one fault (line 12, as above). The three passed films are built as before, 107 lines. That a sheet of a whole film shows what its single lines do not is worth a tool of BIE's own: it goes to the list for later.
+
 ## 2 January 2027, 13:20: is what a line says so, by the book's own text (Astra's Kaam 44 and 44b; for work 8.6, experiment record)
 
 **Problem.** A line can be clean Hinglish with its sums right and still say a wrong thing. Two AI readers who were not shown the book's own sentence caught 48 of 56 such lines and blamed 15 of 30 right ones, or 34 and 4 by a stricter rule.
@@ -10543,3 +10582,45 @@ The repairs were made after seeing what was missed on the 56, so 21 proves nothi
 **What was learned.** A book seldom denies: it says what is so. Code that waits for a word of denial throws right answers away (12 of 19 in Kaam 44). The repairs were small and each general: "75 per cent" and "75%" are one unit; "assumed" is somebody's view only when it is followed by what he assumed; a numbered list is an exercise only where something asks; "there may be no ..." is what a claim about every one has to meet; "wahi" says "only".
 
 **Limits.** A sentence that decides is not always found (a name in the line, a symbol in the book). About 170 words go to the reader for a line. No AI has read through it yet, and no script passes through it: that is work 8.6, and its stage is not open. The lines, and Astra's own, stay out of this repository.
+
+## 2 January 2027, 13:36: the pictures of the third film, and a change that one picture half-way does not carry (work 1.10)
+
+**Run:** `vm-an1-n-poora-11104-brain-studio`, 8 minutes, no API key. Twenty pictures and their states were kept; what was asked for anew was drawn.
+
+**Good.** The flat tyre's pump has its handle up now, so that the pump works before the eye. The room's door has its picture half-way and shuts.
+
+**Taught.** A plant that wilts was asked for once half-way, and the picture was near the firm plant and far from the wilted one; asked again with "go a little further", it went a little further and was far still. Measured by the flow between the two (the limit is 16): firm to the first 12.6, the first to the second 9.6, the second to the wilted one 23.7. So each was a good step, and both were thrown away. A maize plant, whose thin leaves swing far, came near neither end.
+
+**Changed in BIE.** A picture half-way that is near the one it was drawn from is kept as a step, and the next one is drawn from it, told that it must be further on; four at most. They count only when the thing goes on from the last of them to the other state by itself; else all are laid aside to be looked at (NIYAM TG-250). The film goes by them in their order, from either end. `chitra_haalat.raah_ke`, `raah_se`, `tools/vm_khel_tasveer.py`; IMPLEMENTED until the next run draws by it.
+
+**Not known yet.** Whether the image model reaches the wilted plant in four steps; and the maize plant stays as it was.
+
+**The pump, moment by moment.** With its handle up at last, the pump showed a fault that the handle's short way had hidden: code laid both pictures of it on each other as one bending outline, so the collar ran along the rod and the barrel swelled like wax. What slides does not bend. Now code looks for the far end of the one picture in the other, follows the piece along its way until the other picture has the mouth in its place, and finds the same mouth in the first: then the piece goes in as it is and is cut off at the mouth, and the mouth stands (NIYAM TG-261, `beech.sarak`). Held in a test by a made-up syringe that lies, pushed in and drawn out. Tried on the 58 pairs of pictures at hand: at first a far hedge and the shade of a pot were taken for such a thing too; with the condition that the place where the piece was must have changed, only the two drawings of the pump are. At the end of the last stroke the short piece of rod turns from light to dark, as the two pictures have it.
+
+**A fault of ours that a run found (`vm-an1-p-poora-11104-brain-studio`, 16 minutes, Claude and Codex plans).** The run was to draw one picture, the potted plant firm before it droops, and drew it well. It also ordered five pictures anew that nobody had asked to change, and lost the leaf's surface with its three states. The cause is a line of this morning's own (PR #747): while the camera looked for the place in the picture before that bears the next world's name, what the next world needs was written down for the picture before. Reckoned again with the code before and after: 21 worlds as before the fault, 20 with it, 21 and the same to the letter with the mend; a test of two worlds holds it. The films themselves are not touched by it (the three passed ones are built as before), so no check saw it; the run's pictures are not used, and the next run goes on from `an1-n`. What is taught: a change in how a film is written must also be held against what it asks of the heading's pictures.
+
+**The firm plant droops (line 26), with the real picture.** Rehearsed with the plant of run `an1-p`, it showed three things. The pot bent with its leaves, for the leaf that hangs over its edge in the second picture made that edge a part of what moves: now a strip that lies along what is alike in both, is of its colour, and has something standing there in the other picture too, stands (`beech.khada`; a drawn pot in a test). Of the real pot the right side and the wall between the stalks stand now; its left edge, which the leaf covers whole, still gives a little for about half a second. A wheel is left as it was: most of it is the wall behind its spokes. The whole change took 1.1 seconds, for its word ("latak") is the last of the line: it now begins up to nine tenths of a second before, and takes two. And half-way the plant is seen twice for a moment, its leaves up and down: the walk between the two costs .21, where the cell costs .07 and the wheel .02; above .17 a picture half-way is asked for as well, and where none is had the thing goes as now (NIYAM TG-262).
+
+## 2 January 2027, 16:12: processes that go on before the eye, drawn by code (Astra's Kaam 45 and 45b; experiment record)
+
+**Problem.** A film of BIE says what happens and mostly shows a sign of it. Navin, 2 January, 09:38: "Hmara focus tha ki kriya hoti huyi dikhe". BIE's own processes before the eye are four (`hote_hue`), and a thing between two drawn states (`beech`).
+
+**What Astra was asked.** Twenty processes (melting to the cutting of a bank) that go on any photograph, for any outline, each with its cause to be seen. On ten hidden photographs, without name or voice, eight must tell what goes on and why.
+
+**Measured, by Claude's eye, on photographs that Astra had not seen.**
+
+| | Kaam 45 | 45b |
+|---|---|---|
+| His own drawn worlds | clear, but for the river's bank | the same to the pixel (his check) |
+| Hidden photographs | 7 of 10, goal 8 | 4 of 8 new ones, goal 7 |
+| The four of the first round that had failed | | 3 of 4 |
+| Our 30 new lines, the process found by its words | 9 (his own 200 of 200) | not asked again |
+| One picture in 6 ms, Chrome without a GPU | 19 of 20 | not measured alike |
+
+The eye is one man's work and not a blind count. Two of the four that failed in 45b were partly of our making: the sprouts of a potato were not told as joined to it, and a shoot had little room above it. BIE has nobody who would fill such things in by hand, so they stand as failed.
+
+**Why.** His 16 of 18 rested on outlines and numbers set by hand for each photograph. Where a thing only has something go on over it (rings on a pond, bubbles, cracks, light that is taken in), a new photograph does no harm: the rings on a frog's pond are the best that we have seen on a photograph. Where the thing takes another form, what stood behind it must be made up, and that shows.
+
+**Taken into BIE.** All twenty for drawn worlds but the river's bank, and six over photographs, with the science and the source of each, and a check that refuses inputs which would be drawn wrongly: `bie/brain/chalti_kriya.py`. IMPLEMENTED; no film uses it yet. For melting, growing, pressing and wearing away on a photograph BIE keeps its own way: two drawn states, and code between them.
+
+**Not asked for.** A third part. Two tries are made, and the other way is better.

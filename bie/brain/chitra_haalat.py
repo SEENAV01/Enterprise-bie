@@ -26,6 +26,8 @@ world needs and where. Open no other file.
   a thing that goes slowly and in stages has one between.
 - "hai": what is different from the first picture, for the image model: English, 8 to 45 words, the thing by what it looks like, its shape, size and where it lies now. Only what changes; everything else stays as it is. The change must be seen at a glance on
   a small screen: a shut pore has no slit left at all; a drooping leaf hangs straight down. No words, signs, arrows, molecules or drops: these are BIE's own.
+- A line that tells how a thing came to be so ("its leaves go limp and hang down") needs the state before it too, though no line shows the thing standing in it: the leaves firm. What is drooped from the first cannot be seen to droop. When the first
+  picture shows the thing as it has become (its order says "leaves droop"), the state before it has "pehle": 1 beside its "hai"; it is not counted among the others, and "kab" says on that line that it goes from it to the first.
 - What does it is at work too. When something in the picture brings the change about (a pump's handle, a lever, a hand, a flame under a pot), it stands otherwise in each state, and "hai" says how: the handle pulled right up while the tyre is flat, pressed
   down when it is full. "baar" beside "hai": how many times it works until the change is done (a pump three, a switch one; leave it out where nothing in the picture does it).
 - "kab": for each film the lines on which the state is another than on the line before it in that world: {{"<film>": {{"<line>": ["<state>"]}}}}. One state: it stands so from that line's beginning. Two: it goes from the first to the second on that line's own
@@ -57,11 +59,65 @@ def kaunsi(films: dict) -> dict:
     return {w: rows for w, rows in out.items() if any(x["badle"] for x in rows)}
 
 
-def poochho(want: dict, orders: dict, title: str, work, flows: dict | None = None) -> str:
-    """The question for the states. ``orders``: {world: the order of its picture}; ``flows``: {world: what goes on behind its lines}."""
-    rows = []
+def sab(picture: dict) -> list:
+    """[(its number, the state), ...] of a picture: the first picture is 1, those after it 2 and on, and what the thing was before the first ("pehle") is 0."""
+    return [*([(0, picture["pehle"])] if picture.get("pehle") else []), *enumerate(picture.get("haalat") or [], 1)]
+
+
+def _hoti(naam: str, text: str) -> bool:
+    """A line says that the thing comes to be in this state, by the root of the state's name and what follows it: "latki" in "latak jaati hain", "lipte" in "gol lipat jaate hain"; not "khula" in "khule darwaze se"."""
+    sookha = lambda w: re.sub(r"[aeiou]", "", re.sub(r"(.)\1", r"\1", w.lower()))
+    words, mine = re.findall(r"[a-z]+", text.lower()), sookha((re.findall(r"[a-z]+", naam.lower()) or [""])[0])
+    return len(mine) >= 3 and any(sookha(w) == mine and any(HOTI.match(x) for x in words[i + 1:i + 3]) for i, w in enumerate(words))
+
+
+HOTI = re.compile(r"(?:ja(?:at|te|ta|ti|ye|kar)|ga(?:ya|yi|ye)|ho$|hot|hokar|hua|hui|hue|pad|lagt|uth)")      # what follows the root when something comes to be so
+
+
+def pehle_bina(rows: list, picture: dict) -> list:
+    """Of a world whose states are told: the lines, one in a film, that tell how the thing came to be as its first picture shows it, when it stands so already and no state is told from which it comes. [{"film", "n", ...}] as in ``kaunsi``. On 11.10.4 b's line 26
+    the leaves "droop and hang down", and hung from the line's beginning."""
+    if not picture.get("haalat") or picture.get("pehle"):
+        return []
+    told, out, done = picture.get("kab") or {}, [], set()
+    for x in rows:
+        if x["film"] in done:
+            continue
+        if str(x["n"]) in {str(n) for n in told.get(x["film"]) or {}}:       # from here on it is told how the thing stands
+            done.add(x["film"])
+        elif x["badle"] and _hoti(str(picture["haalat"][0].get("naam") or ""), x["bol"]):
+            out.append(x)
+            done.add(x["film"])
+    return out
+
+
+def jodo_pehle(picture: dict, row: dict, lines: list) -> dict:
+    """What a second asking adds to a picture whose states are drawn: the state before the first, and for these lines from which state it goes to which. Its states stay as they are, word for word, and so do their pictures. {} when it adds nothing."""
+    names = {k: norm(s.get("naam")) for k, s in sab(row)}
+    mine = {norm(s.get("naam")): k for k, s in sab({**picture, **({"pehle": row["pehle"]} if row.get("pehle") else {})})}
+    kab = {f: dict(by) for f, by in (picture.get("kab") or {}).items()}
+    for x in lines:
+        said = (row.get("kab") or {}).get(x["film"]) or {}
+        new = [mine.get(names.get(k)) for k in said.get(x["n"]) or []]
+        if len(new) < 2 or None in new:
+            continue
+        kab.setdefault(x["film"], {})[x["n"]] = new
+        for n, way in said.items():                                      # and how it stood on the film's lines before that one
+            if n < x["n"] and len(way) == 1 and mine.get(names.get(way[0])) == new[0]:
+                kab[x["film"]].setdefault(n, [new[0]])
+    used = any(0 in way for by in kab.values() for way in by.values())
+    added = any(str(x["n"]) in {str(n) for n in kab.get(x["film"]) or {}} for x in lines)
+    return {"kab": {f: dict(sorted(by.items(), key=lambda q: int(q[0]))) for f, by in kab.items()}, **({"pehle": row["pehle"]} if used else {})} if added else {}
+
+
+def poochho(want: dict, orders: dict, title: str, work, flows: dict | None = None, hain: dict | None = None) -> str:
+    """The question for the states. ``orders``: {world: the order of its picture}; ``flows``: {world: what goes on behind its lines}; ``hain``: {world: (its picture with the states it has, the lines that want to know from which state the thing comes)}."""
+    rows, purani = [], {}
+    for world, (p, lines) in (hain or {}).items():
+        purani[world] = ("\n  its states are drawn: " + "; ".join(f"{s.get('naam')}{': ' + s['hai'] if s.get('hai') else ' (as its picture was ordered)'}" for _, s in sab(p)) + "\n  Give them again in this order, and all of \"kab\". It is asked because "
+                         + ", ".join(f"{x['film']} {x['n']}" for x in lines) + " tells how the thing came to be as the first picture shows it: say in \"kab\" from which state it comes there, one of these or one with \"pehle\": 1.")
     for world, lines in want.items():
-        rows.append(f"- {world}\n  its picture: {orders[world]}" + (f"\n  goes on behind the lines: {flows[world]}" if (flows or {}).get(world) else "") + "\n  its lines:\n" + "\n".join(f"    {x['film']} {x['n']}{' *' if x['badle'] else ''}: {x['bol']} [seen: {x['dekhna'] or '-'}]" for x in lines))
+        rows.append(f"- {world}\n  its picture: {orders[world]}" + (f"\n  goes on behind the lines: {flows[world]}" if (flows or {}).get(world) else "") + purani.get(world, "") + "\n  its lines:\n" + "\n".join(f"    {x['film']} {x['n']}{' *' if x['badle'] else ''}: {x['bol']} [seen: {x['dekhna'] or '-'}]" for x in lines))
     return POOCHHO.format(title=title, work=work, duniya="\n".join(rows))
 
 
@@ -75,16 +131,18 @@ def parkho(got, want: dict) -> tuple:
             bad.append(f"{str(row.get('world') if isinstance(row, dict) else row)[:60]}: no world of the list")
             continue
         states = [x for x in row.get("haalat") or [] if isinstance(x, dict)] if isinstance(row.get("haalat"), list) else []
+        before = [x for i, x in enumerate(states) if x.get("pehle") in (1, True, "1") and (x.get("hai") or i)]      # what the thing was before its first picture
+        states = [*before, *(x for x in states if not any(x is b for b in before))]
         if row.get("ek_hi") and len(states) < 2:
             out[world] = {"ek_hi": str(row["ek_hi"])[:160]}
             continue
         names, here = [norm(x.get("naam")) for x in states], []
-        if not 2 <= len(states) <= SABSE:
+        if not 2 <= len(states) <= SABSE or len(before) > 1 or len(before) == len(states):
             bad.append(f"{world}: {len(states)} states; two to {SABSE} are asked for, the first picture's own among them, or \"ek_hi\" with the reason")
             continue
         if len(set(names)) < len(names) or not all(names):
             here.append("each state needs a name of its own")
-        for x in states[1:]:
+        for x in [*before, *states[len(before) + 1:]]:
             n = len(str(x.get("hai") or "").split())
             if not 5 <= n <= 70:
                 here.append(f"{x.get('naam')}: \"hai\" has {n} words; 8 to 45 are asked for")
@@ -96,7 +154,7 @@ def parkho(got, want: dict) -> tuple:
                 continue
             for n, way in (by if isinstance(by, dict) else {}).items():
                 way = [way] if isinstance(way, str) else way if isinstance(way, list) else []
-                at = [names.index(norm(x)) + 1 for x in way if norm(x) in names]
+                at = [names.index(norm(x)) + 1 - len(before) for x in way if norm(x) in names]
                 if not str(n).isdigit() or int(n) not in mine:
                     here.append(f"kab: {film} {n} is no line of this world")
                 elif not at or len(at) != len(way) or len(at) > SABSE:
@@ -109,7 +167,8 @@ def parkho(got, want: dict) -> tuple:
         if here:
             bad += [f"{world}: {b}" for b in here]
             continue
-        out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {}), **({"baar": min(5, int(x["baar"]))} if i and str(x.get("baar") or "").isdigit() and int(x["baar"]) > 1 else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
+        likho = lambda x, i: {"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {}), **({"baar": min(5, int(x["baar"]))} if i and str(x.get("baar") or "").isdigit() and int(x["baar"]) > 1 else {})}
+        out[world] = {"haalat": [likho(x, i) for i, x in enumerate(states[len(before):])], **({"pehle": likho(before[0], 1)} if before else {}), "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
     bad += [f"{w}: nothing is said of it" for w in want if w not in out and not any(b.startswith(f"{w}: ") for b in bad)]
     return out, bad
 
@@ -144,12 +203,22 @@ def baar(state: dict, hukm: str = "") -> int:
 
 # ---- the picture half-way ------------------------------------------------------------------------------------------------------
 RAAH = ("The attached picture a little later, on its way to this: {hai} It has gone half of that way and no further. Every part is the very same one as in the attached picture, grows or is fixed at the same place and has the same size, and stands half-way between how it stands "
-        "there and how it will stand then: what will hang straight down hangs halfway down. No part is added, lost or exchanged for another. Everything else, every other object, its place and its size, the framing, the light and the colours, is exactly as in the attached "
+        "there and how it will stand then, its surface and its colour too: what will hang straight down hangs halfway down. No part is added, lost or exchanged for another. Everything else, every other object, its place and its size, the framing, the light and the colours, is exactly as in the attached "
         "picture. No text, letters, arrows or signs.")
 
 
-def raah_naam(pid: str, a: int, b: int) -> str:
-    return f"{pid}-{a}b{b}"
+RAAH_AAGE = " The attached picture is on that way already: in this one it must be plainly further on than there."
+RAAH_TAK = 4                # pictures half-way drawn for one change, at most: a plant whose leaves must fall from level to hanging went only so far in one (2 January 2027)
+
+
+def raah_naam(pid: str, a: int, b: int, kadi: int = 1) -> str:
+    """``kadi``: which of the pictures on the way, where it takes more than one."""
+    return f"{pid}-{a}b{b}" + (f"-{kadi}" if kadi > 1 else "")
+
+
+def raah_ke(row: dict) -> list:
+    """The names of a change's pictures half-way, in the order in which the thing goes by them."""
+    return [row["naam"], *(row.get("aur") or [])]
 
 
 def raahen(kab: dict, hain) -> list:
@@ -162,14 +231,14 @@ def raahen(kab: dict, hain) -> list:
     return out
 
 
-def raah_hukm(p: dict, a: int, b: int) -> str:
-    """The order of the picture half-way from state ``a`` to ``b``; the first state is told by the picture's own order."""
-    to = (p.get("haalat") or [])[b - 1]
-    return RAAH.format(hai=str(to.get("hai") or f"{to.get('naam')}, as it was ordered at first: {p.get('prompt')}").strip())
+def raah_hukm(p: dict, a: int, b: int, aage: bool = False) -> str:
+    """The order of the picture half-way from state ``a`` to ``b``; the first state is told by the picture's own order. ``aage``: it is drawn from one that is on the way already."""
+    to = dict(sab(p))[b]
+    return RAAH.format(hai=str(to.get("hai") or f"{to.get('naam')}, as it was ordered at first: {p.get('prompt')}").strip()) + (RAAH_AAGE if aage else "")
 
 
 def raah_se(flips: dict, maps: dict) -> dict:
-    """flips.json with the pictures half-way ("haalat_raah" of the map) put between the states whose change goes by them."""
+    """flips.json with the pictures half-way ("haalat_raah" of the map: one, or all of them in their order) put between the states whose change goes by them."""
     ways = {tuple(k.split("|")): v for w in ((maps or {}).get("worlds") or {}).values() for k, v in (w.get("haalat_raah") or {}).items()}
     if not ways or not (flips or {}).get("lines"):
         return flips
@@ -177,8 +246,9 @@ def raah_se(flips: dict, maps: dict) -> dict:
     for key, way in flips["lines"].items():
         new = list(way[:1])
         for a, b in zip(way, way[1:]):
-            half = ways.get((stem(a), stem(b))) or ways.get((stem(b), stem(a)))
-            new += [*([f"{half}.png"] if half else []), b]
+            there, back = ways.get((stem(a), stem(b))) or [], ways.get((stem(b), stem(a))) or []
+            there, back = ([x] if isinstance(x, str) else list(x) for x in (there, back))
+            new += [*(f"{half}.png" for half in there or back[::-1]), b]
         out[key] = new
     return {**flips, "lines": out}
 

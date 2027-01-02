@@ -514,9 +514,11 @@ def heading_pictures(work: Path, source: str, aur: Path | None = None) -> dict:
         try:
             from PIL import Image
             import io
-            for k in p.get("haalat") or [0]:              # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
-                data = bytes_of(p) if k < 2 else vm_studio.read_bytes(kahan(n := f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg"), n)
-                Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{chitra_haalat.naam(p['id'], k) if k else p['id']}.png")
+            for k in p.get("haalat") or [None]:           # a picture's states, the first of them the picture itself (bie/brain/chitra_haalat.py)
+                data = bytes_of(p) if k in (None, 1) else vm_studio.read_bytes(kahan(n := f"chitra/{chitra_haalat.naam(p['id'], k)}.jpg"), n)
+                Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{p['id'] if k is None else chitra_haalat.naam(p['id'], k)}.png")
+            for half in p.get("raah") or []:              # the picture half-way between two of them
+                Image.open(io.BytesIO(vm_studio.read_bytes(kahan(n := f"chitra/{half}.jpg"), n))).convert("RGB").save(work / "pictures" / f"{half}.png")
         except Exception as exc:                          # not to be had: asked for as before
             world = next(w for w, m in got["worlds"].items() if m.get("picture") in mine)
             got["baaki"][world] = f"its picture could not be read: {type(exc).__name__}"
@@ -718,7 +720,7 @@ PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
            "sawaal.json", "fixes.json", "banavat.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
-           "watch-1.json", "dhaara.json", "mook.json", "mook-pehle.json", "mook-baad.json", "sudhaar.json", "chhupa.json", "parda-kosh.json")
+           "watch-1.json", "dhaara.json", "mook.json", "mook-baad.json", "mook-2.json", "mook-3.json", "mook-teen.json", "sudhaar.json", "chhupa.json", "parda-kosh.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
              "voices.json", "form-report.json", "maps-ai.json", "fixes.json", "dhaara.json", "parda-kosh.json")
@@ -869,6 +871,67 @@ def take_back(source: str, work: Path) -> list:
     return done
 
 
+def _alag(a, b) -> bool:
+    """Whether two pictures differ anywhere by more than what a JPEG adds: block by block, for what has changed may be as small as a pump's handle."""
+    from PIL import ImageChops, ImageStat
+    d = ImageChops.difference(a.convert("L").resize((320, 180)), b.convert("L").resize((320, 180)))
+    return max(ImageStat.Stat(d.crop((x, y, x + 20, y + 20))).mean[0] for y in range(0, 180, 20) for x in range(0, 320, 20)) > 9
+
+
+def naye_chitra(work: Path, source: str) -> dict:
+    """A film that goes on from an earlier run keeps its plan and its pictures; what its heading has had drawn since then (a state drawn anew, a picture half-way between two states) takes the place of what it had, and the maps say what belongs to it. {"naye": [the
+    pictures]}, or {} when the heading has nothing newer. Without this the third film of 11.10.4 b would have played the old tyre beside a new picture of its pump (rehearsal of 2 January 2027)."""
+    import io
+    import vm_studio
+    from PIL import Image
+    from bie.brain import chitra_haalat, chitra_suchi
+    suchi, laid = vm_studio.maybe_json(source, "chitra.json"), vm_studio.maybe_json(source, "chitra-maps.json")
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else None
+    shots, needs, drawn, shadow = read("shots.json"), read("needs.json"), read("pictures.json"), read("chhaya.json") or {}
+    if not suchi or not laid or not shots or not needs or not drawn:
+        return {}
+    got = chitra_suchi.film_ke(suchi, laid, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], needs, shadow.get("duniya") or [], read("zinda.json") or [], str(shadow.get("film") or ""))
+    mine, naye, pehli = {p.get("id"): p for p in drawn.get("pictures") or []}, [], set()
+    for p in got["pictures"]:
+        if p["id"] not in mine or not mine[p["id"]].get("haalat") or not p.get("haalat"):      # another picture stands there in this film, or one that has no states
+            continue
+        for k, name in [*((k, chitra_haalat.naam(p["id"], k)) for k in p["haalat"]), *((None, h) for h in p.get("raah") or [])]:
+            try:
+                new = Image.open(io.BytesIO(vm_studio.read_bytes(source, f"chitra/{p['id'] if k == 1 else name}.jpg"))).convert("RGB")
+            except Exception:                            # not to be had: what the film has stays
+                continue
+            have = work / "pictures" / f"{name}.png"
+            if have.exists() and not _alag(new, Image.open(have)):
+                continue
+            new.save(have)
+            (work / KEPT_JPEG / f"{name}.jpg").unlink(missing_ok=True)
+            naye.append(name)
+            pehli |= {p["id"]} if k == 1 else set()
+        mine[p["id"]].update({k: p[k] for k in ("haalat", "raah") if p.get(k)})
+    if not naye:
+        return {}
+    flips = read("flips.json") or {}
+    jaaye = {key: way for key, way in got["flips"].items() if len(way) > 1 and len((flips.get("lines") or {}).get(key) or []) < 2 and all((work / "pictures" / x).exists() for x in way)}      # on a line on which the thing only stood, the heading now knows from what state it came to be so
+    if jaaye:
+        (work / "flips.json").write_text(json.dumps({**flips, "lines": {**(flips.get("lines") or {}), **jaaye}}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (work / "pictures.json").write_text(json.dumps(drawn, ensure_ascii=False, indent=1), encoding="utf-8")
+    from bie.brain.chhaya_film import norm
+    for name in ("maps.json", "maps-ai.json"):
+        maps = read(name)
+        for world, w in ((maps or {}).get("worlds") or {}).items():
+            new = next((m for k, m in got["worlds"].items() if norm(k) == norm(world)), None)
+            pid = str((new or {}).get("picture") or "").rsplit("-", 1)[0]
+            if not new or not any(x == pid or x.startswith(f"{pid}-") for x in naye):
+                continue
+            if pid in pehli:                             # the first picture is another: all that was known of the old one goes with it
+                maps["worlds"][world] = new
+            else:
+                w.update({k: new[k] for k in ("haalat_at", "haalat_naam", "haalat_raah", "haalat_baar") if k in new})
+        if maps:
+            (work / name).write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"naye": naye, **({"jaaye": sorted(jaaye)} if jaaye else {})}
+
+
 def dusri_lines(work: Path, question: dict, mine: dict) -> dict:
     """A run gone on from whose film had other lines than the script has now, when this run has a form of its own for them (11.6 part c: a script of 30 lines became 32, and the form of the 30 was laid over them, so that from line 10
     on every line showed what belongs to another; rehearsal of 31 December 2026). {"number": {an old line's number: its new one}, "was": how many there were, "bina": the shots whose place has no picture there}; {} when the lines are the
@@ -903,25 +966,6 @@ def apni_duniya(work: Path, mine: dict) -> bool:
     return True
 
 
-def purani_film(source: str, work: Path, look, python, run) -> tuple | None:
-    """The film of the run that this one goes on from, looked at as it was: (its sheets for the silent look, the lines it had), or None."""
-    import vm_studio
-    try:
-        folder = work / "pehle"
-        folder.mkdir(exist_ok=True)
-        (folder / "film.html").write_bytes(vm_studio.read_bytes(source, "film.html", 60 * 1024 * 1024))
-        if look is not None:
-            look(folder / "film.html", folder / "look")
-        else:
-            run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), str(folder / "film.html"), str(folder / "look")], check=True, capture_output=True, text=True, timeout=LOOK_TIMEOUT)
-        lines = [str(s.get("roman") or "") for shot in vm_studio.read_json(source, "film.json").get("shots") or [] for s in shot.get("sentences") or []]
-        seen = folder / "look" / "look.json"
-        stood = seen.is_file() and frozen(json.loads(seen.read_text(encoding="utf-8")))
-        return (folder / "look" / "mook", lines) if (folder / "look" / "mook").is_dir() and lines and not stood else None
-    except Exception:                                    # no such page, or no browser: the new film is looked at alone
-        return None
-
-
 def mook_dekho(name: str, sheets: Path, work: Path, lines: list, baithak) -> dict:
     """The film looked at by one who hears nothing and has not read its lines (``bie/brain/mook.py``): what he saw and asked goes to ``work/<name>.json``, the few words of it come back. He sits in a folder of his own, where nothing but the sheets lies, and may open nothing else.
     It is a look and no gate: whatever goes wrong with it, the film stands."""
@@ -944,6 +988,20 @@ def mook_dekho(name: str, sheets: Path, work: Path, lines: list, baithak) -> dic
             return mook.saar(got)
         except (Exception, SystemExit) as exc:           # the plan's limit too
             return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
+def teen_ki_rai(pehla: dict, sheets: Path, work: Path, lines: list, baithak) -> dict:
+    """The finished film counted by three who hear nothing and do not know of each other: a line is understood when two of them say so. ``pehla``: the first one's look at this very film. One film had got 33 of 41 from one of them on one night and 22 from another the
+    next (11.10.4 b, 2 January 2027): one look is no measure. They take the seats in which the film before this one was looked at again. {"samjhe", "kul", "na_samjhe", "har_ek": how many each understood}; with fewer than three, what there is is counted and said."""
+    from bie.brain import mook
+    looks = [pehla]
+    for k in (2, 3):
+        said = mook_dekho(f"mook-{k}", sheets, work, lines, baithak)
+        if not said.get("error"):
+            looks.append(json.loads((work / f"mook-{k}.json").read_text(encoding="utf-8")))
+    got = mook.bahumat(looks, len(lines))
+    (work / "mook-teen.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {k: got[k] for k in ("samjhe", "kul", "na_samjhe", "har_ek")}
 
 
 def phir_dikhao(work: Path, shadow: dict, question: dict, film: dict, baithak, dobara) -> dict:
@@ -1496,10 +1554,10 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
         done_before = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     except ValueError:
         done_before = {}
-    trusted = set(flips.get("trust") or [])
+    trusted, maps = set(flips.get("trust") or []), out.parent / "maps.json"
     for a, b in pairs:
         key = f"{folder / a}|{folder / b}"
-        sign = "|".join([_file_sign(folder / a), _file_sign(folder / b), str(TWEEN_FRAMES),
+        sign = "|".join([_file_sign(folder / a), _file_sign(folder / b), str(TWEEN_FRAMES), "khud 1", _file_sign(maps) if maps.exists() else "",
                          str(f"{Path(a).stem}|{Path(b).stem}" in trusted)])
         earlier = done_before.get(key) or {}
         if earlier.get("sign") == sign and all(Path(f).exists() for f in earlier.get("files") or []):
@@ -1507,7 +1565,8 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
             continue
         try:
             done = run([python, str(ROOT / "tools" / "film_tween.py"), str(out), str(TWEEN_FRAMES), str(folder / a),
-                        str(folder / b), *(["--trust", ",".join(flips.get("trust") or [])] if flips.get("trust") else [])],
+                        str(folder / b), *(["--trust", ",".join(flips.get("trust") or [])] if flips.get("trust") else []),
+                        *(["--maps", str(maps)] if maps.exists() else [])],
                        capture_output=True, text=True, check=True, timeout=3600)
             made.update(json.loads(done.stdout.strip().splitlines()[-1]))
             done_before[key] = {"sign": sign, "files": made.get(key) or []}
@@ -1515,6 +1574,13 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
             made[key] = []
     out.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(done_before), encoding="utf-8")
+    for x in (flips.get("phool") or {}).values():      # a full thing that is pressed from inside (bie/brain/hote_hue.py)
+        full, empty = folder / f"{x[0]}.png", folder / f"{x[1]}.png"
+        try:
+            if not list(out.glob(f"{x[0]}~p-*.webp")):
+                run([python, str(ROOT / "tools" / "film_tween.py"), "--phool", str(out), str(full), str(empty), *(["--maps", str(maps)] if maps.exists() else [])], capture_output=True, text=True, check=True, timeout=600)
+        except Exception:                                # the wall stands still then
+            pass
     target = out.parent / "tween.json"
     target.write_text(json.dumps(made), encoding="utf-8")
     return target
@@ -1529,6 +1595,7 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             for k in (1, 2, 3, 4):
                 names[f"{p['id']}-{k}"] = f"pictures/{p['id']}-{k}.png"
         names.update({f"{p['id']}-{k}": f"pictures/{p['id']}-{k}.png" for k in p.get("haalat") or []})
+        names.update({half: f"pictures/{half}.png" for half in p.get("raah") or []})
         names[p["id"]] = f"pictures/{p['id']}-1.png" if p.get("grid") or p.get("haalat") else f"pictures/{p['id']}.png"
     shots = pictures.get("shots") or {}
     spec = {"film": "film.json", "question": question_file.name, "chapter": "chapter.txt",
@@ -1536,7 +1603,7 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "pictures": {sid: names[name] for sid, name in shots.items() if name in names},
             "placed": "placed.json" if (work / "placed.json").exists() else "", "cache": "cache", "python": python,
             "tweens": ["tween.json"] if (work / "tween.json").exists() else [], "trust": flips.get("trust") or [],
-            "flips": {k: [f"pictures/{f}" for f in v] for k, v in (flips.get("lines") or {}).items()}, "flip_par": flips.get("par") or {},
+            "flips": {k: [f"pictures/{f}" for f in v] for k, v in (flips.get("lines") or {}).items()}, "flip_par": flips.get("par") or {}, **({"phool": flips["phool"]} if flips.get("phool") else {}),
             "english": "english.json" if (work / "english.json").exists() else "", "parda": PARDA if (work / PARDA).exists() else "", "out": "built", "page": "film.html",
             "states": {sid: [names[n] for n in ns if n in names] for sid, ns in (pictures.get("states") or {}).items()
                        if isinstance(ns, list) and all(n in names for n in ns)},
@@ -1647,6 +1714,8 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         if form_.get("se_pal"):                      # a film whose painted lines code has written from the form's moments: what no one knows by sight bears its name (NIYAM TG-243)
             from bie.brain import chhupa, pal_karo
             karo = chhupa.form_mein(pal_karo.naam_do(karo, shadow, maps, [str(x.get("roman") or "") for x in lines]), shadow, chhupa.padho(work))
+            from bie.brain import hote_hue           # what happens is seen happening, in the place of its signs (NIYAM TG-248)
+            karo = hote_hue.form_mein(karo, shadow, maps, [str(x.get("roman") or "") for x in lines])
         shadow = dict(shadow, lines=[dict(r, karo=karo[str(r.get("n"))]) if isinstance(karo.get(str(r.get("n"))), list)
                                      and not str(r.get("duniya") or "").startswith(chhaya_film.APNI) else r
                                      for r in shadow.get("lines") or []])
@@ -1660,6 +1729,21 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     if isinstance(flips, dict) and isinstance(flips.get("lines"), dict):      # a picture that changes on a line changes on the word that says so
         flips = tasveer_karo.shabd_par(film, flips, shadow.get("lines") or [])
         (work / "flips.json").write_text(json.dumps(flips, ensure_ascii=False, indent=1), encoding="utf-8")
+    if report.get("phool") and isinstance(flips, dict):
+        keys, n = {}, 0
+        for shot in film["shots"]:
+            for k, _ in enumerate(shot.get("sentences") or []):
+                n += 1
+                keys[n] = f"{shot['id']}|{k}"
+        full = lambda key: str(((flips.get("lines") or {}).get(key) or [""])[-1]).rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        flips = dict(flips, phool={keys[int(i)]: [full(keys[int(i)]), *v] for i, v in report["phool"].items() if int(i) in keys and full(keys[int(i)])})
+        (work / "flips.json").write_text(json.dumps(flips, ensure_ascii=False, indent=1), encoding="utf-8")
+    if isinstance(flips, dict) and flips.get("lines"):      # what cannot be laid from one state on the other goes by the picture half-way
+        from bie.brain import chitra_haalat
+        by_half = chitra_haalat.raah_se(flips, maps)
+        if by_half != flips:
+            flips = by_half
+            (work / "flips.json").write_text(json.dumps(flips, ensure_ascii=False, indent=1), encoding="utf-8")
     if (work / "manch.json").exists():               # the scenes' shots on the photo-look manch (bie/brain/manch.py)
         from bie.brain import manch
         staged = json.loads((work / "manch.json").read_text(encoding="utf-8"))
@@ -2103,6 +2187,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 (work / name).write_bytes(data)
             if mine and not carried and not moved and form == "code" and apni_duniya(work, mine):
                 summary["apni_duniya"] = "the worlds that code draws, as it draws them now"
+            if mine and not carried and not moved and form == "code" and "pictures" in done and (new := naye_chitra(work, chhaya_from)):
+                summary["naye_chitra"] = new["naye"]
             if moved:
                 summary["dusri_lines"] = {"was": moved["was"], "now": len(question.get("teacher_lines") or []), "without_picture": moved["bina"]}
             if (carried or moved) and (work / "fixes.json").exists():       # its fixes by the lines' new numbers
@@ -2402,7 +2488,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "karo-report.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
         if form == "code" and not moved and isinstance(purani, dict) and purani.get("lines"):      # lines on painted pictures that the run before had shown anew (bie/brain/sudhaar.py) stay so while their words are the same
             from bie.brain import sudhaar
-            phir = sudhaar.na_samjhi(vm_studio.maybe_json(args.resume_from, "mook-baad.json") or vm_studio.maybe_json(args.resume_from, "mook.json") or {}, vm_studio.maybe_json(args.resume_from, "SUMMARY.json") or {}) if purani.get("se_pal") else []
+            phir = sudhaar.na_samjhi(vm_studio.maybe_json(args.resume_from, "mook-baad.json") or vm_studio.maybe_json(args.resume_from, "mook.json") or {}, vm_studio.maybe_json(args.resume_from, "mook-teen.json")) if purani.get("se_pal") else []
             carried_over = sudhaar.purani_lines(purani, shadow, [*((summary.get("reworded") or {}).get("lines") or []), *phir])
             if carried_over["lines"]:
                 here = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() else {"schema": "bie.karo/1", "duniya": {}, "lines": {}}
@@ -2538,7 +2624,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         bina_tasveer = khaali_film(built, work)
         if bina_tasveer:
             summary["ruka"] = bina_tasveer
-        if form == "code" and brain == "claude" and watch is None and not bina_tasveer:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); of a film that is gone on from, at the one before it too: what has got better, by the same eyes
+        if form == "code" and brain == "claude" and watch is None and not bina_tasveer:      # one who hears nothing and does not know the lines looks at it (bie/brain/mook.py); the finished film is then counted by three of them
             if watched.get("frozen"):                    # nothing moved on what he would be shown: he would ask of every line why the picture stands still (job bi9-d: 0.8 million tokens for that)
                 summary["mook"] = {"nahi": "the look's page stood still"}
             elif (folder / "mook").is_dir():
@@ -2554,8 +2640,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     return {} if summary["mook_baad"].get("error") else json.loads((work / "mook-baad.json").read_text(encoding="utf-8"))
                 if (work / "mook.json").exists() and not summary["mook"].get("error") and passed is None:
                     summary["sudhaar"] = phir_dikhao(work, shadow, question, json.loads((work / "film.json").read_text(encoding="utf-8")), baithak, dobara)
-                if getattr(args, "resume_from", "") and (was := purani_film(args.resume_from, work, look, python, run)):
-                    summary["mook_pehle"] = mook_dekho("mook-pehle", was[0], work, was[1], baithak)
+                seen = [json.loads((work / f"{n}.json").read_text(encoding="utf-8")) for n in ("mook", "mook-baad") if (work / f"{n}.json").exists()]
+                if seen and not watched.get("frozen") and (folder / "mook").is_dir() and passed is None:
+                    back = {int(n) for n in (summary.get("sudhaar") or {}).get("wapas") or [] if str(n).isdigit()}      # a line that was put back stands as the first look saw it
+                    mine = dict(seen[-1], lines=sorted([r for r in seen[-1].get("lines") or [] if r["n"] not in back] + [r for r in seen[0].get("lines") or [] if r["n"] in back], key=lambda r: r["n"])) if len(seen) > 1 else seen[0]
+                    summary["mook_teen"] = teen_ki_rai(mine, folder / "mook", work, [str(x.get("roman") or "") for x in question.get("teacher_lines") or []], baithak)
         summary.update(session_steps=len(summary["steps"]))
         page = Path(str(built.get("page") or ""))
         if page.is_file():                       # the film itself: one HTML page the phone plays (since 18 November 2026)

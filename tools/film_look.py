@@ -339,7 +339,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             groups = see.get("wordg") or [""] * len(cards)
             open_ = [(w, g) for w, g, c in zip(see.get("words") or [], groups, cards) if not c]
             now = set(film_faults.strokes_through_words([w for w, _ in open_], [g for _, g in open_],
-                                                        see.get("strokes") or []))
+                                                        [q for q in see.get("strokes") or [] if not str(q[0]).endswith("~k")]))      # (a word that the line denies is struck out: ``tasveer_karo``)
             runs = {k: runs.get(k, 0.0) + step_s for k in now}
             for k, v in runs.items():
                 best[k] = max(best.get(k, 0.0), v)

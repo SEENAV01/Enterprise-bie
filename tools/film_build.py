@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -56,7 +57,10 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
     def mid(a, b):
         a, b = Path(a).stem, Path(b).stem
         return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
-    moving = sum(len(mid(a, b)) for a, b in zip(keys, keys[1:]))
+    pairs = list(zip(keys, keys[1:]))
+    if any("~b-" in Path(f).name for a, b in pairs for f in mid(a, b)):      # the thing itself goes (bie/brain/beech.py): as long as such a thing takes, not as long as there are frames
+        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par)
+    moving = sum(len(mid(a, b)) for a, b in pairs)
     hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
     first = None if par is None or len(keys) < 2 else max(2, min(round(par * fps), round(dur * fps) - moving - 2 * len(keys)))
     for i, key in enumerate(keys):
@@ -65,6 +69,74 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
         if i + 1 < len(keys):
             order += [at(f) for f in mid(key, keys[i + 1])]
     return {"frames": frames, "order": order, "fps": fps, "overlay": False}
+
+
+HOTE = (1.1, 2.6)        # seconds that one change takes: less is a jump, more and the eye goes elsewhere
+HOTE_PAR = 2.0           # ... and what it is given where the line has room before its word
+
+
+def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24) -> dict:
+    """``flipbook`` for a change that goes on before the eye: from its word it sets in slowly, runs and comes to rest (2 January 2027: a leaf had shrivelled in a cut, a wheel was blown up in half a second)."""
+    begin = .2 * dur if par is None else par
+    most = max([HOTE[1]] + [len(mid(a, b)) / 21 for a, b in pairs])      # (stroke by stroke it takes as long as its strokes)
+    each = most if most > HOTE[1] else max(HOTE[0], min(most, (dur - begin - .25) / len(pairs)))
+    begin = max(.15, min(max(begin, .55), dur - .1 - each * len(pairs)))      # how it was before is seen first, also where the change is the line's first word
+    each = min(each, max(.5, (dur - begin) / len(pairs)))
+    if most == HOTE[1] and each < HOTE_PAR:      # its word is the line's last: it has begun by then, and is not rushed through (11.10.4 b, line 26: "dheeli padkar latak jaati hain")
+        early = min(.9, (HOTE_PAR - each) * len(pairs), max(0.0, begin - 1.2))
+        begin, each = begin - early, each + early / len(pairs)
+    order += [at(keys[0])] * max(2, round(begin * fps))
+    way = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)]
+    for k in range(1, max(6, round(each * len(pairs) * fps)) + 1):
+        s = k / max(6, round(each * len(pairs) * fps))
+        order.append(at(way[round((s if most > HOTE[1] else s * s * (3 - 2 * s)) * (len(way) - 1))]))
+    order += [at(keys[-1])] * max(2, round(dur * fps) - len(order))
+    return {"frames": frames, "order": order, "fps": fps, "overlay": False}
+
+
+def dabta(clip: dict, files: list, par: float | None, dur: float, uri) -> dict:
+    """A flip-book whose last picture is pressed from inside from the word on (``beech.phoolo``): out quickly, back with a shiver, every .8 s."""
+    if not files:
+        return clip
+    fps, order, frames = clip["fps"], list(clip["order"]), list(clip["frames"])
+    first, still = len(frames), order[-1]
+    frames += [uri(Path(f), 960) for f in files]
+    come = max((i for i in range(1, len(order)) if order[i] != order[i - 1]), default=0) + 2      # never before it is full
+    begin = max(come, round((dur * .5 if par is None else par - .15) * fps))
+    for i in range(begin, len(order)):
+        t = (i - begin) / fps % .8
+        out = (t / .14) if t < .14 else math.exp(-(t - .14) * 5.5) * (.5 + .5 * math.cos((t - .14) * 15))
+        z = round(min(1.0, max(0.0, out)) * len(files))
+        order[i] = first + z - 1 if z else still
+    return dict(clip, frames=frames, order=order)
+
+
+def badalti(h: dict, keys: list, between: dict, clip: dict, folder: Path) -> list:
+    """[(second, outline)] of the thing on which light falls as its picture changes (the outlines lie beside the frames, ``film_tween.khud``); the first is put into ``h``. [] when it stands."""
+    from bie.brain.chhaya_film import norm
+    for a, b in zip(keys, keys[1:]):
+        for x, y, back in ((a, b, False), (b, a, True)):
+            path = folder / f"{Path(x).stem}__{Path(y).stem}~b.json"
+            if not path.exists():
+                continue
+            way = next((v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if norm(k) == norm(h["par"])), None)
+            if not way:
+                continue
+            way = way[::-1] if back else way
+            order, out, seen = clip["order"], [], order_first(clip["order"])
+            h["poly"] = way[0]
+            for z in range(2, len(way), 2):              # (the frames lie in the clip in the order in which they are first shown)
+                if z in seen:
+                    out.append((round(seen[z] / clip["fps"], 2), way[z]))
+            return out
+    return []
+
+
+def order_first(order: list) -> dict:
+    out = {}
+    for i, k in enumerate(order):
+        out.setdefault(k, i)
+    return out
 
 
 def kept_cut(saved: dict, folder: Path, paths: dict, skip=()) -> tuple:
@@ -115,7 +187,7 @@ def dark_ink(film: dict, paths: dict) -> int:
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
-    from bie.brain import samay, studio, studio_film, studio_voice, uchharan
+    from bie.brain import hote_hue, samay, studio, studio_film, studio_voice, uchharan
     base = spec_path.resolve().parent
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     out = _p(base, spec.get("out") or "out")
@@ -244,7 +316,22 @@ def build(spec_path: Path) -> dict:
         if (sid, k) in seconds:
             on, line = str((spec.get("flip_par") or {}).get(key) or ""), next((s["sentences"][k] for s in film["shots"] if s["id"] == sid), {})
             text = samay.Bola.of(line.get("roman", ""), line.get("voice") or "")
-            clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None)
+            keys = [_p(base, f) for f in frames]
+            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None)
+            push = (spec.get("phool") or {}).get(key)
+            if push:                                     # the wall goes out under what presses on it, and comes back, again and again
+                clips[(sid, k)] = dabta(clips[(sid, k)], sorted((_p(base, "tween")).glob(f"{push[0]}~p-*.webp")), studio_film.said_on(push[2], text, seconds[(sid, k)]) if push[2] else None, seconds[(sid, k)], vm_studio.image_uri)
+            for h in line.get("hote") or []:
+                if h.get("kya") == "kaam" and keys[0].stem.endswith("-bina") and not keys[-1].stem.endswith("-bina"):      # it is not seen at work before it is seen (bie/brain/chhupa.py)
+                    h["dikhe"] = studio_film.said_on(on, text, seconds[(sid, k)]) or 0
+                if h.get("kya") == "kirnein" and h.get("poly"):
+                    h["nishan"] = hote_hue.nishan(h["poly"], badalti(h, keys, between, clips[(sid, k)], base / "tween"))
+    for shot in film["shots"]:
+        for s in shot["sentences"]:
+            for h in s.get("hote") or []:
+                if h.get("kya") == "kirnein" and "nishan" not in h:
+                    h["nishan"] = hote_hue.nishan(h["poly"])
+                h.pop("poly", None)
 
     # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
     # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.

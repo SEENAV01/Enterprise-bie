@@ -14,8 +14,11 @@ SHABD = re.compile(r"(?i)[a-zà-ž]{3,}|^(?:se|ka|ke|ki|ko|hi|to|do|ab|na|ya|is|
 SIRF_CHINH = re.compile(r"^(?=.*[₀-₉0-9⁺⁻])(?:[A-Z][a-z]?[₀-₉0-9⁺⁻+−-]*)+$|^[A-Z0-9₀-₉⁺⁻+−-]{2,5}$")      # a formula or a sign: CO₂, NADP⁺, ATP; a longer word in capitals is a word
 
 
+AAGE = re.compile(r"^\s*(?:→\s*)?")                                                        # a link of a chain, which comes as it is said, brings its arrow with it: no part of its words
+
+
 def _saaf(text) -> str:
-    return " ".join(CHINH.sub("", str(text)).split())
+    return AAGE.sub("", " ".join(CHINH.sub("", str(text)).split()))
 
 
 DHAARA = re.compile(r"^Dhaara:\s*(.*?)(\s*·\s*\d+)?$")                                       # a told world's shot carries its world's name so
@@ -164,7 +167,7 @@ def lagao(data: dict, kosh: dict, english: dict | None = None) -> dict:
             naya = f"Dhaara: {naya}{told.group(2) or ''}"                 # its page knows such a shot by this word
         if naya == _saaf(text):
             continue
-        lead, tail = text[:len(text) - len(text.lstrip())], text[len(text.rstrip()):]
+        lead, tail = AAGE.match(text).group(0), text[len(text.rstrip()):]
         naya = lead + (_nishaan(text, naya) if CHINH.search(text) else naya) + tail
         x[k] = naya.upper() if text.isupper() and len(text) > 3 else naya
         if k == "naam" and isinstance(x, dict) and "naam_w" in x:

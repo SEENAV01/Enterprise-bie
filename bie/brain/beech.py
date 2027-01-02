@@ -15,6 +15,7 @@ W, H = 960, 540         # the flip-book's own size
 KITNE = 24              # frames between two states
 MEL = .26               # the mean cost of laying one outline on the other above which the two are not one shape going to the other (measured on 2 January 2027: the wheel .02, the cell .04, the potted plant .14 and its leaf .21 go; a whole plant whose leaves hang elsewhere .30 and .40 do not)
 BACHA = 27.0            # ... and how far in colour (Lab) the two may still be inside, once they lie on each other
+MUSHKIL = .17           # ... and above which it goes, but is seen twice for a moment on its way (the firm potted plant to the drooping one .21)
 BAAR_KE = 11            # frames of one stroke of what does the work
 NISHAN = "~b"           # in a frame's name: made here, not by the model
 PHOOL, PHOOL_TAK = 5, .075      # frames in which a full thing is pressed from inside, and how far it goes out (a share of the way by which it came to be full)
@@ -58,8 +59,8 @@ def _zameen(image, m):
     return cv2.GaussianBlur(cv2.resize(cv2.inpaint(small, gap, 4, cv2.INPAINT_TELEA), (image.shape[1], image.shape[0]), interpolation=cv2.INTER_LINEAR), (0, 0), 3)
 
 
-def sharir(a, b, m) -> list:
-    """The bodies that stand out from their ground there, in the first picture and in the second, without the shade that they throw."""
+def sharir(a, b, m, chhaya: bool = True) -> list:
+    """The bodies that stand out from their ground there, in the first picture and in the second, without the shade that they throw (``chhaya``: a grey rod that lies looks like one)."""
     import cv2
     import numpy as np
     wide = cv2.dilate(_bhara(m), _k(21))
@@ -72,7 +73,7 @@ def sharir(a, b, m) -> list:
         shade = ((np.hypot(s[..., 1], s[..., 2]) < 7.5) & (s[..., 0] < -3) & (s[..., 0] > -40) & body).astype(np.uint8)
         whole = _bhara(cv2.morphologyEx(cv2.morphologyEx((body & (shade == 0)).astype(np.uint8), cv2.MORPH_OPEN, _k(3)), cv2.MORPH_CLOSE, _k(31)))
         n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(shade, cv2.MORPH_OPEN, _k(5)))
-        for i in range(1, n):
+        for i in range(1, n if chhaya else 1):
             piece = lab == i
             if st[i, 4] > 60 and st[i, 2] > 1.6 * st[i, 3] and whole[piece].mean() < .45:
                 body &= ~(cv2.dilate(piece.astype(np.uint8), _k(5)) > 0)
@@ -270,12 +271,23 @@ def tike(a, b, ma, mb, n: int = 40):
     return np.array(list(seen.values()), float)
 
 
+def _khisko(m, d):
+    """A mask, pushed on by ``d``."""
+    import cv2
+    import numpy as np
+    return cv2.warpAffine(m, np.float32([[1, 0, d[0]], [0, 1, d[1]]]), (m.shape[1], m.shape[0]), flags=cv2.INTER_NEAREST)
+
+
 def jodi(a, b, andar_ke=()) -> dict:
     """The two pictures laid on each other: {"hisse": [(body in the first, in the second, its points, the same points there)], "mel", "bacha", "akele"}; no ``hisse`` when nothing stands free."""
     import cv2
     import numpy as np
     m = badla(a, b)
-    pairs, alone = jode(*sharir(a, b, m)) if m.any() else ([], 0)
+    bodies = sharir(a, b, m) if m.any() else None
+    slide, rest = sarak(a, b, m, bodies) if bodies else [], m
+    for g in slide:                                                          # what slides is out of the walk: it keeps its form
+        rest = rest & (cv2.dilate(g["sab"], _k(15)) == 0).astype(np.uint8)
+    pairs, alone = jode(*(sharir(a, b, rest) if slide else bodies)) if rest.any() else ([], 0)
     out, mel, left, whole = [], 0.0, 0.0, 0
     for ma, mb in pairs:
         ka, kb = kinara(ma), kinara(mb)
@@ -307,10 +319,131 @@ def jodi(a, b, andar_ke=()) -> dict:
         out.append((ma, mb, np.vstack([p, pa]), np.vstack([q, pb])))
         size = int(ma.sum() + mb.sum())
         mel, left, whole = mel + cost * size, left + bacha * size, whole + size
-    return {"hisse": out, "mel": mel / whole if whole else None, "bacha": left / whole if whole else None, "akele": alone, "badla": m}
+    for g in slide:
+        p = kinara(g["chalta"], 40)
+        g["hissa"], whole = len(out), whole + 2 * int(g["chalta"].sum())
+        move = _khisko(g["chalta"], g["d"])
+        out.append((g["chalta"], move, p, p + g["d"]) if not g["se"] else (move, g["chalta"], p + g["d"], p))
+    return {"hisse": out, "mel": mel / whole if whole else None, "bacha": left / whole if whole else None, "akele": alone, "badla": m, "sarak": slide}
+
+
+def khada(image, m, mine, other):
+    """What of a body stands in this picture though it lies in the changed place: the edge of a pot over which a leaf has come to hang. It is a strip along what is alike in both (``m`` is where they differ), of that one's colour, and in the other picture something stands there too."""
+    import cv2
+    import numpy as np
+    lab, same = _lab(cv2.GaussianBlur(image, (0, 0), 1.2)), m == 0
+    steep = np.sqrt(sum(cv2.Sobel(lab[..., k], cv2.CV_32F, *d, ksize=3) ** 2 for k in range(3) for d in ((1, 0), (0, 1)))) / 8
+    flat = ((mine > 0) & (steep < KHADA[0])).astype(np.uint8)
+    n, piece, st, _ = cv2.connectedComponentsWithStats(flat, connectivity=4)
+    stands, goes = np.zeros_like(flat), np.zeros_like(flat)
+    for i in range(1, n):
+        x, y, w, h, size = st[i]
+        if size < 40:
+            continue
+        part = (slice(max(0, y - 8), y + h + 8), slice(max(0, x - 8), x + w + 8))
+        it = (piece[part] == i).astype(np.uint8)
+        rim = cv2.dilate(it, _k(3)) - it
+        near = (cv2.dilate(it, _k(13)) > 0) & same[part]
+        alike = near & (np.linalg.norm(lab[part] - np.median(lab[part][it > 0], axis=0), axis=2) < KHADA[1])
+        beside = float((cv2.dilate(alike.astype(np.uint8), _k(13)) > 0)[rim > 0].mean())
+        (stands if beside > KHADA[2] and (other[part] > 0)[it > 0].mean() > .9 else goes)[part][it > 0] = 1
+    if not stands.any() or stands.sum() > KHADA[3] * (stands.sum() + goes.sum()):      # (a wheel is mostly the wall that is seen between its spokes: what lies on that goes with the wheel)
+        return np.zeros_like(stands)
+    far = lambda q: cv2.distanceTransform((q == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    return ((mine > 0) & (far(stands) < np.minimum(far(goes), 9))).astype(np.uint8)
+
+
+KHADA = (3.0, 16.0, .33, .35)    # a step in colour from one pixel to the next that is an edge; how far in colour it may be from what stands beside it; how much of its rim must lie along that; and how much of a body may stand
 
 
 _ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, x)))
+
+
+SARAK = (.75, 14.0, 24, 40)      # how surely the far end is found again, how far in colour it may differ there, the least of it that is seen in both, and how far the mouth may have been drawn elsewhere (pixels of ``W`` x ``H``)
+
+
+def _sarka(a, b, m, ma, mb) -> dict | None:
+    """``sarak`` where the first picture shows more of what slides. ``ma``, ``mb``: a body of each, that may be the two ends of its way."""
+    import cv2
+    import numpy as np
+    only = cv2.morphologyEx(ma & (cv2.dilate(mb, _k(5)) == 0), cv2.MORPH_OPEN, _k(5))
+    parts = sorted(_tukde(only, .0004), key=lambda m: -int(m.sum()))
+    if not parts:
+        return None
+    mid = lambda m: np.array([np.where(m)[1].mean(), np.where(m)[0].mean()])
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    away = mid(mb) - mid(parts[0])
+    if np.linalg.norm(away) < 8:
+        return None
+    away /= np.linalg.norm(away)
+    far = (xx * away[0] + yy * away[1])
+    ys, xs = np.where((ma > 0) & (far < far[ma > 0].min() + 42))             # its far end, looked for in the other picture
+    x0, y0, x1, y1 = max(0, xs.min() - 4), max(0, ys.min() - 4), min(a.shape[1], xs.max() + 5), min(a.shape[0], ys.max() + 5)
+    if min(x1 - x0, y1 - y0) < 12:
+        return None
+    seen = cv2.matchTemplate(b, a[y0:y1, x0:x1], cv2.TM_CCOEFF_NORMED)
+    _, sure, _, (bx, by) = cv2.minMaxLoc(seen)
+    d = np.array([bx - x0, by - y0], float)
+    size = float(np.linalg.norm(d))
+    if sure < SARAK[0] or size < SARAK[2]:
+        return None
+    way = d / size
+    u, side = np.rint(xx * way[0] + yy * way[1]).astype(int), xx * way[1] - yy * way[0]
+    low, edge = int(u[ma > 0].min()), side[ma > 0]                             # a part of its rod, and its mouth, are alike in both pictures: all that stands out along its way is its own
+    strip = ((side > edge.min() - 4) & (side < edge.max() + 4) & (u > low - 6) & (u < low + .6 * a.shape[1])).astype(np.uint8)
+    ma, mb = (_bhara(x) & strip for x in sharir(a, b, m | strip, chhaya=False))
+    lab = cv2.connectedComponents(ma)[1]
+    ends = lab[(ma > 0) & (u < low + 30)]
+    if not len(ends):
+        return None
+    ma = (lab == np.bincount(ends).argmax()).astype(np.uint8)
+    there = cv2.remap(b, xx + np.float32(d[0]), yy + np.float32(d[1]), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    body = ma > 0
+    gap, low = np.linalg.norm(_lab(cv2.GaussianBlur(a, (0, 0), 1.0)) - _lab(cv2.GaussianBlur(there, (0, 0), 1.0)), axis=2)[body], int(u[body].min())
+    at, n = u[body] - low, int(u[body].max()) - low + 1
+    wide = np.bincount(at, minlength=n).astype(float)
+    off = np.bincount(at, weights=gap, minlength=n) / np.maximum(wide, 1)
+    end = next((i for i in range(n - 4) if (off[i:i + 4] > SARAK[1]).all()), n)      # so far it is the same piece in both: there the other picture has the mouth into which it goes
+    if end < SARAK[2] or end >= n or off[:end].mean() > SARAK[1] * .7:
+        return None
+    wb = np.bincount((u[mb > 0] - low).clip(0), minlength=n + 400).astype(float)
+    begin = int(end + size)
+    lips = [begin, *([k] if (k := next((k for k in range(begin + 3, begin + SARAK[3]) if wb[k] > 1.6 * max(4.0, np.median(wb[begin:k]))), None)) else [])]      # right where it ends, or a little on, where the other picture's rod comes to what is wider
+    r = SARAK[3]
+    for lip in (low + k for k in lips):
+        ys, xs = np.where((mb > 0) & (u >= lip) & (u < lip + 20))             # the mouth, looked for in the first picture
+        if len(xs) < 60:
+            continue
+        x0, y0, x1, y1 = max(0, xs.min() - 4), max(0, ys.min() - 4), min(a.shape[1], xs.max() + 5), min(a.shape[0], ys.max() + 5)
+        gx, gy = max(0, x0 - r), max(0, y0 - r)
+        _, sure, _, (bx, by) = cv2.minMaxLoc(cv2.matchTemplate(a[gy:y1 + r, gx:x1 + r], b[y0:y1, x0:x1], cv2.TM_CCOEFF_NORMED))
+        go = np.array([x0 - gx - bx, y0 - gy - by], float)                    # drawn a little further on or back
+        gone = float(go @ way)
+        first = lip - gone
+        if sure < SARAK[0] or np.linalg.norm(go - gone * way) > 5 or abs(gone) > min(r, .5 * size) or first - low >= n:
+            continue
+        hid = wide[end:int(first - low)]                                      # what has gone in: one rod that fits through the mouth, and nothing between it and the mouth
+        mouth = float(np.ptp(xs * way[1] - ys * way[0]))
+        went = lambda upto: float((m[body & (u < upto)] > 0).mean())          # where it was it is no more: a far hedge along the same way is alike in both, and has gone nowhere
+        if len(hid) >= .4 * size and hid.min() >= 2 and np.median(hid) <= 1.1 * mouth and went(low + min(30, size)) > .7 and went(first) > .5:
+            return {"d": d, "way": way, "munh": (float(first), float(lip)), "chalta": (body & (u < first)).astype(np.uint8), "chauda": ((ma > 0) & (u >= first) & (u < first + 20)).astype(np.uint8), "sab": ((ma | mb) & (u < max(first, lip) + 110)).astype(np.uint8)}
+    return None
+
+
+def sarak(a, b, m, bodies) -> list:
+    """The bodies of which one piece slides into the other as it is (a pump's rod, a piston, a drawer): [{"d": how far it goes, "way", "munh": where the mouth is in both, along that way, "chalta": what slides, as the picture shows it that shows more of it, "se": which picture that is, "sab": all of the body in
+    both}]. Laid on each other as one bending outline, the collar of a pump ran along its rod (11.10.4 b, line 28, 2 January 2027)."""
+    first, second = (_tukde(x, .0008) for x in bodies)
+    if not first or not second or len(first) * len(second) > 30:
+        return []
+    out = []
+    for x, y, mine, theirs, se in ((a, b, first, second, 0), (b, a, second, first, 1)):
+        for c in mine:
+            if any((c & g["sab"]).sum() > .3 * c.sum() for g in out):
+                continue
+            got = next((g for o in theirs if (g := _sarka(x, y, m, c, o))), None)
+            out += [{**got, "se": se}] if got else []
+    return out
 
 
 def pal(a, b, j: dict):
@@ -319,23 +452,59 @@ def pal(a, b, j: dict):
     import numpy as np
     shape = a.shape[:2]
     ua, ub = np.zeros(shape, np.uint8), np.zeros(shape, np.uint8)
-    for ma, mb, *_ in j["hisse"]:
+    sliding = {g["hissa"] for g in j.get("sarak") or []}
+    hisse = [(ma, mb, p, q) if i in sliding else (ma & (khada(a, j["badla"], ma, mb) == 0), mb & (khada(b, j["badla"], mb, ma) == 0), p, q) for i, (ma, mb, p, q) in enumerate(j["hisse"])]      # what stands is ground to what goes
+    for ma, mb, *_ in hisse:
         ua, ub = ua | ma, ub | mb
     da, db = cv2.dilate(ua, _k(7)), cv2.dilate(ub, _k(7))
+    slide = {g["hissa"]: dict(g) for g in j.get("sarak") or []}
+    ka, kb = da.copy(), db.copy()                # what goes away from each picture: of a body that slides in only what slides, its mouth stays
+    for i, g in slide.items():
+        g["u"] = np.float32(g["way"][0]) * np.arange(shape[1], dtype=np.float32)[None] + np.float32(g["way"][1]) * np.arange(shape[0], dtype=np.float32)[:, None]
+        for k, full, n in ((ka, da, 0), (kb, db, 1)):
+            mine = cv2.dilate(j["hisse"][i][n], _k(7)) * (g["u"] < g["munh"][0 if n == g["se"] else 1]).astype(np.uint8)
+            k[cv2.dilate(j["hisse"][i][n], _k(9)) > 0] = 0
+            k |= mine
+            full |= cv2.dilate(g["sab"], _k(7))
     half = (shape[1] // 2, shape[0] // 2)
 
     def close(image, gap):                       # behind what stands there in both: closed from right beside it, its shade too
         return cv2.resize(cv2.inpaint(cv2.resize(image, half, interpolation=cv2.INTER_AREA), cv2.resize(gap, half, interpolation=cv2.INTER_NEAREST), 5, cv2.INPAINT_TELEA), (shape[1], shape[0]), interpolation=cv2.INTER_LINEAR).astype(np.float32)
-    fa, fb, na, nb = a.astype(np.float32), b.astype(np.float32), (da > 0)[..., None], (db > 0)[..., None]
+    fa, fb, na, nb, xa, xb = a.astype(np.float32), b.astype(np.float32), *((m > 0)[..., None] for m in (da, db, ka, kb))
     shade = close(np.clip(fa - fb + 128, 0, 255).astype(np.uint8), cv2.dilate(ua | ub, _k(9))) - 128      # the light round the thing is not the same in both (its shade goes with it): what is laid in from the other picture takes this one's
-    bga, bgb = np.where(~na, fa, np.where(~nb, fb + shade, close(a, ua))), np.where(~nb, fb, np.where(~na, fa - shade, close(b, ub)))
+    bga, bgb = np.where(~xa, fa, np.where(~nb, fb + shade, close(a, ua if not slide else da | ka))), np.where(~xb, fb, np.where(~na, fa - shade, close(b, ub if not slide else db | kb)))
     soft = lambda m: cv2.GaussianBlur(cv2.erode(m, _k(3)).astype(np.float32), (0, 0), 1.0)
-    rows = [(soft(ma), soft(mb), p, q) for ma, mb, p, q in j["hisse"]]
+    rows = [(soft(ma), soft(mb), p, q) for ma, mb, p, q in hisse]
+    here = np.dstack(np.meshgrid(np.arange(shape[1]), np.arange(shape[0]))).astype(np.float32)
+
+    def andar_jaye(out, g: dict, z: float, s: float):
+        """What slides, ``z`` of its way in, goes under the mouth, which stands where it is at ``s``."""
+        u, way, (one, two) = g["u"], g["way"].astype(np.float32), g["munh"]
+        z, back = (1 - z, 1 - s) if g["se"] else (z, s)                      # (from the picture that shows more of it)
+        first, other = (bgb, bga) if g["se"] else (bga, bgb)
+        lip, gone = one + (two - one) * back, two - one
+        if abs(gone) > .5:                                                   # drawn elsewhere in the two, it goes there, and its barrel gives by so much
+            held = lambda mouth: np.clip((mouth + 110 - u) / 80, 0, 1) * np.clip((u - mouth + 60) / 30, 0, 1)
+            band = g["patti"] * np.clip((lip + 110 - u) / 20, 0, 1) * np.clip((u - lip + 50) / 20, 0, 1)
+            moved = lambda image, by: _lo(image.astype(np.float32), here - (by * held(lip))[..., None] * way)
+            w = _ease(back)
+            out = out * (1 - band[..., None]) + (moved(first, gone * back) * (1 - w) + moved(other, -gone * (1 - back)) * w) * band[..., None]
+        by = here - (g["d"] * z).astype(np.float32)
+        alpha = (_lo(g["roop"][0], by, 0) * np.clip(lip - u, 0, 1))[..., None]
+        return out * (1 - alpha) + _lo(g["roop"][1], by, 0) * alpha
+    for g in slide.values():
+        g["roop"] = (soft(g["chalta"]), fb if g["se"] else fa)
+        side = here[..., 1] * np.float32(g["way"][0]) - here[..., 0] * np.float32(g["way"][1])      # as wide as the mouth, all along the way
+        mine = side[g["chauda"] > 0]
+        g["patti"] = cv2.GaussianBlur((np.abs(side - (mine.max() + mine.min()) / 2) < np.ptp(mine) / 2 + 4).astype(np.float32), (0, 0), 2)
 
     def at(s: float, apna: dict | None = None):
         out = bga * (1 - s) + bgb * s
         for i, (ma, mb, p, q) in enumerate(rows):
             z = (apna or {}).get(i, s)               # (what does the work goes by its own beat: ``baar_baar``)
+            if i in slide:
+                out = andar_jaye(out, slide[i], z, s)
+                continue
             w, r = _ease((z - .38) / .24), (1 - z) * p + z * q
             box = _box(r, shape)
             ga, gb = Chikna(r, p).grid(box), Chikna(r, q).grid(box)
@@ -412,19 +581,22 @@ def _naapo(a, b, andar_ke) -> dict:
     """``jodi``, from the side from which the two lie on each other better: the walk round both is not quite the same from the other."""
     j, other = jodi(a, b, andar_ke), jodi(b, a, [(v, u) for u, v in andar_ke])
     if other["hisse"] and (not j["hisse"] or other["mel"] + other["bacha"] / 100 < j["mel"] + j["bacha"] / 100):
-        j = dict(other, hisse=[(mb, ma, q, p) for ma, mb, p, q in other["hisse"]])
+        j = dict(other, hisse=[(mb, ma, q, p) for ma, mb, p, q in other["hisse"]], sarak=[{**g, "se": 1 - g["se"]} for g in other["sarak"]])
     return j
 
 
-def ho_sakta(a_path, b_path) -> bool | None:
-    """Whether the thing can go from the one picture to the other by ``banao``; None when nobody can tell here (no OpenCV)."""
+def ho_sakta(a_path, b_path) -> bool | str | None:
+    """Whether the thing can go from the one picture to the other by ``banao``: True, False, or "mushkil" when it goes but a picture half-way would carry it better; None when nobody can tell here (no OpenCV)."""
     try:
         import cv2  # noqa: F401
     except ImportError:
         return None
     a, b = _padho(a_path), _padho(b_path)
     j = _naapo(a, b, [])
-    return bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA) or bahav(a, b)[1] <= BAHAV_BACHA
+    walks = bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA)
+    if walks and j["mel"] <= MUSHKIL:
+        return True
+    return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
 def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1) -> tuple:
@@ -439,6 +611,7 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
     note = {"mel": None if j["mel"] is None else round(j["mel"], 3), "bacha": None if j["bacha"] is None else round(j["bacha"], 1), "akele": j["akele"]}
     if j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA:
         at, note["how"] = pal(a, b, j), "kinara"
+        note.update({"sarak": len(j["sarak"])} if j["sarak"] else {})
         workers = karne_wale(j, andar_ke) if baar > 1 else set()
         if workers:                                                          # stroke by stroke, as long as so many strokes take
             kitne, whole = max(kitne, BAAR_KE * (2 * baar - 1)), at
