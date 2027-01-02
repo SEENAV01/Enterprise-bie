@@ -169,16 +169,18 @@ def wapas(karo: dict, pehle: dict, lines: list) -> dict:
     return {**karo, "lines": {**{k: v for k, v in (karo.get("lines") or {}).items() if int(k) not in lines}, **{str(n): was[str(n)] for n in lines if str(n) in was}}}
 
 
-def na_samjhi(dekha: dict, summary: dict) -> list:
-    """The lines of a film that its silent viewer did not understand at his last look (``dekha``), and that stand there as code wrote them (``summary``: its SUMMARY.json): a film that goes on from it has them written anew by the code of today. A line that the maker has shown
-    anew and that was understood no worse stays his."""
-    got = (summary or {}).get("sudhaar") or {}
-    his = {int(n) for n in got.get("likhi") or []} - {int(n) for n in got.get("wapas") or []}
-    return sorted({int(r["n"]) for r in (dekha or {}).get("lines") or [] if r.get("haal") in ("ulta", "adhoora")} - his)
+def na_samjhi(dekha: dict, teen: dict | None = None) -> list:
+    """The lines of a film that were not understood at its last look: by most of the three who counted it (``teen``: its mook-teen.json), or where there were no three, by the one (``dekha``). A film that goes on from it has them written anew by the code of today, also
+    those that the maker had shown anew: he too was not understood (11.10.4 b, lines 3 and 39, twice; 2 January 2027)."""
+    if isinstance((teen or {}).get("na_samjhe"), list):
+        return sorted({int(n) for n in teen["na_samjhe"]})
+    return sorted({int(r["n"]) for r in (dekha or {}).get("lines") or [] if r.get("haal") in ("ulta", "adhoora")})
 
 
 def purani_lines(karo: dict, chhaya: dict, badli_bol: list) -> dict:
     """Of the form of the run that this film goes on from, the lines on painted pictures that stay: those whose words are still the same (``badli_bol``: the lines that were worded anew, and those that are to be written anew: ``na_samjhi``)."""
     coded = {chhaya_film.norm(k) for k in karo.get("duniya") or {}}
     mine = {int(r.get("n") or 0) for r in chhaya.get("lines") or [] if chhaya_film.norm(r.get("duniya")) not in coded and not str(r.get("duniya") or "").startswith(chhaya_film.APNI)} - {int(n) for n in badli_bol}
-    return {"lines": {k: v for k, v in (karo.get("lines") or {}).items() if str(k).isdigit() and int(k) in mine}, "jagah": karo.get("jagah") or {}}
+    lines = {k: v for k, v in (karo.get("lines") or {}).items() if str(k).isdigit() and int(k) in mine}
+    said = json.dumps(lines, ensure_ascii=False)                          # a place that only a line written anew had named goes with it: the maker's "paani ki jagah" moved the water that code had put at "Paani ki jagah" (11.10.4 b, line 4)
+    return {"lines": lines, "jagah": {w: {n: v for n, v in at.items() if json.dumps(str(n), ensure_ascii=False) in said} for w, at in (karo.get("jagah") or {}).items() if isinstance(at, dict)}}

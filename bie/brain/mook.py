@@ -140,6 +140,16 @@ def saar(got: dict) -> dict:
     return {"ulta": [r["n"] for r in got["lines"] if r["haal"] == "ulta"], "adhoora": [r["n"] for r in got["lines"] if r["haal"] == "adhoora"], "sawaal": len(got["sawaal"]), **({"bina": got["bina"]} if got["bina"] else {})}
 
 
+def bahumat(looks: list, kitne: int) -> dict:
+    """What several who do not know of each other say of one film (``parkho`` of each): a line is not understood when more than half of those who looked at it say that its picture told half of it, or something else. {"schema", "samjhe", "kul", "na_samjhe": [n], "har_ek":
+    [how many each understood], "lines": [{"n", "kaun": how many did not, "kyun": [what each said]}]}."""
+    nahi = [{int(r["n"]): str(r.get("kyun") or "") for r in g.get("lines") or []} for g in looks]
+    dekhi = [set(range(1, kitne + 1)) - set(g.get("bina") or []) for g in looks]
+    rows = [{"n": n, "kaun": sum(n in x for x in nahi), "kyun": [x[n] for x in nahi if n in x]} for n in range(1, kitne + 1) if any(n in x for x in nahi)]
+    bad = [r["n"] for r in rows if 2 * r["kaun"] > sum(r["n"] in d for d in dekhi)]
+    return {"schema": "bie.mook-teen/1", "samjhe": kitne - len(bad), "kul": kitne, "na_samjhe": bad, "har_ek": [kitne - len(x) for x in nahi], "lines": rows}
+
+
 def padho(path: Path):
     """A file that he wrote, or None."""
     try:

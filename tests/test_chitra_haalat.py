@@ -20,6 +20,7 @@ import vm_claude_film  # noqa: E402
 import vm_claude_tags  # noqa: E402
 import vm_khel_tasveer as vk  # noqa: E402
 import vm_studio  # noqa: E402
+from bie.brain import beech  # noqa: E402
 from bie.brain import chitra_haalat as ch  # noqa: E402
 from bie.brain import chitra_suchi as cs  # noqa: E402
 from bie.brain.chhaya_film import Writer  # noqa: E402
@@ -259,6 +260,11 @@ class Painter:
 
 
 class EachStateIsAnEditOfTheFirst(unittest.TestCase):
+    def setUp(self):
+        goes = mock.patch.object(beech, "ho_sakta", lambda a, b: True)          # (the picture half-way has its own tests below)
+        goes.start()
+        self.addCleanup(goes.stop)
+
     SUCHI = {"schema": cs.SCHEMA, "pictures": [{"id": "ghar-chhaata", "world": "Chhaate ki dukaan", "prompt": "A shop with a red umbrella in it.", "need": {"names": ["chhaata"], "parts": [], "kahan": {}}, "haalat": [ROWS["haalat"][0], ROWS["haalat"][2]], "kab": {"f1": {"2": [1, 2]}}}], "nahi": {}}
 
     def go(self, painter, source, out, suchi=None):
@@ -326,6 +332,118 @@ class EachStateIsAnEditOfTheFirst(unittest.TestCase):
             self.assertIn("seen at a glance", said["baaki"]["Chhaate ki dukaan: band"])
             self.assertNotIn("haalat", world)
             self.assertFalse((Path(tmp) / "one" / "chitra" / "ghar-chhaata-2.jpg").exists())
+
+
+class ThePictureHalfWay(unittest.TestCase):
+    """What code cannot lay from one state on the other goes by a picture half-way (11.10.4 b, line 7: a whole plant wilted in a cut, 2 January 2027)."""
+    SUCHI = EachStateIsAnEditOfTheFirst.SUCHI
+
+    def go(self, painter, source, out, goes):
+        with mock.patch.object(beech, "ho_sakta", lambda a, b: goes.get((Path(a).stem, Path(b).stem), False)):
+            return EachStateIsAnEditOfTheFirst.go(self, painter, source, out)
+
+    def test_which_pairs_and_from_which_end(self):
+        self.assertEqual(ch.raahen({"f1": {"7": [2, 1]}}, [2]), [(2, 1)])
+        self.assertEqual(ch.raahen({"f1": {"7": [1, 3]}, "f2": {"2": [3, 2]}}, [2, 3]), [(1, 2), (2, 3)])          # the first way told
+        self.assertEqual(ch.raahen({}, [3]), [(1, 3)])
+        self.assertEqual(ch.raahen({"f1": {"6": [2]}}, []), [])
+
+    def test_the_order_tells_where_it_is_going(self):
+        p = {"prompt": "A wilted plant in a dry field.", "haalat": [{"naam": "dheela"}, {"naam": "tana", "hai": "The plant stands firm and upright."}]}
+        self.assertIn("its way to this: The plant stands firm and upright.", ch.raah_hukm(p, 1, 2))
+        self.assertIn("dheela, as it was ordered at first: A wilted plant in a dry field.", ch.raah_hukm(p, 2, 1))
+        self.assertIn("half of that way and no further", ch.raah_hukm(p, 2, 1))
+
+    def test_it_is_drawn_when_it_is_needed_judged_by_code_and_kept_by_the_next_run(self):
+        a, b, half = "ghar-chhaata", "ghar-chhaata-2", "ghar-chhaata-1b2"
+        with tempfile.TemporaryDirectory() as tmp:
+            run, one, two = (Path(tmp) / x for x in ("run", "one", "two"))
+            painter = Painter()
+            said, world = self.go(painter, run, one, {(a, half): True, (half, b): True})
+            self.assertEqual((len(painter.edits), said["raah_bani"], said.get("raah_nahi")), (2, 1, None))
+            self.assertIn("A little later".lower(), painter.edits[1].lower())
+            self.assertEqual([(r["se"], r["tak"], r["naam"]) for r in world["raah"]], [(1, 2, half)])
+            self.assertTrue((one / "chitra" / f"{half}.jpg").exists())
+            painter = Painter()
+            said, world = self.go(painter, one, two, {})
+            self.assertEqual((painter.edits, world["raah"][0]["naam"], (two / "chitra" / f"{half}.jpg").exists()), ([], half, True))
+
+    def test_one_that_goes_from_neither_end_is_not_shown_and_not_asked_for_a_third_time(self):
+        a, b, half = "ghar-chhaata", "ghar-chhaata-2", "ghar-chhaata-1b2"
+        with tempfile.TemporaryDirectory() as tmp:
+            painter = Painter()
+            said, world = self.go(painter, Path(tmp) / "run", Path(tmp) / "one", {(a, half): True})
+            self.assertEqual((len(painter.edits), "raah" in world, said["raah_nahi"]), (3, False, ["Chhaate ki dukaan: 1 to 2: near, not far"]))
+            self.assertIn("gone too little", painter.edits[2])
+            self.assertFalse((Path(tmp) / "one" / "chitra" / f"{half}.jpg").exists())
+
+    def test_where_it_goes_by_itself_or_nobody_can_tell_none_is_drawn(self):
+        for answer in (True, None):
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(beech, "ho_sakta", lambda a, b: answer):
+                painter = Painter()
+                said, world = EachStateIsAnEditOfTheFirst.go(self, painter, Path(tmp) / "run", Path(tmp) / "one")
+                self.assertEqual((len(painter.edits), "raah" in world), (1, False))
+
+    def test_the_next_run_finds_it_in_the_run_before(self):
+        p = {"id": "k", "haalat": [{"naam": "a"}, {"naam": "b", "hai": "x"}, {"naam": "c", "hai": "y"}], "kab": {"f1": {"7": [2, 1]}}}
+        self.assertEqual(vm_claude_tags._haalat_naam(p), ["k-2", "k-3", "k-2b1", "k-2b3"])
+        self.assertEqual(vm_claude_tags._haalat_naam({"id": "k"}), [])
+
+    def test_it_is_asked_where_opencv_is(self):
+        """On the studio's machine OpenCV lies in the environment of the films' parts, and not in the one in which the pictures are ordered."""
+        import subprocess
+        asked = []
+
+        def run(cmd, **kw):
+            asked.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="note\nfalse\n", stderr="")
+        with mock.patch.object(beech, "ho_sakta", lambda a, b: None), mock.patch.object(vk.subprocess, "run", run):
+            with mock.patch.object(vm_studio, "parts_python", lambda: "/venv/python"):
+                self.assertIs(vk.ja_sakta("a.jpg", "b.jpg"), False)
+            self.assertEqual((asked[0][0], asked[0][2:]), ("/venv/python", ["--ho-sakta", "a.jpg", "b.jpg"]))
+            with mock.patch.object(vm_studio, "parts_python", lambda: None):
+                self.assertIsNone(vk.ja_sakta("a.jpg", "b.jpg"))
+        self.assertEqual(len(asked), 1)
+
+    def test_the_flip_book_goes_by_it_both_ways(self):
+        maps = {"worlds": {"Khet": {"picture": "k-1", "haalat_raah": {"k-2|k-1": "k-2b1"}}, "Patti": {"picture": "p-1"}}}
+        flips = {"lines": {"S1|0": ["k-2.png", "k-1.png"], "S1|1": ["k-1.png"], "S2|0": ["p-1.png", "p-2.png"], "S3|0": ["k-1.png", "k-2.png", "k-3.png"]}, "par": {"S1|0": "haal"}}
+        got = ch.raah_se(flips, maps)
+        self.assertEqual(got["lines"], {"S1|0": ["k-2.png", "k-2b1.png", "k-1.png"], "S1|1": ["k-1.png"], "S2|0": ["p-1.png", "p-2.png"], "S3|0": ["k-1.png", "k-2b1.png", "k-2.png", "k-3.png"]})
+        self.assertEqual((got["par"], ch.raah_se(got, {}), ch.raah_se({}, maps)), ({"S1|0": "haal"}, got, {}))
+
+
+class WhatDoesItIsAtWorkToo(unittest.TestCase):
+    """"Tyre mein hawa bina pump dabaye bhari ja rahi hai" (Navin, 2 January 2027, 09:38)."""
+    HUKM = "A bicycle wheel stands against a wall. On the right stands a hand air pump, its hose reaching to the valve."
+
+    def test_a_pumps_handle_is_up_while_the_tyre_is_flat(self):
+        flat = "The tyre is flat: soft, sagging and squashed against the floor at its bottom."
+        said = ch.sach_ke_saath(flat, self.HUKM)
+        self.assertIn("handle is pulled right up", said)
+        self.assertEqual(ch.sach_ke_saath(said, self.HUKM), said)
+        self.assertEqual((ch.baar({"hai": said}, self.HUKM), ch.baar({"hai": flat}, self.HUKM), ch.baar({"hai": "The tyre is full and firm."}, self.HUKM), ch.baar({"naam": "tani"}, self.HUKM)), (3, 3, 1, 1))
+        for hai, hukm in ((flat, "A bicycle wheel stands against a wall."), ("The bag is flat and empty.", "A petrol pump on a road, a bag beside it."), (flat + " The pump's handle stands up high.", self.HUKM)):
+            self.assertEqual(ch.sach_ke_saath(hai, hukm), hai)
+
+    def test_the_writer_may_say_how_many_times(self):
+        want = {"Dukaan": [{"film": "f1", "n": 1}, {"film": "f1", "n": 2}]}
+        row = {"world": "Dukaan", "haalat": [{"naam": "khula"}, {"naam": "band", "hai": "the iron shutter is rolled down to the ground, its chain hanging low", "baar": 4}], "kab": {"f1": {"2": ["khula", "band"]}}}
+        got, bad = ch.parkho({"worlds": [row]}, want)
+        self.assertEqual((bad, got["Dukaan"]["haalat"][1]["baar"], ch.baar(got["Dukaan"]["haalat"][1])), ([], 4, 4))
+        for said in (1, "many", None, 0):
+            row["haalat"][1]["baar"] = said
+            self.assertNotIn("baar", ch.parkho({"worlds": [row]}, want)[0]["Dukaan"]["haalat"][1])
+        self.assertIn('"baar"', ch.POOCHHO)
+
+    def test_the_films_map_says_it_and_the_half_way_picture_lies_in_its_folder(self):
+        suchi = {"schema": cs.SCHEMA, "pictures": [{"id": "ghar-pahiya", "world": "Pahiya", "prompt": self.HUKM, "need": {"names": ["pahiya"], "parts": [], "kahan": {}}, "kab": {"f1": {"1": [2, 1]}},
+                                                    "haalat": [{"naam": "tani"}, {"naam": "pichki", "hai": "The tyre is flat and sagging at its bottom on the floor."}]}]}
+        laid = {"worlds": {"Pahiya": {"picture": "ghar-pahiya", "type": "photo", "at": {"pahiya": [50, 40]}, "haalat": [{"k": 2, "naam": "pichki", "at": {}}], "raah": [{"se": 2, "tak": 1, "naam": "ghar-pahiya-2b1", "hukm": "x"}]}}}
+        got = cs.film_ke(suchi, laid, [{"id": "S1", "world": "Pahiya", "lines": [1]}], {"Pahiya": {"names": ["pahiya"]}}, film="f1")
+        world = got["worlds"]["Pahiya"]
+        self.assertEqual((world["haalat_baar"], world["haalat_raah"], "raah" in world), ({"ghar-pahiya-2": 3}, {"ghar-pahiya-2|ghar-pahiya-1": "ghar-pahiya-2b1"}, False))
+        self.assertEqual(got["pictures"][0]["raah"], ["ghar-pahiya-2b1"])
 
 
 class TheFilmStageHasThem(unittest.TestCase):

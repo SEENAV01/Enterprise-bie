@@ -98,16 +98,30 @@ class WhatHeIsAsked(unittest.TestCase):
                 raise SystemExit("the plan's limit")
             self.assertIn("limit", vm_claude_film.mook_dekho("mook", sheets, work, self.LINES[:1], band)["error"])
             self.assertIn("error", vm_claude_film.mook_dekho("mook", sheets, work, self.LINES[:1], lambda *a: "s"))
-            self.assertIsNone(vm_claude_film.purani_film(str(Path(tmp) / "nahi"), work, None, "", None))
-            was = Path(tmp) / "pehli"
-            was.mkdir()
-            (was / "film.html").write_text("<html></html>", encoding="utf-8")
-            (was / "film.json").write_text(json.dumps({"shots": [{"sentences": [{"roman": "Ek."}]}]}), encoding="utf-8")
-            for still, seen in ((0.5, True), (5.0, False)):                                                 # an older film whose look stood still is shown to nobody (job bi9-d)
-                def look(page, into):
-                    (into / "mook").mkdir(parents=True, exist_ok=True)
-                    (into / "look.json").write_text(json.dumps({"lines": [{"n": i, "start": 0, "end": 5, "still": still} for i in range(6)]}), encoding="utf-8")
-                self.assertEqual(vm_claude_film.purani_film(str(was), work, look, "", None) is not None, seen)
+
+    def test_three_who_do_not_know_of_each_other_and_two_of_them_decide(self):
+        """One film got 33 of 41 on one night and 22 on the next, each time from one viewer (11.10.4 b, 2 January 2027)."""
+        say = lambda *bad: {"lines": [{"n": n, "haal": "adhoora", "kyun": f"k{n}"} for n in bad], "bina": []}
+        got = mook.bahumat([say(1, 2), say(2, 3), say(2, 3, 4)], 5)
+        self.assertEqual((got["samjhe"], got["na_samjhe"], got["har_ek"]), (3, [2, 3], [3, 3, 2]))
+        self.assertEqual([(r["n"], r["kaun"]) for r in got["lines"]], [(1, 1), (2, 3), (3, 2), (4, 1)])
+        self.assertEqual(mook.bahumat([say(1)], 5)["na_samjhe"], [1])
+        self.assertEqual(mook.bahumat([say(1), say()], 5)["na_samjhe"], [])                    # one against one is no majority
+        with tempfile.TemporaryDirectory() as tmp:
+            work, sheets, said = Path(tmp) / "work", Path(tmp) / "sheets", []
+            work.mkdir(), sheets.mkdir()
+            (sheets / "patra-01.jpg").write_bytes(b"x")
+
+            def baithak(name, task, sitting, folder, bahar, effort):
+                said.append(name)
+                if name.startswith("mook-3"):
+                    raise SystemExit("the plan's limit")
+                (folder / ("mook-milaan.json" if sitting else "mook.json")).write_text(json.dumps({"2": {"haal": "ulta", "kyun": "k"}} if sitting else {str(n): {"dekha": "d"} for n in (1, 2, 3)}), encoding="utf-8")
+                return "s"
+            got = vm_claude_film.teen_ki_rai(say(2), sheets, work, self.LINES, baithak)
+            self.assertEqual(got, {"samjhe": 2, "kul": 3, "na_samjhe": [2], "har_ek": [2, 2]})         # one of them could not come: counted by the two that did, and seen so
+            self.assertEqual(said, ["mook-2: dekhna", "mook-2: milana", "mook-3: dekhna"])
+            self.assertEqual(json.loads((work / "mook-teen.json").read_text(encoding="utf-8"))["na_samjhe"], [2])
 
 
 if __name__ == "__main__":

@@ -149,6 +149,20 @@ def phir_se_dekho(source: str, pid: str, target: Path) -> bool:
         return False
 
 
+def ja_sakta(a, b) -> bool | None:
+    """``beech.ho_sakta``, asked where OpenCV is: here, or in the environment in which the films' parts are cut; None when it is in neither."""
+    import vm_studio
+    from bie.brain import beech
+    got, python = beech.ho_sakta(a, b), vm_studio.parts_python()
+    if got is None and python:
+        try:
+            done = subprocess.run([python, str(Path(__file__).resolve().parent / "film_tween.py"), "--ho-sakta", str(a), str(b)], capture_output=True, text=True, check=True, timeout=600)
+            got = json.loads(done.stdout.strip().splitlines()[-1])
+        except Exception:                                # nobody can tell: nothing is drawn for it
+            got = None
+    return got
+
+
 EK_SAATH = 2                # pictures in hand at once: one that is drawn, one that is looked at
 
 
@@ -215,10 +229,47 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 target.unlink(missing_ok=True)
                 with taala:
                     said["baaki"][f"{world}: {state['naam']}"] = "; ".join(bad)[:300]
+        raah = raahen(p, {1: first, **{r["k"]: folder / f"{chitra_haalat.naam(p['id'], r['k'])}.jpg" for r in rows}})
         with taala:
             if rows:
-                worlds[world] = {**worlds[world], "haalat": rows}
+                worlds[world] = {**worlds[world], "haalat": rows, **({"raah": raah} if raah else {})}
             naksha()
+
+    def raahen(p, there: dict) -> list:
+        """The pictures half-way, for the states that cannot be laid on each other by code (``beech.ho_sakta``: a plant whose every leaf has come to hang elsewhere). Each is kept only when the thing goes to it from the one and on to the other. [{"se", "tak", "naam", "hukm"}]"""
+        out = []
+        for a, b in chitra_haalat.raahen(p.get("kab") or {}, there) if len(there) > 1 else []:
+            order, name = chitra_haalat.raah_hukm(p, a, b), chitra_haalat.raah_naam(p["id"], a, b)
+            sign = hashlib.sha1(f"{worlds[p['world']]['hukm']}|{order}".encode()).hexdigest()[:12]
+            was = next((x for x in before.get(p["world"], {}).get("raah") or [] if x.get("naam") == name and x.get("hukm") == sign), None)
+            try:
+                if was:
+                    (folder / f"{name}.jpg").write_bytes(vm_studio.read_bytes(source, f"chitra/{name}.jpg"))
+                    out.append(was)
+                    continue
+                if ja_sakta(there[a], there[b]) is not False:      # it goes by itself, or nobody can tell here
+                    continue
+                how = ""
+                for baar in range(2):
+                    png, target = folder / f"{name}.png", folder / f"{name}.jpg"
+                    vm_studio.draw(client, order + how, png, reference=there[a])
+                    with taala:
+                        said["raah_bani"] = said.get("raah_bani", 0) + 1
+                    chitra_haalat.jodo(Image.open(there[a]), Image.open(png))[0].save(target, "JPEG", quality=JPEG_QUALITY)
+                    png.unlink()
+                    near, far = ja_sakta(there[a], target), ja_sakta(target, there[b])
+                    if near and far:
+                        out.append({"se": a, "tak": b, "naam": name, "hukm": sign})
+                        break
+                    target.replace(folder / f"{name}-nahi{baar + 1}.jpg")      # (to be looked at; no film asks for it)
+                    how = " An earlier picture had gone too far: stay nearer to the attached picture." if not near else " An earlier picture had gone too little: go a little further on the way."
+                else:
+                    with taala:
+                        said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {'near' if near else 'not near'}, {'far' if far else 'not far'}")
+            except Exception as exc:
+                with taala:
+                    said.setdefault("raah_nahi", []).append(f"{p['world']}: {a} to {b}: {type(exc).__name__}: {str(exc)[:120]}")
+        return out
 
     def ek_tasveer(p):
         pehli(p)
@@ -232,7 +283,7 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
             try:
                 target.write_bytes(vm_studio.read_bytes(source, f"chitra/{p['id']}.jpg"))
                 with taala:
-                    worlds[world] = {k: v for k, v in before[world].items() if k != "haalat"}      # its states are asked for again below, each kept by its own words
+                    worlds[world] = {k: v for k, v in before[world].items() if k not in ("haalat", "raah")}      # its states are asked for again below, each kept by its own words
                     worlds[world].setdefault("hukm", hukm)
                     said["kept"] += 1
                 return

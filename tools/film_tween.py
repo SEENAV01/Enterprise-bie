@@ -120,12 +120,52 @@ def badla_hissa(a_path, b_path, kinara: float = 0.04) -> tuple | None:
     return box if (box[2] - box[0]) * (box[3] - box[1]) < 0.6 else None
 
 
+def khud(a_path, b_path, out: Path, maps: dict | None = None) -> tuple:
+    """The thing itself carried from the one state to the other by code (``bie/brain/beech.py``, 2 January 2027): (its frames, what was measured); no frames where the two cannot be laid on each other, and FILM is asked as before."""
+    sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
+    from bie.brain import beech
+    a, b = Path(a_path).stem, Path(b_path).stem
+    made, note = beech.banao(a_path, b_path, beech.naksha(maps or {}, a, b), jagah=beech.jagahen(maps or {}, a), baar=beech.baar(maps or {}, a, b))
+    way = note.pop("raah", None)
+    if made and way:                             # where each of the map's places stands in every frame, for what has to know it (light that falls on a leaf as it shrivels)
+        (out / f"{a}__{b}~b.json").write_text(json.dumps(way), encoding="utf-8")
+    return beech.likho(made, out, f"{a}__{b}"), note
+
+
+def phool(full, empty, out: Path, maps: dict | None = None) -> list:
+    """The full thing pressed from inside (``beech.phoolo``), as files ``<full>~p-01.webp`` and on."""
+    sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
+    from bie.brain import beech
+    out.mkdir(parents=True, exist_ok=True)
+    return beech.likho(beech.phoolo(full, empty, beech.naksha(maps or {}, Path(full).stem, Path(empty).stem)), out, Path(full).stem, nishan="~p")
+
+
+def is_khud(files: list) -> bool:
+    return bool(files) and all("~b-" in Path(f).name for f in files)
+
+
 def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_max: float = SMOOTH_MAX,
-          trusted: tuple = ()) -> dict:
+          trusted: tuple = (), maps: dict | None = None) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    done, report, rest = {}, {}, []
+    for a_path, b_path in zip(frames, frames[1:]):
+        files, note = khud(a_path, b_path, out, maps)
+        if files:
+            done[f"{a_path}|{b_path}"], report[f"{Path(a_path).stem}|{Path(b_path).stem}"] = files, note
+        else:
+            rest.append((a_path, b_path))
+    if rest:
+        more, said = _film(rest, n, out, model, smooth_max=smooth_max, trusted=trusted)
+        done.update(more)
+        report.update(said)
+    (out / "tween-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    return done
+
+
+def _film(pairs: list, n: int, out: Path, model: str | None = None, *, smooth_max: float = SMOOTH_MAX, trusted: tuple = ()) -> tuple:
     import numpy as np
     import torch
     from PIL import Image
-    out.mkdir(parents=True, exist_ok=True)
     net = torch.jit.load(str(model or model_path()), map_location="cpu").eval()
 
     def load(path):
@@ -134,7 +174,7 @@ def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_m
         return torch.from_numpy(np.asarray(image, dtype=np.float32) / 255).permute(2, 0, 1)[None]
 
     done, report = {}, {}
-    for a_path, b_path in zip(frames, frames[1:]):
+    for a_path, b_path in pairs:
         pair, gap, face = f"{Path(a_path).stem}|{Path(b_path).stem}", jump(a_path, b_path), face_jump(a_path, b_path)
         a, b = load(a_path), load(b_path)
         box = badla_hissa(a_path, b_path)
@@ -158,8 +198,7 @@ def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_m
                 image.save(target, "WEBP", quality=74)
                 files.append(str(target))
         done[f"{a_path}|{b_path}"] = files
-    (out / "tween-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-    return done
+    return done, report
 
 
 def checked(made: dict, *, base: Path | None = None, smooth_max: float = SMOOTH_MAX, trusted: tuple = ()) -> tuple:
@@ -175,6 +214,9 @@ def checked(made: dict, *, base: Path | None = None, smooth_max: float = SMOOTH_
     for key, files in made.items():
         a_path, b_path = (Path(x) if Path(x).is_absolute() else root / x for x in key.split("|"))
         pair = f"{a_path.stem}|{b_path.stem}"
+        if is_khud(files):                       # measured as they were made, by how the two lie on each other (bie/brain/beech.py); the jump is FILM's own measure
+            kept[key], report[pair] = list(files), {"jump": None, "face": None, "how": "khud"}
+            continue
         gap, face = jump(a_path, b_path), face_jump(a_path, b_path)
         far = far_apart(gap, face, smooth_max=smooth_max) and pair not in trusted
         kept[key] = [] if far else list(files)
@@ -187,8 +229,18 @@ if __name__ == "__main__":
     trusted = tuple(args[args.index("--trust") + 1].split(",")) if "--trust" in args else ()
     if "--trust" in args:
         del args[args.index("--trust"):args.index("--trust") + 2]
-    if args and args[0] == "--check":           # python tools/film_tween.py --check MADE.json BASE_DIR [--trust a|b,...]
+    known = None
+    if "--maps" in args:                         # the map's own places, in both states of a picture (bie/brain/beech.py)
+        known = json.loads(Path(args[args.index("--maps") + 1]).read_text(encoding="utf-8"))
+        del args[args.index("--maps"):args.index("--maps") + 2]
+    if args and args[0] == "--phool":           # python tools/film_tween.py --phool OUT_DIR FULL EMPTY [--maps maps.json]
+        print(json.dumps(phool(args[2], args[3], Path(args[1]), known)))
+    elif args and args[0] == "--ho-sakta":      # python tools/film_tween.py --ho-sakta FIRST SECOND: whether the thing can go from the one to the other (bie/brain/beech.py)
+        sys.path[:0] = [str(Path(__file__).resolve().parents[1])]
+        from bie.brain import beech
+        print(json.dumps(beech.ho_sakta(args[1], args[2])))
+    elif args and args[0] == "--check":           # python tools/film_tween.py --check MADE.json BASE_DIR [--trust a|b,...]
         kept, report = checked(json.loads(Path(args[1]).read_text(encoding="utf-8")), base=Path(args[2]), trusted=trusted)
         print(json.dumps({"kept": kept, "report": report}))
     else:
-        print(json.dumps(tween(args[2:], int(args[1]), Path(args[0]), trusted=trusted)))
+        print(json.dumps(tween(args[2:], int(args[1]), Path(args[0]), trusted=trusted, maps=known)))

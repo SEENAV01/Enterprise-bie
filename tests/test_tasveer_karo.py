@@ -357,6 +357,7 @@ class ShownAnew(unittest.TestCase):
         chhaya = {"lines": [*self.chhaya["lines"][:3], {"n": 4, "duniya": "Patti"}]}
         got = sudhaar.purani_lines(karo, chhaya, [3])
         self.assertEqual((sorted(got["lines"]), got["jagah"]), (["2"], self.FORM["jagah"]))
+        self.assertEqual(sudhaar.purani_lines(karo, chhaya, [2])["jagah"], {"Khet": {}})             # the place that only that line had named goes with it
 
 
 
@@ -365,6 +366,7 @@ class WhatStandsInTheWay(unittest.TestCase):
     def test_words_stand_over_what_stands_there_and_an_arrow_ends_before_it(self):
         s = {"dher": [{"what": "glucose", "size": 1.5, "kitne": 1, "spots": [[86, 34]]}, {"what": "drop", "size": 1.1, "kitne": 3, "spots": [[20, 20]]}]}
         self.assertGreater(tk.dher_ki_unchai(s, [86, 34]), 6)
+        self.assertAlmostEqual(tk.dher_ki_unchai(s, [86, 40]), tk.dher_ki_unchai(s, [86, 34]) + 6)        # its place lies lower than it could stand
         self.assertEqual((tk.dher_ki_unchai(s, [20, 20]), tk.dher_ki_unchai(s, [50, 50])), (0.0, 0.0))
         self.assertTrue(7 < tk.dher_ki_bagal(s, [86, 34]) < 9)
         self.assertEqual(tk.dher_ki_bagal(s, [20, 20]), 0.0)

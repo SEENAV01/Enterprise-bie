@@ -150,8 +150,9 @@ class OnThePicture(unittest.TestCase):
 class WhatIsWrittenAnew(unittest.TestCase):
     def test_only_what_was_not_understood_and_no_maker_has_shown_as_well(self):
         dekha = {"lines": [{"n": 1, "haal": "sahi"}, {"n": 2, "haal": "ulta"}, {"n": 3, "haal": "adhoora"}, {"n": 4, "haal": "ulta"}]}
-        self.assertEqual(sudhaar.na_samjhi(dekha, {"sudhaar": {"likhi": [3, 4], "wapas": [4]}}), [2, 4])
-        self.assertEqual(sudhaar.na_samjhi({}, {}), [])
+        self.assertEqual(sudhaar.na_samjhi(dekha), [2, 3, 4])                     # also what the maker had shown anew
+        self.assertEqual((sudhaar.na_samjhi(dekha, {"na_samjhe": [4, 1]}), sudhaar.na_samjhi(dekha, {})), ([1, 4], [2, 3, 4]))
+        self.assertEqual(sudhaar.na_samjhi({}), [])
         karo = {"lines": {str(n): [{"camera": "poora"}] for n in range(1, 5)}, "duniya": {}}
         rows = {"lines": [{"n": n, "duniya": JAAR} for n in range(1, 5)]}
         self.assertEqual(sorted(sudhaar.purani_lines(karo, rows, [2, 4])["lines"]), ["1", "3"])

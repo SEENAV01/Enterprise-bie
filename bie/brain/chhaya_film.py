@@ -28,7 +28,7 @@ import copy
 import math
 import re
 
-from . import bole_ginti, bole_naam, film_frame, kriya_kosh, samay, soch_badal, studio_film, tasveer_karo, vastu
+from . import bole_ginti, bole_naam, film_frame, hote_hue, kriya_kosh, samay, soch_badal, studio_film, tasveer_karo, vastu
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -552,7 +552,7 @@ HAR_UNIT = {"m": "metre", "s": "second", "km": "kilometre", "cm": "centimetre", 
 
 def karo_verb(e: dict) -> str:
     """The one verb of an entry of the fixed form; "" when it has none, or more than one. "likho" beside an arrow or a measure is its words, and no verb (the arrow with its words was refused for two verbs until 1 January 2027)."""
-    verbs = [v for v in e if v in KARO_VERBS or v in tasveer_karo.KRIYA] if isinstance(e, dict) else []
+    verbs = [v for v in e if v in KARO_VERBS or v in tasveer_karo.KRIYA or v in hote_hue.KRIYA] if isinstance(e, dict) else []
     return verbs[0] if len(verbs) == 1 else next((v for v in verbs if v in ("teer", "naap")), "") if set(verbs) in ({"teer", "likho"}, {"naap", "likho"}) else ""
 
 
@@ -1255,6 +1255,7 @@ class Writer:
         self.dher_khade: dict = {}         # the things that stand in numbers in a world till a line changes them (``tasveer_karo``)
         self.lau_khadi: dict = {}          # how well each flame of a world burns since the last line that spoke of it (``tasveer_karo.lau_khadi``)
         self.kone_khade: dict = {}         # how full each gauge in a corner stood last, by world (``tasveer_karo.kone_mein``)
+        self.phool: dict = {}              # {line: [the state from which the thing came to be full, the word on which it is pressed from inside]} (``hote_hue``)
         self.haalat: dict = {}             # {line: [the drawn state its picture goes to, the word]} (``tasveer_karo``)
         self.poochha: list = []            # the "?" that stand on things till their question is answered: [(line, its id)]
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
@@ -2110,8 +2111,21 @@ class Writer:
                     upar = max(7, round(upar + 4, 1)) if upar else 7      # over what stands there, and not on it
                     if str(what) == "?" and (side := tasveer_karo.dher_ki_bagal(s, where)):      # by its side: a question's own card lies over the top of the picture (11.10.4 b, line 13)
                         where, upar = [where[0] - side if where[0] > 50 else where[0] + side, where[1]], 0
-                    s["sketch"].append(sk(sid, "text", [[round(min(max(where[0], 3 + half), 97 - half), 1), _clip(where[1] - upar if where[1] >= 8 + upar else where[1] + upar + 2, 8, BAND_TOP)]], "ink", on,
+                    high = where[1] - upar if where[1] >= 8 + upar else where[1] + upar + 2
+                    iska = [where[0], high]
+                    came = [m["points"][-1] for m in s["moves"] if m.get("stay") and math.hypot(m["points"][-1][0] - where[0], (m["points"][-1][1] - where[1]) * .5625) < 14] if str(what) != "?" else []
+                    if came and tasveer_karo.kisi_aur_par(world, e.get("par"), [where[0], high]):      # the word for what has come there is not laid on the thing above it, which it would seem to name (11.10.4 b, line 3: "raw material" stood on the protein)
+                        low, left, right = max(q[1] for q in came) + 11, min(q[0] for q in came) - 5 - half, max(q[0] for q in came) + 5 + half
+                        sides = [[left, came[0][1] + 2.7], [right, came[0][1] + 2.7]]
+                        from_right = sum(m["points"][0][0] - m["points"][-1][0] for m in s["moves"] if m["points"][-1] in came) > 0
+                        for x, y in ([where[0], low], *(sides if from_right else sides[::-1])):      # not on the road by which it comes
+                            if 3 + half <= x <= 97 - half and y <= BAND_TOP and not any(tasveer_karo.kisi_aur_par(world, e.get("par"), [x + d, y]) for d in (-.8 * half, 0, .8 * half)) and all(abs(q["points"][0][0] - x) > 4 or abs(q["points"][0][1] - y) > 5 for q in s["sketch"] if q.get("kind") == "text" and q["id"] not in {u["id"] for u in s["unsketch"]}):
+                                where, high = [x, where[1]], y
+                                break
+                    s["sketch"].append(sk(sid, "text", [[round(min(max(where[0], 3 + half), 97 - half), 1), _clip(high, 8, BAND_TOP)]], "ink", on,
                                           str(what)))
+                    if iska != [where[0], high]:
+                        s["sketch"][-1]["iska"] = iska       # whose word it is, for the line on which that goes (``tasveer_karo.saath_jaaye``)
                 elif spoken(text, str(what)):
                     s["pins"].append({"label": str(what), "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
                 else:
@@ -7126,6 +7140,7 @@ def keep_words_off_labels(shot: dict) -> list:
         texts = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("points")]
         things += [m["points"][-1] for m in s.get("moves") or [] if m.get("points")]
         things += [r["at"] for r in s.get("reacts") or [] if r.get("at")]
+        things += [q for d in s.get("dher") or [] for q in d.get("spots") or []]
         things += [a["points"][-1] for a in s.get("sketch") or [] if a.get("kind") == "arrow" and a.get("points")]
         marks = [(float(p[0]) - 2.5, float(p[1]) - 2.5, float(p[0]) + 2.5, float(p[1]) + 2.5) for p in things]
         done = set()
@@ -7304,7 +7319,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     if w.molecules:                                # the chhaya's own molecules, drawn from their smiles (any chapter)
         film["molecules"] = w.molecules
     used = {str(x.get("what")) for shot in shots for s in shot.get("sentences") or []
-            for x in (s.get("moves") or []) + (s.get("dher") or []) + (s.get("raftaar") or []) + [y for r in s.get("reacts") or []
+            for x in (s.get("moves") or []) + (s.get("dher") or []) + (s.get("raftaar") or []) + [dict(what=q) for h in s.get("hote") or [] for q in hote_hue.cheezein(h)] + [y for r in s.get("reacts") or []
                                                for y in (r.get("inputs") or []) + (r.get("outputs") or [])]}
     said = {k: v for k, v in w.said.items() if k in used}
     if said:                                       # the names the player's timing and the checks know a thing by
@@ -7314,7 +7329,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     fixed = theek(film)
     return film, {"gaps": w.gaps, **({"socho": asked} if asked else {}), "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
                   "jagah": settled, **({"fixed": fixed} if fixed else {}),
-                  **({"karo": sorted(w.karo_lines)} if w.karo_lines else {}), **({"haalat": w.haalat} if w.haalat else {})}
+                  **({"karo": sorted(w.karo_lines)} if w.karo_lines else {}), **({"haalat": w.haalat} if w.haalat else {}), **({"phool": w.phool} if w.phool else {})}
 
 
 def unsketch_drawn(shots: list, dropped: set) -> None:

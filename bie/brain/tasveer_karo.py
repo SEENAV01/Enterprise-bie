@@ -34,7 +34,7 @@ KRIYA = {
                "end (both 0 to 1)}. A gauge that is painted cannot move; this one does",
     "sau": "a hundred parts of a thing, in a corner of the screen, and some of them: {\"sau\": thing, \"kitne\": how many of the hundred are lit, \"gaye\": how many of them are gone (0 to 100)}. For percent, and for \"one part in a hundred\"",
 }
-SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam", "kitni", "khane"}      # what may stand beside them
+SAATH = {"se", "kitne", "phir", "chaal", "pehle", "aaye", "jaaye", "chamak", "ban", "disha", "zor", "mota", "kata", "kaata", "roop", "gaye", "raah", "kona", "rang", "phoote", "naam", "kitni", "khane", "yahin", "faile"}      # what may stand beside them
 PHIR = {"rahe": "", "laute": "rok", "atke": "atak", "ghul": "ghul"}             # what becomes of it there → the way the player has it go (studio_player ``manner``)
 CHAAL = {"ruka": 0.0, "dheema": 0.6, "tez": 2.4}
 SABSE = 12                                      # so many of one thing in a place, at the most: an eye still sees how many they are
@@ -165,7 +165,7 @@ def ghera_gol(world: dict, naam) -> tuple:
 def dher_ki_unchai(s: dict, at) -> float:
     """How far up from this place what this line has standing there reaches, in percent of the frame's height; 0.0 for none, or for what has no size of its own."""
     from . import chhaya_film
-    tall = [chhaya_film.body(d["what"])[1] * float(d.get("size") or 1) / 2 / .5625 for d in s.get("dher") or [] if d.get("kitne") and any(abs(q[0] - at[0]) < 1.5 and abs(q[1] - at[1]) < 1.5 for q in d.get("spots") or [])]
+    tall = [chhaya_film.body(d["what"])[1] * float(d.get("size") or 1) / 2 / .5625 + at[1] - q[1] for d in s.get("dher") or [] if d.get("kitne") for q in d.get("spots") or [] if abs(q[0] - at[0]) < 1.5 and -1.5 < at[1] - q[1] < 9]      # (a place low on the picture has its things a little higher)
     return max(tall, default=0.0)
 
 
@@ -393,7 +393,10 @@ def shabd_par(film: dict, flips: dict, rows: list) -> dict:
 def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, sid: str, on: str) -> bool:
     """One entry of the form on a painted picture put into the line ``s``; False: it is one of the form's older words, which ``by_karo`` shows itself."""
     from . import chhaya_film as cf
+    from . import hote_hue
     world = dict(world, naap=str((w.duniya.get(cf.norm(row.get("duniya"))) or {}).get("scale") or ""))
+    if verb in hote_hue.KRIYA:                                           # what goes on before the eye (bie/brain/hote_hue.py)
+        return hote_hue.dikhao(w, s, row, world, text, e, verb, sid, on)
     if verb == "chale":
         flows = e.get("se") and kya(e["chale"], w.vastu, world)[0] in BAHTE      # air and water go as air and water, and no cut piece of the painted ones slides over the picture
         if cf.part_of(world, e["chale"]) and not flows or not (e.get("se") or e.get("kitne") or e.get("phir") or e.get("chaal")):
@@ -428,6 +431,13 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         size = 1.6 if max(kitne, pehle) <= 6 else 1.3
         size = {"drop": 1.1, "hawa": 1.3, "bhaap": 1.3}.get(what, size)
         spots, size = baitho(world, e["par"], at, max(kitne, pehle), what, cf.fit_size(what, size))
+        if e.get("faile"):                                               # all over the place, and not in a heap in its middle: what the thing is full of
+            spots = _faila(world, e["par"], spots, what, size, [q for d in s.get("dher") or [] if d["id"].split("|")[-1] == cf.norm(e["par"]) for q in d["spots"]])
+        others = [q for d in s.get("dher") or [] if d["id"].split("|")[-1] == cf.norm(e["par"]) for q in d["spots"]]
+        if others and not e.get("faile"):                                                       # two kinds in one place stand among each other, and not on each other (what is dissolved in the water)
+            more, size = baitho(world, e["par"], at, 2 * len(others) + 2 * max(kitne, pehle), what, size)
+            free = [q for q in more if all(math.hypot(q[0] - z[0], (q[1] - z[1]) * .5625) > 3.4 for z in others)]
+            spots = free[:max(kitne, pehle)] if len(free) >= max(kitne, pehle) else spots
         row_ = {"id": f"{cf.norm(e['ginti'])}|{cf.norm(e['par'])}", "what": what, "colour": rang, "spots": spots, "pehle": pehle, "kitne": kitne, "size": size,
                 "chaal": [CHAAL[speed[0]], CHAAL[speed[1]]], "on": on, **({"chamak": 1} if e.get("chamak") else {}), **({"phoote": 1} if e.get("phoote") and 0 < pehle < kitne else {})}
         for k in ("aaye", "jaaye"):
@@ -452,11 +462,14 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
                 r["at"] = move(r["at"])
                 r["inputs"] = [dict(i, came="", **{"from": move(i["from"])}) for i in r["inputs"]]      # (its maker says from where it comes, where it matters)
                 r["outputs"] = [dict(o, to=move(o["to"]), **({} if e.get("rahe") else {"till": 0})) for o in r["outputs"]]
+                _andar_se(s, world, text, e, r, on)
         return True
     if verb == "haalat":
         w.haalat.setdefault(int(row.get("n") or 0), []).append([naam_haalat(e["haalat"]), on, *([1] if e.get("jhat") else [])])
         return True
     if verb == "dabaav":
+        if e.get("phool"):                                               # the wall itself goes out under the push and comes back (``beech.phoolo``), and the arrows with it
+            w.phool[int(row.get("n") or 0)] = [str(e["phool"]), on]
         poly, zor = ghera_ka(world, e["dabaav"]), max(1, min(3, int(e.get("zor") or 2)))
         if len(poly) >= 3:
             c = [sum(q[0] for q in poly) / len(poly), sum(q[1] for q in poly) / len(poly)]
@@ -468,6 +481,9 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
                     continue
                 ends = [far * (.9 - .17 * zor), far * .95] if e.get("disha", "bahar") == "bahar" else [far * (1.06 + .17 * zor), far * 1.05]
                 s["sketch"].append({**cf.sk(f"{sid}~{k}", "arrow", [[cf._clip(c[0] + r * d[0], 2, 98), cf._clip(c[1] + r * d[1], 2, cf.BAND_TOP)] for r in ends], "red", on), "mota": zor})
+                if e.get("hate"):                                        # the push is there at first and goes on its word
+                    s["sketch"][-1]["on"] = ""
+                    s["unsketch"].append({"id": f"{sid}~{k}", "how": "fade", "on": cf.on_word(text, e["hate"]) or on})
         return True
     if verb == "bole":
         at = kahan(world, e.get("par"))
@@ -508,6 +524,31 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
         s["sketch"].append({**cf.sk(sid, "area", poly, "gold", on), **({"khane": 1} if e.get("khane") else {})})      # "khane": its surface is laid out in little squares, one after the other: so much room it takes
         return True
     return False
+
+
+def _andar_se(s: dict, world: dict, text: str, e: dict, r: dict, on: str) -> None:
+    """What goes into a change comes from where the form says ("se"), or is what this line has just brought there ("yahin"): the change waits for it. Two waters came up from the lumen and two others, out of nowhere, were split at the same moment (11.10.4 b, lines 2 and 3)."""
+    from . import chhaya_film as cf
+    a = kahan(world, e.get("se")) if e.get("se") else []
+    if a:
+        mid = (len(r["inputs"]) - 1) / 2
+        r["inputs"] = [dict(i, **{"from": [cf._clip(a[0] + 7 * (k - mid), 6, 94), cf._clip(a[1], 8, cf.BAND_TOP - 4)]}) for k, i in enumerate(r["inputs"])]
+        r["on"] = on
+        side = lambda x: x - r["at"][0]
+        if r["outputs"] and abs(side(a[0])) > 8 and all(side(a[0]) * side(o["to"][0]) > 0 for o in r["outputs"]):      # what comes out goes to the side from which nothing came: the pieces of the water fell on the word that stood by the water
+            r["outputs"] = [dict(o, to=[cf._clip(r["at"][0] - side(o["to"][0]), 6, 94), o["to"][1]]) for o in r["outputs"]]
+    b = kahan(world, e.get("yahin")) if e.get("yahin") else []
+    came = [m for m in s["moves"] if b and m.get("stay") and math.hypot(m["points"][-1][0] - b[0], (m["points"][-1][1] - b[1]) * .5625) < 16]
+    if came:
+        there = []
+        for i in r["inputs"]:
+            m = next((m for m in came if m["what"] == i["what"] and not any(m is x for x in there)), None)
+            there += [m] if m else []
+            i.update({"from": list(m["points"][-1]), "held": True} if m else {})
+        for m in there:
+            m.update(ms=min(int(m["ms"]), 1300), pahunche=1)
+        start = [st for m in there if (st := cf.studio_film.said_on(m.get("on") or "", text, cf.seconds(text))) is not None]
+        r.update(on=on, baad=round(max(start or [0]) + 1.3 + max([float(m.get("der") or 0) for m in there] or [0]) + .25, 2))
 
 
 def _chale(s: dict, world: dict, text: str, e: dict, sid: str, on: str, kosh: dict, aur=()) -> bool:
@@ -599,7 +640,7 @@ def saath_jaaye(shots: list) -> None:
             for x in s.get("sketch") or []:
                 if x.get("kind") != "text" or not str(x.get("id") or "").startswith("karo") or any(u.get("id") == x["id"] for u in s.get("unsketch") or []):
                     continue
-                at = x["points"][0]
+                at = x.pop("iska", None) or x["points"][0]
                 hain = lambda r: any(d.get("kitne") and any(wahan(q, at) for q in d.get("spots") or []) for d in r.get("dher") or []) or any(m.get("stay") and m.get("points") and wahan(m["points"][-1], at) for m in r.get("moves") or [])
                 rahenge = lambda r: any(m.get("stay") and "till" not in m and m.get("points") and wahan(m["points"][-1], at) for m in r.get("moves") or [])
                 if not hain(s) or rahenge(s):
@@ -612,6 +653,9 @@ def saath_jaaye(shots: list) -> None:
                         break
                     if rahenge(r):
                         break
+        for s in rows:
+            for x in s.get("sketch") or []:
+                x.pop("iska", None)
 
 
 def rang_ka(naam) -> str:
@@ -672,6 +716,12 @@ def kone(shots: list) -> None:
             shot["kona"] = list(have.values())
 
 
+def kisi_aur_par(world: dict, naam, q: list) -> str:
+    """The thing of the map, small enough to be one and not ``naam``, in whose outline the point lies; "" when none."""
+    from . import chhaya_film as cf
+    return next((str(n) for n, a in (world.get("areas") or {}).items() if cf.norm(n) != cf.norm(naam) and float(a.get("share") or 0) < 30 and len(a.get("poly") or []) >= 3 and cf.in_poly(a["poly"], q)), "")
+
+
 def baitho(world: dict, naam, at: list, n: int, what: str, size: float) -> tuple:
     """(where n of a thing stand in a place, each to be told from the next; the size they are drawn at): inside its outline, drawn smaller when they would not find room there, or in rows round its point."""
     for k in (1.0, .85, .72):
@@ -700,6 +750,19 @@ def _andar(world: dict, naam, at: list, n: int, what: str, size: float) -> list:
         if len(inside) >= n:                                             # those nearest to the place's own point, the first ones in the middle: these stay when the others go
             return sorted(inside, key=lambda q: math.hypot(q[0] - at[0], (q[1] - at[1]) * .5625))[:n]
     return []
+
+
+def _faila(world: dict, naam, spots: list, what: str, size: float, others: list) -> list:
+    """As many spots, spread over the whole of the place, each as far as can be from the others and from what stands there already; as they were when the place has no outline."""
+    every = _andar(world, naam, spots[0], 1, what, size) and [q for n in range(60, 3, -4) if (q := _andar(world, naam, spots[0], n, what, size))]
+    every, out = every[0] if every else [], []
+    far = lambda p, q: math.hypot(p[0] - q[0], (p[1] - q[1]) * .5625)
+    if len(every) < len(spots) + len(others):
+        return spots
+    for _ in spots:
+        q = max(every, key=lambda p: min([far(p, z) for z in [*out, *others]], default=-far(p, spots[0])))
+        out.append(q)
+    return out
 
 
 def _kataar(at: list, n: int, what: str, size: float) -> list:

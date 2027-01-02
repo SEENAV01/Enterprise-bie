@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame, goli, kriya_kosh, saath_padho, samay
+from . import bole_naam, film_frame, goli, hote_hue, kriya_kosh, saath_padho, samay
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -1402,6 +1402,9 @@ def _road_of(move: dict, pins: list) -> list:
     return stops
 
 
+SAB_JAGAH = {"H2O", "CO2", "O2", "N2", "H+", "Pi"}     # what is everywhere: that one reaction gave off some of it is not where another one got it
+
+
 def came_from(shots: list, *, fill: bool = True) -> list:
     """Rule E4 (Navin, 29 November 2026): before a joining, an inset shows where each input came from, as a very short
     road where possible, else a line. What the shot itself showed is used first (another shot's picture is another
@@ -1430,7 +1433,10 @@ def came_from(shots: list, *, fill: bool = True) -> list:
                     road = [str(r).strip() for r in x.get("road") or [] if str(r).strip()]
                     if x.get("what") not in KIT["molecules"] or str(x.get("came") or "").strip() or len(road) >= 2 or x.get("breaks"):
                         continue                    # ``breaks``: one of several things that break on this line; nothing joins it
-                    found = next((h for h in reversed(history) if h[0] == x.get("what")), None)
+                    mine = [h for h in history if h[0] == x.get("what")]
+                    found = next((h for h in reversed(mine) if not (h[3:] and x.get("what") in SAB_JAGAH)), None)
+                    if mine and not found:      # (11.10.4 b, line 39: "H₂O: Glucose + O₂ › H₂O" stood over the making of sugar, as if its water came out of respiration)
+                        continue
                     if not found:
                         missing.append(f"{sid} sentence {k}: {x.get('what')}")
                     elif fill:
@@ -1445,11 +1451,11 @@ def came_from(shots: list, *, fill: bool = True) -> list:
                 made = " + ".join(_tag(x.get("what")) for x in react.get("inputs") or [])
                 for o in react.get("outputs") or []:
                     if made:
-                        history.append((o.get("what"), "", [made, _tag(o.get("what"))]))
+                        history.append((o.get("what"), "", [made, _tag(o.get("what"))], True))
             for change in t.get("badle") or []:     # one molecule became another on the screen, atom by atom
                 a, b = change.get("a") or {}, change.get("b") or {}
                 if a.get("what") and b.get("what"):
-                    history.append((b.get("what"), "", [_tag(a.get("what")), _tag(b.get("what"))]))
+                    history.append((b.get("what"), "", [_tag(a.get("what")), _tag(b.get("what"))], True))
             for cycle in t.get("cycles") or []:
                 name = str(cycle.get("label") or "").strip()
                 for station in cycle.get("stations") or []:
@@ -1633,7 +1639,7 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     """Something on the screen moves or changes on this line: a move, an act other than a glow, an effect, a reaction, a
     joining, a growing, a cycle, a step picture other than the one already shown, a 3D clip of the shot, or a word that
     flies, splits or joins."""
-    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo", "jeev", "raftaar")) or any(d.get("pehle") != d.get("kitni") for d in sentence.get("lau") or []) or any(d.get("pehle") != d.get("kitne") or any(d.get("chaal") or []) for d in sentence.get("dher") or []):
+    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo", "jeev", "raftaar", "hote")) or any(d.get("pehle") != d.get("kitni") for d in sentence.get("lau") or []) or any(d.get("pehle") != d.get("kitne") or any(d.get("chaal") or []) for d in sentence.get("dher") or []):
         return True
     if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
         return True
@@ -1684,7 +1690,7 @@ def still_line_problems(film: dict) -> list:
             drawn = [w for w in sentence.get("words") or [] if w.get("do") != "gone"] + list(sentence.get("sketch") or [])
             board = sentence.get("board") or {}
             new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
-                   or bool(sentence.get("badlo") or sentence.get("dher") or sentence.get("jeev") or sentence.get("lau") or sentence.get("raftaar"))          # a thing of code changes (job ph20-a: two lines called still)
+                   or bool(sentence.get("badlo") or sentence.get("dher") or sentence.get("jeev") or sentence.get("lau") or sentence.get("raftaar") or sentence.get("hote"))          # a thing of code changes (job ph20-a: two lines called still)
                    or bool(drawn) or bool(board.get("add") or board.get("lit"))
                    or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
             if k > 1 and not new:
@@ -3005,7 +3011,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev", "lau", "raftaar"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo", "ungli", "dher", "jeev", "lau", "raftaar", "hote"):   # jeev: a living thing that moves as in life; dher: so many of a thing in a place; badlo: a thing's card changes;
                 #                                                                       ungli: what stands there lights as it is said
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
@@ -3240,6 +3246,11 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
     after = 0                                     # a chain's second meeting comes after its first one's product word
     for r in reacts:
         r = dict(r)
+        on, late = str(r.pop("on", "") or ""), float(r.pop("baad", 0) or 0)
+        if on:                                    # the form gives its own word, and how long what goes in takes to be there (bie/brain/tasveer_karo.py)
+            r["delay"] = round(max(0.1, min(max(said_on(on, roman, seconds) or 0.0, late), seconds - 0.6 * float(r.get("ms") or 4000) / 1000)), 2)
+            out.append(r)
+            continue
         names = lambda xs: [_plain(str((KIT["molecules"].get(str(x.get("what"))) or {}).get("name") or x.get("what")
                                        or "")).lower() for x in xs]
         ins = [low.rfind(n) for n in names(r.get("inputs") or []) if n and low.rfind(n) >= 0]
@@ -3456,6 +3467,8 @@ def busy_times(t: dict, dur: float) -> list:
     for d in (t.get("dher") or []) + (t.get("lau") or []) + (t.get("raftaar") or []):  # what is counted comes or goes, a flame goes out
         if d.get("pehle") != d.get("kitne", d.get("kitni")):
             out.append((float(d.get("at") or 0.3), float(d.get("at") or 0.3) + 1.8))
+    for h in t.get("hote") or []:                            # what goes on before the eye goes on as long as the line (bie/brain/hote_hue.py)
+        out.append((0.0, dur) if h.get("kya") != "bhaap" or h.get("kitne") else (0.0, float(h.get("at") or 0.3) + 2.0))
     for r in t.get("reacts") or []:
         out.append((float(r.get("delay") or 0.3), float(r.get("delay") or 0.3) + 2.6))
     for x in (t.get("grows") or []) + (t.get("fuses") or []) + (t.get("bhaav") or []) + (t.get("cycles") or []):
@@ -4384,6 +4397,9 @@ def held(moves: list, seconds: float) -> list:
         move = dict(move)
         count = max(1, min(12, int(move.get("count") or 1)))
         ms = max(800.0, float(move.get("ms") or 2400))
+        if move.pop("pahunche", None):             # it has to be there for what comes next on its line (bie/brain/tasveer_karo.py)
+            out.append(move)
+            continue
         if not move.get("loop") and ms * (1 + 0.85 * (count - 1) / count) < 0.6 * seconds * 1000:
             if count == 1 and (str(move.get("to") or "").strip() or move.get("stay")) and move.get("what") not in KEEPS_COMING \
                     and not move.get("by") and _path_length(move.get("points")) > 4:
@@ -4475,7 +4491,7 @@ def kit_for(shots: list) -> dict:
     used = set()
     for shot in shots:
         for sentence in shot.get("sentences") or []:
-            used.update(m.get("what") for m in [*(sentence.get("moves") or []), *(sentence.get("dher") or []), *(sentence.get("raftaar") or [])])
+            used.update(m.get("what") for m in [*(sentence.get("moves") or []), *(sentence.get("dher") or []), *(sentence.get("raftaar") or []), *[dict(what=q) for h in sentence.get("hote") or [] for q in hote_hue.cheezein(h)]])
             for react in sentence.get("reacts") or []:
                 used.update(x.get("what") for x in (react.get("inputs") or []) + (react.get("outputs") or []))
             for cycle in sentence.get("cycles") or []:

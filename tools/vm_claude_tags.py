@@ -727,7 +727,8 @@ def tasveer_kaam(work: Path, out: Path, course: str, before: str = "", *, client
 
 def _haalat_naam(picture: dict) -> list:
     from bie.brain import chitra_haalat
-    return [chitra_haalat.naam(picture["id"], k) for k, h in enumerate(picture.get("haalat") or [], 1) if h.get("hai")]
+    have = [k for k, h in enumerate(picture.get("haalat") or [], 1) if h.get("hai")]
+    return [*(chitra_haalat.naam(picture["id"], k) for k in have), *(chitra_haalat.raah_naam(picture["id"], a, b) for a, b in (chitra_haalat.raahen(picture.get("kab") or {}, have) if have else []))]      # and those half-way between two of them
 
 
 def _khel_naam(source: Path) -> list:

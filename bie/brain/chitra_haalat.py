@@ -26,6 +26,9 @@ world needs and where. Open no other file.
   a thing that goes slowly and in stages has one between.
 - "hai": what is different from the first picture, for the image model: English, 8 to 45 words, the thing by what it looks like, its shape, size and where it lies now. Only what changes; everything else stays as it is. The change must be seen at a glance on
   a small screen: a shut pore has no slit left at all; a drooping leaf hangs straight down. No words, signs, arrows, molecules or drops: these are BIE's own.
+- A line that tells how a thing came to be so ("its leaves go limp and hang down") needs the state before it too, though no line shows the thing standing in it: the leaves firm. What is drooped from the first cannot be seen to droop.
+- What does it is at work too. When something in the picture brings the change about (a pump's handle, a lever, a hand, a flame under a pot), it stands otherwise in each state, and "hai" says how: the handle pulled right up while the tyre is flat, pressed
+  down when it is full. "baar" beside "hai": how many times it works until the change is done (a pump three, a switch one; leave it out where nothing in the picture does it).
 - "kab": for each film the lines on which the state is another than on the line before it in that world: {{"<film>": {{"<line>": ["<state>"]}}}}. One state: it stands so from that line's beginning. Two: it goes from the first to the second on that line's own
   word. A film's first line in the world stands in the first state when nothing is said. Read every line: on a line that says "the pore is shut, so CO₂ turns back" the shut state stands, though nothing shuts there. After what was only supposed or compared,
   say where it goes back.
@@ -107,7 +110,7 @@ def parkho(got, want: dict) -> tuple:
         if here:
             bad += [f"{world}: {b}" for b in here]
             continue
-        out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
+        out[world] = {"haalat": [{"naam": str(x["naam"]).strip()[:40], **({"hai": " ".join(str(x["hai"]).split())} if i else {}), **({"ruka": 1} if x.get("ruka") in (1, True, "1") else {}), **({"baar": min(5, int(x["baar"]))} if i and str(x.get("baar") or "").isdigit() and int(x["baar"]) > 1 else {})} for i, x in enumerate(states)], "kab": {f: dict(sorted(by.items())) for f, by in kab.items()}}
     bad += [f"{w}: nothing is said of it" for w in want if w not in out and not any(b.startswith(f"{w}: ") for b in bad)]
     return out, bad
 
@@ -133,6 +136,52 @@ def _lagta(row: dict, hai: str, hukm: str) -> bool:
 def na_bane(hai: str, hukm: str = "") -> str:
     """Why a state cannot be drawn truly as an edit of its picture ("chhodo" in ``haalat_sach.json``), or "". A cell shrunk among neighbours that stay as they are was drawn twice with an empty gap round it."""
     return next((row["chhodo"] for row in sach() if row.get("chhodo") and hai and _lagta(row, hai, hukm)), "")
+
+
+def baar(state: dict, hukm: str = "") -> int:
+    """How many times what does it works until the change to or from this state is done: the writer's own word, else what is known of such a thing ("baar" in ``haalat_sach.json``); 1 when it goes in one."""
+    return int(state.get("baar") or max([int(r["baar"]) for r in sach() if r.get("baar") and state.get("hai") and (r["sach"] in state["hai"] or _lagta(r, state["hai"], hukm))], default=1))
+
+
+# ---- the picture half-way ------------------------------------------------------------------------------------------------------
+RAAH = ("The attached picture a little later, on its way to this: {hai} It has gone half of that way and no further. Every part is the very same one as in the attached picture, grows or is fixed at the same place and has the same size, and stands half-way between how it stands "
+        "there and how it will stand then: what will hang straight down hangs halfway down. No part is added, lost or exchanged for another. Everything else, every other object, its place and its size, the framing, the light and the colours, is exactly as in the attached "
+        "picture. No text, letters, arrows or signs.")
+
+
+def raah_naam(pid: str, a: int, b: int) -> str:
+    return f"{pid}-{a}b{b}"
+
+
+def raahen(kab: dict, hain) -> list:
+    """The pairs of states that lie beside each other, each in the way in which the films let it go first ([1, 2] when none says): the half-way picture is drawn from the one in which it begins."""
+    have, ways = sorted({1, *(int(k) for k in hain)}), [way for by in (kab or {}).values() for way in by.values() if len(way) > 1]
+    out = []
+    for a, b in zip(have, have[1:]):
+        back = next((way[0] > way[-1] for way in ways if min(way) <= a and max(way) >= b), False)
+        out.append((b, a) if back else (a, b))
+    return out
+
+
+def raah_hukm(p: dict, a: int, b: int) -> str:
+    """The order of the picture half-way from state ``a`` to ``b``; the first state is told by the picture's own order."""
+    to = (p.get("haalat") or [])[b - 1]
+    return RAAH.format(hai=str(to.get("hai") or f"{to.get('naam')}, as it was ordered at first: {p.get('prompt')}").strip())
+
+
+def raah_se(flips: dict, maps: dict) -> dict:
+    """flips.json with the pictures half-way ("haalat_raah" of the map) put between the states whose change goes by them."""
+    ways = {tuple(k.split("|")): v for w in ((maps or {}).get("worlds") or {}).values() for k, v in (w.get("haalat_raah") or {}).items()}
+    if not ways or not (flips or {}).get("lines"):
+        return flips
+    stem, out = (lambda f: str(f).rsplit("/", 1)[-1].rsplit(".", 1)[0]), {}
+    for key, way in flips["lines"].items():
+        new = list(way[:1])
+        for a, b in zip(way, way[1:]):
+            half = ways.get((stem(a), stem(b))) or ways.get((stem(b), stem(a)))
+            new += [*([f"{half}.png"] if half else []), b]
+        out[key] = new
+    return {**flips, "lines": out}
 
 
 def naam(pid: str, k: int) -> str:
