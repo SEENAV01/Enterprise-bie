@@ -2578,6 +2578,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     from bie.brain import jhukna
                     if one := jhukna.karo(work / "pictures", json.loads((work / "maps.json").read_text(encoding="utf-8")), [[f.rsplit(".", 1)[0] for f in flips["lines"][k]] for k in flips["toot"] if k in flips["lines"]]):
                         summary["jhukna"] = [{k: x[k] for k in ("raah", "danda", "kitna", "toota", "latka")} for x in one]
+                    from bie.brain import khokhla            # what flowing water hollows from below, until it falls
+                    if one := khokhla.karo(work / "pictures", json.loads((work / "maps.json").read_text(encoding="utf-8")), [[f.rsplit(".", 1)[0] for f in flips["lines"][k]] for k in flips["toot"] if k in flips["lines"]]):
+                        summary["khokhla"] = [{k: x[k] for k in ("raah", "naam", "pal")} for x in one]
                 if dark := paas_se.karo(work / "pictures", film_now, json.loads((work / "maps.json").read_text(encoding="utf-8"))):
                     summary["gehri_hawa"] = dark
             if flips.get("lines") and python:

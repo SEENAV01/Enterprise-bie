@@ -7,12 +7,19 @@ It is meant for whatever stands over moving water and is undercut by it: a bank,
 """
 from __future__ import annotations
 
-from .beech import H, W, _k
+import hashlib
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from .beech import H, W, _k, _padho, _px
 from .jhukna import _lab, _mod, _naram, _tang
 
 LEHREIN = 4                # so many waves strike
 LEHAR = 1.35               # seconds from one to the next
-PEHLI = 1.1                # the first strikes so long after the beginning
+PEHLI = 1.2                # the first strikes so long after the beginning
+CHAKKAR = 2.4              # seconds after which the quiet water is again as it was: before and after all this it goes round
+LAY = 2 * 3.141592653589793 / CHAKKAR
 DARAAR, JHUKNA_, GIRNA, BAAD = 1.0, 1.6, 2.3, 1.2      # seconds: the crack runs down, the piece leans, it falls and settles, and goes down
 
 
@@ -290,8 +297,8 @@ def chalao(got: dict):
     lumps, right = blur(lump, 1.5) * (iy > sea - 15), clip((ix - (edge - 5)) / 60) * clip((iy - shore) / 8)
 
     def flow(image, mask, t):
-        v, p, out = -(iy - shore + 4) * .20, 2.4, 0
-        bob = clip((iy - horizon) / 300) * (3.2 * np.sin(ix * .018 + iy * .05 + t * 2.3) + 1.6 * np.sin(ix * .041 - t * 3.1))
+        v, p, out = -(iy - shore + 4) * .20, CHAKKAR, 0
+        bob = clip((iy - horizon) / 300) * (3.2 * np.sin(ix * .018 + iy * .05 + t * LAY) + 1.6 * np.sin(ix * .041 - t * LAY))
         for part in (0, .5):
             u = (t / p + part) % 1
             out = out + cv2.remap(image.astype(np.float32), (ix - v * (u - .5) * p).astype(np.float32), (iy + bob).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * (1 - abs(2 * u - 1))
@@ -361,7 +368,7 @@ def chalao(got: dict):
         if t > lean:
             move = pose(t)
             a, piece = cv2.warpAffine(shape, move, (W, H)), cv2.warpAffine(own.astype(np.float32), move, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-            level = sea + 16 + 2.5 * np.sin(ix * .07 + t * 4) + 2 * np.sin(ix * .023 - t * 2.6)
+            level = sea + 16 + 2.5 * np.sin(ix * .07 + t * 2 * LAY) + 2 * np.sin(ix * .023 - t * LAY)
             if t > go:
                 a = a * clip((level - iy) / 3 + .5)
             if t > go + .6:
@@ -369,10 +376,128 @@ def chalao(got: dict):
             out = lay(out, piece, a)
             if t > go + .7:                                  # the water that plays about it
                 rim = clip(1 - np.abs(iy - level) / 3.) * blur(a * (np.abs(iy - level) < 8), 5) * 2
-                out = lay(out, np.float32([196, 210, 216]), clip(rim) * (.35 + .25 * np.sin(ix * .2 + t * 6)))
+                out = lay(out, np.float32([196, 210, 216]), clip(rim) * (.35 + .25 * np.sin(ix * .2 + t * 2 * LAY)))
             if t < go + .1:                                  # the line of the crack stays till the gap is open
                 out = lay(out, np.float32([14, 20, 28]), clip(2.4 * wide - np.abs(side) + .5) * .92 * blur(m, 1.0) * (iy < low_y) * (1 - step(t, go - .9, go + .05)))
         out = strikes(crumbs(out, t), t, soil)
         out = chhapaka(out, t - go - .36, edge - 35, sea + 22, 620, min(330., .8 * got["high"]), (.88, .95, 1.0), brown[2], 77, 420)
         return np.clip(out, 0, 255).astype(np.uint8)
     return at, {"lehar": hits, "khokhla": crack - .2, "jhuka": lean, "gira": go, "ant": end}
+
+
+NAAM = "khokhla.json"      # beside the pictures: which lines' states are one thing that is undercut and falls
+DHEERE, TEZ = 12, 24       # pictures a second while the waves come, and while it falls
+
+
+def _sign(path: Path) -> str:
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:16]
+
+
+def _ulta(images: list, *polys) -> tuple:
+    """The same as in a mirror."""
+    import numpy as np
+    return [i[:, ::-1].copy() for i in images], *[np.column_stack([W - 1 - np.asarray(p, float)[:, 0], np.asarray(p, float)[:, 1]]) for p in polys]
+
+
+def poora(images: list, khada, jal) -> dict | None:
+    """{"at": seconds -> picture, "waqt": the moments of ``chalao``, "pal": the second at which each of the states stands}; None where the states do not show it. ``khada``, ``jal``: outlines in the first, in points."""
+    import numpy as np
+    left = float(np.mean(np.asarray(jal, float)[:, 0])) < float(np.mean(np.asarray(khada, float)[:, 0]))
+    if left:
+        images, khada, jal = _ulta(images, khada, jal)
+    got = dekho(images, khada, jal)
+    way = chalao(got) if got else None
+    if way is None:
+        return None
+    at, when = way
+    k, n = got["khokhla"], len(images)
+    if k == n - 1:                                           # it is never seen to fall: the line does not go so far
+        return None
+    pal = [0.0] + [when["lehar"][0] + .15 + .4 * i for i in range(k - 1)] + [when["khokhla"]]
+    pal += [when["khokhla"] + (when["ant"] - when["khokhla"]) * (i + 1) / (n - 1 - k) for i in range(n - 1 - k)]
+    return {"at": (lambda t: at(t)[:, ::-1].copy()) if left else at, "waqt": when, "pal": pal, "got": got}
+
+
+def _jal_aur_khada(jagah: dict) -> tuple:
+    """(the name of the flowing water among the map's places, the name of what stands beside it); ("", "") when there are not both."""
+    from .beech import NADI, _hissa
+    water = next((n for n in jagah if NADI.search(n)), "")
+    stands = max((n for n in jagah if n != water), key=lambda n: _hissa(jagah[n]), default="")
+    return (water, stands) if water and stands and _hissa(jagah[stands]) > 8 else ("", "")
+
+
+@lru_cache(maxsize=2)
+def _phir(folder: str, raah: tuple, signs: tuple):
+    import numpy as np
+    one = next(x for x in json.loads((Path(folder) / NAAM).read_text(encoding="utf-8")) if tuple(x["raah"]) == raah)
+    return one, poora([_padho(Path(folder) / "khokhla" / f"{n}.png") for n in raah], np.array(_px(one["khada"]), float), np.array(_px(one["jal"]), float))
+
+
+def karo(folder: str | Path, maps: dict, lines: list) -> list:
+    """``lines``: for every line on which something breaks, the names of its pictures in their order. Where something stands over flowing water and the later ones show it hollowed at its foot and then fallen, those pictures are made from the first; the painter's own are kept in "khokhla/". [what was done]; nothing without OpenCV."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return []
+    from . import beech
+    folder = Path(folder)
+    note, kept = folder / NAAM, folder / "khokhla"
+    done = json.loads(note.read_text(encoding="utf-8")) if note.exists() else []
+    for way in lines:
+        names = list(dict.fromkeys(str(n) for n in way))
+        old = next((x for x in done if x["raah"] == names), None)
+        if old and all((folder / f"{n}.png").exists() and _sign(folder / f"{n}.png") == s for n, s in zip(names, old["bani"])):
+            continue
+        if len(names) < 3 or not all((folder / f"{n}.png").exists() for n in names):
+            continue
+        jagah = beech.jagahen(maps, names[0], 90)
+        water, stands = _jal_aur_khada(jagah)
+        if not water:
+            continue
+        got = poora([_padho(folder / f"{n}.png") for n in names], np.array(_px(jagah[stands]), float), np.array(_px(jagah[water]), float))
+        if got is None:
+            continue
+        kept.mkdir(exist_ok=True)
+        for x, t in zip(names, got["pal"]):
+            cv2.imwrite(str(kept / f"{x}.png"), cv2.imread(str(folder / f"{x}.png")))
+            cv2.imwrite(str(folder / f"{x}.png"), got["at"](t))
+        done = [x for x in done if x["raah"] != names] + [{"raah": names, "khada": jagah[stands], "jal": jagah[water], "naam": [stands, water], "pal": [round(t, 2) for t in got["pal"]], "waqt": got["waqt"], "bani": [_sign(folder / f"{x}.png") for x in names]}]
+    if done:
+        note.write_text(json.dumps(done), encoding="utf-8")
+    return done
+
+
+def beech_me(a_path, b_path, jagah: dict, wahan: dict) -> tuple | None:
+    """What ``beech.banao`` gives back for two states that follow each other on the way of such a thing; None for any others. Its pictures have a clock of their own ("ghadi": the second of each, from the first state to the second), and before the first and after the last the quiet water goes round ("pehle", "baad")."""
+    import numpy as np
+    a, b = Path(a_path), Path(b_path)
+    note = a.parent / NAAM
+    if not note.exists():
+        return None
+    one = next((x for x in json.loads(note.read_text(encoding="utf-8")) if (a.stem, b.stem) in zip(x["raah"], x["raah"][1:])), None)
+    if one is None:
+        return None
+    one, got = _phir(str(a.parent), tuple(one["raah"]), tuple(one["bani"]))
+    if got is None:
+        return None
+    k, when = one["raah"].index(a.stem), got["waqt"]
+    t0, t1, go = got["pal"][k], got["pal"][k + 1], when["gira"]
+    clock, t = [], t0
+    while True:
+        t += 1 / (TEZ if go - .1 < t < go + 2.0 else DHEERE)
+        if t >= t1 - .02:
+            break
+        clock.append(round(t, 3))
+    if not clock:
+        return None
+    round_ = [CHAKKAR * i / (DHEERE * CHAKKAR) for i in range(int(DHEERE * CHAKKAR))]
+    frames = [got["at"](t) for t in clock]
+    names = dict.fromkeys([*jagah, *wahan])
+    places = {n: [(jagah.get(n) or wahan.get(n)) if t < go + .2 else (wahan.get(n) or jagah.get(n)) for t in (t0, *clock, t1)] for n in names}
+    extra = {}
+    if k == 0:
+        extra["pehle"] = [got["at"](t - CHAKKAR) for t in round_]
+    if k + 2 == len(one["raah"]):
+        extra["baad"] = [got["at"](when["ant"] + t) for t in round_]
+    return frames, {"how": "khokhla", "raah": places, "box": [0.0, 0.0, 1.0, 1.0], "ghadi": {"t": [t0, *clock, t1], "gira": go, "ant": when["ant"], "chakkar": CHAKKAR}, **extra}

@@ -53,6 +53,8 @@ def raaste(lines: dict, folder: str | Path, tween: dict, toot: list = ()) -> lis
             if line in toot and len(mid) == KITNE:
                 breaks |= {len(way) + round(SHURU * (KITNE + 1)) + k for k in (-2, -1, 0, 1)}
             way += [Path(f) for f in mid] + [folder / b]
+        if line in toot and any((Path(tween[k][0]).parent / f"{Path(a).stem}__{Path(b).stem}~t.json").exists() for a, b in zip(names, names[1:]) if tween.get(k := f"{folder / a}|{folder / b}")):
+            continue                                         # its pictures do not stand equally far apart in time: waves strike in it
         if len(way) <= 2 * len(names) or not all(f.exists() for f in way):      # a cut is a cut
             continue
         for j in jhatke([cv2.imread(str(f)) for f in way]):

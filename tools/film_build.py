@@ -60,7 +60,7 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
         return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
     pairs = list(zip(keys, keys[1:]))
     if any("~b-" in Path(f).name for a, b in pairs for f in mid(a, b)):      # the thing itself goes (bie/brain/beech.py): as long as such a thing takes, not as long as there are frames
-        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par, lamba=lamba, gire=gire)
+        return _apni_ghadi(keys, pairs, between, at, frames, dur, par, gire) or _hote_hue(keys, pairs, mid, at, frames, order, dur, par, lamba=lamba, gire=gire)
     moving = sum(len(mid(a, b)) for a, b in pairs)
     hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
     first = None if par is None or len(keys) < 2 else max(2, min(round(par * fps), round(dur * fps) - moving - 2 * len(keys)))
@@ -75,6 +75,43 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
 HOTE = (1.1, 2.6)        # seconds that one change takes: less is a jump, more and the eye goes elsewhere
 HOTE_LAMBA = 3.4         # ... and at most where what comes in, or goes out, is to be followed by the eye (the passed sample's cell took so long, 2 January 2027)
 HOTE_PAR = 2.0           # ... and what it is given where the line has room before its word
+
+
+def _apni_ghadi(keys: list, pairs: list, between: dict, at, frames: list, dur: float, par: float | None, gire: float | None, fps: int = 24) -> dict | None:
+    """A way whose pictures have a clock of their own (bie/brain/khokhla.py: waves, a crack, a fall, each as quick as it is): it lets go on the word that says so; what comes before is drawn together a little where the line is short, and the water goes round before and after. None for any other way."""
+    from bisect import bisect_right
+    clocks = []
+    for a, b in pairs:
+        files = between.get((Path(a).stem, Path(b).stem)) or []
+        note = Path(files[0]).with_name(f"{Path(a).stem}__{Path(b).stem}~t.json") if files else None
+        if note is None or not note.exists():
+            return None
+        clocks.append((files, json.loads(note.read_text(encoding="utf-8"))))
+    way, when = [keys[0]], [clocks[0][1]["t"][0]]
+    for (files, c), (_, b) in zip(clocks, pairs):
+        way += [*files, b]
+        when += c["t"][1:]
+    c, folder = clocks[0][1], Path(clocks[0][0][0]).parent
+    name = lambda pair: f"{Path(pair[0]).stem}__{Path(pair[1]).stem}"
+    before, after = sorted(folder.glob(f"{name(pairs[0])}~c-*.webp")), sorted(folder.glob(f"{name(pairs[-1])}~d-*.webp"))
+    go, end, turn = c["gira"], c["ant"], c["chakkar"]
+    word = min(max(gire if gire is not None else .6 * dur, 1.2), max(1.2, dur - 2.2))
+    quick = min(1.5, max(1.0, go / max(.1, word - .3)))
+    order, kahan = [], []
+    for i in range(round(dur * fps)):
+        t = i / fps
+        s = go - (word - t) * quick if t < word else go + (t - word)
+        if s < 0 and before:
+            order.append(at(before[int((s % turn) / turn * len(before)) % len(before)]))
+            kahan.append(0)
+        elif s > end and after:
+            order.append(at(after[int(((s - end) % turn) / turn * len(after)) % len(after)]))
+            kahan.append(len(way) - 1)
+        else:
+            k = max(0, bisect_right(when, s) - 1)
+            order.append(at(way[k]))
+            kahan.append(k)
+    return {"frames": frames, "order": order, "fps": fps, "overlay": False, "kahan": kahan, "apni": 1}
 
 
 def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24, lamba: bool = False, gire: float | None = None) -> dict:
@@ -527,7 +564,7 @@ def build(spec_path: Path) -> dict:
             push = (spec.get("phool") or {}).get(key)
             if push:                                     # the wall goes out under what presses on it, and comes back, again and again
                 clips[(sid, k)] = dabta(clips[(sid, k)], sorted((_p(base, "tween")).glob(f"{push[0]}~p-*.webp")), studio_film.said_on(push[2], text, seconds[(sid, k)]) if push[2] else None, seconds[(sid, k)], vm_studio.image_uri)
-            if flows := behta(keys, clips[(sid, k)], base / "tween"):
+            if clips[(sid, k)].pop("apni", None) is None and (flows := behta(keys, clips[(sid, k)], base / "tween")):      # (its own pictures already flow)
                 line["jal"] = flows
             for h in line.get("hote") or []:
                 if h.get("kya") == "kaam" and keys[0].stem.endswith("-bina") and not keys[-1].stem.endswith("-bina"):      # it is not seen at work before it is seen (bie/brain/chhupa.py)
