@@ -10473,3 +10473,24 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - **Changed on joining:** its tests lie in `tests/toolbox/`, since SymPy is an extra that only the toolbox lane installs (the first push put them among the canonical ones and the gate went red: nobody had looked where SymPy is installed; the studio machine needs it too before a film can use this). Its data stand with its view and not at the root of the repository; the chapter's question list is not in the public repository, twenty questions of our own stand in the tests.
 - **Left open:** in the circle's picture the three areas cannot be told apart once the angle is small (it needs the zoom that the second picture has); the falling stone's world is a small drawing beside a large graph, so the question is not yet led by the world; the pictures move on a page of their own and not as lines of a film; no learner has seen it.
 
+## 2 January 2027, 05:25: the first try of stage 1's film, and what each line that was not understood asked for (works 1.7 and 1.8)
+
+**The run** (`an1-j-film-11104b`, 26.4 minutes, 1.68 M tokens in and 39 k out, Rs 0): the film of 11.10.4 b, 41 lines, by the code of #741 on the heading's twenty pictures. The silent viewer understood **31 of 41** at his first look and **33** after the ten lines he had not understood were shown anew by the maker (on 1 January, 05:20 UTC, the same slice had 15). The goal is 37: **not reached at the first try.** Of the ten, six were understood better (2, 8, 17, 19, 32, 36), three as badly (3, 6, 20), one worse and put back (4); four that had been understood were asked about at the second look (15, 21, 23, 38): two looks at one film differ by about four lines.
+
+**What the eight asked for, and what code does now** (IMPLEMENTED with tests; the second try has not run):
+
+| Line | He said | Now |
+|---|---|---|
+| 3, 4 | "reactant" stood on the protein when the water had gone; REACTANTS stood in the middle of the picture | words go with the small things they stand by; a big word that names a small thing stands over that thing (TG-245) |
+| 6 | which arrow joins what | the thin arrow lay on the thick one and ran on through its end: two arrows from one place that run the same way are bent apart, each with its own words by it |
+| 15 | the stoma opened again right after it had shut | a change that no word of the line tells is done as the line begins; and "stomatal pore" and "guard cells" are pinned as the voice says them (TG-243, TG-246) |
+| 20, 38 | orange blobs that nobody names | they are enzymes, and the voice says so for the first time in line 38: before it they are not in the picture, and on the word they come in with their name (TG-244) |
+| 21 | one molecule at a shut slit does not say that little goes out | a needle, "water loss", falls on the word |
+| 23 | why is the guard cell lit | what "this step" stands for is written on it |
+
+- **Taking a painted thing out (`chhupa`), measured on 24 parts of earlier pictures:** taken out 3, all clean to the eye; left in 21 (the ground round it is not even 11, it does not lie free 5, more of the same stand elsewhere 5). Before the last two tests 13 were taken out, and among them were a broken rail, a smeared strip, a stump of a stalk, and one enzyme gone of a dozen. It costs 6 seconds and no picture is ordered.
+- **Also:** the ends of every dial were "kam" and "zyada" on an English screen; an outline that held one of two guard cells, or one of three enzymes, lit only that one.
+- **A film that goes on has only its not understood lines written anew** (TG-247): here 4, 15, 21, 23 and 38 by code; 3, 6 and 20 stay as the maker wrote them, for what failed there was the drawing.
+- **Passed before, and built again:** 11.6 c, 11.7.2 b and Physics 2.4 g: 107 lines, none differs. **On other headings:** of 1,123 painted lines of six headings six are written otherwise, each better; two of them are in headings that this was not made for. A first form of two of these rules changed fifteen, and four of those were worse ("PS I and PS II" written on one of the two): what points at things is no name of the one that it lights, and a big word goes to its thing only when that stands there already.
+- **Rehearsed without the VM:** all 41 lines looked at. The silent viewer has not judged it.
+- **The gate was red once** (one of three, 06:31): a new test skipped itself where OpenCV is missing, and on the canonical gate's machine a skipped test is a failure. Claude's own slip, and the second of its kind in a night (SymPy, #742). The test now asks for the plain ImportError there; and every new or changed test is run with OpenCV, SymPy, SciPy and torch hidden before it is pushed.

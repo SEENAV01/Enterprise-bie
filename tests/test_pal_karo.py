@@ -220,7 +220,7 @@ class WhatIsSaidOfIt(unittest.TestCase):
         """11.10.4 b lines 3 and 4: REACTANTS had gone when the line said which of them water is."""
         said = [("Inhe reactants kehte hain", {}, pal("reactants", "O₂", "dikhna", "bade shabd: REACTANTS")), ("Unme se ek O₂ hai", {}, pal("O₂", "O₂", "chamakna", "REACTANTS ke neeche 'O₂' chamke"))]
         got, _ = likho(said)
-        self.assertEqual(got["2"][0], {"bada": "REACTANTS"})
+        self.assertEqual(got["2"][0], {"bada": "REACTANTS", "par": "O₂ ki jagah"})      # and over the thing that is one of them (TG-245)
         got, _ = likho([said[0], ("Khidki dekho", {}, pal("Khidki", "Khidki", "chamakna", "khidki chamke")), said[1]])      # not after another line
         self.assertNotIn("bada", json.dumps(got["3"]))
 

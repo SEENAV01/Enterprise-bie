@@ -2079,6 +2079,12 @@ class Writer:
                 if not now and (gol := tasveer_karo.ghera_gol(world, what)):      # the whole of it stands in the ring ("dono guard cells ek ghere mein")
                     at, wide = gol
                 s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
+            elif verb == "likho" and e.get("pin") and not now:      # the name of what is painted there, pinned to it (``pal_karo.naam_do``)
+                if at := here(e.get("par")):
+                    door = lambda q: min((math.hypot(q[0] - z["x"], (q[1] - z["y"]) * .5625) for z in s["pins"] if not z.get("card")), default=99.0)
+                    if door(at) < studio_film.PIN_GAP:            # beside another name: another point of the thing bears it
+                        at = max([at, *((part_of(world, e["par"]) or {}).get("inside") or [])], key=lambda q: min(door(q), studio_film.PIN_GAP + 1) - .01 * math.hypot(q[0] - at[0], q[1] - at[1]))
+                    s["pins"].append({"label": str(what), "x": _clip(at[0]), "y": _clip(at[1], 4, BAND_TOP), "card": False, "bubble": False, "passing": True, "naam": True})
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
                 if e.get("hate"):                        # these words go on a later word of the line, and stand where their thing is now
@@ -2115,6 +2121,12 @@ class Writer:
                     s["sketch"].append(sk(f"{sid}~k", "line", [[_clip(x - half, 2, 98), y - 1.3], [_clip(x + half, 2, 98), y - 1.3]], "red", on_word(text, e["kaata"]) or on))
             elif verb == "bada":
                 x, y = clear(str(what), [[50, 9], [50, 14], [50, 50], [50, 55], [50, 80], [30, 9], [70, 9]], 4.4) if now else (50, 14)
+                if not now and e.get("par") and (at := here(e["par"])):      # over the small thing that it names, and over the words that stand by it already
+                    half = 1.32 * len(str(what)) + 1
+                    y = at[1] - max(9, tasveer_karo.dher_ki_unchai(s, at) + 6)
+                    for q in sorted((z["points"][0] for z in s["sketch"] if z.get("kind") == "text"), key=lambda q: -q[1]):
+                        y = min(y, q[1] - 7) if abs(q[0] - at[0]) < half + 6 and 0 <= q[1] - y + 6 < 12 else y
+                    x, y = (round(min(max(at[0], 2 + half), 98 - half), 1), round(y, 1)) if y >= 9 else (50, 14)
                 s["words"].append({"text": str(what), "do": "show", "on": on, "x": x, "y": y, "parts": [], "to": [],
                                    "colour": ""})
                 if not e.get("rahe"):
@@ -2127,8 +2139,9 @@ class Writer:
                     s["sketch"].append(dict(sk(sid, "ring", [[b[0], b[1]], [_clip(b[0] + 4), b[1]]], "gold", on), **waits(what[1])))
                 elif a and b:
                     b = tasveer_karo.teer_ka_ant(s, a, b) if verb == "teer" and not now else b
+                    way = tasveer_karo.teer_alag(s, a, b) if verb == "teer" and not now else [a, b]
                     s["sketch"].append(sk(sid, "arrow" if verb == "teer" else "measure",
-                                          [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
+                                          [[_clip(q[0]), _clip(q[1], 4, BAND_TOP)] for q in way],
                                           "gold", on, str(e.get("likho") or ""), hand=verb == "naap"))
                     if verb == "teer" and e.get("mota"):          # how much goes that way is how thick it is
                         s["sketch"][-1]["mota"] = max(1, min(3, int(e["mota"])))
@@ -2183,7 +2196,7 @@ class Writer:
         self.fading = sorted({x["id"] for x in s["sketch"] if not x.get("keep")} - set(keep) - gone_ids)   # a scale's numbers stay
         self.fade_next = set()
         marks(s)
-        self.shot_pins += s["pins"]
+        self.shot_pins += [p for p in s["pins"] if not p.get("naam")]
         self.last_pins = list(s["pins"])
         # a world on a ground made by code stays whole: its two ends are its meaning (a number line cut at the frame's edge)
         shown = None if zoom or now or not any(set(e) & (set(tasveer_karo.KRIYA) - {"chale"} | tasveer_karo.SAATH) for e in row["karo"]) else tasveer_karo.nazar(s)
@@ -7049,7 +7062,7 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
             for pin in s.get("pins") or []:
                 if pin.get("card") or pin.get("bubble") or not pin.get("label"):
                     continue
-                roads = [(m.get("points") or [], bool(m.get("loop"))) for later in rows[i:]
+                roads = [(m.get("points") or [], bool(m.get("loop"))) for later in (rows[i:i + 1] if pin.get("naam") else rows[i:])      # (a painted thing's name goes with its line)
                          for m in later.get("moves") or [] if not m.get("loop")]
                 if not roads:
                     continue
@@ -7144,7 +7157,7 @@ def keep_words_off_labels(shot: dict) -> list:
                         u["points"] = [[round(x, 1), round(y, 1)]]
                     break
         for p in s.get("pins") or []:
-            if not p.get("card"):
+            if not p.get("card") and not p.get("naam"):      # (a painted thing's name goes with its line, and leaves its room free)
                 standing.append(box(float(p["x"]), float(p["y"]), p.get("label")))
         groups = ((s.get("count") or {}).get("groups") or [])
         if groups:
@@ -7273,6 +7286,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     shots = w.shots()
     w.feelings(shots)
     tasveer_karo.kone(shots)
+    tasveer_karo.saath_jaaye(shots)
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})

@@ -54,7 +54,7 @@ What he must be able to tell from the picture alone, with the sound off:
 1. How it is as the line begins, what happens, and how it is at its end. "The raw material becomes less" is five that stand there, and four of them go. "It is stopped" is one that comes, reaches the shut way and turns back. "It becomes weaker" is the drawn state before and the drawn state after.
 2. Exactly the thing that is spoken of, and no other. "Stomata" are the pore with both its guard cells, not one cell; leaves that droop are the leaves, not the pot. When the map has no such place, give it in "jagah": its middle, and how far it reaches to the sides and up and down ("ghera"), read from the ruler.
 3. Nothing that the line does not say. What he took for something else is written beside each line: do not do that again. What an earlier line left standing and this one does not speak of is not there.
-4. What is written is English, whatever the voice speaks. A word stands on the thing that it names, and says what it is ("wilt = droop" on the leaf that hangs). A word that stands for nothing in the picture is not written. No more than two words on one line.
+4. What is written is English, whatever the voice speaks. A word stands on the thing that it names, and says what it is ("wilt = droop" on the leaf that hangs). A word that stands for nothing in the picture is not written. No more than two words on one line. A thing that no one knows by sight (a cell, an enzyme, a molecule's plain bead) has its name by it. What is lit says in a word or two why it is lit ("closed"). Two arrows from one place go clearly two ways.
 5. Each thing happens on its own word ("shabd": a word of that very line). The cause is seen before what comes of it.
 6. What is right in science: the thing that goes, its way, and what becomes of it. Nothing is made where the line says that none is made.
 At most six things on a line, and rather two that are plain. A line that says nothing that can be seen (a greeting, a turn to the next thing) gets the one thing that it speaks of, lit. When a line cannot be shown with these words on this picture, leave it out and say why in "nahi".
@@ -169,8 +169,16 @@ def wapas(karo: dict, pehle: dict, lines: list) -> dict:
     return {**karo, "lines": {**{k: v for k, v in (karo.get("lines") or {}).items() if int(k) not in lines}, **{str(n): was[str(n)] for n in lines if str(n) in was}}}
 
 
+def na_samjhi(dekha: dict, summary: dict) -> list:
+    """The lines of a film that its silent viewer did not understand at his last look (``dekha``), and that stand there as code wrote them (``summary``: its SUMMARY.json): a film that goes on from it has them written anew by the code of today. A line that the maker has shown
+    anew and that was understood no worse stays his."""
+    got = (summary or {}).get("sudhaar") or {}
+    his = {int(n) for n in got.get("likhi") or []} - {int(n) for n in got.get("wapas") or []}
+    return sorted({int(r["n"]) for r in (dekha or {}).get("lines") or [] if r.get("haal") in ("ulta", "adhoora")} - his)
+
+
 def purani_lines(karo: dict, chhaya: dict, badli_bol: list) -> dict:
-    """Of the form of the run that this film goes on from, the lines on painted pictures that stay: those whose words are still the same (``badli_bol``: the lines that were worded anew)."""
+    """Of the form of the run that this film goes on from, the lines on painted pictures that stay: those whose words are still the same (``badli_bol``: the lines that were worded anew, and those that are to be written anew: ``na_samjhi``)."""
     coded = {chhaya_film.norm(k) for k in karo.get("duniya") or {}}
     mine = {int(r.get("n") or 0) for r in chhaya.get("lines") or [] if chhaya_film.norm(r.get("duniya")) not in coded and not str(r.get("duniya") or "").startswith(chhaya_film.APNI)} - {int(n) for n in badli_bol}
     return {"lines": {k: v for k, v in (karo.get("lines") or {}).items() if str(k).isdigit() and int(k) in mine}, "jagah": karo.get("jagah") or {}}
