@@ -1417,7 +1417,7 @@ class Writer:
                 analogy = analogy or bool(prev.get("analogy"))
                 aside = aside or prev["aside"]
             elif i and prev is not None and not aside and not abstract and not prev["aside"] and not prev.get("abstract"):      # the picture before has a place of this very name ("patti ke andar" on the leaf's surface): the camera goes in there
-                there = (self.world(prev["world"]).get("at") or {})
+                there = ((self.worlds.get(norm(prev["world"])) or {}).get("at") or {})      # (not by ``world``: what is asked from here on is asked of this run's own picture)
                 way = next((points_of(v) for k, v in there.items() if norm(k) == norm(run["world"])), [])
                 dive = {"x": float(way[0][0]), "y": float(way[0][1])} if way else dive
             turn = 0
