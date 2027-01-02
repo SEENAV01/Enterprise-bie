@@ -17,6 +17,7 @@ MEL = .26               # the mean cost of laying one outline on the other above
 BACHA = 27.0            # ... and how far in colour (Lab) the two may still be inside, once they lie on each other
 MUSHKIL = .17           # ... and above which it goes, but is seen twice for a moment on its way (the firm potted plant to the drooping one .21)
 BAAR_KE = 11            # frames of one stroke of what does the work
+GHUL_KE = 5             # frames of the last little of a way, where it melts
 NISHAN = "~b"           # in a frame's name: made here, not by the model
 PHOOL, PHOOL_TAK = 5, .075      # frames in which a full thing is pressed from inside, and how far it goes out (a share of the way by which it came to be full)
 _U = lambda r: __import__("numpy").where(r > 0, r * __import__("numpy").log(r + 1e-12), 0)
@@ -599,8 +600,8 @@ def ho_sakta(a_path, b_path) -> bool | str | None:
     return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
-def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1) -> tuple:
-    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah"."""
+def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False) -> tuple:
+    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah"; ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
     try:
         import cv2
         import numpy as np
@@ -621,7 +622,9 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
     else:
         at, gap = bahav(a, b)
         note.update(how="bahav", bahav=round(gap, 1))
-        if gap > BAHAV_BACHA:
+        if gap > BAHAV_BACHA and ghul:
+            kitne, note["how"] = GHUL_KE, "ghul"
+        elif gap > BAHAV_BACHA:
             return [], {**note, "how": "nahi", "kyun": "the two states cannot be laid on each other"}
     m = cv2.dilate(j["badla"], _k(41))
     ys, xs = np.where(m > 0)

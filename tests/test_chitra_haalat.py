@@ -396,6 +396,35 @@ class ThePictureHalfWay(unittest.TestCase):
                 self.assertEqual("gone too far" in painter.edits[2], not goes)
                 self.assertFalse((Path(tmp) / "one" / "chitra" / f"{half}.jpg").exists())
 
+    def test_as_far_as_the_one_that_is_nearest_and_the_rest_melts(self):
+        """A plant wilted by four pictures, leaf by leaf, and the crumpled one that was drawn first was still not near: all four were thrown away and it wilted in a cut (run an1-q, 2 January 2027)."""
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            def grey(name, v):
+                Image.new("RGB", (64, 36), (v, v, v)).save(Path(tmp) / f"{name}.png")
+                return Path(tmp) / f"{name}.png"
+            a, b, way = grey("a", 200), grey("b", 100), [grey("k1", 180), grey("k2", 160), grey("k3", 130), grey("k4", 150)]
+            self.assertEqual(ch.kahan_tak(a, way, b), 3)                       # the third lies nearest: the fourth is not gone by
+            self.assertEqual(ch.kahan_tak(a, [grey("m1", 198), grey("m2", 190)], b), 0)      # no nearer than at the beginning
+            self.assertEqual(ch.kahan_tak(a, way[:1], b), 0)                   # one alone is no way
+        a, half = "ghar-chhaata", "ghar-chhaata-1b2"
+        ways = {(a, half): True, (half, f"{half}-2"): True, (f"{half}-2", f"{half}-3"): True, (f"{half}-3", f"{half}-4"): True}
+        with tempfile.TemporaryDirectory() as tmp:
+            one, two = Path(tmp) / "one", Path(tmp) / "two"
+            said, world = self.go(Painter(), Path(tmp) / "run", one, ways)
+            self.assertNotIn("raah", world)
+            painter = Painter()                                       # the next run draws none of them anew: it looks at the four again, by the rule that it has now
+            with mock.patch.object(ch, "kahan_tak", lambda *a: 3):
+                said, world = self.go(painter, one, two, ways)
+            self.assertEqual((painter.edits, said.get("raah_nahi"), [(r["naam"], r["aur"], r["ghul"]) for r in world["raah"]]), ([], None, [(half, [f"{half}-2", f"{half}-3"], True)]))
+            self.assertEqual([(two / "chitra" / f"{half}{x}.jpg").exists() for x in ("", "-2", "-3", "-4", "-4-nahi")], [True, True, True, False, True])
+            painter, three = Painter(), Path(tmp) / "three"           # and the one after that takes the way as it is
+            self.assertEqual((self.go(painter, two, three, {})[1]["raah"], painter.edits), (world["raah"], []))
+
+    def test_the_films_map_says_what_melts(self):
+        maps = {"worlds": {"Khet": {"haalat_ghul": [["k-2b1-3", "k-1"]]}, "Patti": {}}}
+        self.assertEqual((ch.ghulte(maps), ch.ghulte({}), ch.ghulte(None)), ({("k-1", "k-2b1-3")}, set(), set()))
+
     def test_where_it_goes_but_not_well_one_is_tried_and_none_is_missed(self):
         a, b, half = "ghar-chhaata", "ghar-chhaata-2", "ghar-chhaata-1b2"
         for goes, edits, got in (({(a, b): "mushkil", (a, half): True, (half, b): True}, 2, [half]), ({(a, b): "mushkil", (a, half): True, (half, b): "mushkil"}, 4, [half]), ({(a, b): "mushkil"}, 3, [])):
@@ -476,6 +505,10 @@ class WhatDoesItIsAtWorkToo(unittest.TestCase):
         got = cs.film_ke(suchi, laid, [{"id": "S1", "world": "Pahiya", "lines": [1]}], {"Pahiya": {"names": ["pahiya"]}}, film="f1")
         both = ["ghar-pahiya-2b1", "ghar-pahiya-2b1-2"]
         self.assertEqual((got["worlds"]["Pahiya"]["haalat_raah"], got["pictures"][0]["raah"]), ({"ghar-pahiya-2|ghar-pahiya-1": both}, both))
+        self.assertNotIn("haalat_ghul", got["worlds"]["Pahiya"])
+        laid["worlds"]["Pahiya"]["raah"][0]["ghul"] = True                                      # ... and what melts where they do not reach the other state
+        got = cs.film_ke(suchi, laid, [{"id": "S1", "world": "Pahiya", "lines": [1]}], {"Pahiya": {"names": ["pahiya"]}}, film="f1")
+        self.assertEqual(got["worlds"]["Pahiya"]["haalat_ghul"], [["ghar-pahiya-2b1-2", "ghar-pahiya-1"]])
 
 
 class AFilmThatGoesOn(unittest.TestCase):

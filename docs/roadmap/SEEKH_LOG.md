@@ -10624,3 +10624,19 @@ The eye is one man's work and not a blind count. Two of the four that failed in 
 **Taken into BIE.** All twenty for drawn worlds but the river's bank, and six over photographs, with the science and the source of each, and a check that refuses inputs which would be drawn wrongly: `bie/brain/chalti_kriya.py`. IMPLEMENTED; no film uses it yet. For melting, growing, pressing and wearing away on a photograph BIE keeps its own way: two drawn states, and code between them.
 
 **Not asked for.** A third part. Two tries are made, and the other way is better.
+
+## 2 January 2027, 16:40: a plant that wilts in four pictures, and the last little that is left (work 1.10)
+
+**Run:** `vm-an1-q-poora-11104-brain-studio`, 12.6 minutes, Claude and Codex plans, no API key. Twenty pictures were kept, fifteen drawn on the way between two states.
+
+**Good.** The potted plant that is firm goes to the drooping one by one picture (flow 13.3 and 18.9, both steps go by themselves), and the field that dries by two. The leaf's surface is back with its three states.
+
+**Taught.** The plant in the cracked field went down leaf by leaf over four pictures, each a good step. The wilted picture to which it was going had been drawn first of all, and its leaves are not only down but crumpled, which no step had: the fourth lay far from it still, and all four were thrown away. So the line would have shown a cut, while a whole wilting lay drawn in the run's folder.
+
+**Changed in BIE.** Where the last picture does not go on to the other state, the thing goes as far as the picture that lies nearest to it, if that one is plainly nearer than the beginning; the little that is left melts in five frames (NIYAM TG-264). For the plant in the field that is the third of the four, at .77 of the distance that there was at first; the limit is .85, set from this case and the maize plant, so it is a first number. What an earlier run drew on a way and laid aside is judged again before anything is drawn, as long as both states are the same pictures: the next run asks for none of the four. `chitra_haalat.kahan_tak`, `ghulte`; `beech.banao(ghul=True)`; `tools/vm_khel_tasveer.py`.
+
+**What stays as it was.** The maize plant: no picture on its way is a step at all.
+
+**Research given out.** Navin, 16:12: before Kaam 46, Kaam 45's aim is to be reached ("innovation ya invention kare jo nhi ho raha uske liye"), for a thing that changes its form holds much of every book: its material, state, texture, properties and behaviour. Astra has Kaam 45c: one engine without the name of any thing in it, a card for each material, and heat, water or force as the cause. Prior work is named in the order (PhysMotion, arXiv 2411.17189; shape morphing by a differentiable material point method, arXiv 2409.15746), and his own review comes before his code.
+
+**The baseline for it, measured today.** BIE's own way was given only the first and the last of four pictures, and its frames were held against the two between them (0: the same; 1: no nearer than the nearer end). Three sets that Astra has: the potted plant .86 and .94, the seed .87 and .81, the tyre .90 and .77. A plain dissolve: .88 to 1.00. So over a wide gap BIE's way is only a little better than a dissolve, and it is the pictures on the way that carry it. Share of the changed part that shows both pictures at once, in the worst frame: .37, .59 and .41 (a dissolve: 1.0).

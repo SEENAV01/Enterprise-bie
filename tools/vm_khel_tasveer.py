@@ -163,6 +163,16 @@ def ja_sakta(a, b) -> bool | str | None:
     return got
 
 
+def _pehle_ki(source, name: str, target: Path) -> bool:
+    """A picture half-way that an earlier run drew by the same order and did not take, for it did not reach the other state: it is judged again before another is drawn."""
+    import vm_studio
+    try:
+        target.write_bytes(vm_studio.read_bytes(source, f"chitra/{name}-nahi.jpg"))
+        return True
+    except Exception:
+        return False
+
+
 EK_SAATH = 2                # pictures in hand at once: one that is drawn, one that is looked at
 
 
@@ -229,15 +239,15 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 target.unlink(missing_ok=True)
                 with taala:
                     said["baaki"][f"{world}: {state['naam']}"] = "; ".join(bad)[:300]
-        raah = raahen(p, {1: first, **{r["k"]: folder / f"{chitra_haalat.naam(p['id'], r['k'])}.jpg" for r in rows}})
+        raah = raahen(p, {1: first, **{r["k"]: folder / f"{chitra_haalat.naam(p['id'], r['k'])}.jpg" for r in rows}}, {r["k"]: r["hukm"] for r in rows})
         with taala:
             if rows:
                 worlds[world] = {**worlds[world], "haalat": rows, **({"raah": raah} if raah else {})}
             naksha()
 
-    def raahen(p, there: dict) -> list:
+    def raahen(p, there: dict, hukm: dict) -> list:
         """The pictures half-way, for the states that cannot be laid on each other by code (``beech.ho_sakta``: a plant whose every leaf has come to hang elsewhere). Each is drawn from the one before it and is a step on the way when the thing goes to it from there by itself; they are
-        kept when it goes on from the last of them to the other state. Where it goes by itself but is seen twice for a moment ("mushkil") they are tried too, and it goes by itself when none is had. One was asked to do the whole way, and a plant that wilts stopped short of it twice (2 January 2027). [{"se", "tak", "naam", "aur", "hukm"}]"""
+        kept when it goes on from the last of them to the other state, or when one of them lies plainly nearer to it than where it began ("ghul": the thing goes by them as far as that one, and the little that is left melts in a quarter of a second). Where it goes by itself but is seen twice for a moment ("mushkil") they are tried too, and it goes by itself when none is had. One was asked to do the whole way, and a plant that wilts stopped short of it twice (2 January 2027). [{"se", "tak", "naam", "aur", "hukm"}]"""
         out = []
         for a, b in chitra_haalat.raahen(p.get("kab") or {}, there) if len(there) > 1 else []:
             sign = hashlib.sha1(f"{worlds[p['world']]['hukm']}|{chitra_haalat.raah_hukm(p, a, b)}".encode()).hexdigest()[:12]
@@ -252,21 +262,29 @@ def chitra(source: str, client, model: str, out: Path, summary: dict, course: st
                 if khud in (True, None):                           # it goes by itself, or nobody can tell here
                     continue
                 kadi, at, how, door, far, bani = [], there[a], "", 0, False, 0
+                then, pehle = before.get(p["world"], {}), {s.get("k"): s.get("hukm") for s in before.get(p["world"], {}).get("haalat") or []}
+                wahi = then.get("hukm") == worlds[p["world"]]["hukm"] and all(k == 1 or pehle.get(k) == hukm.get(k) for k in (a, b))      # the same two pictures as in an earlier run: what it drew on this way and did not take is there to be looked at again
                 while bani < chitra_haalat.RAAH_TAK and door < 2 and far is not True:
                     bani, name = bani + 1, chitra_haalat.raah_naam(p["id"], a, b, len(kadi) + 1)
                     png, target = folder / f"{name}.png", folder / f"{name}.jpg"
-                    vm_studio.draw(client, chitra_haalat.raah_hukm(p, a, b, bool(kadi)) + how, png, reference=at)
-                    with taala:
-                        said["raah_bani"] = said.get("raah_bani", 0) + 1
-                    chitra_haalat.jodo(Image.open(there[a]), Image.open(png))[0].save(target, "JPEG", quality=JPEG_QUALITY)
-                    png.unlink()
+                    wahi = wahi and not door and _pehle_ki(source, name, target)
+                    if not wahi:
+                        vm_studio.draw(client, chitra_haalat.raah_hukm(p, a, b, bool(kadi)) + how, png, reference=at)
+                        with taala:
+                            said["raah_bani"] = said.get("raah_bani", 0) + 1
+                        chitra_haalat.jodo(Image.open(there[a]), Image.open(png))[0].save(target, "JPEG", quality=JPEG_QUALITY)
+                        png.unlink()
                     if not ja_sakta(at, target):
                         target.replace(folder / f"{name}-nahi{door + 1}.jpg")      # (to be looked at; no film asks for it)
                         door, how = door + 1, " An earlier picture had gone too far: stay nearer to the attached picture."
                         continue
                     kadi, at, how, door, far = [*kadi, name], target, "", 0, ja_sakta(target, there[b])
-                if far:
-                    out.append({"se": a, "tak": b, "naam": kadi[0], **({"aur": kadi[1:]} if kadi[1:] else {}), "hukm": sign})
+                tak = chitra_haalat.kahan_tak(there[a], [folder / f"{name}.jpg" for name in kadi], there[b]) if not far and not khud else 0
+                if far or tak:
+                    for name in kadi[tak:] if tak else []:
+                        (folder / f"{name}.jpg").replace(folder / f"{name}-nahi.jpg")
+                    kadi = kadi[:tak] if tak else kadi
+                    out.append({"se": a, "tak": b, "naam": kadi[0], **({"aur": kadi[1:]} if kadi[1:] else {}), **({"ghul": True} if tak else {}), "hukm": sign})
                 else:
                     for name in kadi:
                         (folder / f"{name}.jpg").replace(folder / f"{name}-nahi.jpg")

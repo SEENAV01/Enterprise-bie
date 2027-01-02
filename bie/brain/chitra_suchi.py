@@ -333,7 +333,7 @@ def film_ke(suchi: dict, maps: dict, shots: list, wants: dict, duniya=(), zinda=
         there["haalat_naam"] = {chitra_haalat.naam(p["id"], k): str(s.get("naam") or "") for k, s in chitra_haalat.sab(p) if k == 1 or k in states}      # what each is called: a sentence of the notes that says it is read over it
         half = [r for r in laid[norm(world)].get("raah") or [] if int(r["se"]) in {1, *states} and int(r["tak"]) in {1, *states}]
         works = {chitra_haalat.naam(p["id"], k): n for k, s in chitra_haalat.sab(p) if k in states and (n := chitra_haalat.baar(s, str(p.get("prompt") or ""))) > 1}
-        there.update({**({"haalat_raah": {f"{chitra_haalat.naam(p['id'], r['se'])}|{chitra_haalat.naam(p['id'], r['tak'])}": chitra_haalat.raah_ke(r) if r.get("aur") else r["naam"] for r in half}} if half else {}), **({"haalat_baar": works} if works else {})})
+        there.update({**({"haalat_raah": {f"{chitra_haalat.naam(p['id'], r['se'])}|{chitra_haalat.naam(p['id'], r['tak'])}": chitra_haalat.raah_ke(r) if r.get("aur") else r["naam"] for r in half}} if half else {}), **({"haalat_ghul": melts} if (melts := [[chitra_haalat.raah_ke(r)[-1], chitra_haalat.naam(p["id"], r["tak"])] for r in half if r.get("ghul")]) else {}), **({"haalat_baar": works} if works else {})})
         for k, s in chitra_haalat.sab(p):                          # in this state nothing goes on behind the lines
             if s.get("ruka") and (k == 1 or k in states):
                 there["haalat_at"].setdefault(chitra_haalat.naam(p["id"], k), {"at": {}})["ruka"] = 1

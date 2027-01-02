@@ -180,6 +180,9 @@ class TheThingItselfGoes(unittest.TestCase):
             a, b = put(tmp, "a.png", bush(ground(), True)), put(tmp, "b.png", bush(ground(), False))
             self.assertFalse(beech.ho_sakta(a, b))
             self.assertEqual(beech.banao(a, b)[0], [])
+            short, note = beech.banao(a, b, ghul=True)                       # ... unless it is the last little of a way that went by pictures half-way: that melts, and is soon over
+            self.assertEqual((len(short), note["how"]), (beech.GHUL_KE, "ghul"))
+            self.assertLess(beech.GHUL_KE * 4, beech.KITNE)
 
     def test_without_opencv_the_film_goes_on_as_before(self):
         with mock.patch.dict(sys.modules, {"cv2": None}):

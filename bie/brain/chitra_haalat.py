@@ -208,7 +208,25 @@ RAAH = ("The attached picture a little later, on its way to this: {hai} It has g
 
 
 RAAH_AAGE = " The attached picture is on that way already: in this one it must be plainly further on than there."
+NAZDEEK = .85               # how near to the other state, of what it was at first, the nearest picture on the way must be for the rest to melt (the wilting plant came to .77; 2 January 2027)
 RAAH_TAK = 4                # pictures half-way drawn for one change, at most: a plant whose leaves must fall from level to hanging went only so far in one (2 January 2027)
+
+
+def kahan_tak(shuru, kadi: list, ant) -> int:
+    """How many of the pictures on the way are gone by when the last of them does not lie on the other state: as far as the one that is nearest to it, and only where that one is plainly nearer than the beginning (0: none is). What is left is small then, and melts."""
+    from PIL import Image, ImageChops, ImageStat
+    if len(kadi) < 2:
+        return 0
+    small = lambda f: Image.open(f).convert("RGB").resize((32, 18), Image.BOX)
+    end = small(ant)
+    far = [sum(ImageStat.Stat(ImageChops.difference(small(f), end)).mean) for f in (shuru, *kadi)]
+    near = min(range(1, len(far)), key=far.__getitem__)
+    return near if near > 1 and far[near] <= NAZDEEK * far[0] else 0
+
+
+def ghulte(maps: dict) -> set:
+    """{(the last picture on the way, the state)}: what is left between these two melts ("haalat_ghul" of the map), from either end."""
+    return {tuple(sorted(pair)) for w in ((maps or {}).get("worlds") or {}).values() for pair in w.get("haalat_ghul") or []}
 
 
 def raah_naam(pid: str, a: int, b: int, kadi: int = 1) -> str:
