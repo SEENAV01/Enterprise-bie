@@ -6,7 +6,7 @@ Updated: 2 January 2027, 21:10 (Navin passed the sample of five actions; BIE now
 
 - **The third film of 11.10.4 b** (18:50): 34 of 41 by three silent viewers, goal 37. Not reached. The thing's own change was understood, the particles that cause it were not seen.
 - **Navin, 20:26:** the sample of five actions, made by hand that morning, is passed and is the measure (`NIYAM.md`, section 3).
-- **BIE's own code now shows four of them with their cause** (tyre, cell, vapour, enzyme): water and air as crowds tied to the picture's change, the way in found in the picture, a dark air behind vapour, the enzyme from near (TG-265, TG-266). Rehearsed on this heading only; shown to Navin beside the sample.
+- **BIE's own code now shows four of them with their cause** (tyre, cell, vapour, enzyme): water and air as crowds tied to the picture's change, the way in found in the picture, a dark air behind vapour, the enzyme from near (TG-265, TG-266). Rehearsed on this heading only; shown to Navin beside the sample: 8.5 where the sample is 10 (21:19), the enzyme a little behind; three things in it mended since.
 - **Kaam 45's aim** is written down in five points (K-8); Kaam 46 waits for it.
 - **Next:** the same by one engine for melting, boiling, dissolving, rust and a cut bank (what leaves one place arrives in another); then, when Navin finds the four right, the film again.
 
