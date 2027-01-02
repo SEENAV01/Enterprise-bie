@@ -12,6 +12,8 @@ Updated: 2 January 2027, 16:40 (a plant that wilts goes as far as its pictures c
 - **Two rehearsals on the VM's pictures, 14:27:** a pump's rod goes into its barrel as it is (TG-261); a pot stands while its leaves come down over it, and the change is given its time (TG-262). A fault of this morning's own, by which a run ordered five pictures anew, is found and mended (`SEEKH_LOG.md`).
 - **The VM's pictures, 16:25 (run `an1-q`):** the potted plant and the field go by steps. The plant of line 7 wilts well over four pictures, yet its end, drawn earlier, is crumpled and lies apart; a way is now kept as far as it comes near, and the rest melts (TG-264). Then the third film.
 - **Navin, 16:12:** Kaam 46 waits; the aim of Kaam 45, a thing that changes its own form, comes first. Kaam 45c is given to Astra as research: one engine, a card for each material, heat, water or force as the cause. The third film does not wait for it.
+- **Astra's Kaam 44b** (16:12): on 30 fresh lines 10 of 12 wrong ones caught, no right one blamed; on the shelf for stage 8 (`bie/brain/saboot.py`).
+- **Astra's Kaam 45 and 45b:** twenty processes drawn by code; nineteen for drawn worlds and six over photographs are on the shelf (`bie/brain/chalti_kriya.py`). Kaam 46 is given: a whole book in 72 hours, without a hand.
 - **Next:** as below: the checks, the pictures on the VM, the third film.
 
 ## Earlier (2 January 2027, 11:37): stage 1, the third film's second part: what goes on before the eye

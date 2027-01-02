@@ -10561,6 +10561,28 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 
 **Measured.** The look names one fault (line 12, as above). The three passed films are built as before, 107 lines. That a sheet of a whole film shows what its single lines do not is worth a tool of BIE's own: it goes to the list for later.
 
+## 2 January 2027, 13:20: is what a line says so, by the book's own text (Astra's Kaam 44 and 44b; for work 8.6, experiment record)
+
+**Problem.** A line can be clean Hinglish with its sums right and still say a wrong thing. Two AI readers who were not shown the book's own sentence caught 48 of 56 such lines and blamed 15 of 30 right ones, or 34 and 4 by a stricter rule.
+
+**Method.** Code finds the three sentences of the chapter that could decide the line; a reader sees these alone and judges the line and its opposite, each with the book's words; code holds the two answers against each other and the book. "The book does not say" is a verdict of its own, and doubt is said.
+
+**Measured** on lines that Astra had not seen. Claude wrote them and played the reader, who answers rightly when a deciding sentence is among those shown: so this is the measure of the code, not of an AI with it.
+
+| | Kaam 44 | Kaam 44b | with Claude's repairs |
+|---|---|---|---|
+| 56 lines, four subjects: wrong ones caught, of 24 | 7 | 18 | 21 |
+| right ones blamed, of 24 | 0 | 0 | 0 |
+| 30 fresh lines, three other chapters: caught, of 12 | 2 | 10 | 10 |
+| right ones blamed, of 12 | 0 | 0 | 0 |
+| a deciding sentence shown | 43 of 48 | 43 of 48; 20 of 24 fresh | 44 of 48; 20 of 24 fresh |
+
+The repairs were made after seeing what was missed on the 56, so 21 proves nothing by itself; the fresh lines are the measure: 10 of 12. On Astra's own 100 lines nothing changed.
+
+**What was learned.** A book seldom denies: it says what is so. Code that waits for a word of denial throws right answers away (12 of 19 in Kaam 44). The repairs were small and each general: "75 per cent" and "75%" are one unit; "assumed" is somebody's view only when it is followed by what he assumed; a numbered list is an exercise only where something asks; "there may be no ..." is what a claim about every one has to meet; "wahi" says "only".
+
+**Limits.** A sentence that decides is not always found (a name in the line, a symbol in the book). About 170 words go to the reader for a line. No AI has read through it yet, and no script passes through it: that is work 8.6, and its stage is not open. The lines, and Astra's own, stay out of this repository.
+
 ## 2 January 2027, 13:36: the pictures of the third film, and a change that one picture half-way does not carry (work 1.10)
 
 **Run:** `vm-an1-n-poora-11104-brain-studio`, 8 minutes, no API key. Twenty pictures and their states were kept; what was asked for anew was drawn.
@@ -10578,6 +10600,30 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 **A fault of ours that a run found (`vm-an1-p-poora-11104-brain-studio`, 16 minutes, Claude and Codex plans).** The run was to draw one picture, the potted plant firm before it droops, and drew it well. It also ordered five pictures anew that nobody had asked to change, and lost the leaf's surface with its three states. The cause is a line of this morning's own (PR #747): while the camera looked for the place in the picture before that bears the next world's name, what the next world needs was written down for the picture before. Reckoned again with the code before and after: 21 worlds as before the fault, 20 with it, 21 and the same to the letter with the mend; a test of two worlds holds it. The films themselves are not touched by it (the three passed ones are built as before), so no check saw it; the run's pictures are not used, and the next run goes on from `an1-n`. What is taught: a change in how a film is written must also be held against what it asks of the heading's pictures.
 
 **The firm plant droops (line 26), with the real picture.** Rehearsed with the plant of run `an1-p`, it showed three things. The pot bent with its leaves, for the leaf that hangs over its edge in the second picture made that edge a part of what moves: now a strip that lies along what is alike in both, is of its colour, and has something standing there in the other picture too, stands (`beech.khada`; a drawn pot in a test). Of the real pot the right side and the wall between the stalks stand now; its left edge, which the leaf covers whole, still gives a little for about half a second. A wheel is left as it was: most of it is the wall behind its spokes. The whole change took 1.1 seconds, for its word ("latak") is the last of the line: it now begins up to nine tenths of a second before, and takes two. And half-way the plant is seen twice for a moment, its leaves up and down: the walk between the two costs .21, where the cell costs .07 and the wheel .02; above .17 a picture half-way is asked for as well, and where none is had the thing goes as now (NIYAM TG-262).
+
+## 2 January 2027, 16:12: processes that go on before the eye, drawn by code (Astra's Kaam 45 and 45b; experiment record)
+
+**Problem.** A film of BIE says what happens and mostly shows a sign of it. Navin, 2 January, 09:38: "Hmara focus tha ki kriya hoti huyi dikhe". BIE's own processes before the eye are four (`hote_hue`), and a thing between two drawn states (`beech`).
+
+**What Astra was asked.** Twenty processes (melting to the cutting of a bank) that go on any photograph, for any outline, each with its cause to be seen. On ten hidden photographs, without name or voice, eight must tell what goes on and why.
+
+**Measured, by Claude's eye, on photographs that Astra had not seen.**
+
+| | Kaam 45 | 45b |
+|---|---|---|
+| His own drawn worlds | clear, but for the river's bank | the same to the pixel (his check) |
+| Hidden photographs | 7 of 10, goal 8 | 4 of 8 new ones, goal 7 |
+| The four of the first round that had failed | | 3 of 4 |
+| Our 30 new lines, the process found by its words | 9 (his own 200 of 200) | not asked again |
+| One picture in 6 ms, Chrome without a GPU | 19 of 20 | not measured alike |
+
+The eye is one man's work and not a blind count. Two of the four that failed in 45b were partly of our making: the sprouts of a potato were not told as joined to it, and a shoot had little room above it. BIE has nobody who would fill such things in by hand, so they stand as failed.
+
+**Why.** His 16 of 18 rested on outlines and numbers set by hand for each photograph. Where a thing only has something go on over it (rings on a pond, bubbles, cracks, light that is taken in), a new photograph does no harm: the rings on a frog's pond are the best that we have seen on a photograph. Where the thing takes another form, what stood behind it must be made up, and that shows.
+
+**Taken into BIE.** All twenty for drawn worlds but the river's bank, and six over photographs, with the science and the source of each, and a check that refuses inputs which would be drawn wrongly: `bie/brain/chalti_kriya.py`. IMPLEMENTED; no film uses it yet. For melting, growing, pressing and wearing away on a photograph BIE keeps its own way: two drawn states, and code between them.
+
+**Not asked for.** A third part. Two tries are made, and the other way is better.
 
 ## 2 January 2027, 16:40: a plant that wilts in four pictures, and the last little that is left (work 1.10)
 
