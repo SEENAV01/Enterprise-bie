@@ -871,6 +871,63 @@ def take_back(source: str, work: Path) -> list:
     return done
 
 
+def _alag(a, b) -> bool:
+    """Whether two pictures differ anywhere by more than what a JPEG adds: block by block, for what has changed may be as small as a pump's handle."""
+    from PIL import ImageChops, ImageStat
+    d = ImageChops.difference(a.convert("L").resize((320, 180)), b.convert("L").resize((320, 180)))
+    return max(ImageStat.Stat(d.crop((x, y, x + 20, y + 20))).mean[0] for y in range(0, 180, 20) for x in range(0, 320, 20)) > 9
+
+
+def naye_chitra(work: Path, source: str) -> dict:
+    """A film that goes on from an earlier run keeps its plan and its pictures; what its heading has had drawn since then (a state drawn anew, a picture half-way between two states) takes the place of what it had, and the maps say what belongs to it. {"naye": [the
+    pictures]}, or {} when the heading has nothing newer. Without this the third film of 11.10.4 b would have played the old tyre beside a new picture of its pump (rehearsal of 2 January 2027)."""
+    import io
+    import vm_studio
+    from PIL import Image
+    from bie.brain import chitra_haalat, chitra_suchi
+    suchi, laid = vm_studio.maybe_json(source, "chitra.json"), vm_studio.maybe_json(source, "chitra-maps.json")
+    read = lambda name: json.loads((work / name).read_text(encoding="utf-8")) if (work / name).exists() else None
+    shots, needs, drawn, shadow = read("shots.json"), read("needs.json"), read("pictures.json"), read("chhaya.json") or {}
+    if not suchi or not laid or not shots or not needs or not drawn:
+        return {}
+    got = chitra_suchi.film_ke(suchi, laid, [x for x in shots if x.get("by") not in ("cards", KHEL_KA)], needs, shadow.get("duniya") or [], read("zinda.json") or [], str(shadow.get("film") or ""))
+    mine, naye, pehli = {p.get("id"): p for p in drawn.get("pictures") or []}, [], set()
+    for p in got["pictures"]:
+        if p["id"] not in mine or not mine[p["id"]].get("haalat") or not p.get("haalat"):      # another picture stands there in this film, or one that has no states
+            continue
+        for k, name in [*((k, chitra_haalat.naam(p["id"], k)) for k in p["haalat"]), *((0, h) for h in p.get("raah") or [])]:
+            try:
+                new = Image.open(io.BytesIO(vm_studio.read_bytes(source, f"chitra/{p['id'] if k == 1 else name}.jpg"))).convert("RGB")
+            except Exception:                            # not to be had: what the film has stays
+                continue
+            have = work / "pictures" / f"{name}.png"
+            if have.exists() and not _alag(new, Image.open(have)):
+                continue
+            new.save(have)
+            (work / KEPT_JPEG / f"{name}.jpg").unlink(missing_ok=True)
+            naye.append(name)
+            pehli |= {p["id"]} if k == 1 else set()
+        mine[p["id"]].update({k: p[k] for k in ("haalat", "raah") if p.get(k)})
+    if not naye:
+        return {}
+    (work / "pictures.json").write_text(json.dumps(drawn, ensure_ascii=False, indent=1), encoding="utf-8")
+    from bie.brain.chhaya_film import norm
+    for name in ("maps.json", "maps-ai.json"):
+        maps = read(name)
+        for world, w in ((maps or {}).get("worlds") or {}).items():
+            new = next((m for k, m in got["worlds"].items() if norm(k) == norm(world)), None)
+            pid = str((new or {}).get("picture") or "").rsplit("-", 1)[0]
+            if not new or not any(x == pid or x.startswith(f"{pid}-") for x in naye):
+                continue
+            if pid in pehli:                             # the first picture is another: all that was known of the old one goes with it
+                maps["worlds"][world] = new
+            else:
+                w.update({k: new[k] for k in ("haalat_at", "haalat_naam", "haalat_raah", "haalat_baar") if k in new})
+        if maps:
+            (work / name).write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"naye": naye}
+
+
 def dusri_lines(work: Path, question: dict, mine: dict) -> dict:
     """A run gone on from whose film had other lines than the script has now, when this run has a form of its own for them (11.6 part c: a script of 30 lines became 32, and the form of the 30 was laid over them, so that from line 10
     on every line showed what belongs to another; rehearsal of 31 December 2026). {"number": {an old line's number: its new one}, "was": how many there were, "bina": the shots whose place has no picture there}; {} when the lines are the
@@ -2126,6 +2183,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 (work / name).write_bytes(data)
             if mine and not carried and not moved and form == "code" and apni_duniya(work, mine):
                 summary["apni_duniya"] = "the worlds that code draws, as it draws them now"
+            if mine and not carried and not moved and form == "code" and "pictures" in done and (new := naye_chitra(work, chhaya_from)):
+                summary["naye_chitra"] = new["naye"]
             if moved:
                 summary["dusri_lines"] = {"was": moved["was"], "now": len(question.get("teacher_lines") or []), "without_picture": moved["bina"]}
             if (carried or moved) and (work / "fixes.json").exists():       # its fixes by the lines' new numbers

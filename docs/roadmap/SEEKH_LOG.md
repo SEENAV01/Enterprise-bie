@@ -10534,6 +10534,7 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 - Vapour went through a shut pore before the needle fell (line 21).
 - "CO₂ availability" lay on the CO₂ that it counts (line 19).
 - The maker's own "paani ki jagah", from a line that is written anew, had moved the water of the next line (two spellings of one place).
+- A film that goes on from an earlier one kept the old pictures: in a rehearsal on pretended pictures the pump's new handle and the plant half-way were not to be seen. It now takes what its heading has had drawn since (`naye_chitra`), and nothing else.
 - Claude's count of rays in the sample shown to Navin was 63, not 48 as first told; he was told so at once.
 
 **On other lines:** of 914 painted lines of six headings of Biology 11, 24 are shown otherwise. Three were wrong at first (a little vapour shown as much; vapour that is held back going out all the same; a needle that took the word of another) and were mended by what they showed. The rest stand as they were. That is the reach of these rules today: a change of state is seen in every subject, the five processes only where a line has them.
