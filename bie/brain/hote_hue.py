@@ -19,7 +19,7 @@ from __future__ import annotations
 import math
 import re
 
-KRIYA = {"bhaap", "kirnein", "kaam", "bheed"}            # words of the form that only code writes, here
+KRIYA = {"bhaap", "kirnein", "kaam", "bheed", "ghar"}            # words of the form that only code writes, here
 # what a thing was before it came to this (by the name of its drawn state)
 ULTE = (("bhar", ("khaal", "pich", "dheel", "sukd", "sikud")), ("tan", ("pich", "dheel", "latk", "murjh")), ("phool", ("pich", "khaal", "dab")), ("khul", ("band", "moond")), ("band", ("khul",)), ("khaal", ("bhar",)), ("pich", ("bhar", "tan", "phool")),
         ("dheel", ("tan", "bhar")), ("murjh", ("tan", "hara", "taaz")), ("pighl", ("jam", "thos")), ("jam", ("pighl",)), ("garam", ("thand",)), ("thand", ("garam",)), ("jal", ("bujh",)), ("bujh", ("jal",)), ("bada", ("chhot",)), ("ug", ("beej",)))
@@ -212,7 +212,7 @@ def _ek_kai(rows: list, world: dict, text: str) -> list:
 
 def form_mein(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
     """The form with what happens in the place of its signs. ``karo``: {line: its entries}; the worlds on boards stay as they are."""
-    from . import tasveer_karo
+    from . import do_ghar, tasveer_karo
     from .chhaya_film import spoken
     kosh, rows, out, khadi, last = {_norm(v.get("naam")): v for v in tags.get("vastu_kosh") or []}, {int(r.get("n") or 0): r for r in tags.get("lines") or []}, {}, {}, ""
     raha: dict = {}                              # in which state a world was left, also when another was shown since
@@ -275,7 +275,9 @@ def form_mein(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
         mine = _ek_kai(_bheed(_ghuli(mine, text), kosh, world, text, _dikha(world, goes[0]["haalat"]) if goes else seen), world, text)
         faila |= {(here, _norm(e["par"])) for e in mine if e.get("faile")}
         mine = [dict(e, faile=1) if e.get("ginti") and (here, _norm(e.get("par"))) in faila else e for e in mine]      # (and stays so on the next line)
-        # 5 · a needle stays, and goes with what it measures
+        # 5 · what leaves one place arrives in another (bie/brain/do_ghar.py)
+        mine = do_ghar.form(mine, kosh, world, text) if changes else mine
+        # 6 · a needle stays, and goes with what it measures
         mine = [dict(e, shabd=w) if e.get("paimana") and (w := _saath(e, mine, goes if changes and len(goes) > 1 else [])) else e for e in mine]
         if now:
             khadi[here] = raha[here] = now
@@ -320,7 +322,10 @@ def _path(world: dict, e: dict, naam: str) -> tuple:
 def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, sid: str, on: str) -> bool:
     """One of ``KRIYA`` put into the line ``s`` ("hote"); False when it is none of them, or has no place."""
     from . import chhaya_film as cf
-    from . import tasveer_karo
+    from . import do_ghar, tasveer_karo
+    if verb == "ghar":
+        do_ghar.dikhao(s, e, sid, on)
+        return True
     if verb == "bhaap":
         if not tasveer_karo.kahan(world, e.get("se")) or not tasveer_karo.kahan(world, e.get("tak")):
             return True

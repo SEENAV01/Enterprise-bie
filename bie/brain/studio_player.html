@@ -603,7 +603,7 @@ let HOTE=[],hotec=null;
 const hR=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v);};
 const hLev=(d,t)=>{const u=Math.max(0,Math.min(1,(t-(d.at||0))/1.5));return (+d.pehle||0)+((+d.kitne||0)-(+d.pehle||0))*u*u*(3-2*u);};
 function hoteGo(list,now,paas){paas=Math.max(1,+paas||1);HOTE.forEach(h=>h.g.remove());const nazdeek=(list||[]).some(d=>d.peeche);HOTE=(list||[]).map(d=>{if(nazdeek&&(d.sab||d.peeche)){const w=Math.max(1.7,(list.find(x=>x.sab)||d).at||0);d={...d,at:d.sab?w:w+.15};}      // how quick it was is seen first; then the work slows as its water goes, and not later
-  if(d.kya==='kan'||d.kya==='bhaap')d={...d,z:Math.pow(paas,-.7),...(d.n?{n:Math.min(560,Math.round(d.n*Math.pow(paas,1.7)))}:{})};const g=sv('g',{class:'hote'},wsvg),h={d,g,born:now},bana=(what,rang,size,k)=>{const o=sv('g',{opacity:0},g);floored(sprite(what,rang,o,0),what,size);if(k)o.querySelectorAll('.mtag').forEach(q=>q.remove());return o;};
+  if(d.kya==='kan'||d.kya==='bhaap'||d.kya==='ghar')d={...d,z:Math.pow(paas,-.7),...(d.n?{n:Math.min(560,Math.round(d.n*Math.pow(paas,1.7)))}:{})};const g=sv('g',{class:'hote'},wsvg),h={d,g,born:now},bana=(what,rang,size,k)=>{const o=sv('g',{opacity:0},g);floored(sprite(what,rang,o,0),what,size);if(k)o.querySelectorAll('.mtag').forEach(q=>q.remove());return o;};
     if(d.kya==='bhaap'){h.kan=[];if(d.what==='H2O')h.ek=bana('H2O',d.colour,.95,0);else h.kan=Array.from({length:12},(_,i)=>bana(d.what||'H2O',d.colour,d.size||1,i));}
     if(d.kya==='kan')kanGo(h,bana);
     if(d.kya==='ghar')gharGo(h);

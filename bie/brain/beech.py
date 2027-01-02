@@ -340,7 +340,7 @@ def failao(a, b, m, soft: float = .07) -> tuple:
     def at(s: float):
         v = (come(s) * edge + s * (1 - edge))[..., None]
         return np.clip(fa * (1 - v) + fb * v, 0, 255).astype(np.uint8)
-    return at, lambda s: (come(s) > .5).astype(np.uint8)
+    return at, lambda s: (come(s) > .5).astype(np.uint8), wide
 
 
 def _saath(line, was):
@@ -352,15 +352,19 @@ def _saath(line, was):
     return np.roll(line, -k, 0)
 
 
-def kinare(come, here, there, shares: list, n: int = 48) -> list:
-    """The outline of a place at each of these shares of the way, in percent, where it changes by a front (``failao``): what of it was there stands until the front comes, what of it is new is there when it has come. ``here``, ``there``: its outline in the first picture and in the second (pixels), or None where it is not there."""
+def kinare(come, wide, here, there, shares: list, n: int = 48) -> list:
+    """The outline of a place at each of these shares of the way, in percent, where it changes by a front (``failao``): what of it was there stands until the front comes, what of it is new is there when it has come. ``here``, ``there``: its outline in the first picture and in the second (pixels); ``there`` None: nobody knows it there, and what the front has not reached (``wide``: what it reaches) is left of it. Both None: where the front has been."""
     import cv2
     import numpy as np
     fill = lambda q: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.round(q).astype(np.int32)], 1) if q is not None and len(q) >= 3 else np.zeros((H, W), np.uint8)
     a, b, out, was = fill(here), fill(there), [], None
+    far = lambda m: cv2.distanceTransform(m, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - m, cv2.DIST_L2, 5)
+    fa, fb = (far(a), far(b)) if a.any() and b.any() else (None, None)
     for s in shares:
         c = come(s)
-        m = cv2.morphologyEx((a & b) | (a & (1 - b) & (1 - c)) | ((1 - a) & b & c), cv2.MORPH_OPEN, _k(3))
+        if fa is not None:                            # what the front does not pass (an edge that was drawn a little further in) goes evenly
+            c = np.where(wide > 0, c, np.where(a > b, ((1 - s) * fa + s * fb <= 0), ((1 - s) * fa + s * fb > 0))).astype(np.uint8)
+        m = c & wide if here is None and there is None else a & (1 - (c & wide)) if there is None else cv2.morphologyEx((a & b) | (a & (1 - b) & (1 - c)) | ((1 - a) & b & c), cv2.MORPH_OPEN, _k(3))
         was = _saath(kinara(m, n), was) if m.sum() > 60 else None if was is None else was.mean(0) + (was - was.mean(0)) * .5
         out.append(was)
     first = next((q for q in out if q is not None), None)
@@ -785,6 +789,11 @@ def ho_sakta(a_path, b_path) -> bool | str | None:
     return True if not walks and bahav(a, b)[1] <= BAHAV_BACHA else "mushkil" if walks else False
 
 
+def _hissa(poly: list) -> float:
+    """How much of the picture a place is, in percent."""
+    return abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, [*poly[1:], poly[0]]))) / 200
+
+
 def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False, wahan: dict | None = None) -> tuple:
     """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah" (``wahan``: the same in the second); ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
     try:
@@ -802,9 +811,10 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
         flow = bahav(a, b)
         front = flow[1] > FRONT[2]
     if front:                                                                # it stays where it is, and is eaten away, wetted, rusted, or spreads
-        (at, come), note["how"] = failao(a, b, other), "failao"
-        names = dict.fromkeys([*(jagah or {}), *(wahan or {})])
-        note["raah"] = {name: way for name in names if (way := kinare(come, *(_px(x[name]) if (x or {}).get(name) else None for x in (jagah, wahan)), [k / (kitne + 1) for k in range(kitne + 2)]))}
+        (at, come, wide), note["how"] = failao(a, b, other), "failao"
+        names, shares = dict.fromkeys([*(jagah or {}), *(wahan or {})]), [k / (kitne + 1) for k in range(kitne + 2)]
+        note["raah"] = {name: way for name in names if (way := kinare(come, wide, *(_px(x[name]) if (x or {}).get(name) else None for x in (jagah, wahan)), shares))}
+        note["raah"]["~naya"] = kinare(come, wide, None, None, shares)
     elif walks:
         at, note["how"] = pal(a, b, j), "kinara"
         note.update({"sarak": len(j["sarak"])} if j["sarak"] else {})
@@ -814,7 +824,7 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
             note["baar"] = baar
             at = lambda t: whole((z := baar_baar(t, baar))[0], {i: z[1] for i in workers})
         shares = [baar_baar(k / (kitne + 1), baar)[0] if workers else k / (kitne + 1) for k in range(kitne + 2)]
-        note["raah"] = {name: raah_tak(j, poly, (wahan or {}).get(name), shares, wahan is not None and name not in wahan and _gaya(badla(a, b, 4.0), poly)) for name, poly in (jagah or {}).items()}
+        note["raah"] = {name: raah_tak(j, poly, (wahan or {}).get(name), shares, wahan is not None and name not in wahan and _gaya(badla(a, b, 4.0), poly)) for name, poly in (jagah or {}).items() if _hissa(poly) < 30}
     else:
         at, gap = flow or bahav(a, b)
         note.update(how="bahav", bahav=round(gap, 1))
@@ -964,10 +974,39 @@ def likho(frames: list, out: Path, name: str, quality: int = 74, nishan: str = N
     return files
 
 
+def _dekhe(w: dict) -> dict:
+    """{a picture of the world: {a place: its outline}}: its states as the eyes saw them, and the pictures half-way as the change itself has left them (``aage_likho``)."""
+    return {str(w.get("picture") or ""): w.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for part in ("haalat_at", "raah_at") for k, v in (w.get(part) or {}).items()}}
+
+
+def aage_likho(maps: dict, a_name: str, b_name: str, raah: dict) -> bool:
+    """What the eyes did not find in a picture half-way (``aankh.raah_dekho``): it stands where the change that led to it has left it, and that is written down for the next step of the way. True when something was."""
+    for w in (maps.get("worlds") or {}).values():
+        halves = {str(x) for v in (w.get("haalat_raah") or {}).values() for x in (v if isinstance(v, list) else [v])}
+        for name, end in ((b_name, -1), (a_name, 0)):
+            have = ((w.get("raah_at") or {}).get(name) or {}).get("areas") or {}
+            if name in halves and (got := {k: {"poly": v[end], "share": 1.0} for k, v in raah.items() if v and v[end] and k not in have and not k.startswith("~")}):
+                w.setdefault("raah_at", {})[name] = {"areas": {**have, **got}}
+                return True
+    return False
+
+
+def jod(one: list, two: list, n: int = 48) -> list:
+    """The outline of two places together (what was wet before, and what has become wet), in percent."""
+    import cv2
+    import numpy as np
+    m = np.zeros((H, W), np.uint8)
+    for q in (one, two):
+        if len(q or []) >= 3:
+            cv2.fillPoly(m, [np.round(_px(q)).astype(np.int32)], 1)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, _k(15))
+    return [[round(float(x) / W * 100, 1), round(float(y) / H * 100, 1)] for x, y in kinara(m, n)] if m.any() else []
+
+
 def naksha(maps: dict, a_name: str, b_name: str) -> list:
     """The places that the map knows in both of a world's states: [(outline in the first, outline in the second)], in percent."""
     for w in (maps.get("worlds") or {}).values():
-        seen = {str(w.get("picture") or ""): w.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for k, v in (w.get("haalat_at") or {}).items()}}
+        seen = _dekhe(w)
         if a_name in seen and b_name in seen and a_name != b_name:
             return [(seen[a_name][n]["poly"], seen[b_name][n]["poly"]) for n in seen[a_name] if (seen[b_name].get(n) or {}).get("poly") and seen[a_name][n].get("poly")]
     return []
@@ -978,10 +1017,10 @@ def baar(maps: dict, *names) -> int:
     return max([int(n) for w in (maps.get("worlds") or {}).values() for k, n in (w.get("haalat_baar") or {}).items() if k in names], default=1)
 
 
-def jagahen(maps: dict, name: str) -> dict:
-    """{a place of the map: its outline} in that picture, of those small enough to be a thing."""
+def jagahen(maps: dict, name: str, most: float = 30) -> dict:
+    """{a place of the map: its outline} in that picture, of those small enough to be a thing (``most``: percent of the picture)."""
     for w in (maps.get("worlds") or {}).values():
-        seen = {str(w.get("picture") or ""): w.get("areas") or {}, **{str(k): (v or {}).get("areas") or {} for k, v in (w.get("haalat_at") or {}).items()}}
+        seen = _dekhe(w)
         if name in seen:
-            return {str(n): a["poly"] for n, a in seen[name].items() if a.get("poly") and float(a.get("share") or 0) < 30}
+            return {str(n): a["poly"] for n, a in seen[name].items() if a.get("poly") and float(a.get("share") or 0) < most}
     return {}

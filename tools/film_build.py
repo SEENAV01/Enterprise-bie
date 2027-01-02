@@ -89,12 +89,13 @@ def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: 
         early = min(.9, (HOTE_PAR - each) * len(pairs), max(0.0, begin - 1.2))
         begin, each = begin - early, each + early / len(pairs)
     order += [at(keys[0])] * max(2, round(begin * fps))
-    way = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)]
+    way, kahan = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)], [0] * len(order)
     for k in range(1, max(6, round(each * len(pairs) * fps)) + 1):
         s = k / max(6, round(each * len(pairs) * fps))
-        order.append(at(way[round((s if most > top else s * s * (3 - 2 * s)) * (len(way) - 1))]))
+        kahan.append(round((s if most > top else s * s * (3 - 2 * s)) * (len(way) - 1)))
+        order.append(at(way[kahan[-1]]))
     order += [at(keys[-1])] * max(2, round(dur * fps) - len(order))
-    return {"frames": frames, "order": order, "fps": fps, "overlay": False}
+    return {"frames": frames, "order": order, "fps": fps, "overlay": False, "kahan": kahan + [len(way) - 1] * (len(order) - len(kahan))}
 
 
 def dabta(clip: dict, files: list, par: float | None, dur: float, uri) -> dict:
@@ -154,6 +155,106 @@ def bharta(h: dict, keys: list, between: dict, clip: dict, folder: Path) -> bool
     thick = next((v for k, v in (known.get("moti") or {}).items() if norm(k) == norm(h["par"])), 0)
     h.update({**({"moti": thick} if thick else {}), **{k: known[k] for k in ("aaye", "naali") if known.get(k)}})
     return True
+
+
+def raaste(naam: str, keys: list, clip: dict, folder: Path) -> list:
+    """[(second, outline)] of one place through all the pictures that the line goes by (``clip["kahan"]``: which of them stands at each moment); where the front has been ("~naya") is all that it has reached so far. [] when nobody knows."""
+    from bie.brain import beech
+    from bie.brain.chhaya_film import norm
+    if not clip.get("kahan"):
+        return []
+    at, done, lines, last = 0, [], {}, None
+    for a, b in zip(keys, keys[1:]):
+        way = None
+        for x, y, back in ((a, b, False), (b, a, True)):
+            path = folder / f"{Path(x).stem}__{Path(y).stem}~b.json"
+            if path.exists():
+                known = json.loads(path.read_text(encoding="utf-8"))
+                way = next((v for k, v in known.items() if norm(k) == norm(naam) and (k.startswith("~") == naam.startswith("~"))), None)
+                n = len(next(iter(known.values()), []))
+                way = way[::-1] if way and back else way
+                break
+        else:
+            n = 2
+        for z in range(n):
+            q = (way or {})[z] if way else last
+            if naam.startswith("~") and q and done:
+                q = beech.jod(done, q)
+            if q:
+                lines[at + z] = q
+        last = lines.get(at + n - 1, last)
+        done = last if naam.startswith("~") and last else done
+        at += n - 1
+    out, was, line = [], None, None
+    for i, g in enumerate(clip["kahan"]):
+        if g != was and g in lines and (not out or i / clip["fps"] - out[-1][0] >= .11 or g == at):
+            line = _sidha(lines[g], line)
+            out.append((round(i / clip["fps"], 2), line))
+        was = g
+    return out
+
+
+def _sidha(line: list, was: list | None, n: int = 48) -> list:
+    """A closed line in ``n`` even steps, begun where it lies nearest to the beginning of the one before: so that a point of the one goes to its own of the next."""
+    far = [0.0]
+    ring = [*line, line[0]]
+    for a, b in zip(ring, ring[1:]):
+        far.append(far[-1] + math.hypot(b[0] - a[0], (b[1] - a[1]) * .5625))
+    out, j = [], 0
+    for k in range(n):
+        d = far[-1] * k / n
+        while j < len(far) - 2 and far[j + 1] < d:
+            j += 1
+        f = (d - far[j]) / ((far[j + 1] - far[j]) or 1)
+        out.append([round(ring[j][0] + (ring[j + 1][0] - ring[j][0]) * f, 2), round(ring[j][1] + (ring[j + 1][1] - ring[j][1]) * f, 2)])
+    turn = lambda q: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(q, [*q[1:], q[0]]))
+    out = out[::-1] if turn(out) < 0 else out
+    if was:
+        k = min(range(n), key=lambda k: sum(abs(out[(i + k) % n][0] - was[i][0]) + abs(out[(i + k) % n][1] - was[i][1]) for i in range(0, n, 4)))
+        out = out[k:] + out[:k]
+    return out
+
+
+def do_ghar_bharo(h: dict, keys: list, clip: dict, folder: Path) -> bool:
+    """The two homes of a line (``bie/brain/do_ghar.py``) as the picture changes: the outline of each through the change, when it begins and how long it lasts, the colour of the grains. False when the picture's change does not tell where they are."""
+    begin = None
+    for k in ("a", "b"):
+        home = h[k]
+        foot = home.pop("foot", "")
+        way = raaste(home.get("naam") or foot, keys, clip, folder) if home.get("naam") or foot else []
+        if (home.get("naam") or foot) and len(way) < 2:
+            return False
+        if foot:                                     # no place is known into which it goes: it comes to lie about its foot, as wide as so much of it has gone
+            whole, first = _naap(way[0][1]), way[0][1]
+            x, y, w = sum(q[0] for q in first) / len(first), max(q[1] for q in first), (max(q[0] for q in first) - min(q[0] for q in first)) / 2
+            oval = lambda f: [[round(x + w * (.7 + 1.6 * f) * math.cos(6.2832 * i / 48), 2), round(y + w * (.1 + .42 * f) * math.sin(6.2832 * i / 48), 2)] for i in range(48)]
+            way = [(t, oval(max(0.0, 1 - _naap(q) / (whole or 1)))) for t, q in way]
+        if way:
+            step = max(1, len(way) // 26)
+            home["kabhi"] = [[t, q] for i, (t, q) in enumerate(way) if i % step == 0 or i == len(way) - 1]
+            home["poly"] = home["kabhi"][0][1]
+            begin = way[0][0] if begin is None else begin
+            h["T"] = round(max(h.get("T") or 0, way[-1][0]), 2)
+    if begin is None:
+        return False
+    h["n"] = int(max(60, min(420 if "daana" in (h["a"]["haal"], h["b"]["haal"]) else 190, 9 * _naap(h["a"]["poly"])))) if h["a"].get("kabhi") else 110
+    if not h["a"].get("kabhi"):
+        h["b"]["n"] = int(max(40, min(140, 9 * _naap(h["b"]["kabhi"][-1][1]))))
+    where = h.get("hokar")
+    if isinstance(where, dict):
+        if where.get("at"):
+            h["hokar"] = [where["at"]]
+        else:                                        # a flame that goes down with what it burns
+            way = raaste(where.get("naam") or where["upar"], keys, clip, folder)
+            high = 0 if where.get("naam") else 5
+            h["hokar"] = [[t, round(sum(p[0] for p in q) / len(q), 1), round((sum(p[1] for p in q) / len(q) if where.get("naam") else min(p[1] for p in q)) - high, 1)] for t, q in way[:: max(1, len(way) // 16)]] if way else None
+            if not h["hokar"]:
+                h.pop("hokar")
+    return True
+
+
+def _naap(poly: list) -> float:
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, [*poly[1:], poly[0]]))) / 200
 
 
 def nazdeek(s: dict, picture: Path | None, cache: Path) -> None:
@@ -370,6 +471,10 @@ def build(spec_path: Path) -> dict:
                     h["dikhe"] = studio_film.said_on(on, text, seconds[(sid, k)]) or 0
                 if h.get("kya") == "kirnein" and h.get("poly"):
                     h["nishan"] = hote_hue.nishan(h["poly"], badalti(h, keys, between, clips[(sid, k)], base / "tween"))
+                if h.get("kya") == "ghar" and do_ghar_bharo(h, keys, clips[(sid, k)], base / "tween"):
+                    if h["what"] == "dana" and h["a"].get("kabhi"):
+                        from bie.brain import paas_se
+                        h["rang"] = paas_se.rang(keys[0], h["a"]["poly"])
                 if h.get("kya") == "kan":
                     if len({f.name for f in keys}) > 1 and not bharta(h, keys, between, clips[(sid, k)], base / "tween"):
                         moved.setdefault((sid, k), set()).add(h["par"])
@@ -389,12 +494,16 @@ def build(spec_path: Path) -> dict:
                 if h["what"] != "hawa":
                     h["n"] = int(max(34, min(130, size * 5.5)))      # as many as its place has room for, at its largest
             hote_hue.phir_dekho(shot["sentences"][k - 1] if k else {}, s)
+            for h in [h for h in s.get("hote") or [] if h.get("kya") == "ghar" and not h.get("T")]:
+                s["hote"].remove(h)                      # its picture does not change, or nobody knows where it is: the picture alone tells it
             nazdeek(s, next((p for p in ([_p(base, f) for f in ((spec.get("flips") or {}).get(f"{shot['id']}|{k}") or [])[-1:]] + [_p(base, (spec.get("pictures") or {}).get(shot["id"]) or "")]) if p.is_file()), None), cache)
             for h in s.get("hote") or []:
                 if h.get("kya") == "kirnein" and "nishan" not in h:
                     h["nishan"] = hote_hue.nishan(h["poly"])
                 if h.get("kya") != "kan":
                     h.pop("poly", None)
+    for clip in clips.values():
+        clip.pop("kahan", None)
 
     # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
     # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.

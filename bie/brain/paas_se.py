@@ -165,3 +165,23 @@ def tukda(path, at: list, wide: float = 12.0, out: int = 420) -> dict | None:
     back *= (1.0 - .42 * np.clip(np.hypot((xx - 240) / 285, (yy - 135) / 176), 0, 1.3) ** 2)[..., None]
     return {"chitra": np.dstack([big, alpha * 255]).astype(np.uint8), "peeche": np.clip(back, 0, 255).astype(np.uint8), "box": [round((x0 + a0) / W * 100, 2), round((y0 + b0) / H * 100, 2), round((a1 - a0) / W * 100, 2), round((b1 - b0) / H * 100, 2)],
             "jeb": [round((x0 + a0 + jx / z) / W * 100, 2), round((y0 + b0 + jy / z) / H * 100, 2), round(rx / z / W * 100, 2), round(ry / z / H * 100, 2)]}
+
+
+def rang(path, poly: list) -> str:
+    """The colour of the grains of a thing: its own, light enough to be seen on it."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return "#e8d9b0"
+    image = cv2.imread(str(path))
+    if image is None or len(poly) < 3:
+        return "#e8d9b0"
+    h, w = image.shape[:2]
+    m = cv2.fillPoly(np.zeros((h, w), np.uint8), [np.round([(x / 100 * w, y / 100 * h) for x, y in poly]).astype(np.int32)], 1)
+    if not m.any():
+        return "#e8d9b0"
+    lab = np.median(_lab(image)[m > 0], axis=0)
+    lab[0] = min(97.0, lab[0] + (18 if lab[0] > 45 else 30))
+    b, g, r = np.clip(cv2.cvtColor(np.float32([[lab]]), cv2.COLOR_LAB2BGR)[0, 0] * 255, 0, 255).astype(int)
+    return f"#{r:02x}{g:02x}{b:02x}"

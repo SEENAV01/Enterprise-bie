@@ -1538,6 +1538,14 @@ def look_film(look_once, folder: Path) -> tuple[dict, Path]:
     return watched, folder
 
 
+def aage(out: Path, known: dict, raah: Path, a: str, b: str) -> None:
+    """What the change from the one picture to the other has told of where things stand, for the next step (``beech.aage_likho``)."""
+    from bie.brain import beech
+    told = out / f"{Path(a).stem}__{Path(b).stem}~b.json"
+    if told.exists() and beech.aage_likho(known, Path(a).stem, Path(b).stem, json.loads(told.read_text(encoding="utf-8"))):
+        raah.write_text(json.dumps(known), encoding="utf-8")
+
+
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
     """FILM's in-between frames for every pair the flip-books play (in the parts environment), listed in tween.json."""
     pairs = []
@@ -1555,6 +1563,12 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
     except ValueError:
         done_before = {}
     trusted, maps = set(flips.get("trust") or []), out.parent / "maps.json"
+    known, raah = json.loads(maps.read_text(encoding="utf-8")) if maps.exists() else {}, out / "maps-raah.json"      # the maps with what stands where in the pictures half-way, at which nobody has looked
+    raah.unlink(missing_ok=True)
+    if any(w.get("haalat_raah") for w in (known.get("worlds") or {}).values()):
+        from bie.brain import aankh
+        out.mkdir(parents=True, exist_ok=True)
+        raah.write_text(json.dumps(aankh.raah_dekho(known, folder)), encoding="utf-8")
     for a, b in pairs:
         key = f"{folder / a}|{folder / b}"
         sign = "|".join([_file_sign(folder / a), _file_sign(folder / b), str(TWEEN_FRAMES), "khud 1", _file_sign(maps) if maps.exists() else "",
@@ -1562,13 +1576,15 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
         earlier = done_before.get(key) or {}
         if earlier.get("sign") == sign and all(Path(f).exists() for f in earlier.get("files") or []):
             made[key] = earlier.get("files") or []
+            aage(out, known, raah, a, b)
             continue
         try:
             done = run([python, str(ROOT / "tools" / "film_tween.py"), str(out), str(TWEEN_FRAMES), str(folder / a),
                         str(folder / b), *(["--trust", ",".join(flips.get("trust") or [])] if flips.get("trust") else []),
-                        *(["--maps", str(maps)] if maps.exists() else [])],
+                        *(["--maps", str(raah if raah.exists() else maps)] if maps.exists() else [])],
                        capture_output=True, text=True, check=True, timeout=3600)
             made.update(json.loads(done.stdout.strip().splitlines()[-1]))
+            aage(out, known, raah, a, b)
             done_before[key] = {"sign": sign, "files": made.get(key) or []}
         except Exception:                                # a pair that cannot be drawn between plays as a cut
             made[key] = []

@@ -37,3 +37,112 @@ def pehchaano(text: str) -> dict:
         if m and not _NAHI.search(text[max(0, m.start() - 8):m.end() + 14]):
             found.append((m.start(), {"naam": naam, "a": a, "b": b, **more}))
     return min(found, key=lambda f: f[0])[1] if found else {}
+
+
+KAN = re.compile(r"(?i)\b(?:kan|kano\w*|molecules?|anu(?:on)?|atoms?|ions?|particles?|daan[ae]|daanon|grains?)\b")
+PAANI = re.compile(r"(?i)\b(?:barf|paani|bhaap|os|ice|water|steam|vapou?r|snow|jal)\b")
+BAHTI = re.compile(r"(?i)\b(?:nadi|dhaara?|river|stream|leher\w*|lahar\w*|samudra|sea|paani|water|hawa|wind)\b")
+LAU = re.compile(r"(?i)\b(?:lau|flame|jyoti|aag|fire)\b")
+NAYA = "~naya"                                # the place that is not named: where the picture has become new
+
+
+def _at(world: dict, haalat: str) -> dict:
+    """{a place: its outline} as the picture is in that state."""
+    areas = (((world.get("haalat_at") or {}).get(haalat) or {}).get("areas") or {}) or (world.get("areas") or {})
+    return {str(k): v["poly"] for k, v in areas.items() if isinstance(v, dict) and len(v.get("poly") or []) >= 3}
+
+
+def _dabba(poly: list) -> tuple:
+    xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def chauras(x0: float, y0: float, x1: float, y1: float, n: int = 6) -> list:
+    """A box as a closed line of points."""
+    side = lambda a, b: [[round(a[0] + (b[0] - a[0]) * i / n, 1), round(a[1] + (b[1] - a[1]) * i / n, 1)] for i in range(n)]
+    c = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    return [p for i in range(4) for p in side(c[i], c[(i + 1) % 4])]
+
+
+def _hawa(poly: list) -> list:
+    """The air about a thing: over it where there is room, else all along the top of the picture, on both sides of it."""
+    top = _dabba(poly)[1]
+    return chauras(4, 3, 96, max(30.0, min(46.0, top - 3)))
+
+
+def form(rows: list, kosh: dict, world: dict, text: str) -> list:
+    """The entries of a line with the two homes of what it tells ({"ghar": the thing, "a": {...}, "b": {...}, ...}), when the line's picture changes, its words are of one of ``PARIVAAR``, and grains belong into this picture: the world is as small as they are, or the line names them, or what moves is grains to the eye too (earth, sand)."""
+    from . import hote_hue, tasveer_karo
+    from .chhaya_film import spoken
+    fam = pehchaano(text)
+    states = [tasveer_karo.naam_haalat(e["haalat"]) for e in rows if e.get("haalat")]
+    if not fam or len(set(states)) < 2 or any(e.get("ghar") for e in rows):
+        return rows
+    if (world.get("naap") or "") in tasveer_karo.DIKHTI and "daana" not in (fam["a"], fam["b"]) and not KAN.search(text):
+        return rows
+    was, now = _at(world, states[0]), _at(world, states[-1])
+    size = lambda d, k: hote_hue.rakba(d[k]) if k in d else 0.0
+    names = dict.fromkeys([*was, *now])
+    less = sorted((k for k in names if size(was, k) - size(now, k) > .25), key=lambda k: (not spoken(text, k), size(now, k) - size(was, k)))
+    more = sorted((k for k in names if size(now, k) - size(was, k) > .25), key=lambda k: (not spoken(text, k), size(was, k) - size(now, k)))
+    thing = next((str(e["kiska"]) for e in rows if e.get("kiska") and str(e["kiska"]) in names), "")
+    naam, a, b = fam["naam"], {"haal": fam["a"]}, {"haal": fam["b"]}
+    if naam in ("zang", "sokhna"):                            # it comes into a thing that stays as large as it is
+        thing = thing or next((k for k in names if spoken(text, k)), "")
+        if not thing:
+            return rows
+        spring = next((k for k in less if k != thing), "") if naam == "sokhna" else ""
+        x0, y0, x1, _ = _dabba(was.get(thing) or now[thing])
+        a.update({"naam": spring} if spring else {"poly": _hawa(was.get(thing) or now[thing]) if naam == "zang" else chauras(x0 + 1, max(1.0, y0 - 18), x1 - 1, max(8.0, y0 - 2))})
+        b["naam"] = NAYA
+    elif naam in ("crystal", "jamna", "sanghanan", "jamaav"):       # it comes out of what is all round, and grows
+        grown = thing if thing in more else next(iter(more), "")
+        if not grown:
+            return rows
+        thing, home = grown, now[grown]
+        b["naam"] = grown
+        spring = next((k for k in less if k != grown), "") or _ghar_me(was or now, grown, home)
+        a.update({"naam": spring} if spring in less else {"poly": (was.get(spring) or now.get(spring))} if spring else {"poly": _hawa(home)})
+    else:                                                     # it goes from the thing into what is round it
+        gone = thing if thing in less else next(iter(less), "")
+        if not gone:
+            return rows
+        thing, home = gone, was[gone]
+        a["naam"] = gone
+        x0, y0, x1, y1 = _dabba(home)
+        if fam["b"] == "gas":
+            b["poly"] = _hawa(home)
+            flame = next((k for k in names if LAU.search(k)), "")
+            fam["hokar"] = {"naam": flame} if naam == "jalna" and flame else {"upar": gone} if naam == "jalna" else {"at": [round((x0 + x1) / 2, 1), round(max(2.0, y0 - 6), 1)]}
+        elif naam == "ghulna":
+            round_it = _ghar_me(was, gone, home)
+            b["poly"] = was[round_it] if round_it else chauras(max(2, x0 - 24), max(3, y0 - 30), min(98, x1 + 24), min(97, y1 + 3))
+        elif naam == "katna":
+            stream = next((k for k in names if k != gone and BAHTI.search(k)), "")
+            there = (was.get(stream) or now.get(stream)) if stream else chauras(*((x1 + 2, y0 + 20, 99, y1) if x0 + x1 < 100 else (1, y0 + 20, x0 - 2, y1)))
+            u0, v0, u1, v1 = _dabba(there)
+            right = (u0 + u1) >= (x0 + x1)
+            b["poly"] = chauras((u0 + 2 * u1) / 3 if right else u0, v0 + (v1 - v0) * .15, u1 if right else (2 * u0 + u1) / 3, min(97, v1))
+            b["bahav"] = 5 if right else -5
+        else:
+            grown = next((k for k in more if k != gone), "")
+            b.update({"naam": grown} if grown else {"foot": gone})
+    what = "H2O" if naam != "zang" and (PAANI.search(thing) or hote_hue._bahta(thing, kosh, world) in ("H2O", "drop", "water")) else fam.get("what") or "dana"
+    if naam == "sokhna":
+        what = "H2O"
+    stuff = [e for e in rows if not ((e.get("ginti") or e.get("bheed") or e.get("bhaap")) and (str(e.get("par") or "") in (thing, a.get("naam"), b.get("naam")) or PAANI.search(str(e.get("ginti") or e.get("bheed") or e.get("bhaap")))))]
+    more_ = {k: fam[k] for k in ("gire", "uthe", "garmi", "safar", "hokar") if k in fam}
+    return [*stuff, {"ghar": thing, "parivaar": naam, "what": what, "a": a, "b": b, **({"what2": ["CO2", "H2O"]} if naam == "jalna" else {}), **more_, "shabd": next((e.get("shabd") for e in reversed(rows) if e.get("haalat") and e.get("shabd")), "")}]
+
+
+def _ghar_me(areas: dict, naam: str, poly: list) -> str:
+    """The smallest place of the picture in which that one lies (the water round a crystal)."""
+    from . import hote_hue
+    x, y = sum(q[0] for q in poly) / len(poly), sum(q[1] for q in poly) / len(poly)
+    inside = [k for k, q in areas.items() if k != naam and hote_hue.andar_hai(q, x, y) and hote_hue.rakba(q) > 1.5 * hote_hue.rakba(poly)]
+    return min(inside, key=lambda k: hote_hue.rakba(areas[k]), default="")
+
+
+def dikhao(s: dict, e: dict, sid: str, on: str) -> None:
+    """The entry put into its line of the film ("hote"); the outlines through the change come with the picture itself (``tools/film_build.py``)."""
+    s.setdefault("hote", []).append({"id": sid, "kya": "ghar", "par": e["ghar"], "on": on, "n": 150, **{k: e[k] for k in ("what", "what2", "a", "b", "gire", "uthe", "garmi", "safar", "hokar") if k in e}})
