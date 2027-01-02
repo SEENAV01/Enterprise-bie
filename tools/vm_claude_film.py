@@ -926,7 +926,7 @@ def naye_chitra(work: Path, source: str) -> dict:
             if pid in pehli:                             # the first picture is another: all that was known of the old one goes with it
                 maps["worlds"][world] = new
             else:
-                w.update({k: new[k] for k in ("haalat_at", "haalat_naam", "haalat_raah", "haalat_baar") if k in new})
+                w.update({k: new[k] for k in ("haalat_at", "haalat_naam", "haalat_raah", "haalat_ghul", "haalat_baar") if k in new})
         if maps:
             (work / name).write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"naye": naye, **({"jaaye": sorted(jaaye)} if jaaye else {})}
