@@ -36,6 +36,11 @@ class WhatALineTells(unittest.TestCase):
         for text in ("Tel paani mein nahi ghulta", "Yeh dhaatu kabhi zang nahi khaati", "Bachche school jaate hain", ""):
             self.assertEqual(do_ghar.pehchaano(text), {}, text)
 
+    def test_a_word_that_is_said_of_something_else(self):
+        for text in ("Chromosomes condense before they part", "Rust and smut are fungi that live on wheat", "Fish take in dissolved oxygen", "Its melting point is low", "Trees prevent soil erosion", "Rang rokne se loha zang se bachta hai"):
+            self.assertEqual(do_ghar.pehchaano(text), {}, text)
+        self.assertEqual(do_ghar.pehchaano("Steam condenses on the cold lid").get("naam"), "sanghanan")
+
     def test_what_breaks_or_falls(self):
         for text, yes in (("Kaanch gir kar toot jaata hai", True), ("Deewar dhas gayi", True), ("The branch snapped", True), ("Nadi chattan ko kaat deti hai", True), ("Patta nahi girta", False), ("Ghee pighalta hai", False)):
             self.assertEqual(do_ghar.toota(text), yes, text)

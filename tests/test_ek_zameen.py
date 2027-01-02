@@ -1,4 +1,4 @@
-"""What does not change stands still (bie/brain/ek_zameen.py; NIYAM TG-268, 2 January 2027). Two rough posts and a plank between them: our own drawing."""
+"""What does not change stands still (bie/brain/ek_zameen.py; NIYAM TG-270, 2 January 2027). Two rough posts and a plank between them: our own drawing."""
 from __future__ import annotations
 
 import sys

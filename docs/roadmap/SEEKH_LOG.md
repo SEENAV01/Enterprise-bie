@@ -10675,3 +10675,35 @@ The eye is one man's work and not a blind count. Two of the four that failed in 
 
 **Astra's Kaam 45c and 45d** (judged 17:15 and 19:20). One engine with a card for each material: 15 of 15 hidden cards behave rightly. Two pictures and a skeleton carry plants well (his four of four by numbers, three of four by eye), and tear what is no plant (a cell, a seed): of six pairs of ours that he had not seen none was good. Kept as research; a guard that says what is rooted and what is closed is needed before it is joined.
 
+## 2 January 2027, 23:10: eight new actions by one engine, and what Navin saw in them (work 1.10, Kaam 45's aim K-8; experiment record)
+
+**Problem.** Four actions of one heading's pictures are no engine. K-8 asks for one action of each of the books' eight families by one way, on things BIE has never seen.
+
+**Baseline.** The in-between code as of PR 751 (`beech`), on pictures of ice, sugar in water, boiling, a candle, a rusting nail, earth that soaks, a river bank and a stick under a load. Each of the eight is one picture of four moments, drawn by Codex on the VM (jobs `kriya8-a`, `kriya8-b`, `kriya8-c`; no money).
+
+**Hypothesis.** In most changes something leaves one place and arrives in another, and what changes where it stands spreads from where it stands already; these two, without the name of any thing, carry most of the families.
+
+**First trial (21:45), shown to Navin.** All eight moved by one code, the places told by hand. His word (22:05, 22:18): candle and soaking earth right; the stick false, because the stones moved with it; the sugar not understood; the ice to be worked on; the rust's molecules "like red ants"; the last of the stick, and a little of the bank, look made by AI.
+
+**What each word turned out to be.**
+
+| He saw | The cause, measured or looked at | What was built |
+|---|---|---|
+| the stones move | the painter draws the four moments one to four points apart, and every stone with a new grain | every state is laid on the first and keeps only what has changed (`ek_zameen`); what is known to be the same thing in both goes by its shift alone (`parat.wahi`) |
+| ice that leaves a ghost | ice and the water under it are one patch of change to code | each known thing goes on its own, the ground its own way (`parat`); the places in the pictures half-way are found by code from the two whose places are known (`aankh.raah_dekho`): right by eye in 14 of 16, the thin stick's two wrong |
+| sugar says nothing | a dot that leaves a cube has no cause | the round glass: molecules moved by forces, water that takes sugar along (`anu_sheesha`) |
+| red ants | molecules as large as the nail | the same glass, beside the thing |
+| the stick's end is false | the picture itself: a ball half sunk in the floor | the picture asked for again in words of an ordinary photograph that obeys gravity; pieces that turn about one point and fall ever quicker (`tukde`) |
+| the bank is wiped away | the overhang faded from above; the river stood still | the water eats from its own side; the block falls whole and is carried off; the river flows (`tukde.bahta`, `jalBahe`) |
+
+**Measured.** The eight lines went through BIE's own road (form, film, in-between pictures, page), and for eight of eight the form chose the right family and the two right places; these lines were written by Claude and are easy, so it is not the 17 of 20 of K-8. Navin, 22:38, of ice, sugar and rust: "Haan ab samjh aati hai barf bhi cheeni bhi aur zang bhi". The passed films 11.6 c, 11.7.2 b and Physics 2.4 g: 107 lines, none changed.
+
+**What was broken on the way, and how it was held.** A rehearsal of film 11.10.4 b on this branch (23:11) showed that the new ways had been let loose on everything: the leaf that hangs, the plant in the field and the pore were torn. They are now opened by the line's own family only (`vm_claude_film.code_form` sets "ghar" or "toot", `tween_pairs` hands it on); for the 15 pairs of that film's kinds the pictures are the same to the point as on `main`.
+
+**What it does not do.** Navin, 23:09, of the stick and the bank made again: "Dono nakli hi lagte hain abhi phir bhi mitti wala aur yeh bhi pehale se behtar hai": the weight and the cord morph, the bank is cut with no water striking it. Two drawings of one thing, however near, are two things; to melt the one into the other is seen. The next entry goes another way.
+
+**Limits.** Where things stand was told by hand in this trial, as this machine lacks the cutter that the VM has; no run on the VM yet. Growth and dividing are not touched. The glass simplifies: rust has no water in its making, sugar is one drawn shape. Under the falling block a patch of water goes along for a third of a second. INTEGRATED in rehearsal only.
+
+**Prior work.** The parts are known: fronts by fast marching, colour models shared by several pictures (GrabCut), thin-plate warps, Langevin dynamics with a Lennard-Jones-like force, difference mattes, water by moving its own texture in two turns. No review of whether their joining here is new has been made, and nothing is called an invention.
+
+**What it taught for the whole.** A picture of four moments in one drawing fits itself far better than four drawings; most of what looks "made by AI" was a thing that moved though it had no cause to, or a picture that could not be.

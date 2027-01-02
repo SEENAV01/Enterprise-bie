@@ -439,7 +439,7 @@ def _khisko(m, d):
     return cv2.warpAffine(m, np.float32([[1, 0, d[0]], [0, 1, d[1]]]), (m.shape[1], m.shape[0]), flags=cv2.INTER_NEAREST)
 
 
-def jodi(a, b, andar_ke=()) -> dict:
+def jodi(a, b, andar_ke=(), wahi: bool = False) -> dict:
     """The two pictures laid on each other: {"hisse": [(body in the first, in the second, its points, the same points there)], "mel", "bacha", "akele"}; no ``hisse`` when nothing stands free."""
     import cv2
     import numpy as np
@@ -463,7 +463,7 @@ def jodi(a, b, andar_ke=()) -> dict:
         for u, v in andar_ke:                                               # the map's own places inside it: a cell's vacuole
             u, v = np.array(u, float), np.array(v, float)
             hull = cv2.convexHull(u.astype(np.float32))[:, 0].astype(float)
-            go = parat.wahi(a, b, hull) if cv2.contourArea(hull.astype(np.float32)) < .6 * ma.sum() else None
+            go = parat.wahi(a, b, hull) if wahi and cv2.contourArea(hull.astype(np.float32)) < .6 * ma.sum() else None
             if go is not None:                                              # it is the same there: it goes as it is, and nothing of it is pulled
                 low, high = hull.min(0), hull.max(0)
                 grid = np.stack(np.meshgrid(np.linspace(low[0], high[0], 9), np.linspace(low[1], high[1], 9)), -1).reshape(-1, 2)
@@ -783,9 +783,9 @@ def _padho(path):
 _px = lambda poly: [(x / 100 * W, y / 100 * H) for x, y in poly]
 
 
-def _naapo(a, b, andar_ke) -> dict:
+def _naapo(a, b, andar_ke, wahi: bool = False) -> dict:
     """``jodi``, from the side from which the two lie on each other better: the walk round both is not quite the same from the other."""
-    j, other = jodi(a, b, andar_ke), jodi(b, a, [(v, u) for u, v in andar_ke])
+    j, other = jodi(a, b, andar_ke, wahi), jodi(b, a, [(v, u) for u, v in andar_ke], wahi)
     if other["hisse"] and (not j["hisse"] or other["mel"] + other["bacha"] / 100 < j["mel"] + j["bacha"] / 100):
         j = dict(other, hisse=[(mb, ma, q, p) for ma, mb, p, q in other["hisse"]], sarak=[{**g, "se": 1 - g["se"]} for g in other["sarak"]])
     return j
@@ -814,18 +814,18 @@ def _hissa(poly: list) -> float:
 
 
 def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = None, baar: int = 1, ghul: bool = False, wahan: dict | None = None, gire: tuple | None = None) -> tuple:
-    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah" (``wahan``: the same in the second); ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
+    """(frames between the two, as arrays of W x H; what was measured). ``andar_ke``: outlines of one place in both, in percent of the picture; ``jagah``: {name: its outline in the first}, whose outline in every frame comes back in "raah" (``wahan``: the same in the second; given only where the line's action is one of ``do_ghar`` or ``tukde``, and then the ways by a front, by things on their own and by pieces that fall are open too); ``ghul``: this is the last little of a way that went by pictures half-way: where it does not go by itself it melts, in few frames."""
     try:
         import cv2
         import numpy as np
     except ImportError:
         return [], {"how": "nahi", "kyun": "no OpenCV here"}
     a, b, andar_ke = _padho(a_path), _padho(b_path), [(_px(u), _px(v)) for u, v in andar_ke]
-    j = _naapo(a, b, andar_ke)
+    j = _naapo(a, b, andar_ke, wahi=wahan is not None)
     note = {"mel": None if j["mel"] is None else round(j["mel"], 3), "bacha": None if j["bacha"] is None else round(j["bacha"], 1), "akele": j["akele"]}
     walks, flow = bool(j["hisse"] and j["mel"] <= MEL and j["bacha"] <= BACHA), None
     other = _doosri_cheez(a, b)
-    front = not (walks and (j["mel"] <= FRONT[0] or j["bacha"] <= FRONT[1])) and not j["sarak"] and other.any() and ektarfa(a, b, other) >= EKTARFA
+    front = wahan is not None and not (walks and (j["mel"] <= FRONT[0] or j["bacha"] <= FRONT[1])) and not j["sarak"] and other.any() and ektarfa(a, b, other) >= EKTARFA
     if front and not walks:
         flow = bahav(a, b)
         front = flow[1] > FRONT[2]
@@ -841,7 +841,7 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
         kitne, at, note["how"], note["tukde"] = tukde.KITNE, tukde.girao(a, b, fell), "tukde", len(fell["tukde"])
         shares = [k / (kitne + 1) for k in range(kitne + 2)]
         note["raah"] = tukde.raah(fell, jagah or {}, wahan or {}, shares)
-    elif not fell and jagah and baar <= 1 and not j["sarak"] and not (walks and j["mel"] <= FRONT[0]):      # what stands on its own goes on its own (bie/brain/parat.py)
+    elif not fell and wahan is not None and jagah and baar <= 1 and not j["sarak"] and not (walks and j["mel"] <= FRONT[0]):      # what stands on its own goes on its own (bie/brain/parat.py)
         from . import parat
         px = lambda d: {n: _px(q) for n, q in (d or {}).items()}
         things = parat.cheezein(a, b, px(jagah), px(wahan))
@@ -866,7 +866,7 @@ def banao(a_path, b_path, andar_ke=(), kitne: int = KITNE, jagah: dict | None = 
             note["baar"] = baar
             at = lambda t: whole((z := baar_baar(t, baar))[0], {i: z[1] for i in workers})
         shares = [baar_baar(k / (kitne + 1), baar)[0] if workers else k / (kitne + 1) for k in range(kitne + 2)]
-        note["raah"] = {name: raah_tak(j, poly, (wahan or {}).get(name), shares, wahan is not None and name not in wahan and _gaya(badla(a, b, 4.0), poly)) for name, poly in (jagah or {}).items() if _hissa(poly) < 30}
+        note["raah"] = {name: raah_tak(j, poly, (wahan or {}).get(name), shares, wahan is not None and name not in wahan and _gaya(badla(a, b, 4.0), poly)) for name, poly in (jagah or {}).items() if wahan is None or _hissa(poly) < 30}
     else:
         at, gap = flow or bahav(a, b)
         note.update(how="bahav", bahav=round(gap, 1))

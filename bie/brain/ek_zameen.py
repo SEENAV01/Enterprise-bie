@@ -103,8 +103,8 @@ def ek(images: list) -> tuple:
     return out, told
 
 
-def karo(folder: str | Path, maps: dict) -> dict:
-    """The pictures of every world that has states, each laid on its first and with its ground. {world: what was done}; nothing without OpenCV."""
+def karo(folder: str | Path, maps: dict, worlds=None) -> dict:
+    """The pictures of every world that has states (``worlds``: of these alone), each laid on its first and with its ground. {world: what was done}; nothing without OpenCV."""
     try:
         import cv2
     except ImportError:
@@ -113,6 +113,8 @@ def karo(folder: str | Path, maps: dict) -> dict:
     mark = folder / "ek-zameen.json"
     seen = json.loads(mark.read_text(encoding="utf-8")) if mark.exists() else {}
     for world, w in ((maps or {}).get("worlds") or {}).items():
+        if worlds is not None and world not in worlds:
+            continue
         halves = [x for v in (w.get("haalat_raah") or {}).values() for x in (v if isinstance(v, list) else [v])]
         names = list(dict.fromkeys([str(w.get("picture") or ""), *map(str, w.get("haalat_at") or {}), *map(str, halves)]))
         files = [folder / f"{n}.png" for n in names]

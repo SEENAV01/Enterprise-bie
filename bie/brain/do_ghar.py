@@ -27,19 +27,27 @@ PARIVAAR = (
     ("katna", r"kat(?:av|aav|na|ne|ta|ti|te|kar|ke)\b|kat\s+ja\w*|(?:kinar\w*|mitti|chattaa?n\w*|pah[a]?ad\w*|tat)\s+(?:ko\s+)?kaat\w*|erod\w*|erosion|ghis\w*|weather(?:s|ed|ing)\b|baha\s+le\w*|beh\s+ja\w*|aprad\w*", "daana", "daana", {"safar": 2.4, "bahav": 1}),
 )
 _NAHI = re.compile(r"(?i)\b(?:nahi[n]?|not|never|bina)\b")
+_ROK = re.compile(r"(?i)\b(?:prevent\w*|avoid\w*|reduc\w*|resist\w*|rok\w*|bach\w*)\b")           # it is kept from happening
+# a word that is also said of something else: the family is meant only with (or without) these beside it. Found on 4,446 sentences of two books: chromosomes that condense, wheat's rust, "dissolved oxygen", a melting point
+SAATH = {"sanghanan": re.compile(r"(?i)\b(?:vapou?r\w*|steam|moisture|humid\w*|dew|droplets?|water|gas(?:es)?|cloud\w*|bhaap|nami|os|paani|boond\w*|baadal)\b")}
+BINA = {"zang": re.compile(r"(?i)\b(?:smuts?|fung\w*|puccinia|wheat|gehu\w*|kavak|spores?|disease\w*|bimari)\b"), "pighalna": re.compile(r"(?i)\bmelting\s+(?:point|temperature)|galanank"), "ubalna": re.compile(r"(?i)\bboiling\s+(?:point|temperature)|kvathanank"),
+        "ghulna": re.compile(r"(?i)\b(?:dissolved\s+\w+|ghul[ai]\s+hu\w+|ghule\s+hu\w+)(?!\W*$)")}
 
 
 def pehchaano(text: str) -> dict:
     """Which of the families a line tells: {"naam", "a", "b", ...what the engine has to know}; {} when none, or when the line says that it does not happen."""
-    found = []
+    found, text = [], str(text or "")
     for naam, verbs, a, b, more in PARIVAAR:
-        m = re.search(rf"(?i)\b(?:{verbs})", str(text or ""))
-        if m and not _NAHI.search(text[max(0, m.start() - 8):m.end() + 14]):
-            found.append((m.start(), {"naam": naam, "a": a, "b": b, **more}))
+        m = re.search(rf"(?i)\b(?:{verbs})", text)
+        if not m or _NAHI.search(text[max(0, m.start() - 8):m.end() + 14]) or _ROK.search(text[max(0, m.start() - 26):m.end() + 12]):
+            continue
+        if naam in SAATH and not SAATH[naam].search(text) or naam in BINA and BINA[naam].search(text):
+            continue
+        found.append((m.start(), {"naam": naam, "a": a, "b": b, **more}))
     return min(found, key=lambda f: f[0])[1] if found else {}
 
 
-TOOT = re.compile(r"(?i)\b(?:toot\w*|tod\w*|gir(?:na|ne|ta|ti|te|kar|a|i|e|ega|egi)\b|gir\s+(?:ja|pad|ga)\w*|dhas\w*|dhah\w*|dheh\w*|khisak\w*|chatak\w*|bikhar\w*|break\w*|broke\w*|snap\w*|crack\w*|collaps\w*|fall\w*|fell|landslide\w*|crumbl\w*|fractur\w*)")
+TOOT = re.compile(r"(?i)\b(?:toot\w*|tod\w*|gir(?:na|ne|ta|ti|te|kar|a|i|e|ega|egi)\b|gir\s+(?:ja|pad|ga)\w*|dhas\w*|dhah\w*|dheh\w*|khisak\w*|chatak\w*|bikhar\w*|break(?!down)\w*|broke\w*|snap\w*|crack\w*|collaps\w*|fall(?!\s+(?:in|short)\b)\w*|fell|landslide\w*|crumbl\w*|fractur\w*)")
 
 
 def toota(text: str) -> bool:
