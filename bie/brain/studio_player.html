@@ -598,30 +598,92 @@ function lauStep(now){for(const h of LAU){const d=h.d,t=Math.max(0,(now-h.born)/
 // What goes on before the eye (bie/brain/hote_hue.py, "hote"; Navin, 2 January 2027: "kriya hoti huyi dikhe"). Each is worked out from the line's own clock alone, so any moment of it can be shown.
 // bhaap: water leaves a wet wall molecule by molecule, goes out at the mouth and is lost in a haze that rises, sways and thins; less of it as the way shuts. kirnein: rays fall side by side; where the thing still is one ends and shines, where it is no more it goes by to what lies behind.
 // kaam: what comes is taken up, changed and let go, again and again; on the word all of it runs slower, or quicker.
+// kan: water or air is a crowd that fills its place, as many as there is of it. Each has its mark: as the amount passes it, it comes in (by what leads there, a hose; else by the wall from all round) or goes out; with the thing's own change ("star") when it changes. Where there is less of it, what is left goes slower.
 let HOTE=[],hotec=null;
 const hR=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v);};
 const hLev=(d,t)=>{const u=Math.max(0,Math.min(1,(t-(d.at||0))/1.5));return (+d.pehle||0)+((+d.kitne||0)-(+d.pehle||0))*u*u*(3-2*u);};
-function hoteGo(list,now){HOTE.forEach(h=>h.g.remove());HOTE=(list||[]).map(d=>{const g=sv('g',{class:'hote'},wsvg),h={d,g,born:now},bana=(what,rang,size,k)=>{const o=sv('g',{opacity:0},g);floored(sprite(what,rang,o,0),what,size);if(k)o.querySelectorAll('.mtag').forEach(q=>q.remove());return o;};
-    if(d.kya==='bhaap')h.kan=Array.from({length:12},(_,i)=>bana(d.what||'H2O',d.colour,d.size||1,i));
-    if(d.kya==='kaam')h.kaam=d.jagah.map((_,e)=>Array.from({length:4},(_,k)=>({le:d.le.map(([w,c,z],i)=>bana(w,c,z||1,w==='dot'||e||k)),de:d.de.map(([w,c,z],i)=>bana(w,c,z||1,w==='dot'||e||k))})));
+function hoteGo(list,now,paas){paas=Math.max(1,+paas||1);HOTE.forEach(h=>h.g.remove());const nazdeek=(list||[]).some(d=>d.peeche);HOTE=(list||[]).map(d=>{if(nazdeek&&(d.sab||d.peeche)){const w=Math.max(1.7,(list.find(x=>x.sab)||d).at||0);d={...d,at:d.sab?w:w+.15};}      // how quick it was is seen first; then the work slows as its water goes, and not later
+  if(d.kya==='kan'||d.kya==='bhaap')d={...d,z:Math.pow(paas,-.7),...(d.n?{n:Math.min(560,Math.round(d.n*Math.pow(paas,1.7)))}:{})};const g=sv('g',{class:'hote'},wsvg),h={d,g,born:now},bana=(what,rang,size,k)=>{const o=sv('g',{opacity:0},g);floored(sprite(what,rang,o,0),what,size);if(k)o.querySelectorAll('.mtag').forEach(q=>q.remove());return o;};
+    if(d.kya==='bhaap'){h.kan=[];if(d.what==='H2O')h.ek=bana('H2O',d.colour,.95,0);else h.kan=Array.from({length:12},(_,i)=>bana(d.what||'H2O',d.colour,d.size||1,i));}
+    if(d.kya==='kan')kanGo(h,bana);
+    if(d.kya==='kaam'){const pas=!!d.chitra,m=w=>!pas?1:w==='dot'?1.5:.8;h.kaam=d.jagah.map((_,e)=>pas&&e!==d.paas?[]:Array.from({length:pas?7:4},(_,k)=>({le:d.le.map(([w,c,z],i)=>bana(w,c,(z||1)*m(w),w==='dot'||(pas?0:e)||k)),de:d.de.map(([w,c,z],i)=>bana(w,c,(z||1)*m(w),w==='dot'||(pas?0:e)||k))})));}
     return h;});
   if(!HOTE.length){if(hotec)hotec.getContext('2d').clearRect(0,0,hotec.width,hotec.height);return;}
   if(!hotec||!hotec.isConnected){hotec=el('canvas','fxc hotec');$('world').insertBefore(hotec,wsvg&&wsvg.parentNode===$('world')?wsvg:null);}hoteStep(now);}
 function hoteStep(now){if(!HOTE.length||!hotec)return;if(wsvg&&wsvg.parentNode===$('world')&&hotec.nextSibling!==wsvg)$('world').insertBefore(hotec,wsvg);const W=hotec.clientWidth,H=hotec.clientHeight;if(!W||!H)return;const dpr=Math.min(2,window.devicePixelRatio||1);if(hotec.width!==Math.round(W*dpr)||hotec.height!==Math.round(H*dpr)){hotec.width=Math.round(W*dpr);hotec.height=Math.round(H*dpr);}
-  const c=hotec.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);for(const h of HOTE){const t=Math.max(0,(now-h.born)/1000);({bhaap:hBhaap,kirnein:hKirnein,kaam:hKaam}[h.d.kya]||(()=>{}))(c,h,t,x=>x/100*W,y=>y/100*H,W);}}
+  const c=hotec.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);for(const h of HOTE)if(h.d.peeche)paasPeeche(c,h,Math.max(0,(now-h.born)/1000),W,H);for(const h of HOTE){const t=Math.max(0,(now-h.born)/1000);({bhaap:hBhaap,kirnein:hKirnein,kaam:hKaam,kan:hKan}[h.d.kya]||(()=>{}))(c,h,t,x=>x/100*W,y=>y/100*H,W);}}
 const hRakho=(o,x,y,a)=>{o.setAttribute('transform',`translate(${x.toFixed(2)} ${(y*.5625).toFixed(2)})`);o.setAttribute('opacity',Math.max(0,Math.min(1,a)).toFixed(2));};
 function hBhaap(c,h,t,X,Y,W){const d=h.d,[mx,my]=d.muh,[ox,oy]=d.tak,up=Math.max(8,my-oy),naram=(y,t,a)=>1.5*Math.sin(y*.16+t*1.1+a*6.3)+.8*Math.sin(y*.34-t*1.7+a*11),since=d.rahe?-2.8:0;
   for(let i=Math.floor((t-2.8)/.05);i<=Math.floor(t/.05);i++){const b=i*.05,u=(t-b)/2.8;if(b<since||u<=0||u>=1||hR(i,9)>hLev(d,b))continue;
-    const y=my-up*1.25*Math.pow(u,.9),x=mx+(ox-mx)*u+(hR(i,1)-.5)*1.5+naram(y,t,hR(i,2)*.35)*(.2+u*1.5)+(hR(i,3)-.5)*13*u,r=W*(.006+.036*u),a=(d.gehra?.15:.19)*Math.min(1,u*7)*Math.pow(1-u,1.15),g=c.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r),rang=d.gehra?'255,255,255':'146,178,222';
+    const y=my-up*1.25*Math.pow(u,.9),x=mx+(ox-mx)*u+(hR(i,1)-.5)*1.5+naram(y,t,hR(i,2)*.35)*(.2+u*1.5)+(hR(i,3)-.5)*13*u,r=W*(.006+.036*u),a=(d.gehra?.24:.19)*Math.min(1,u*7)*Math.pow(1-u,1.15),g=c.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r),rang=d.gehra?'255,255,255':'146,178,222';
     g.addColorStop(0,`rgba(${rang},${a.toFixed(3)})`);g.addColorStop(1,`rgba(${rang},0)`);c.fillStyle=g;c.beginPath();c.arc(X(x),Y(y),r,0,6.2832);c.fill();}
-  const n=h.kan.length;h.kan.forEach(o=>o.setAttribute('opacity',0));for(let i=Math.floor((t-2.9)/.27);i<=Math.floor(t/.27);i++){const b=i*.27,u=(t-b)/2.9;if(b<(d.rahe?-2.9:0)||u<=0||u>=1||hR(i,8)>hLev(d,b))continue;const o=h.kan[((i%n)+n)%n],[ax,ay]=d.se,s=(hR(i,4)-.5)*(d.chaudai||12);
-    if(u<.5){const k=ease(u/.5);hRakho(o,(ax+s)*(1-k)+mx*k+1.1*Math.sin(t*3+i)*(1-k),(ay+(hR(i,5)-.5)*4)*(1-k)+(my+1.5)*k,u*8);}
-    else{const k=(u-.5)/.5;hRakho(o,mx+(ox-mx)*k*.6+(hR(i,6)-.5)*6*k+naram(my-up*.6*k,t,hR(i,2)*.35)*k,my+1.5-up*.75*k,1-ease(Math.max(0,(k-.25)/.6)));}}}
+  const n=h.kan.length,G=n?.27:.18,rakho=(i,x,y,a)=>n?hRakho(h.kan[((i%n)+n)%n],x,y,a):kanPaani(c,W,X(x),Y(y),i+t*1.5,1.1*(d.z||1),Math.max(0,Math.min(1,a)));h.kan.forEach(o=>o.setAttribute('opacity',0));if(h.ek)hRakho(h.ek,d.se[0]-(d.se[0]>50?-1:1)*-13,d.se[1]+.5*Math.sin(t*.9),.96);      // (one stands beside the way and bears the name)
+  for(let i=Math.floor((t-2.9)/G);i<=Math.floor(t/G);i++){const b=i*G,u=(t-b)/2.9,L=hLev(d,b);if(b<(d.rahe?-2.9:0)||u<=0||u>=1||hR(i,8)>Math.max(L,.4*(+d.pehle||0)))continue;const khula=hLev(d,b+1.45)>.3,[ax,ay]=d.se,s=(hR(i,4)-.5)*(d.chaudai||12);
+    if(!khula){const k=Math.sin(Math.PI*Math.min(1,u/.9))*.8;rakho(i,(ax+s)*(1-k)+mx*k+1.1*Math.sin(t*3+i),(ay+(hR(i,5)-.5)*4)*(1-k)+(my+6+3*hR(i,3))*k,Math.min(u*8,(1-u)*3));}
+    else if(u<.5){const k=ease(u/.5);rakho(i,(ax+s)*(1-k)+mx*k+1.1*Math.sin(t*3+i)*(1-k),(ay+(hR(i,5)-.5)*4)*(1-k)+(my+1.5)*k,u*8);}
+    else{const k=(u-.5)/.5;rakho(i,mx+(ox-mx)*k*.6+(hR(i,6)-.5)*6*k+naram(my-up*.6*k,t,hR(i,2)*.35)*k,my+1.5-up*.75*k,1-ease(Math.max(0,(k-.25)/.6)));}}}
+// one molecule of water, and one of air, as small as they are in a crowd
+function kanPaani(c,W,x,y,a,z,al){const r=W*.0046*z;c.globalAlpha=al;for(const s of [-.92,.92]){c.beginPath();c.arc(x+1.28*r*Math.cos(a+s),y+1.28*r*Math.sin(a+s),.66*r,0,6.2832);c.fillStyle='#ffffff';c.fill();c.lineWidth=W*.0004*z;c.strokeStyle='rgba(20,40,60,.45)';c.stroke();}c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle='#e23a2e';c.fill();c.globalAlpha=1;}
+function kanHawa(c,W,x,y,z,al){const r=W*.0031*z;c.globalAlpha=al;c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle='#bfe9ff';c.fill();c.lineWidth=W*.0005*z;c.strokeStyle='rgba(10,50,90,.55)';c.stroke();c.globalAlpha=1;}
+// how full the place is at the second t
+const kanLev=(d,t)=>{const p=+d.pehle||0,k=+d.kitne||0;if(!d.star)return hLev(d,t);const s=d.star;let i=1;while(i<s.length-1&&s[i][0]<t)i++;const [a,x]=s[i-1],[b,y]=s[i],u=Math.max(0,Math.min(1,(t-a)/((b-a)||1)));return p+(k-p)*(x+(y-x)*u);};
+const KANT=.05;
+// where what does the work stands (a pump's handle): 0 drawn back, 1 pushed in
+const kanHaath=(d,t)=>{const s=d.haath;if(!s||!s.length)return 0;if(t<=s[0][0])return 0;let i=1;while(i<s.length&&s[i][0]<t)i++;if(i>=s.length)return s[s.length-1][1];const [a,x]=s[i-1],[b,y]=s[i];return x+(y-x)*(t-a)/((b-a)||1);};
+// its strokes: [pushed from, pushed to, drawn back from]
+const kanDhakke=d=>{const s=d.haath,o=[];let from=null,back=0;for(let i=1;i<s.length;i++){if(s[i][1]>s[i-1][1]+1e-4){if(from===null)from=s[i-1][0];}else if(from!==null&&s[i][1]<s[i-1][1]-1e-4){o.push([from,s[i-1][0],back]);back=s[i-1][0];from=null;}}if(from!==null)o.push([from,s[s.length-1][0]+.1,back]);return o;};
+function kanGo(h,bana){const d=h.d,n=d.n||60,p=+d.pehle||0,k=+d.kitne||0,up=k>=p,hi=Math.max(p,k)||1;h.ph=[0];h.tc=Array(n).fill(null);
+  for(let j=0,t=0;t<40;j++,t+=KANT){const L=kanLev(d,t);h.ph.push(h.ph[j]+KANT*(.1+.9*Math.pow(L/hi,1.5)));for(let i=0;i<n;i++){const m=(i+.5)/n;if(h.tc[i]===null&&(up?m>p&&L>=m:m<p&&L<m))h.tc[i]=t;}}
+  const len=q=>{const o=[0];q.forEach((a,i)=>{const b=q[(i+1)%q.length];o.push(o[i]+Math.hypot(b[0]-a[0],(b[1]-a[1])*.5625));});return o;};h.len=len(d.poly);
+  if(d.naali&&d.haath&&d.aaye&&k>=p)h.dhakke=kanDhakke(d);if(h.dhakke&&!h.dhakke.length)h.dhakke=null;
+  if(d.aaye){const e=d.aaye[d.aaye.length-1];let best=1e9;d.poly.forEach((q,i)=>{const r=Math.hypot(q[0]-e[0],(q[1]-e[1])*.5625);if(r<best){best=r;h.dwar=h.len[i]/h.len[d.poly.length];}});}
+  const A=P=>Math.abs(P.reduce((s,q,i)=>{const r=P[(i+1)%P.length];return s+q[0]*r[1]-r[0]*q[1];},0))/2*.5625,k0=(d.kabhi||[]).map(x=>x[1]),big=Math.max(A(d.poly),...k0.map(A));h.R=Math.max(3.5,Math.min(11,.55*Math.sqrt(big/Math.PI)));      // how far it is seen to come from, or to go: as its place is large
+  if(d.what==='H2O'){h.ek=bana('H2O',d.colour,big<260?.95:1.35,0);h.ekat=kanEk(h,k0.length?k0[k0.length-1]:d.poly);}}
+// what stands in the place (a pore, an enzyme): an outline, or a middle and its half width
+const kanKhada=(d,x,y,m)=>(d.bina||[]).some(b=>typeof b[0]==='number'?Math.hypot(x-b[0],(y-b[1])*.5625)<b[2]*.82+m:kanMein(b,x,y)||(m&&b.some(q=>Math.hypot(x-q[0],(y-q[1])*.5625)<m)));
+const kanMein=(P,x,y)=>{let s=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,ay]=P[i],[bx,by]=P[j];if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)s=!s;}return s;};
+// where the one that bears the name stands: clear of what stands there and of the wall
+function kanEk(h,P){const d=h.d;let best=null,far=-1;const C=P.reduce((s,q)=>[s[0]+q[0]/P.length,s[1]+q[1]/P.length],[0,0]);for(let i=0;i<P.length;i++)for(const v of [.35,.5,.65,.8,1]){const x=P[i][0]+(C[0]-P[i][0])*v,y=P[i][1]+(C[1]-P[i][1])*v;if(!kanMein(P,x,y))continue;let r=Math.min(...P.map(q=>Math.hypot(x-q[0],(y-q[1])*.5625)));for(const b of d.bina||[])r=Math.min(r,typeof b[0]==='number'?Math.hypot(x-b[0],(y-b[1])*.5625)-b[2]:Math.min(...b.map(q=>Math.hypot(x-q[0],(y-q[1])*.5625))));if(r>far){far=r;best=[i/P.length,v];}}return best;}
+function kanRoop(d,t){const k=d.kabhi;if(!k||!k.length||t<=k[0][0])return k&&k.length&&t>0?kanBeech(d.poly,k[0][1],t/k[0][0]):d.poly;let i=1;while(i<k.length&&k[i][0]<t)i++;if(i>=k.length)return k[k.length-1][1];return kanBeech(k[i-1][1],k[i][1],(t-k[i-1][0])/((k[i][0]-k[i-1][0])||1));}
+const kanBeech=(a,b,u)=>a.length!==b.length?(u<.5?a:b):a.map((p,i)=>[p[0]+(b[i][0]-p[0])*u,p[1]+(b[i][1]-p[1])*u]);
+const kanPar=(P,C,u,v)=>{const q=P[Math.min(P.length-1,Math.round(u*P.length))];return [q[0]+(C[0]-q[0])*v,q[1]+(C[1]-q[1])*v];};
+function hKan(c,h,t,X,Y,W){const d=h.d,n=d.n||60,p=+d.pehle||0,k=+d.kitne||0,up=k>=p,P=kanRoop(d,t),N=P.length,L=h.len,all=L[N],C=P.reduce((s,q)=>[s[0]+q[0]/N,s[1]+q[1]/N],[0,0]),ti=Math.max(0,Math.min(h.ph.length-1,t/KANT)),tau=h.ph[Math.floor(ti)]+(h.ph[Math.ceil(ti)]-h.ph[Math.floor(ti)])*(ti%1),D=h.dhakke?1:d.aaye?1.25:1.0;
+  const kinara=u=>{u=((u%1)+1)%1;const z=u*all;let a=0,b=N;while(b-a>1){const m=(a+b)>>1;if(L[m]<=z)a=m;else b=m;}const q=P[a],r=P[(a+1)%N],f=(z-L[a])/((L[a+1]-L[a])||1);return [q[0]+(r[0]-q[0])*f,q[1]+(r[1]-q[1])*f];};
+  const andar=(u,v)=>{const e=kinara(u),dx=C[0]-e[0],dy=(C[1]-e[1])*.5625,l=Math.hypot(dx,dy)||1,g=d.moti?Math.min(1,d.moti*v/l):v;return [e[0]+(C[0]-e[0])*g,e[1]+(C[1]-e[1])*g];};
+  if(h.dhakke){const A=d.aaye,N_=d.naali,p=Math.max(0,Math.min(1,kanHaath(d,t))),w_=X(A[1][2])*1.5,at=z=>{const m=Math.min(N_-1,Math.floor(z)),r=z-m;return [X(A[m][0]+(A[m+1][0]-A[m][0])*r),Y(A[m][1]+(A[m+1][1]-A[m][1])*r)];},top=at(0),low=at(N_),pis=at(Math.min(N_,(.02+.9*p)*N_));      // the barrel as if of glass: what is pushed in it is seen, and what pushes
+    c.lineCap='butt';c.lineWidth=w_;c.strokeStyle='rgba(238,240,240,.72)';c.beginPath();c.moveTo(top[0],top[1]);c.lineTo(low[0],low[1]);c.stroke();c.lineWidth=w_*.16;c.strokeStyle='#4a4a4c';c.beginPath();c.moveTo(top[0],top[1]);c.lineTo(pis[0],pis[1]);c.stroke();c.lineWidth=W*.007;const dx=low[0]-top[0],dy=low[1]-top[1],l=Math.hypot(dx,dy)||1;c.strokeStyle='#2c2b2d';c.beginPath();c.moveTo(pis[0]-dy/l*w_/2,pis[1]+dx/l*w_/2);c.lineTo(pis[0]+dy/l*w_/2,pis[1]-dx/l*w_/2);c.stroke();}
+  if(h.ek)h.ek.setAttribute('opacity',0);
+  for(let i=0;i<n;i++){const m=(i+.5)/n,tc=h.tc[i];if(m>=Math.max(p,k))continue;if(tc===null&&m>=Math.min(p,k))continue;
+    const s=i%2?1:-1,w=tau*(.5+hR(i,4)),u0=hR(i,1)+s*.011*w+.006*Math.sin(w*1.7+i),v0=d.moti?.2+.62*hR(i,2)+.07*Math.sin(w*2.1+i*3):1-(.1+.8*Math.sqrt(hR(i,2))+.045*Math.sin(w*1.9+i*3)),q_=(d.moti?.25:.9)*(d.z||1);
+    let [x,y]=andar(u0,v0),al=1,a=i+w*(s>0?.9:-.8);x+=q_*(Math.sin(w*2.3+i*1.7)+.6*Math.sin(w*4.1+i*2.9));y+=q_*(Math.cos(w*2.6+i*2.3)+.6*Math.sin(w*3.7+i*1.1))*1.3;
+    if(tc!==null&&h.dhakke&&up){const k_=h.dhakke.findIndex(q=>tc<=q[1]+.02),q=h.dhakke[k_<0?h.dhakke.length-1:k_],se=q[2]+(q[0]-q[2])*hR(i,9),f0=tc;if(t<se&&q[2]>0)continue;if(t<f0){const r=hR(i,10),p=Math.max(0,Math.min(1,kanHaath(d,t))),N_=d.naali,A=d.aaye,z=Math.min(N_,(t<q[0]?r:1-(1-r)*(1-p))*N_),m_=Math.min(N_-1,Math.floor(z)),e_=z-m_,hw=A[m_][2]*.62;kanHawa(c,W,X(A[m_][0]+(A[m_+1][0]-A[m_][0])*e_+hw*Math.sin(t*9+i*2.1)*.35+hw*(hR(i,7)-.5)*1.3),Y(A[m_][1]+(A[m_+1][1]-A[m_][1])*e_+1.2*Math.sin(t*7+i)),1,Math.min(1,(t-se)*6+(q[2]>0?0:1)));continue;}}
+    if(tc!==null){const f=up?(t-tc+(h.dhakke?0:D*.55))/D:(t-tc)/D;if(up?f<=0:f>=1)continue;
+      if(d.yahin){al=Math.max(0,Math.min(1,f));}
+      else if(d.aaye&&(up?f<1:f>0)){const g=up?f:1-f,j=.5;if(g<j){const A=d.aaye,z0=h.dhakke?d.naali*.9:0,z=z0+ease(g/j)*(A.length-1-z0),q=Math.min(A.length-2,Math.floor(z)),r=z-q;x=A[q][0]+(A[q+1][0]-A[q][0])*r+(hR(i,7)-.5)*(A[q][2]||.4);y=A[q][1]+(A[q+1][1]-A[q][1])*r+(hR(i,8)-.5)*1.6*(A[q][2]||.4);al=h.dhakke?1:Math.min(1,g*9);}
+        else{let du=((u0-h.dwar)%1+1)%1;if(du>.5)du-=1;[x,y]=andar(h.dwar+du*ease((g-j)/(1-j)),v0);}}
+      else if(up?f<1:f>0){const g=ease(up?1-f:f),e=kinara(u0),l=Math.hypot(e[0]-C[0],(e[1]-C[1])*.5625)||1,k2=h.R*(.85+.75*hR(i,5)),z=d.kidhar,fx=z?z[0]+(hR(i,5)-.5)*9:e[0]+(e[0]-C[0])/l*k2,fy=z?z[1]+(hR(i,6)-.5)*9:e[1]+(e[1]-C[1])/l*k2/.5625;x+=(fx-x)*g;y+=(fy-y)*g;al=Math.min(1,(up?f:1-f)*2.6);}}
+    if(i===0&&h.ek&&h.ekat){const q=d.sab?[12,46]:kanPar(P,C,h.ekat[0],h.ekat[1]);if(d.sab&&t<.6)al*=ease(t/.6);hRakho(h.ek,q[0]+.35*Math.sin(t*1.1),q[1]+.5*Math.sin(t*.8+1),al);continue;}
+    if(d.bina&&kanKhada(d,x,y,0))continue;
+    if(d.sab&&t<.7)al*=ease((t-.1)/.6);      // (one comes near: what is all round comes up with it)
+    if(d.what==='hawa')kanHawa(c,W,X(x),Y(y),d.z||1,al);else kanPaani(c,W,X(x),Y(y),a,d.z||1,al);}}
 function hKirnein(c,h,t,X,Y,W){const d=h.d,[dx,dy]=d.disha;c.lineCap='round';c.globalCompositeOperation='screen';d.nishan.forEach(([x,y,tak],k)=>{const lage=t<tak,u=((t*.8+hR(k,1))%1+1)%1,ex=lage?x:x+1.6,ey=lage?y:y+2.1,L=27,P=s=>[X(ex-dx*L*s),Y(ey-dy*L*s/.5625)],[p0,q0]=P(1),[p1,q1]=P(0);
     c.strokeStyle='rgba(255,226,150,.10)';c.lineWidth=W*.0016;c.beginPath();c.moveTo(p0,q0);c.lineTo(p1,q1);c.stroke();
     if(u<.62){const s=u/.62,[a,b]=P(1-s),[e,f]=P(Math.min(1,1-s+.22));c.strokeStyle='rgba(255,241,190,.95)';c.lineWidth=W*.0031;c.beginPath();c.moveTo(a,b);c.lineTo(e,f);c.stroke();}
     else{const z=(u-.62)/.38,r=W*(lage?.005+.011*z:.006+.014*z),g=c.createRadialGradient(X(ex),Y(ey),0,X(ex),Y(ey),r),rang=lage?'200,255,90':'255,238,205';g.addColorStop(0,`rgba(${rang},${((lage?.95:.34)*(1-z)).toFixed(3)})`);g.addColorStop(1,`rgba(${rang},0)`);c.fillStyle=g;c.beginPath();c.arc(X(ex),Y(ey),r,0,6.2832);c.fill();}});c.globalCompositeOperation='source-over';}
-function hKaam(c,h,t,X,Y,W){const d=h.d,at=d.at||0,a=+d.pehle||0,b=+d.kitne||0,s=Math.max(0,t-at),R=1.6,tau=3+a*Math.min(t,at)+a*s+(b-a)*(s<R?s*s/(2*R):s-R/2),C=1.05;
+// The work seen from near (d.chitra: the thing itself, large, with its pocket): what it works on comes from all sides, crowds before the pocket, one is held there and lit, and what has become of it goes away; all of it in the work's own time, which runs slower as the work does.
+const KAAT={};try{F.shots.forEach(s=>s.sentences.forEach(x=>(x.hote||[]).forEach(d=>[d.chitra,d.peeche].forEach(u=>{if(u&&!KAAT[u]){const i=new Image();i.src=u;KAAT[u]=i;}}))));}catch(e){}
+const paasHai=im=>im&&im.complete&&im.naturalWidth;
+// one goes near: the ground out of focus comes up as the thing grows to its large size
+function paasPeeche(c,h,t,W,H){const im=KAAT[h.d.peeche],u=h.d.rahe?1:ease((t-.1)/.6);if(paasHai(im)&&u>0){c.globalAlpha=u;c.drawImage(im,0,0,W,H);c.globalAlpha=1;}}
+function hPaas(c,h,t,X,Y,W){const d=h.d,at=d.at||0,a=+d.pehle||0,b=+d.kitne||0,s=Math.max(0,t-at),R=1.6,tau=9+a*Math.min(t,at)+a*s+(b-a)*(s<R?s*s/(2*R):s-R/2),C=.7,N=7,P=N*C,z=1,[jx,jy]=d.jeb,mine=h.kaam[d.paas],near=d.rahe?1:ease((t-.1)/.6),L4=i=>d.chhota[i]+(d.box[i]-d.chhota[i])*near;
+  h.kaam.forEach(m=>m.forEach(q=>[...q.le,...q.de].forEach(o=>o.setAttribute('opacity',0))));
+  const im=KAAT[d.chitra];if(paasHai(im)){c.globalAlpha=Math.min(1,near*2);c.drawImage(im,X(L4(0)),Y(L4(1)),X(L4(2)),Y(L4(3)));c.globalAlpha=1;}if(near<.6)return;
+  const R0=52/z,jodi=(q,x,y,ang,gap,al)=>q.forEach((o,i)=>{const s2=q.length>1?(i?1:-1):0;hRakho(o,x+s2*gap*Math.cos(ang),y+s2*gap*Math.sin(ang)/.5625,al);}),gap=1.8/z;      // (what comes is one: its two halves touch, until they are parted in the pocket)
+  for(let k=0;k<N;k++){const q=mine[k],u=((tau-k*C)%P+P)%P,m=Math.floor((tau-k*C)/P),th=-Math.PI/2+(hR(m*N+k,3)-.5)*2.5,g=Math.min(1,u/(P-.36)),far=R0*Math.pow(1-g,1.25)+(g<1?3.4/z*Math.min(1,(1-g)*6):0),w=th+.5*(1-g)*Math.sin(tau*.9+k*2),lag=(1-g)*2.2/z;
+    if(g<1)jodi(q.le,jx+far*Math.cos(w)+lag*Math.sin(tau*2.1+k*1.3),jy+(far*Math.sin(w)+lag*Math.cos(tau*1.7+k))/.5625,(1-g)*(tau*1.1+k)*(k%2?1:-1),gap,Math.min(1,u*3));
+    else{const v=(u-(P-.36))/.36;jodi(q.le,jx,jy+.6/z,0,gap*(1+1.1*ease((v-.45)*2)),1);const m2=Math.sin(Math.PI*v),r=W*.085/z,l=c.createRadialGradient(X(jx),Y(jy),0,X(jx),Y(jy),r);l.addColorStop(0,`rgba(255,250,205,${(.8*m2).toFixed(3)})`);l.addColorStop(1,'rgba(255,250,205,0)');c.fillStyle=l;c.beginPath();c.arc(X(jx),Y(jy),r,0,6.2832);c.fill();}}
+  const last=Math.floor(tau/C);for(let j=last-4;j<=last;j++){const v=tau-j*C,q=mine[((j%N)+N)%N];if(v<0||v>=3.4)continue;const e2=1-Math.exp(-1.5*v),al=Math.min(1,(3.4-v)/1.1);q.de.forEach((o,i)=>{const s2=q.de.length>1?(i?1:-1):(hR(j,2)>.5?1:-1);hRakho(o,jx+s2*(gap*2.1+(7+5*hR(j,i+4))/z*e2+1.3/z*v)+.8/z*Math.sin(v*2.3+j+i),jy-((9+6*hR(j,i+6))/z*e2+1.6/z*v)/.5625+.8/z*Math.cos(v*2+j),al);});}}
+function hKaam(c,h,t,X,Y,W){const d=h.d;if(d.chitra)return hPaas(c,h,t,X,Y,W);const at=d.at||0,a=+d.pehle||0,b=+d.kitne||0,s=Math.max(0,t-at),R=1.6,tau=3+a*Math.min(t,at)+a*s+(b-a)*(s<R?s*s/(2*R):s-R/2),C=1.05;
   d.jagah.forEach(([x,y,r],e)=>{const mine=h.kaam[e];mine.forEach(q=>[...q.le,...q.de].forEach(o=>o.setAttribute('opacity',0)));if(t<(d.dikhe||0))return;const z=tau-e*.37,now_=Math.floor(z/C);for(let j=now_-2;j<=now_;j++){const u=z-j*C;if(u<0||u>=2.3)continue;const q=mine[((j%4)+4)%4],w=-Math.PI*(.12+.76*hR(j,e+3)),v=-Math.PI*(.12+.76*hR(j,e+7)),rx=r*.72,ry=rx/.5625,px=x+rx*Math.cos(w),py=y+ry*Math.sin(w),far=d.door||15,fx=x+(rx+far)*Math.cos(w)+2*Math.sin(u*3+j),fy=Math.max(7,y+(ry+far*1.3)*Math.sin(w)),gap=q.le.length>1?1.35:0;
       if(u<1.15){const k=ease(Math.min(1,u/.85)),m=u>.85?Math.sin((u-.85)/.3*Math.PI):0,ang=w+1.2*(1-k);q.le.forEach((o,i)=>hRakho(o,fx*(1-k)+px*k+gap*(i?1:-1)*Math.cos(ang+1.57),fy*(1-k)+py*k+gap*(i?1:-1)*Math.sin(ang+1.57)/.5625,Math.min(1,u*5)));
         if(m>0){const g=c.createRadialGradient(X(px),Y(py),0,X(px),Y(py),W*.035);g.addColorStop(0,`rgba(255,246,190,${(.85*m).toFixed(3)})`);g.addColorStop(1,'rgba(255,246,190,0)');c.fillStyle=g;c.beginPath();c.arc(X(px),Y(py),W*.035,0,6.2832);c.fill();}}
@@ -2213,7 +2275,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // what the line names lights in the picture's drawing and in the book figure's panel (N5)
   const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dherGo(t.dher,now);raftGo(t.raftaar,now);hoteGo(t.hote,now);jeevGo(t.jeev,now);lauGo(t.lau,now);dreamLine(t,now);tallLine(t,k);
+  dherGo(t.dher,now);raftGo(t.raftaar,now);hoteGo(t.hote,now,(t.zoom||{}).scale);jeevGo(t.jeev,now);lauGo(t.lau,now);dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
 function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my!==token)return;if(t.socho&&playing)sochoAsk(t.socho,()=>{if(my===token)next();});else next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}

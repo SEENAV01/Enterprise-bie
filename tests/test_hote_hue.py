@@ -152,14 +152,12 @@ class VapourLightAndWork(unittest.TestCase):
     def test_what_is_dissolved_is_all_over_the_water(self):
         (got, after) = form("Karkhana", [("Reactions paani mein ghuli cheezon ke beech hoti hain", "jamna", [{"ginti": "Paani", "par": "ghol", "pehle": 0, "kitne": 5}, {"chale": "Ghuli cheezein", "se": "ghol", "tak": "Enzymes", "kitne": 3}]),
                                       ("Paani ghat gaya", "kam", [{"ginti": "Paani", "par": "ghol", "pehle": 5, "kitne": 2}])], "anu")
-        self.assertEqual([(e["ginti"], e["par"], e["faile"]) for e in got], [("Paani", "ghol", 1), ("Ghuli cheezein", "ghol", 1)])
-        self.assertEqual(after[0]["faile"], 1)                                    # on the next line they stand where they stood
+        self.assertEqual([(e.get("bheed") or e["ginti"], e["par"]) for e in got], [("Paani", "ghol"), ("Ghuli cheezein", "ghol")])      # the water a crowd (tests/test_bheed.py), what is dissolved among it
+        self.assertEqual((got[1]["faile"], after[0]["bheed"]), (1, "Paani"))
         (s, t), _ = likha("Karkhana", [("Reactions paani mein ghuli cheezon ke beech hoti hain", "jamna", got), ("Paani ghat gaya", "kam", after)], "anu")
-        water, other = (d["spots"] for d in s["dher"])
-        self.assertEqual(water, t["dher"][0]["spots"])
-        self.assertGreater(max(q[0] for q in water) - min(q[0] for q in water), 20)
-        near = lambda p, q: ((p[0] - q[0]) ** 2 + ((p[1] - q[1]) * .5625) ** 2) ** .5
-        self.assertGreater(min(near(p, q) for p in water for q in other), 3)
+        (other,) = (d["spots"] for d in s["dher"])
+        self.assertEqual((s["hote"][0]["poly"], t["hote"][0]["kitne"]), (t["hote"][0]["poly"], .3))
+        self.assertGreater(max(q[0] for q in other) - min(q[0] for q in other), 20)
 
 
 class WhatGoesInIsWhatCame(unittest.TestCase):
@@ -268,7 +266,7 @@ class InTheFlipBook(unittest.TestCase):
             clip = {"fps": 24, "order": [0] * 24 + [1] * 12 + [2] * 12 + [3] * 12 + [4] * 12 + [5] * 24, "frames": []}
             h = {"par": "chhaata", "poly": []}
             got = film_build.badalti(h, [Path("a.png"), Path("b.png")], {}, clip, Path(tmp))
-            self.assertEqual((h["poly"], [q[0] for q in got]), (ways[0], [1.5, 2.5]))
+            self.assertEqual((h["poly"], [q[0] for q in got]), (ways[0], [1.5, 2.5, 2.6]))
             self.assertEqual(film_build.badalti({"par": "Chhaata"}, [Path("b.png"), Path("a.png")], {}, clip, Path(tmp))[0][1], ways[3])
             self.assertEqual(film_build.badalti({"par": "mez"}, [Path("a.png"), Path("b.png")], {}, clip, Path(tmp)), [])
 
@@ -280,7 +278,7 @@ class InTheFilmsPage(unittest.TestCase):
         self.assertIn("hoteStep", steps[:steps.index("]")])
         clear = page[page.index("function clearShot(){"):]
         self.assertIn("HOTE=[]", clear[:400])
-        for kya in hote_hue.KRIYA:
+        for kya in (hote_hue.KRIYA - {"bheed"}) | {"kan"}:          # (the form's "bheed" is the film's "kan")
             self.assertIn(f"{kya}:h{kya.capitalize()}", page)
 
 

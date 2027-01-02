@@ -9,6 +9,7 @@ What. The form of a painted line (``chhaya_film.KARO``, ``tasveer_karo.KRIYA``) 
 - What fills or leaves a thing is seen to come in or go out.
 - Vapour leaves as vapour: molecule by molecule off the wet wall, out at the mouth, then a haze that rises and thins, less of it as the way shuts.
 - Light falls on a thing as rays side by side. Where the thing is, they end and shine; as it shrinks fewer do, and nobody has counted them out: each is asked where the thing's outline is at that moment.
+- Water or air in a thing is a crowd that fills it: as many as there is of it, each coming in by the wall or by what leads into it (a hose), and going out again.
 - What works (an enzyme) is seen at its work, one piece after another; that it slows is the same work going slower.
 - The signs stay beside it. Navin, 2 January 2027, 10:16: "Arrow meter aur dusre infographics jo use ho rahe hai yeh samjhane ke liye ki kya baat ho rahi hai wo hote rahe ... Ab is film mein to inhi se samajh aaya ki kya ho raha hai, yeh jeevant video ki understandability aur badhane mein madad karenge." So an arrow points while the wall gives, and a needle falls as the leaf shrinks, in the same moment and not after it.
 
@@ -18,7 +19,7 @@ from __future__ import annotations
 import math
 import re
 
-KRIYA = {"bhaap", "kirnein", "kaam"}            # words of the form that only code writes, here
+KRIYA = {"bhaap", "kirnein", "kaam", "bheed"}            # words of the form that only code writes, here
 # what a thing was before it came to this (by the name of its drawn state)
 ULTE = (("bhar", ("khaal", "pich", "dheel", "sukd", "sikud")), ("tan", ("pich", "dheel", "latk", "murjh")), ("phool", ("pich", "khaal", "dab")), ("khul", ("band", "moond")), ("band", ("khul",)), ("khaal", ("bhar",)), ("pich", ("bhar", "tan", "phool")),
         ("dheel", ("tan", "bhar")), ("murjh", ("tan", "hara", "taaz")), ("pighl", ("jam", "thos")), ("jam", ("pighl",)), ("garam", ("thand",)), ("thand", ("garam",)), ("jal", ("bujh",)), ("bujh", ("jal",)), ("bada", ("chhot",)), ("ug", ("beej",)))
@@ -26,6 +27,8 @@ HOTI = re.compile(r"(?i)bhar|khaal|roop|khul|band|sikud|phail|phool|ug|pighal|ja
 KAM, ZYADA = re.compile(r"(?i)\b(kam|ghat\w*|dheem\w*|ruk\w*|rok\w*|band|nahi)\b"), re.compile(r"(?i)\b(zyada|badh\w*|tez|khul\w*)\b")
 CHHED = re.compile(r"(?i)\b(chhed|pore|pores|darwaz\w*|muh|munh|stoma\w*|suraakh|dhakkan|tonti)\b")
 KAARIGAR = re.compile(r"(?i)enzym|machine|synthase|ribosome|rubisco")      # what does one and the same work on one piece after another
+GINA = re.compile(r"(?i)\b(?:ek|do|teen|chaar|paanch|chhah|saat|aath|nau|das|\d+)\s+(?:\w+\s+){0,2}(?:molecules?|kan|boond\w*|atoms?)\b")      # a line that counts them: each is to be seen by itself
+AATI = re.compile(r"(?i)\b(aa\w*|bhar\w*|ja\w*|ghus\w*|soakh\w*|sokh\w*|badh\w*|mil\w*)\b")      # it comes from somewhere; without such a word it was there all the time, and is now pointed to
 DHEEMA, TEZ = .24, 1.0          # how fast that work goes
 
 
@@ -61,7 +64,60 @@ def andar_ka(e_naam: str, row: dict, tags: dict, text: str, kosh: dict, world: d
         naam = str(v.get("naam") or "")
         if naam and _norm(naam) != _norm(e_naam) and spoken(text, naam) and _bahta(naam, kosh, world) in ("H2O", "drop", "water"):
             return naam
-    return ""
+    return "Hawa" if re.search(r"(?i)\bhawa\b", text) else ""
+
+
+def _badli(world: dict, pehle: str, baad: str) -> str:
+    """The place of the picture whose outline is most another in the second state: the thing that changes, where the form does not name it."""
+    areas = lambda p: (((world.get("haalat_at") or {}).get(p) or {}).get("areas") or {}) or (world.get("areas") or {})
+    a, b = areas(pehle), areas(baad)
+    size = lambda x: rakba((x or {}).get("poly") or [[0, 0]])
+    both = [k for k in a if (a[k] or {}).get("poly") and (b.get(k) or {}).get("poly") and abs(size(a[k]) - size(b[k])) > 1]
+    return str(max(both, key=lambda k: abs(size(a[k]) - size(b[k])), default=""))
+
+
+def _bheed(rows: list, kosh: dict, world: dict, text: str, seen: dict | None = None) -> list:
+    """Water or air that is in a place is a crowd that fills it, and not five models in a heap (the film of 11.10.4 b against the sample that Navin had been shown, 2 January 2027, 19:12: the needle of the enzymes' work fell, and no water was seen to grow less; the tyre was pumped, and no air went in). How much of it there
+    is, is how many there are: each comes in by the thing's wall or by what leads into it, and goes out again, as the amount passes its mark. What a line counts ("do molecules") stays counted."""
+    from . import tasveer_karo
+    out = []
+    for e in rows:
+        what = _bahta(e["ginti"], kosh, world) if e.get("ginti") else ""
+        what = "hawa" if what == "hawa" or _norm(e.get("ginti")) == "hawa" else "H2O" if what in ("H2O", "drop", "water") and (world.get("naap") or "") not in tasveer_karo.DIKHTI else ""
+        poly = tasveer_karo.ghera_ka(seen or world, e.get("par")) if what and e.get("par") and not GINA.search(text) and not e.get("phoote") else []
+        if len(poly) < 3 or rakba(poly) < 2.5:
+            out.append(e)
+            continue
+        p, k = float(e.get("pehle") or 0), float(e.get("kitne") or 0)
+        most = max(p, k) or 1.0
+        p, k = (v / most for v in (p, k))
+        p, k = (min(v, .3) if v < max(p, k) and v else v for v in (p, k))      # fewer is seen to be fewer
+        way = [round(float(v), 1) for v in tasveer_karo.kahan(world, e.get("jaaye" if k < p else "aaye") or "") or []]
+        out.append({"bheed": e["ginti"], "what": what, "par": e["par"], "pehle": round(p, 2), "kitne": round(k, 2), "shabd": e.get("shabd") or "", "poly": poly, "bina": khade(world, e["par"], poly), **({"yahin": 1} if not p and not AATI.search(text) else {}), **({"kidhar": way} if way and not andar_hai(poly, *way) else {})})
+    return out
+
+
+def khade(world: dict, par: str, poly: list) -> list:
+    """What stands in a place, that no crowd runs over (the enzymes in a cell, the pore between two guard cells): of one thing its outline, of several the middle and half width of each."""
+    out = []
+    for k in world.get("at") or {}:
+        a = (world.get("areas") or {}).get(k) or {}
+        if _norm(k) == _norm(par) or re.search(r"(?i)\b(?:hawa|paani|air|water|ghol)\b", k) or not a.get("poly") or float(a.get("share") or 99) > 6:
+            continue
+        spots = [j for j in jagahen(world, k) if andar_hai(poly, j[0], j[1])]
+        out += spots if len(spots) > 1 else [a["poly"]] if spots else []
+    return out
+
+
+def _dikha(world: dict, haalat) -> dict:
+    """The world as its picture is in that state: the outlines of its places there."""
+    from . import tasveer_karo
+    return dict(world, **{k: v for k, v in ((world.get("haalat_at") or {}).get(tasveer_karo.naam_haalat(haalat)) or {}).items() if k == "areas" and v})
+
+
+def rakba(poly: list) -> float:
+    """How much of the picture lies in an outline, in percent."""
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, [*poly[1:], poly[0]]))) / 200
 
 
 def _bhaap(rows: list, kosh: dict, world: dict) -> list:
@@ -183,7 +239,7 @@ def form_mein(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
                 goes = [mine[0], *goes]
         now = tasveer_karo.naam_haalat(goes[-1]["haalat"]) if goes else khadi.get(here, "")
         changes = len(goes) > 1 and tasveer_karo.naam_haalat(goes[0]["haalat"]) != tasveer_karo.naam_haalat(goes[-1]["haalat"])
-        thing = next((str(e["kiska"]) for e in goes if e.get("kiska")), "")
+        thing = next((str(e["kiska"]) for e in goes if e.get("kiska")), "") or (_badli(world, *(tasveer_karo.naam_haalat(g["haalat"]) for g in (goes[0], goes[-1]))) if changes else "")
         press = next((e for e in mine if e.get("dabaav")), None)
         fluid = andar_ka(thing or str((press or {}).get("dabaav") or ""), row, tags, text, kosh, world) if changes or press else ""
         # 2 · a push is seen to push; 3 · what comes in or goes out is seen
@@ -216,7 +272,7 @@ def form_mein(karo: dict, tags: dict, maps: dict, texts: list) -> dict:
                 mine = [{"haalat": earlier, "shabd": on["shabd"]}, {"haalat": now, "shabd": goes[0].get("shabd") if goes else on["shabd"], "kiska": on["kirnein"]}, *[dict(e, shabd="") if e is on else e for e in mine if not e.get("haalat")]]      # (the light falls from the line's beginning, and is seen to miss what shrinks away from it)
                 changes = True
         mine = _kaam(mine, kosh, world, text)
-        mine = _ek_kai(_ghuli(mine, text), world, text)
+        mine = _ek_kai(_bheed(_ghuli(mine, text), kosh, world, text, _dikha(world, goes[0]["haalat"]) if goes else seen), world, text)
         faila |= {(here, _norm(e["par"])) for e in mine if e.get("faile")}
         mine = [dict(e, faile=1) if e.get("ginti") and (here, _norm(e.get("par"))) in faila else e for e in mine]      # (and stays so on the next line)
         # 5 · a needle stays, and goes with what it measures
@@ -279,14 +335,53 @@ def dikhao(w, s: dict, row: dict, world: dict, text: str, e: dict, verb: str, si
             size = math.hypot(*d) or 1.0
             s.setdefault("hote", []).append({"id": sid, "kya": "kirnein", "par": str(e["kirnein"]), "poly": [[round(float(q[0]), 1), round(float(q[1]), 1)] for q in poly], "disha": [round(d[0] / size, 3), round(d[1] / size, 3)], "on": on})
         return True
+    if verb == "bheed":
+        poly = [[round(float(q[0]), 1), round(float(q[1]), 1)] for q in e.get("poly") or []]
+        if len(poly) >= 3:
+            size = rakba(poly)
+            s.setdefault("hote", []).append({"id": sid, "kya": "kan", "what": e["what"], "colour": "blue", "par": str(e["par"]), "poly": poly, "pehle": e["pehle"], "kitne": e["kitne"], "n": 120 if e["what"] == "hawa" else int(max(34, min(130, size * 5.5))), "on": on, **{k: e[k] for k in ("yahin", "bina", "kidhar") if e.get(k)}})
+        return True
     if verb == "kaam":
         spots = jagahen(world, e["kaam"])
         kaun = lambda x: ((tasveer_karo.kya(x, w.vastu, world)[0] or "dot"), tasveer_karo.kya(x, w.vastu, world)[1] or "gold")
         row_ = lambda names: [[what, rang, round(cf.fit_size(what, 1.5), 2)] for what, rang in map(kaun, names)]
         if spots:
-            s.setdefault("hote", []).append({"id": sid, "kya": "kaam", "jagah": spots, "le": row_(e.get("le") or []) or [["dot", "blue", 1.9], ["dot", "gold", 1.9]], "de": row_(e.get("de") or []) or [["dot", "blue", 1.9], ["dot", "gold", 1.9]], "pehle": e.get("pehle", 1), "kitne": e.get("kitne", 1), "on": on})
+            s.setdefault("hote", []).append({"id": sid, "kya": "kaam", "jagah": spots, "le": row_(e.get("le") or []) or [["dot", "blue", 1.9], ["dot", "gold", 1.9]], "de": row_(e.get("de") or []) or [["dot", "blue", 1.9], ["dot", "gold", 1.9]], "pehle": e.get("pehle", 1), "kitne": e.get("kitne", 1), "on": on, **({"paas": min(range(len(spots)), key=lambda i: abs(spots[i][0] - 50))} if e.get("pehle", 1) != e.get("kitne", 1) else {})})
         return True
     return False
+
+
+def phir_dekho(was: dict, s: dict) -> None:
+    """The line before showed this work grow slow, and this one says it of another ("photosynthesis ki apni reactions bhi dheemi"): another of those that do it is gone to, and what made the first slow is seen to do it again. Changed in ``s``."""
+    near = lambda t: next((h for h in t.get("hote") or [] if h.get("kya") == "kaam" and h.get("paas") is not None), None)
+    a, b = near(was), near(s)
+    if not a or not b or float(b["pehle"]) <= float(a["kitne"]):
+        return
+    b["paas"] = (a["paas"] + 1) % len(b["jagah"]) if len(b["jagah"]) > 1 else b["paas"]
+    before = {h.get("par"): h for h in was.get("hote") or [] if h.get("kya") == "kan"}
+    for h in s["hote"]:
+        if h.get("kya") == "kan" and not h.get("on") and h.get("par") in before:
+            h["pehle"] = before[h["par"]]["pehle"]
+
+
+PAAS = 26.0                      # of the screen's width: so large is what does the work in the near view
+
+
+def nazdeek(s: dict, cut: dict) -> None:
+    """A line whose work grows slow or quick is seen from near: one of those that do it, a quarter of the screen wide, in the midst of what it works in (the sample that Navin passed on 2 January 2027 showed one enzyme; BIE's film showed three, each a tenth wide). ``cut``: the thing, its ground and its pocket (``paas_se.tukda``), its pictures as addresses."""
+    h = next(h for h in s["hote"] if h.get("kya") == "kaam" and h.get("paas") is not None)
+    x, y, w, high = cut["box"]
+    k = PAAS / w
+    cx, cy = x + w / 2, min(y + high / 2, 96 - high * k / 2)
+    at = lambda px, py: [cx + (px - x - w / 2) * k, cy + (py - y - high / 2) * k]
+    jx, jy, rx, ry = cut["jeb"]
+    h.update(chitra=cut["chitra"], peeche=cut["peeche"], chhota=cut["box"], box=[round(v, 2) for v in (*at(x, y), w * k, high * k)], jeb=[round(v, 2) for v in (*at(jx, jy), rx * k, ry * k)])
+    h.pop("dikhe", None)
+    for o in s["hote"]:
+        if o.get("kya") == "kan":                        # what it works in is all round it
+            o.update(poly=[[104, -6], [104, 50], [104, 106], [50, 106], [-4, 106], [-4, 50], [-4, -6], [50, -6]], bina=[[round(cx, 1), round(cy, 1), PAAS / 2]], n=210, sab=1)
+            for key in ("kidhar", "moti", "kabhi", "star"):
+                o.pop(key, None)
 
 
 def jagahen(world: dict, naam) -> list:

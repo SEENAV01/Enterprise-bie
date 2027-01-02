@@ -129,6 +129,7 @@ def khud(a_path, b_path, out: Path, maps: dict | None = None) -> tuple:
     way = note.pop("raah", None)
     if made and way:                             # where each of the map's places stands in every frame, for what has to know it (light that falls on a leaf as it shrivels)
         (out / f"{a}__{b}~b.json").write_text(json.dumps(way), encoding="utf-8")
+        (out / f"{a}__{b}~k.json").write_text(json.dumps(beech.andar_kya(a_path, b_path, beech.naksha(maps or {}, a, b), beech.jagahen(maps or {}, b), beech.baar(maps or {}, a, b))), encoding="utf-8")
     return beech.likho(made, out, f"{a}__{b}"), note
 
 

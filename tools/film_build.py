@@ -26,6 +26,7 @@ for 3D scenes), "mathjax": "film-tools" (the folder holding node_modules/mathjax
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import math
@@ -42,10 +43,10 @@ def _p(base: Path, value) -> Path:
     return path if path.is_absolute() else base / path
 
 
-def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: float | None = None) -> dict:
+def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: float | None = None, lamba: bool = False) -> dict:
     """The key frames in turn with the in-between frames from each to the next (a pair backwards plays its frames
     backwards: a head that turns and turns back), the first and last key held longest, so the whole lasts the line.
-    ``par``: the second at which the voice says that it changes: until then the first stands, and it goes to the last without a stop (1 January 2027: a change came in the middle of its line, whatever word that was)."""
+    ``par``: the second at which the voice says that it changes: until then the first stands, and it goes to the last without a stop (1 January 2027: a change came in the middle of its line, whatever word that was). ``lamba``: what it is filled with is seen to come in (a crowd): it takes its time, where the line has it."""
     frames, index, order = [], {}, []
 
     def at(path):
@@ -59,7 +60,7 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
         return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
     pairs = list(zip(keys, keys[1:]))
     if any("~b-" in Path(f).name for a, b in pairs for f in mid(a, b)):      # the thing itself goes (bie/brain/beech.py): as long as such a thing takes, not as long as there are frames
-        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par)
+        return _hote_hue(keys, pairs, mid, at, frames, order, dur, par, lamba=lamba)
     moving = sum(len(mid(a, b)) for a, b in pairs)
     hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
     first = None if par is None or len(keys) < 2 else max(2, min(round(par * fps), round(dur * fps) - moving - 2 * len(keys)))
@@ -72,24 +73,26 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12, par: flo
 
 
 HOTE = (1.1, 2.6)        # seconds that one change takes: less is a jump, more and the eye goes elsewhere
+HOTE_LAMBA = 3.4         # ... and at most where what comes in, or goes out, is to be followed by the eye (the passed sample's cell took so long, 2 January 2027)
 HOTE_PAR = 2.0           # ... and what it is given where the line has room before its word
 
 
-def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24) -> dict:
+def _hote_hue(keys: list, pairs: list, mid, at, frames: list, order: list, dur: float, par: float | None, fps: int = 24, lamba: bool = False) -> dict:
     """``flipbook`` for a change that goes on before the eye: from its word it sets in slowly, runs and comes to rest (2 January 2027: a leaf had shrivelled in a cut, a wheel was blown up in half a second)."""
     begin = .2 * dur if par is None else par
-    most = max([HOTE[1]] + [len(mid(a, b)) / 21 for a, b in pairs])      # (stroke by stroke it takes as long as its strokes)
-    each = most if most > HOTE[1] else max(HOTE[0], min(most, (dur - begin - .25) / len(pairs)))
+    top = HOTE_LAMBA if lamba else HOTE[1]
+    most = max([top] + [len(mid(a, b)) / 21 for a, b in pairs])      # (stroke by stroke it takes as long as its strokes)
+    each = most if most > top else max(HOTE[0], min(most, (dur - begin - .25) / len(pairs)))
     begin = max(.15, min(max(begin, .55), dur - .1 - each * len(pairs)))      # how it was before is seen first, also where the change is the line's first word
     each = min(each, max(.5, (dur - begin) / len(pairs)))
-    if most == HOTE[1] and each < HOTE_PAR:      # its word is the line's last: it has begun by then, and is not rushed through (11.10.4 b, line 26: "dheeli padkar latak jaati hain")
+    if most == top and each < HOTE_PAR:      # its word is the line's last: it has begun by then, and is not rushed through (11.10.4 b, line 26: "dheeli padkar latak jaati hain")
         early = min(.9, (HOTE_PAR - each) * len(pairs), max(0.0, begin - 1.2))
         begin, each = begin - early, each + early / len(pairs)
     order += [at(keys[0])] * max(2, round(begin * fps))
     way = [keys[0]] + [f for a, b in pairs for f in (*mid(a, b), b)]
     for k in range(1, max(6, round(each * len(pairs) * fps)) + 1):
         s = k / max(6, round(each * len(pairs) * fps))
-        order.append(at(way[round((s if most > HOTE[1] else s * s * (3 - 2 * s)) * (len(way) - 1))]))
+        order.append(at(way[round((s if most > top else s * s * (3 - 2 * s)) * (len(way) - 1))]))
     order += [at(keys[-1])] * max(2, round(dur * fps) - len(order))
     return {"frames": frames, "order": order, "fps": fps, "overlay": False}
 
@@ -128,8 +131,49 @@ def badalti(h: dict, keys: list, between: dict, clip: dict, folder: Path) -> lis
             for z in range(2, len(way), 2):              # (the frames lie in the clip in the order in which they are first shown)
                 if z in seen:
                     out.append((round(seen[z] / clip["fps"], 2), way[z]))
-            return out
+            return [*out, (round(out[-1][0] + .1, 2), way[-1])] if out else []
     return []
+
+
+def bharta(h: dict, keys: list, between: dict, clip: dict, folder: Path) -> bool:
+    """A crowd in a thing that fills or empties on its line (``hote_hue``, "kan"): its outline and how far the change has come, second by second, and by what it comes in, are put into ``h``. False when nobody knows where the thing's outline goes."""
+    from bie.brain import beech
+    from bie.brain.chhaya_film import norm
+    shapes = badalti(h, keys, between, clip, folder)
+    if not shapes:
+        return False
+    path = next((folder / f"{x.stem}__{y.stem}~k.json" for a, b in zip(map(Path, keys), map(Path, keys[1:])) for x, y in ((a, b), (b, a)) if (folder / f"{x.stem}__{y.stem}~k.json").exists()), None)
+    known = json.loads(path.read_text(encoding="utf-8")) if path else {}
+    many, n = int(known.get("baar") or 1), len(shapes) - 1
+    far = lambda i: (i + 1) / (n + 1)
+    h["star"] = [[0.0, 0.0], *[[t, round(beech.baar_baar(far(i), many)[0] if many > 1 else far(i), 3)] for i, (t, _) in enumerate(shapes[:-1])], [shapes[-1][0], 1.0]]
+    if many > 1:                                     # where what does the work stands, second by second: as it goes back the barrel fills, as it comes it is pushed on
+        h["haath"] = [[t, round(beech.baar_baar(far(i), many)[1], 3)] for i, (t, _) in enumerate(shapes[:-1])]
+    keep = max(1, n // 14)
+    h["kabhi"] = [[t, p] for i, (t, p) in enumerate(shapes) if i % keep == 0 or i == n]
+    thick = next((v for k, v in (known.get("moti") or {}).items() if norm(k) == norm(h["par"])), 0)
+    h.update({**({"moti": thick} if thick else {}), **{k: known[k] for k in ("aaye", "naali") if known.get(k)}})
+    return True
+
+
+def nazdeek(s: dict, picture: Path | None, cache: Path) -> None:
+    """What of the line's picture its happenings have to know (``bie/brain/paas_se.py``): whether the air before which vapour rises is dark, and, where a line is seen from near, what does the work itself, large and sharp (``hote_hue.nazdeek``)."""
+    from bie.brain import paas_se
+    for h in s.get("hote") or []:
+        if h.get("kya") == "bhaap" and picture and paas_se.andhera(picture, h["tak"]):
+            h["gehra"] = 1
+    near = next((h for h in s.get("hote") or [] if h.get("kya") == "kaam" and h.get("paas") is not None), None)
+    cut = paas_se.tukda(picture, near["jagah"][near["paas"]]) if near and picture else None
+    if cut:
+        import cv2
+        from bie.brain import hote_hue
+        name = cache / "paas" / hashlib.sha1(f"{picture}{near['jagah'][near['paas']]}{picture.stat().st_size}".encode()).hexdigest()[:16]
+        name.parent.mkdir(parents=True, exist_ok=True)
+        for k in ("chitra", "peeche"):
+            path = name.with_name(f"{name.name}-{k}.webp")
+            cv2.imwrite(str(path), cut[k], [cv2.IMWRITE_WEBP_QUALITY, 84])
+            cut[k] = "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
+        hote_hue.nazdeek(s, cut)
 
 
 def order_first(order: list) -> dict:
@@ -310,14 +354,14 @@ def build(spec_path: Path) -> dict:
         for key, files in kept_frames.items():
             a, b = (Path(x).stem for x in key.split("|"))
             between[(a, b)] = [_p(base, f) if _p(base, f).exists() else ROOT / f for f in files]
-    clips = {}
+    clips, moved = {}, {}                                # moved: {(shot, line): the places whose outline nobody knows once the picture has changed}
     for key, frames in (spec.get("flips") or {}).items():
         sid, k = key.split("|")[0], int(key.split("|")[1])
         if (sid, k) in seconds:
             on, line = str((spec.get("flip_par") or {}).get(key) or ""), next((s["sentences"][k] for s in film["shots"] if s["id"] == sid), {})
             text = samay.Bola.of(line.get("roman", ""), line.get("voice") or "")
             keys = [_p(base, f) for f in frames]
-            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None)
+            clips[(sid, k)] = flipbook(keys, between, seconds[(sid, k)], vm_studio.image_uri, par=studio_film.said_on(on, text, seconds[(sid, k)]) if on else None, lamba=any(h.get("kya") == "kan" and h.get("on") for h in line.get("hote") or []))
             push = (spec.get("phool") or {}).get(key)
             if push:                                     # the wall goes out under what presses on it, and comes back, again and again
                 clips[(sid, k)] = dabta(clips[(sid, k)], sorted((_p(base, "tween")).glob(f"{push[0]}~p-*.webp")), studio_film.said_on(push[2], text, seconds[(sid, k)]) if push[2] else None, seconds[(sid, k)], vm_studio.image_uri)
@@ -326,12 +370,31 @@ def build(spec_path: Path) -> dict:
                     h["dikhe"] = studio_film.said_on(on, text, seconds[(sid, k)]) or 0
                 if h.get("kya") == "kirnein" and h.get("poly"):
                     h["nishan"] = hote_hue.nishan(h["poly"], badalti(h, keys, between, clips[(sid, k)], base / "tween"))
+                if h.get("kya") == "kan":
+                    if len({f.name for f in keys}) > 1 and not bharta(h, keys, between, clips[(sid, k)], base / "tween"):
+                        moved.setdefault((sid, k), set()).add(h["par"])
     for shot in film["shots"]:
-        for s in shot["sentences"]:
+        ab: dict = {}                                    # where a place that is filled stands after each line
+        for k, s in enumerate(shot["sentences"]):
+            for h in [h for h in s.get("hote") or [] if h.get("kya") == "kan"]:
+                was = ab.get(h["par"], h["poly"])
+                if not h.get("on") and not h.get("star"):
+                    h["poly"] = was
+                    if was is None or (shot["id"], k) in moved and h["par"] in moved[(shot["id"], k)]:      # it only stood there from the line before, and its place is drawn elsewhere now
+                        s["hote"].remove(h)
+                        ab[h["par"]] = None
+                        continue
+                ab[h["par"]] = (h.get("kabhi") or [[0, h["poly"]]])[-1][1]
+                size = max(hote_hue.rakba(h["poly"]), hote_hue.rakba(ab[h["par"]]))
+                if h["what"] != "hawa":
+                    h["n"] = int(max(34, min(130, size * 5.5)))      # as many as its place has room for, at its largest
+            hote_hue.phir_dekho(shot["sentences"][k - 1] if k else {}, s)
+            nazdeek(s, next((p for p in ([_p(base, f) for f in ((spec.get("flips") or {}).get(f"{shot['id']}|{k}") or [])[-1:]] + [_p(base, (spec.get("pictures") or {}).get(shot["id"]) or "")]) if p.is_file()), None), cache)
             for h in s.get("hote") or []:
                 if h.get("kya") == "kirnein" and "nishan" not in h:
                     h["nishan"] = hote_hue.nishan(h["poly"])
-                h.pop("poly", None)
+                if h.get("kya") != "kan":
+                    h.pop("poly", None)
 
     # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
     # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.
