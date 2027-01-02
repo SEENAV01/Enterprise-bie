@@ -516,8 +516,6 @@ def chitra(got: dict):
     def at(k: int, s: float = 0.0, more: float = 0.0):
         far = got["kitna"]
         most = far[k] + ((far[k + 1] - far[k]) * s if s and k + 1 < len(far) else 0.0) + more
-        if most <= 0 and not got.get("dhaar"):
-            return got["ek"].copy()
         left = stays * (1 - min(1.0, most / 14)) if k == 0 or most < 14 else 0.0
         ground = behind * (1 - left) + first * left
         if got.get("dhaar"):                                 # (the stream runs on its own)
@@ -845,9 +843,8 @@ def karo(folder: str | Path, maps: dict, lines: list) -> list:
             for k, x in enumerate(names):
                 raw = cv2.imread(str(folder / f"{x}.png"))
                 cv2.imwrite(str(kept / f"{x}.png"), raw)
-                if k:
-                    new = got["at"](k) if k < n else got["toot"](SAANS)
-                    cv2.imwrite(str(folder / f"{x}.png"), cv2.resize(new, (raw.shape[1], raw.shape[0]), interpolation=cv2.INTER_CUBIC))
+                new = got["at"](k) if k < n else got["toot"](SAANS)      # (the first too: put together from its own parts as all that follow are, so that nothing is seen to change when it begins to move)
+                cv2.imwrite(str(folder / f"{x}.png"), new)               # as large as the pictures between them are: made larger and small again it would look softer than they do
             done = [x for x in done if x["raah"] != names] + [{"raah": names, "danda": name, "poly": poly, "jagah": [{k: q for k, q in j.items() if k != name} for j in jagah], "kitna": got["kitna"], "toota": got["toot"] is not None,
                                                                 "latka": got["latka"], "bani": [_sign(folder / f"{x}.png") for x in names]}]
             break
