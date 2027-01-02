@@ -1,0 +1,479 @@
+{
+ "schema": "bie.mook/1",
+ "dekha": {
+  "1": {
+   "dekha": "A large green protein lump sits in a yellow membrane; at the end one H2O molecule comes up from the bottom right.",
+   "naam": {},
+   "sawaal": []
+  },
+  "2": {
+   "dekha": "Two H2O molecules come from below into the protein, meet in its middle, and break into O2, H+ and e- in a flash.",
+   "naam": {
+    "H2O": "the small red-white molecules",
+    "O2": "the red pair left after the flash",
+    "H+": "white ball",
+    "e-": "blue ball"
+   },
+   "sawaal": [
+    "7.5s: Where do the H2O molecules go when O2, H+ and e- appear; were they used up inside the protein?"
+   ]
+  },
+  "3": {
+   "dekha": "The O2, H+ and e- fade at the protein's left, new H2O come at bottom right, the split happens again and O2, 4×H+ and 4×e- stand in a column at the left.",
+   "naam": {
+    "raw material": "the H2O molecules at bottom right",
+    "REACTANTS": "the H2O molecules below it",
+    "4 × H+": "white balls",
+    "4 × e-": "blue balls"
+   },
+   "sawaal": [
+    "13.5s: Where do the H+ and e- go after they leave the protein?"
+   ]
+  },
+  "4": {
+   "dekha": "The word REACTANTS stays next to the protein while one H2O sits below it; 'raw material' fades out.",
+   "naam": {
+    "REACTANTS": "the H2O molecule below the word"
+   },
+   "sawaal": []
+  },
+  "5": {
+   "dekha": "A thought cloud fills in with 'less water → less raw material → less photosynthesis', then red lines strike it out and the cloud goes.",
+   "naam": {
+    "less water": "the cloud's text, not a thing in the picture"
+   },
+   "sawaal": [
+    "26.0s: Why is the chain in the cloud struck out; is it wrong?"
+   ]
+  },
+  "6": {
+   "dekha": "A green plant stands on cracked dry soil; an arrow goes from 'water' to the stem, a yellow ring spreads round the plant, and then a thin arrow goes up from water to 'photosynthesis' labelled 'less effect'.",
+   "naam": {
+    "water": "the soil at bottom right, where the arrow starts",
+    "more effect": "the thick arrow to the plant",
+    "less effect": "the thin upward arrow",
+    "photosynthesis": "the word at the top of the thin arrow"
+   },
+   "sawaal": [
+    "36.5s: The thin arrow ends at the word 'photosynthesis' and not at any part of the plant; what does it point to?"
+   ]
+  },
+  "7": {
+   "dekha": "Blue water drops appear in the plant, then vanish one by one while the leaves droop and wilt.",
+   "naam": {},
+   "sawaal": [
+    "38.5s: Where do the water drops go as they vanish?"
+   ]
+  },
+  "8": {
+   "dekha": "A sugar molecule sits on the wilted plant; then a no-sign replaces it next to 'sugar making'.",
+   "naam": {
+    "wilted plant": "the drooping plant, circled at its stem",
+    "sugar making": "the black-red molecule on the leaf, later the no-sign"
+   },
+   "sawaal": []
+  },
+  "9": {
+   "dekha": "The labels fade; the wilted plant stands, then 'WATER STRESS' appears above it.",
+   "naam": {
+    "WATER STRESS": "the wilted plant on dry soil"
+   },
+   "sawaal": []
+  },
+  "10": {
+   "dekha": "WATER STRESS goes; 'mental stress' appears struck out, and 'stress = pressure of water shortage' is written under the plant.",
+   "naam": {
+    "mental stress": "nothing in the picture, it is struck out"
+   },
+   "sawaal": []
+  },
+  "11": {
+   "dekha": "On a leaf surface seen close, H2O molecules rise from inside the leaf through an open pore and escape upward as vapour.",
+   "naam": {
+    "H2O": "the molecules going out of the pore"
+   },
+   "sawaal": []
+  },
+  "12": {
+   "dekha": "More H2O comes up from the inner cells and streams out of the open pore again and again.",
+   "naam": {
+    "H2O": "the molecules in the stream"
+   },
+   "sawaal": []
+  },
+  "13": {
+   "dekha": "The stream stops; a question box asks what the leaf will do to save water, a '?' sits at the pore, and a Glucose molecule appears at the right while a timer ring fills.",
+   "naam": {
+    "Glucose": "the black-red molecule at right"
+   },
+   "sawaal": []
+  },
+  "14": {
+   "dekha": "The question and glucose go; the two lips of the pore come together and it closes, and a yellow ring circles it.",
+   "naam": {},
+   "sawaal": []
+  },
+  "15": {
+   "dekha": "The closed pore is pointed to, the two lips are lit, then the pore opens again.",
+   "naam": {
+    "Stomatal pore": "the slit between the lips",
+    "Guard cells": "the two bean-shaped lips",
+    "STOMATA": "the lit pore with its lips"
+   },
+   "sawaal": []
+  },
+  "16": {
+   "dekha": "The open pore is ringed and named; then the two small pores at the sides are ringed too.",
+   "naam": {
+    "stoma": "the ringed middle pore",
+    "stoma = mouth": "the middle pore",
+    "stomata": "the small side pores"
+   },
+   "sawaal": []
+  },
+  "17": {
+   "dekha": "Water molecules leave the pore, one H2O is left, the lips go 'limp' and the pore closes.",
+   "naam": {
+    "limp": "the ringed lips of the pore",
+    "H2O": "the molecule in the pore"
+   },
+   "sawaal": [
+    "98.0s: Why do the lips close when they are limp; I cannot see what makes them shut?"
+   ]
+  },
+  "18": {
+   "dekha": "The pore shuts fully into a flat line and the side pores shut too.",
+   "naam": {
+    "limp": "the ringed lips"
+   },
+   "sawaal": []
+  },
+  "19": {
+   "dekha": "Under the closed pore many CO2 molecules sit, then fewer; the view zooms into a cell with CO2 blurring beside it.",
+   "naam": {
+    "closed": "the ringed shut pore",
+    "CO2 availability": "the CO2 molecules below the pore",
+    "CO2": "the red-black-red molecules"
+   },
+   "sawaal": [
+    "114.0s: Where did the other CO2 molecules go?"
+   ]
+  },
+  "20": {
+   "dekha": "Three CO2 molecules sit inside a large leaf cell.",
+   "naam": {
+    "available CO2": "the three CO2 molecules in the cell"
+   },
+   "sawaal": []
+  },
+  "21": {
+   "dekha": "The pore opens and water streams out while a meter reads high; then it closes, the needle drops, and CO2 molecules stand in the pore.",
+   "naam": {
+    "water evaporating": "the meter, and the H2O stream out of the pore",
+    "low": "meter left",
+    "high": "meter right",
+    "CO2": "the molecules stacked in the pore"
+   },
+   "sawaal": [
+    "130.0s: The CO2 stands in a closed pore; is it going in or kept out?"
+   ]
+  },
+  "22": {
+   "dekha": "Many CO2 molecules gather above the closed pore outside the leaf; one passes in, and the view goes into a cell with three orange clumps.",
+   "naam": {
+    "CO2": "the molecules above the leaf"
+   },
+   "sawaal": [
+    "138.0s: How does the CO2 get inside if the pore is closed?",
+    "138.5s: What are the orange clumps?"
+   ]
+  },
+  "23": {
+   "dekha": "The pore above the cell closes while a CO2 meter's needle falls from high toward low.",
+   "naam": {
+    "CO2 meter": "the dial",
+    "stomata closing": "the ringed pore at top left"
+   },
+   "sawaal": []
+  },
+  "24": {
+   "dekha": "On a dark board, boxes appear: 'Water stress' then 'Closed stomata, less CO2' then 'Less photosynthesis', joined by arrows.",
+   "naam": {
+    "Water stress": "box with the dry-soil plant",
+    "Closed stomata": "box with the closed pore",
+    "Less photosynthesis": "bottom box"
+   },
+   "sawaal": []
+  },
+  "25": {
+   "dekha": "A fourth box with '?' appears to the right, joined by an arrow from Water stress.",
+   "naam": {
+    "?": "an empty box not yet named"
+   },
+   "sawaal": []
+  },
+  "26": {
+   "dekha": "A green potted plant turns dry: its soil cracks, the leaves droop and yellow under a sun.",
+   "naam": {},
+   "sawaal": []
+  },
+  "27": {
+   "dekha": "A plant cell beside a drooping plant fills with water: the blue sac swells with H2O, the wall stretches, red arrows push outward, and the plant stands up.",
+   "naam": {
+    "H2O": "the molecules in the blue sac"
+   },
+   "sawaal": []
+  },
+  "28": {
+   "dekha": "A pump fills a bicycle tube inside a tyre, and the flat tube becomes full.",
+   "naam": {},
+   "sawaal": []
+  },
+  "29": {
+   "dekha": "Water leaves the cell's blue sac, it shrinks, the cell walls wrinkle, and the plant droops.",
+   "naam": {
+    "H2O": "the few molecules left in the sac"
+   },
+   "sawaal": [
+    "179.0s: Where does the water from the sac go?"
+   ]
+  },
+  "30": {
+   "dekha": "The potted plant is wilted on cracked soil; 'WILT' and 'wilt = droop' appear.",
+   "naam": {
+    "WILT": "the drooping plant",
+    "wilt = droop": "the drooping leaves"
+   },
+   "sawaal": []
+  },
+  "31": {
+   "dekha": "A surface-area meter's needle swings as the leaves curl and roll up more; one rolled leaf is ringed.",
+   "naam": {
+    "surface area": "the meter, and the ringed rolled leaf"
+   },
+   "sawaal": [
+    "193.5s: The needle goes up while the leaves shrink; does high mean more or less surface?"
+   ]
+  },
+  "32": {
+   "dekha": "The thin rolled hanging leaf is lit in a long yellow ring.",
+   "naam": {
+    "surface area": "the rolled hanging leaf"
+   },
+   "sawaal": []
+  },
+  "33": {
+   "dekha": "Light rays fall on the drooping plant; the wide leaf rolls thin and few rays hit it.",
+   "naam": {
+    "surface area": "the leaf in the rays, fading"
+   },
+   "sawaal": []
+  },
+  "34": {
+   "dekha": "Inside a leaf cell, blue and gold balls join with sparkles; glucose and O2 appear and then melt into more balls.",
+   "naam": {
+    "leaf cell": "the ringed large cell",
+    "many reactions": "the joining balls",
+    "Glucose": "the black-red molecule",
+    "O2": "the red pair"
+   },
+   "sawaal": [
+    "215.0s: What do glucose and O2 turn into when they go into the balls?"
+   ]
+  },
+  "35": {
+   "dekha": "The blue and gold balls keep joining with sparkles, and 'METABOLIC ACTIVITY' appears over them.",
+   "naam": {
+    "METABOLIC ACTIVITY": "the joining balls",
+    "CO2": "a faint label among the balls",
+    "H2O": "a faint label among the balls"
+   },
+   "sawaal": []
+  },
+  "36": {
+   "dekha": "The title changes to 'wilted leaf' and the balls still join, with a label 'metabolic activity'.",
+   "naam": {
+    "wilted leaf": "the cell",
+    "metabolic activity": "the joining balls"
+   },
+   "sawaal": []
+  },
+  "37": {
+   "dekha": "The labels fade; only few balls and H2O molecules are left, spread out, with one weak sparkle.",
+   "naam": {
+    "H2O": "the molecule in the middle"
+   },
+   "sawaal": [
+    "231.0s: Where did most of the balls go?"
+   ]
+  },
+  "38": {
+   "dekha": "Orange enzymes appear, balls gather on them, then an Enzyme action meter falls from high to low.",
+   "naam": {
+    "Enzymes": "the orange clumps",
+    "Enzyme action": "the dial"
+   },
+   "sawaal": []
+  },
+  "39": {
+   "dekha": "Glucose molecules come up beside the enzymes while balls still sit on them, not joined.",
+   "naam": {
+    "Glucose": "the black-red molecules"
+   },
+   "sawaal": [
+    "242.0s: Are the glucose molecules made by the enzymes or used by them?"
+   ]
+  },
+  "40": {
+   "dekha": "The board comes back; the '?' box is now 'Wilt'.",
+   "naam": {
+    "Wilt": "box with the wilted leaf"
+   },
+   "sawaal": []
+  },
+  "41": {
+   "dekha": "The boxes light; Wilt gets 'less surface and metabolic activity' and a new arrow goes from Wilt to Less photosynthesis.",
+   "naam": {
+    "Closed stomata": "lit left box",
+    "Wilt": "lit right box",
+    "Less photosynthesis": "bottom box both arrows reach"
+   },
+   "sawaal": []
+  }
+ },
+ "lines": [
+  {
+   "n": 6,
+   "haal": "ulta",
+   "kab": 36.5,
+   "kyun": "I took 'water' to name the soil and could not tell what the thin arrow pointed to, since it ended at a bare word 'photosynthesis' and not at any part of the plant.",
+   "dekha": "A green plant stands on cracked dry soil; an arrow goes from 'water' to the stem, a yellow ring spreads round the plant, and then a thin arrow goes up from water to 'photosynthesis' labelled 'less effect'."
+  },
+  {
+   "n": 7,
+   "haal": "ulta",
+   "kab": 38.5,
+   "kyun": "I took the vanishing blue drops as water going somewhere unseen, and it made me ask where they went; the line only says the plant's state changes.",
+   "dekha": "Blue water drops appear in the plant, then vanish one by one while the leaves droop and wilt."
+  },
+  {
+   "n": 19,
+   "haal": "ulta",
+   "kab": 114.0,
+   "kyun": "Many CO2 molecules under the pore turned into few with nothing shown taking them, so I asked where they went instead of reading it as less availability.",
+   "dekha": "Under the closed pore many CO2 molecules sit, then fewer; the view zooms into a cell with CO2 blurring beside it."
+  },
+  {
+   "n": 21,
+   "haal": "ulta",
+   "kab": 130.0,
+   "kyun": "CO2 molecules stood stacked inside the closed pore, so I could not tell if they were going in or being kept out, while the line says the door was CO2's too.",
+   "dekha": "The pore opens and water streams out while a meter reads high; then it closes, the needle drops, and CO2 molecules stand in the pore."
+  },
+  {
+   "n": 22,
+   "haal": "ulta",
+   "kab": 138.5,
+   "kyun": "Orange clumps came into the cell unnamed while the line speaks only of CO2 coming in little, so I asked what they were.",
+   "dekha": "Many CO2 molecules gather above the closed pore outside the leaf; one passes in, and the view goes into a cell with three orange clumps."
+  },
+  {
+   "n": 29,
+   "haal": "ulta",
+   "kab": 179.0,
+   "kyun": "The water left the cell's sac with no way out shown, so I asked where it went; the line speaks only of the cells going slack.",
+   "dekha": "Water leaves the cell's blue sac, it shrinks, the cell walls wrinkle, and the plant droops."
+  },
+  {
+   "n": 31,
+   "haal": "ulta",
+   "kab": 193.5,
+   "kyun": "The surface-area needle went up toward high while the leaves rolled up, so I took it as the surface growing, against the line.",
+   "dekha": "A surface-area meter's needle swings as the leaves curl and roll up more; one rolled leaf is ringed."
+  },
+  {
+   "n": 34,
+   "haal": "ulta",
+   "kab": 215.0,
+   "kyun": "Glucose and O2 appeared and melted into the balls, which the line does not speak of, and it made me ask what they became.",
+   "dekha": "Inside a leaf cell, blue and gold balls join with sparkles; glucose and O2 appear and then melt into more balls."
+  },
+  {
+   "n": 37,
+   "haal": "ulta",
+   "kab": 231.0,
+   "kyun": "I saw most balls vanish and few H2O spread out, and took it as things going away; the watery medium in which reactions run was not to be seen.",
+   "dekha": "The labels fade; only few balls and H2O molecules are left, spread out, with one weak sparkle."
+  },
+  {
+   "n": 39,
+   "haal": "ulta",
+   "kab": 242.0,
+   "kyun": "Glucose molecules came up next to the enzymes, which looked like sugar being made, not the reactions slowing down.",
+   "dekha": "Glucose molecules come up beside the enzymes while balls still sit on them, not joined."
+  }
+ ],
+ "sawaal": [
+  {
+   "n": 2,
+   "kya": "7.5s: Where do the H2O molecules go when O2, H+ and e- appear; were they used up inside the protein?"
+  },
+  {
+   "n": 3,
+   "kya": "13.5s: Where do the H+ and e- go after they leave the protein?"
+  },
+  {
+   "n": 5,
+   "kya": "26.0s: Why is the chain in the cloud struck out; is it wrong?"
+  },
+  {
+   "n": 6,
+   "kya": "36.5s: The thin arrow ends at the word 'photosynthesis' and not at any part of the plant; what does it point to?"
+  },
+  {
+   "n": 7,
+   "kya": "38.5s: Where do the water drops go as they vanish?"
+  },
+  {
+   "n": 17,
+   "kya": "98.0s: Why do the lips close when they are limp; I cannot see what makes them shut?"
+  },
+  {
+   "n": 19,
+   "kya": "114.0s: Where did the other CO2 molecules go?"
+  },
+  {
+   "n": 21,
+   "kya": "130.0s: The CO2 stands in a closed pore; is it going in or kept out?"
+  },
+  {
+   "n": 22,
+   "kya": "138.0s: How does the CO2 get inside if the pore is closed?"
+  },
+  {
+   "n": 22,
+   "kya": "138.5s: What are the orange clumps?"
+  },
+  {
+   "n": 29,
+   "kya": "179.0s: Where does the water from the sac go?"
+  },
+  {
+   "n": 31,
+   "kya": "193.5s: The needle goes up while the leaves shrink; does high mean more or less surface?"
+  },
+  {
+   "n": 34,
+   "kya": "215.0s: What do glucose and O2 turn into when they go into the balls?"
+  },
+  {
+   "n": 37,
+   "kya": "231.0s: Where did most of the balls go?"
+  },
+  {
+   "n": 39,
+   "kya": "242.0s: Are the glucose molecules made by the enzymes or used by them?"
+  }
+ ],
+ "bina": []
+}

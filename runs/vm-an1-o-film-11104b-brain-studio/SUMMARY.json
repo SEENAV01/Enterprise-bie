@@ -1,0 +1,946 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "parda",
+   "reply": "DONE",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 72554,
+    "output_tokens": 213
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write work/parda.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 36144,
+     "last": 36410,
+     "max": 36410,
+     "per_call": [
+      36144,
+      36410
+     ]
+    }
+   },
+   "notional_usd": 0.1982172,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 49546,
+    "cache_creation_input_tokens": 23004,
+    "output_tokens": 213
+   }
+  },
+  {
+   "step": "mook: dekhna",
+   "reply": "DONE\n\nI watched all 41 parts from the 15 sheets and wrote `mook.json` with an entry for every part. I couldn't run a check that the JSON reads cleanly because the shell was blocked, so the file is written but not checked.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 533349,
+    "output_tokens": 10127
+   },
+   "turn_log": {
+    "calls": 8,
+    "tools": {
+     "Read": 15,
+     "Bash": 1,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/patra-15.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26080,
+     "last": 95881,
+     "max": 95881,
+     "per_call": [
+      26080,
+      40631,
+      52376,
+      64121,
+      75866,
+      86883,
+      91511,
+      95881
+     ]
+    }
+   },
+   "notional_usd": 0.9366636,
+   "split": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 452898,
+    "cache_creation_input_tokens": 80435,
+    "output_tokens": 10127
+   }
+  },
+  {
+   "step": "mook: milana",
+   "reply": "s):** water left the cell's sac with no way out shown.\n- **31 (193.5s):** the surface-area needle rose toward \"high\" while the leaves rolled up, which is the opposite of the line.\n- **34 (215.0s):** glucose and O2 melted into the balls, which the line doesn't mention.\n- **37 (231.0s):** I saw the balls vanish. The watery setting the line gives as the reason was not to be seen.\n- **39 (242.0s):** glucose appeared beside the enzymes, which looked like sugar being made rather than reactions slowing.\n\nAs with `mook.json`, the shell is blocked, so I couldn't check that the file reads as valid JSON.",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 201921,
+    "output_tokens": 2103
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-3_uh_ufr/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 98717,
+     "last": 103204,
+     "max": 103204,
+     "per_call": [
+      98717,
+      103204
+     ]
+    }
+   },
+   "notional_usd": 1.0762424,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 194594,
+    "cache_creation_input_tokens": 7323,
+    "output_tokens": 2103
+   }
+  },
+  {
+   "step": "sudhaar",
+   "reply": "I wrote `sudhaar.json` with all 10 lines rewritten and none left out, with new places in \"jagah\" for each picture; I checked the JSON by eye only, because running the check was blocked.",
+   "turns": 16,
+   "usage": {
+    "input_tokens": 253637,
+    "output_tokens": 16927
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 12,
+     "Write": 1,
+     "Edit": 1,
+     "Bash": 1
+    },
+    "reads": {
+     "work/pictures/ruled/ghar-water-stress-wala-paudha-1.jpg": 1,
+     "work/pictures/ruled/ghar-water-stress-wala-paudha-2.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-1.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-2.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ki-sateh-3.jpg": 1,
+     "work/pictures/ruled/ghar-tani-cell-1.jpg": 1,
+     "work/pictures/ruled/ghar-tani-cell-2.jpg": 1,
+     "work/pictures/ruled/ghar-sookha-gamla-0.jpg": 1,
+     "work/pictures/ruled/ghar-sookha-gamla-1.jpg": 1,
+     "work/pictures/ruled/ghar-sookha-gamla-2.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ke-andar-1.jpg": 1,
+     "work/pictures/ruled/ghar-patti-ke-andar-2.jpg": 1
+    },
+    "writes": {
+     "Write work/sudhaar.json": 1,
+     "Edit work/sudhaar.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 33921,
+     "last": 78828,
+     "max": 78828,
+     "per_call": [
+      33921,
+      62735,
+      78153,
+      78828
+     ]
+    }
+   },
+   "notional_usd": 0.8836774000000001,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 190247,
+    "cache_creation_input_tokens": 63382,
+    "output_tokens": 16927
+   }
+  },
+  {
+   "step": "mook-baad: dekhna",
+   "reply": "DONE\n\nI wrote `mook.json` with all 41 parts. Bash was blocked here, so I used the Write tool and could not run a JSON syntax check on the file.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 414327,
+    "output_tokens": 8685
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 15,
+     "Bash": 1,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/patra-15.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26046,
+     "last": 94440,
+     "max": 94440,
+     "per_call": [
+      26046,
+      48411,
+      67970,
+      86770,
+      90690,
+      94440
+     ]
+    }
+   },
+   "notional_usd": 0.8727642000000001,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 335321,
+    "cache_creation_input_tokens": 78994,
+    "output_tokens": 8685
+   }
+  },
+  {
+   "step": "mook-baad: milana",
+   "reply": "at the ring on the stem meant the whole plant.\n  - **15:** the pore opened again right after it closed.\n  - **17:** one water molecule stayed sitting in the closing pore.\n  - **22:** I saw a CO₂ go in through the closed pore, but the line says very little gets in.\n  - **37:** \"enzymes\" stood over a part of the cell where no enzyme could be seen.\n  - **38:** the enzyme needle fell, but no water was shown going down.\n- **\"adhoora\" (1 part):**\n  - **39:** I saw glucose being made, not photosynthesis slowing down.\n\nAs with the first file, I could not run a JSON check on it because Bash is blocked.",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 198681,
+    "output_tokens": 1732
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-j4cuucra/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 97225,
+     "last": 101456,
+     "max": 101456,
+     "per_call": [
+      97225,
+      101456
+     ]
+    }
+   },
+   "notional_usd": 1.0018804000000001,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 191661,
+    "cache_creation_input_tokens": 7016,
+    "output_tokens": 1732
+   }
+  },
+  {
+   "step": "mook-2: dekhna",
+   "reply": " sheets and wrote all 41 parts to `/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/mook.json`. I did not read the file back or check that it parses.\n\nThese are the questions I would most want to ask:\n- **Part 21, 128.5s:** the pore is shown closed, but water still comes out of it.\n- **Part 22, 137.5s:** one CO₂ gets in even though the pore is shut.\n- **Part 37, 227.5s:** the word \"enzymes\" is on the screen, but I can't see any enzyme there.\n- **Part 5, 26.0s:** the whole chain \"less water → less raw material → less photosynthesis\" gets crossed out, and I can't tell if that means it is wrong.",
+   "turns": 17,
+   "usage": {
+    "input_tokens": 320109,
+    "output_tokens": 5506
+   },
+   "turn_log": {
+    "calls": 5,
+    "tools": {
+     "Read": 15,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/patra-15.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26063,
+     "last": 90814,
+     "max": 90814,
+     "per_call": [
+      26063,
+      48433,
+      67997,
+      86802,
+      90814
+     ]
+    }
+   },
+   "notional_usd": 0.7620502,
+   "split": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 244731,
+    "cache_creation_input_tokens": 75368,
+    "output_tokens": 5506
+   }
+  },
+  {
+   "step": "mook-2: milana",
+   "reply": "of the cell, with nothing under it. |\n| 38 | 237.0 | adhoora | I saw the enzyme dial go up and then fall, but I never saw the water go down, so I didn't know less water was the cause. |\n\nTwo parts were close calls that I marked \"sahi\":\n- **Part 5:** I asked whether the crossed-out chain was wrong, and the line says it is (\"par aisa nahi hai\"), so the picture did show it.\n- **Part 17:** the line says \"as we saw at the start,\" but the earlier parts show water leaving the pore, not the guard cells going limp. The main thing in the line, that the guard cells go limp when water is short, I did see.",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 191713,
+    "output_tokens": 1806
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-f0nehl1j/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 93805,
+     "last": 97908,
+     "max": 97908,
+     "per_call": [
+      93805,
+      97908
+     ]
+    }
+   },
+   "notional_usd": 0.8918612,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 184615,
+    "cache_creation_input_tokens": 7094,
+    "output_tokens": 1806
+   }
+  },
+  {
+   "step": "mook-3: dekhna",
+   "reply": "DONE. `mook.json` is written with all 41 parts. I couldn't run a check that it parses, because running commands isn't allowed here, but I wrote it by hand as plain JSON.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 415356,
+    "output_tokens": 9610
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 15,
+     "Bash": 1,
+     "Write": 1
+    },
+    "reads": {
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-01.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-02.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-03.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-04.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-05.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-06.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-07.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-08.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-09.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-10.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-11.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-12.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-13.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-14.jpg": 1,
+     "/var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/patra-15.jpg": 1
+    },
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/mook.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 26012,
+     "last": 95263,
+     "max": 95263,
+     "per_call": [
+      26012,
+      48367,
+      67916,
+      86706,
+      91092,
+      95263
+     ]
+    }
+   },
+   "notional_usd": 0.8978894000000001,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 335527,
+    "cache_creation_input_tokens": 79817,
+    "output_tokens": 9610
+   }
+  },
+  {
+   "step": "mook-3: milana",
+   "reply": "d the line never says where they go.\n- **15 (90.5s):** The pore had just closed in part 14, then opened again with no reason shown.\n- **16 (95.0s):** \"stomata\" stood only over the two small ringed openings, so I took it to mean those and not \"many stomas\".\n- **21 (128.5s):** The line says water loss became very small, but I saw a stream of H2O and \"vapour\" still rising from the pore.\n- **22 (138.5s):** Three orange lumps came into the cell with no name, and the line doesn't mention them.\n- **37 (227.5s):** The word \"enzymes\" stood over nothing in the cell.\n\nAll the other parts I marked \"sahi\".",
+   "turns": 2,
+   "usage": {
+    "input_tokens": 200264,
+    "output_tokens": 1475
+   },
+   "turn_log": {
+    "calls": 2,
+    "tools": {
+     "Write": 1
+    },
+    "reads": {},
+    "writes": {
+     "Write /var/lib/bie/runs/an1-o-film-11104b/mook-6azei012/mook-milaan.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 98112,
+     "last": 102152,
+     "max": 102152,
+     "per_call": [
+      98112,
+      102152
+     ]
+    }
+   },
+   "notional_usd": 1.0211916,
+   "split": {
+    "input_tokens": 4,
+    "cache_read_input_tokens": 193371,
+    "cache_creation_input_tokens": 6889,
+    "output_tokens": 1475
+   }
+  }
+ ],
+ "dabbe": {
+  "Do shaakhon ka chitra": 3
+ },
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-r-poora-11104-brain-studio",
+  "lines": 41,
+  "worlds": 8,
+  "things": 26
+ },
+ "form": {
+  "by": "code",
+  "shots": 14,
+  "worlds": 7,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 18,
+  "unshown": []
+ },
+ "banavat": {
+  "cheezein": [
+   "Patti ka cell",
+   "Thylakoid membrane"
+  ],
+  "dekha": 3,
+  "shak": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "naye_chitra": [
+  "ghar-water-stress-wala-paudha-2b1",
+  "ghar-water-stress-wala-paudha-2b1-2",
+  "ghar-water-stress-wala-paudha-2b1-3",
+  "ghar-water-stress-wala-paudha-2b1-4",
+  "ghar-patti-ki-sateh-2b3",
+  "ghar-patti-ke-andar-1b2",
+  "ghar-sookha-gamla-0",
+  "ghar-sookha-gamla-0b1",
+  "ghar-cycle-ki-tyre-2"
+ ],
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-an1-l-film-11104b-brain-studio",
+  "done": [
+   "place",
+   "plan",
+   "pictures"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "own_english": 0,
+ "pictures": {
+  "wanted": 8,
+  "made": 7,
+  "failed": [],
+  "taken_back": true
+ },
+ "karo": {
+  "problems": 0,
+  "by_code": 4,
+  "asked": 0,
+  "kachche": {}
+ },
+ "sudhri_lines": [
+  1,
+  2,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  38
+ ],
+ "phir_se_lines": [
+  3,
+  4,
+  16,
+  37,
+  39
+ ],
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 7,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.87,
+  "code: form": 0.01,
+  "in-between frames 1": 2.39,
+  "build 1": 1.69,
+  "claude: parda": 0.11,
+  "look 1": 2.3,
+  "claude: mook: dekhna": 1.7,
+  "claude: mook: milana": 0.48,
+  "claude: sudhaar": 2.81,
+  "code: form, again": 0.01,
+  "in-between frames sudhaar": 0.0,
+  "build sudhaar": 0.53,
+  "look sudhaar": 1.9,
+  "claude: mook-baad: dekhna": 1.38,
+  "claude: mook-baad: milana": 0.44,
+  "claude: mook-2: dekhna": 1.02,
+  "claude: mook-2: milana": 0.46,
+  "claude: mook-3: dekhna": 1.5,
+  "claude: mook-3: milana": 0.37,
+  "notes page": 0.01,
+  "render mp4": 5.09,
+  "mp4": 0.51
+ },
+ "things": {
+  "worlds": {
+   "Do shaakhon ka chitra": 8
+  }
+ },
+ "pal": {
+  "lines": 5,
+  "baaki": {}
+ },
+ "chhupa": {
+  "hai": {
+   "Enzymes": 38
+  },
+  "baaki": {}
+ },
+ "sawaal": {
+  "asked": 9,
+  "passed": 3,
+  "failed": [
+   "L1: PS II lights as a whole — PS II not lit",
+   "L4: 'paani' is on the screen — 'paani' not shown",
+   "L8: Paudha lights as a whole — Paudha not lit",
+   "L12: H2O gathers in patti ke andar — 0 of 0 H2O end inside patti ke andar",
+   "L13: '; kone mein sugar par' is on the screen — '; kone mein sugar par' not shown",
+   "L33: dhoop (upar) lights as a whole — dhoop (upar) not lit"
+  ],
+  "unchecked": 65
+ },
+ "notional_usd": 8.5426,
+ "parda": {
+  "badle": 72,
+  "asked": 5,
+  "calls": 1
+ },
+ "first_build": {
+  "problems": [
+   "S3 sentence 5: labels 'Stomatal pore' and 'Guard cells' are 7% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S1 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 3: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S13 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 1: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.7
+ },
+ "first_look": {
+  "problems": 1
+ },
+ "mook": {
+  "ulta": [
+   6,
+   7,
+   19,
+   21,
+   22,
+   29,
+   31,
+   34,
+   37,
+   39
+  ],
+  "adhoora": [],
+  "sawaal": 15
+ },
+ "mook_baad": {
+  "ulta": [
+   2,
+   3,
+   6,
+   15,
+   17,
+   22,
+   37,
+   38
+  ],
+  "adhoora": [
+   39
+  ],
+  "sawaal": 12
+ },
+ "sudhaar": {
+  "maange": [
+   6,
+   7,
+   19,
+   21,
+   22,
+   29,
+   31,
+   34,
+   37,
+   39
+  ],
+  "likhi": [
+   6,
+   7,
+   19,
+   21,
+   22,
+   29,
+   31,
+   34,
+   37,
+   39
+  ],
+  "galti": [],
+  "nahi": {},
+  "pehle": {
+   "sahi": 31,
+   "adhoora": 0,
+   "ulta": 10
+  },
+  "baad": {
+   "sahi": 32,
+   "adhoora": 1,
+   "ulta": 8
+  },
+  "behtar": [
+   7,
+   19,
+   21,
+   29,
+   31,
+   34,
+   39
+  ],
+  "waisi": [
+   6,
+   22,
+   37
+  ],
+  "wapas": [],
+  "aur": [
+   2,
+   3,
+   15,
+   17,
+   38
+  ]
+ },
+ "mook_teen": {
+  "samjhe": 34,
+  "kul": 41,
+  "na_samjhe": [
+   3,
+   6,
+   15,
+   21,
+   22,
+   37,
+   38
+  ],
+  "har_ek": [
+   32,
+   35,
+   35
+  ]
+ },
+ "session_steps": 10,
+ "panna": {
+  "kyun": [
+   3,
+   3
+  ],
+  "vaakya": 25,
+  "chhune": 0,
+  "kadam": 0,
+  "kami": [
+   "pictures of the film that no sentence is read with: ghar-patti-ki-sateh-2, ghar-sookha-gamla-1, ghar-cycle-ki-tyre-1"
+  ]
+ },
+ "panna_parda": {
+  "asked": 0,
+  "calls": 0,
+  "badle": 55
+ },
+ "tutor": {
+  "cheez": 21,
+  "poochhe": 16,
+  "sawaal": 26,
+  "lines": 41,
+  "khaali_lines": [
+   40
+  ]
+ },
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": "5",
+  "seam": 0.0,
+  "redone": false,
+  "minutes": [
+   4.68,
+   3.83
+  ]
+ },
+ "mp4_frame": {
+  "apne_frame": true,
+  "minutes": 5.09,
+  "frames": 6283
+ },
+ "problems": [
+  "S3 sentence 5: labels 'Stomatal pore' and 'Guard cells' are 7% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S1 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 3: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "line 12 (S3): the screen stays still for 4.5 s",
+  "on a phone held upright the line's thing is under 40' on 2 of 8 lines: line 37 37.7', line 38 34.1'"
+ ],
+ "film": "h11-10-4b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 14
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "place",
+   "plan",
+   "pictures"
+  ],
+  "pictures": [
+   "ghar-cycle-ki-tyre-1",
+   "ghar-cycle-ki-tyre-2",
+   "ghar-patti-ke-andar-1",
+   "ghar-patti-ke-andar-1b2",
+   "ghar-patti-ke-andar-2",
+   "ghar-patti-ki-sateh-1",
+   "ghar-patti-ki-sateh-2",
+   "ghar-patti-ki-sateh-2b3",
+   "ghar-patti-ki-sateh-3",
+   "ghar-ps-ii-paas-se",
+   "ghar-sookha-gamla-0",
+   "ghar-sookha-gamla-0b1",
+   "ghar-sookha-gamla-1",
+   "ghar-sookha-gamla-2",
+   "ghar-tani-cell-1",
+   "ghar-tani-cell-2",
+   "ghar-water-stress-wala-paudha-1",
+   "ghar-water-stress-wala-paudha-2",
+   "ghar-water-stress-wala-paudha-2b1-2",
+   "ghar-water-stress-wala-paudha-2b1-3",
+   "ghar-water-stress-wala-paudha-2b1-4",
+   "ghar-water-stress-wala-paudha-2b1",
+   "vastu-do-shaakhon-ka-chitra"
+  ],
+  "ids": {
+   "ghar-cycle-ki-tyre-1": "6a514aec66778a9213bc39135b6ef1820eef032a",
+   "ghar-cycle-ki-tyre-2": "54ca9fe48b812c337b969c4ebf896fdc345de21c",
+   "ghar-patti-ke-andar-1": "6837d262e58bc1c8050ce4accf1a914cf3df215a",
+   "ghar-patti-ke-andar-1b2": "5adccbbea1e90906b9a609233735a4812d2aa8f4",
+   "ghar-patti-ke-andar-2": "67d99ae900d7bea39c0b8f28149f99866792e7f4",
+   "ghar-patti-ki-sateh-1": "8d3e65ebe4820cf1bb22072afd2caa04250317a7",
+   "ghar-patti-ki-sateh-2": "0f681be624ded5ebfbbf38b4b397dd342a5bd2aa",
+   "ghar-patti-ki-sateh-2b3": "7e6e79e2523e460b5a99fdf4139deed161abb8d6",
+   "ghar-patti-ki-sateh-3": "ea2132b671c9aa12d1052c252b67047969710233",
+   "ghar-ps-ii-paas-se": "5a87dc07c6ebf9cd2d20d3d59a665c0fdeb00df3",
+   "ghar-sookha-gamla-0": "201f708711413d5a0999a84a6153040e0144671c",
+   "ghar-sookha-gamla-0b1": "7c105802d2edd3c057e2ab2f71fa2403508979ba",
+   "ghar-sookha-gamla-1": "5acbb72f6f9eb0c96abcf179fa9878f3e70fd47d",
+   "ghar-sookha-gamla-2": "846559337f05df4f56bd5ff6c0b6ebdb2af409ac",
+   "ghar-tani-cell-1": "43d6040a8b2fc1cbc9599b350c926167832867bb",
+   "ghar-tani-cell-2": "dea0833637be33a3ae89659d2bb2af8fa1563c1d",
+   "ghar-water-stress-wala-paudha-1": "036ceeeaeccec49dd307682214b21c76964db362",
+   "ghar-water-stress-wala-paudha-2": "7dedbf6d8e5c6e31ceacb92278b55f291ce2675b",
+   "ghar-water-stress-wala-paudha-2b1-2": "bd2e092c3f357a8f85bc262b4060c437fa90e888",
+   "ghar-water-stress-wala-paudha-2b1-3": "9170d648b20440092f1ce955ce92c5e4b5568dad",
+   "ghar-water-stress-wala-paudha-2b1-4": "3cf8ee41e25a41505639d90c8a036dabdbd5bdf2",
+   "ghar-water-stress-wala-paudha-2b1": "8b8e2523883628c572fcd71c383978ff232e8374",
+   "vastu-do-shaakhon-ka-chitra": "3755753eec2c4f4d9d57f9dd235b0b87b067583a"
+  }
+ },
+ "usage": {
+  "input_tokens": 2801911,
+  "output_tokens": 58184
+ },
+ "minutes": 26.8
+}

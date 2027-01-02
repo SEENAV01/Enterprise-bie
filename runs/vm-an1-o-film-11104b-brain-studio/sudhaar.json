@@ -1,0 +1,95 @@
+{
+  "schema": "bie.sudhaar/1",
+  "jagah": {
+    "Water stress wala paudha": {
+      "paani ki boondein": {"at": [8, 46], "ghera": [5, 4]},
+      "badi patti": {"at": [28, 28], "ghera": [9, 5]}
+    },
+    "Patti ki sateh": {
+      "bada stoma": {"at": [50, 45], "ghera": [12, 9]},
+      "CO2 wali hawa": {"at": [30, 15], "ghera": [8, 5]},
+      "upar ki hawa": {"at": [50, 4], "ghera": [40, 3]}
+    },
+    "Tani cell": {
+      "latki pattiyan": {"at": [10, 45], "ghera": [9, 13]}
+    },
+    "Sookha gamla": {
+      "lipti patti": {"at": [66, 42], "ghera": [2, 15]}
+    },
+    "Patti ke andar": {
+      "cell ki deewar": {"at": [50, 23], "ghera": [25, 2]},
+      "ghol ka kona": {"at": [33, 66], "ghera": [8, 4]},
+      "sugar ki jagah": {"at": [50, 30], "ghera": [12, 3]}
+    }
+  },
+  "lines": {
+    "6": [
+      {"ginti": "Paani", "par": "paani ki boondein", "pehle": 0, "kitne": 4, "chaal": "dheema", "shabd": "paani"},
+      {"likho": "water", "par": "paani ki boondein", "shabd": "asar"},
+      {"teer": ["paani ki boondein", "Paudha"], "mota": 3, "likho": "mainly", "shabd": "paudhe"},
+      {"chamke": "Paudha", "shabd": "zariye"},
+      {"likho": "photosynthesis", "par": "badi patti", "shabd": "seedhe"},
+      {"teer": ["paani ki boondein", "badi patti"], "mota": 1, "likho": "less", "shabd": "kam"}
+    ],
+    "7": [
+      {"haalat": "ghar-water-stress-wala-paudha-2", "shabd": "Yaani"},
+      {"paimana": "water", "roop": "baalti", "pehle": 0.8, "kitne": 0.2, "shabd": "kami"},
+      {"chamke": "Paudha", "shabd": "poore"},
+      {"likho": "whole plant", "par": "Paudha", "shabd": "paudhe"},
+      {"haalat": "ghar-water-stress-wala-paudha-1", "shabd": "badalti"}
+    ],
+    "19": [
+      {"likho": "water stress", "shabd": "stress"},
+      {"chamke": "bada stoma", "shabd": "stomata"},
+      {"likho": "closed", "par": "bada stoma", "shabd": "band"},
+      {"chale": "CO₂", "se": "bahar ki hawa", "tak": "Stomatal pore", "kitne": 3, "phir": "laute", "shabd": "CO₂"},
+      {"likho": "CO₂ low", "par": "patti ke andar", "shabd": "ghat"}
+    ],
+    "21": [
+      {"haalat": "ghar-patti-ki-sateh-1", "shabd": "Darwaza"},
+      {"raftaar": "Bhaap", "se": "Stomatal pore", "tak": "bahar ki hawa", "pehle": 3, "kitne": 1, "shabd": "kam"},
+      {"likho": "vapour", "par": "bahar ki hawa", "shabd": "paani"},
+      {"haalat": "ghar-patti-ki-sateh-3", "shabd": "band"},
+      {"chale": "CO₂", "se": "CO2 wali hawa", "tak": "Stomatal pore", "kitne": 3, "phir": "laute", "shabd": "CO₂"},
+      {"likho": "CO₂ blocked", "par": "Stomatal pore", "shabd": "bhi"}
+    ],
+    "22": [
+      {"ginti": "CO₂", "par": "bahar ki hawa", "pehle": 2, "kitne": 10, "aaye": "upar ki hawa", "chaal": "dheema", "shabd": "hawa"},
+      {"likho": "CO₂", "par": "bahar ki hawa", "shabd": "CO₂"},
+      {"chale": "CO₂", "se": "bahar ki hawa", "tak": "patti ke andar", "kitne": 1, "phir": "rahe", "chaal": "dheema", "shabd": "bahut"}
+    ],
+    "29": [
+      {"haalat": "ghar-tani-cell-1", "shabd": "Paani"},
+      {"paimana": "cell water", "roop": "gilaas", "pehle": 0.9, "kitne": 0.3, "shabd": "ghata"},
+      {"haalat": "ghar-tani-cell-2", "shabd": "dheele"},
+      {"likho": "cell slack", "par": "Patti ka cell", "shabd": "padte"},
+      {"chamke": "latki pattiyan", "shabd": "patti"},
+      {"likho": "droops", "par": "latki pattiyan", "shabd": "latak"}
+    ],
+    "31": [
+      {"haalat": "ghar-sookha-gamla-1", "shabd": "Water"},
+      {"haalat": "ghar-sookha-gamla-2", "shabd": "wilt"},
+      {"likho": "rolled up", "par": "lipti patti", "shabd": "hoti"},
+      {"paimana": "leaf surface", "roop": "meter", "pehle": 0.8, "kitne": 0.3, "shabd": "ghat"}
+    ],
+    "34": [
+      {"likho": "leaf cell", "par": "cell ki deewar", "shabd": "cells"},
+      {"ginti": "Ghuli cheezein", "par": "cell ke andar ka ghol", "pehle": 12, "kitne": 12, "chaal": "tez", "chamak": 1, "shabd": "anginat"},
+      {"likho": "reactions", "par": "cell ke andar ka ghol", "shabd": "reactions"}
+    ],
+    "37": [
+      {"likho": "enzymes", "par": "Enzymes", "shabd": "cell"},
+      {"chamke": "cell ke andar ka ghol", "shabd": "paani"},
+      {"likho": "cell water", "par": "cell ke andar ka ghol", "shabd": "maahaul"},
+      {"likho": "dissolved", "par": "ghol ka kona", "shabd": "ghuli"},
+      {"chale": "Ghuli cheezein", "se": "ghol ka kona", "tak": "Enzymes", "kitne": 4, "phir": "rahe", "chaal": "dheema", "shabd": "cheezon"}
+    ],
+    "39": [
+      {"likho": "photosynthesis", "shabd": "Photosynthesis"},
+      {"likho": "enzymes", "par": "Enzymes", "shabd": "ki"},
+      {"likho": "sugar", "par": "sugar ki jagah", "shabd": "apni"},
+      {"raftaar": "Sugar", "se": "Enzymes", "tak": "sugar ki jagah", "pehle": 3, "kitne": 1, "shabd": "dheemi"}
+    ]
+  },
+  "nahi": {}
+}
