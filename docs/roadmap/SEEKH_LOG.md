@@ -10521,3 +10521,25 @@ An older Physics film without a form of today gave 2 of 14 and is not reckoned. 
 11. **Joined.** `bie/brain/beech.py`, `chitra_haalat.py`, `tools/vm_khel_tasveer.py`. No film shows it until the second part is in.
 
 - **Navin's second word (10:16):** Claude had meant to take away the arrow and the needle where the thing is seen. He said no: by them the lines were understood. They stay, and go in the same moment.
+
+## 2 January 2027, 13:20: is what a line says so, by the book's own text (Astra's Kaam 44 and 44b; for work 8.6, experiment record)
+
+**Problem.** A line can be clean Hinglish with its sums right and still say a wrong thing. Two AI readers who were not shown the book's own sentence caught 48 of 56 such lines and blamed 15 of 30 right ones, or 34 and 4 by a stricter rule.
+
+**Method.** Code finds the three sentences of the chapter that could decide the line; a reader sees these alone and judges the line and its opposite, each with the book's words; code holds the two answers against each other and the book. "The book does not say" is a verdict of its own, and doubt is said.
+
+**Measured** on lines that Astra had not seen. Claude wrote them and played the reader, who answers rightly when a deciding sentence is among those shown: so this is the measure of the code, not of an AI with it.
+
+| | Kaam 44 | Kaam 44b | with Claude's repairs |
+|---|---|---|---|
+| 56 lines, four subjects: wrong ones caught, of 24 | 7 | 18 | 21 |
+| right ones blamed, of 24 | 0 | 0 | 0 |
+| 30 fresh lines, three other chapters: caught, of 12 | 2 | 10 | 10 |
+| right ones blamed, of 12 | 0 | 0 | 0 |
+| a deciding sentence shown | 43 of 48 | 43 of 48; 20 of 24 fresh | 44 of 48; 20 of 24 fresh |
+
+The repairs were made after seeing what was missed on the 56, so 21 proves nothing by itself; the fresh lines are the measure: 10 of 12. On Astra's own 100 lines nothing changed.
+
+**What was learned.** A book seldom denies: it says what is so. Code that waits for a word of denial throws right answers away (12 of 19 in Kaam 44). The repairs were small and each general: "75 per cent" and "75%" are one unit; "assumed" is somebody's view only when it is followed by what he assumed; a numbered list is an exercise only where something asks; "there may be no ..." is what a claim about every one has to meet; "wahi" says "only".
+
+**Limits.** A sentence that decides is not always found (a name in the line, a symbol in the book). About 170 words go to the reader for a line. No AI has read through it yet, and no script passes through it: that is work 8.6, and its stage is not open. The lines, and Astra's own, stay out of this repository.
