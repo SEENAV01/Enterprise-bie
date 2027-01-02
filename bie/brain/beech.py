@@ -220,6 +220,126 @@ def _lo(image, grid, edge=None):
     return cv2.remap(image, grid[..., 0], grid[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if edge is None else cv2.BORDER_CONSTANT, borderValue=edge or 0)
 
 
+EKTARFA = .8          # of what has changed, this much at least goes one way (from the one stuff to the other) where a thing is eaten away, wetted, rusted or spreads and stays where it is (.80 to 1.0 in 18 pairs of pictures; a stick that bends, leaves that hang .51 to .69: as much comes as goes; 2 January 2027)
+
+
+def _doosri_cheez(a, b):
+    """Where the two pictures are of other stuff, and not only a little otherwise."""
+    import cv2
+    import numpy as np
+    d = np.linalg.norm(_lab(cv2.GaussianBlur(a, (0, 0), 2)) - _lab(cv2.GaussianBlur(b, (0, 0), 2)), axis=2)
+    v = np.clip(d[d > 6], 0, 80).astype(np.uint8).reshape(-1, 1)
+    far = min(max(9.0, .85 * cv2.threshold(v, 0, 255, cv2.THRESH_OTSU)[0]), 26.0) if len(v) > 50 else 20.0
+    return cv2.morphologyEx(cv2.morphologyEx((d > far).astype(np.uint8), cv2.MORPH_CLOSE, _k(13)), cv2.MORPH_OPEN, _k(5))
+
+
+def _chhota(x):
+    import cv2
+    return cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+
+
+def ektarfa(a, b, m) -> float:
+    """Of what has changed between the two, how much goes one way: 1 where all of it was the one stuff and is the other now, .5 where as much came as went."""
+    import cv2
+    import numpy as np
+    small = _chhota(m.astype(np.float32)) > .5
+    la, lb = (_lab(_chhota(cv2.GaussianBlur(x, (0, 0), 2))) for x in (a, b))
+    n, piece, st, _ = cv2.connectedComponentsWithStats(small.astype(np.uint8))
+    there = back = 0
+    for i in range(1, n):
+        if st[i, 4] < max(12, .08 * small.sum()):
+            continue
+        p = piece == i
+        cv2.setRNGSeed(7)
+        _, kind, _ = cv2.kmeans(np.vstack([la[p], lb[p]]).astype(np.float32), 2, None, (3, 30, .5), 4, cv2.KMEANS_PP_CENTERS)
+        was, now = kind[:int(p.sum()), 0], kind[int(p.sum()):, 0]
+        f, g = int(((was == 0) & (now == 1)).sum()), int(((was == 1) & (now == 0)).sum())
+        there, back = there + max(f, g), back + min(f, g)
+    return there / (there + back) if there else 0.0
+
+
+def _kab(a, b, m, rough: float = .3):
+    """When each changed place changes (0..1 of the time): a front that moves on. What is new comes from where it stands already: a place at the edge is its source when what lies beside it now looks as the place will look, and not as it looks. Where it stands nowhere yet, it begins as far as may be from what is still as it was;
+    a spot with that all round it, in its own middle. As much changes in every moment as in any other."""
+    import heapq
+
+    import cv2
+    import numpy as np
+    sm = (_chhota(m.astype(np.float32)) > .4).astype(np.uint8)
+    h, w = sm.shape
+    la, lb = (_lab(_chhota(cv2.GaussianBlur(x, (0, 0), 3))) for x in (a, b))
+    far, near = cv2.distanceTransformWithLabels(sm, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    ys, xs = np.where(sm == 0)
+    if not len(ys) or not sm.any():
+        return np.zeros((H, W), np.float32)
+    of = np.zeros(int(near.max()) + 1, int)
+    of[near[ys, xs]] = np.arange(len(ys))
+    ny, nx = ys[of[near]], xs[of[near]]
+    gy, gx = np.mgrid[0:h, 0:w]
+    dy, dx = np.sign(ny - gy) * 2, np.sign(nx - gx) * 2                     # two steps out, and two in: at the edge itself the two are mixed
+    oy, ox, iy, ix = np.clip(ny + dy, 0, h - 1), np.clip(nx + dx, 0, w - 1), np.clip(gy - dy, 0, h - 1), np.clip(gx - dx, 0, w - 1)
+    new, old = np.linalg.norm(lb[iy, ix] - la[oy, ox], axis=2), np.linalg.norm(la[iy, ix] - la[oy, ox], axis=2)
+    rim = (sm > 0) & (far < 1.6)
+    seed = (rim & (new < .6 * old)).astype(np.uint8)
+    seed &= (cv2.blur(seed.astype(np.float32), (5, 5)) > .12).astype(np.uint8)
+    when, heap = np.full(sm.shape, np.inf, np.float32), []
+
+    def begin(where):
+        for y, x in zip(*np.where(where)):
+            when[y, x] = 0
+            heapq.heappush(heap, (0.0, int(y), int(x)))
+    n, piece = cv2.connectedComponents(sm)
+    for i in range(1, n):
+        p = piece == i
+        k, part, st, _ = cv2.connectedComponentsWithStats(cv2.dilate((seed & p).astype(np.uint8), np.ones((3, 3), np.uint8)) & p.astype(np.uint8))
+        if k > 1 and st[1:, 4].max() >= max(3, .03 * rim[p].sum()):         # a few places that look so by chance are no source beside a whole side that is one
+            begin(np.isin(part, [j for j in range(1, k) if st[j, 4] >= .3 * st[1:, 4].max()]))
+            continue
+        seam = rim & p & (old < .5 * new)
+        if seam.sum() and seam.sum() < .8 * (rim & p).sum():
+            away = cv2.distanceTransform((~seam).astype(np.uint8), cv2.DIST_L2, 5)
+            begin(p & (away >= np.percentile(away[p], 93)))
+        else:
+            deep = cv2.distanceTransform(p.astype(np.uint8), cv2.DIST_L2, 5)
+            begin(p & (deep >= deep.max() - .01))
+    grain = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, sm.shape).astype(np.float32), (0, 0), 2.2)
+    slow = np.maximum(.3, 1 + rough * np.clip(grain / grain.std(), -1.5, 2))
+    while heap:
+        t, y, x = heapq.heappop(heap)
+        if t > when[y, x]:
+            continue
+        for dy, dx, c in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.41), (1, -1, 1.41), (-1, 1, 1.41), (-1, -1, 1.41)):
+            v, u = y + dy, x + dx
+            if 0 <= v < h and 0 <= u < w and sm[v, u] and (z := t + c * slow[v, u]) < when[v, u]:
+                when[v, u] = z
+                heapq.heappush(heap, (z, v, u))
+    when[~np.isfinite(when)] = 0
+    share = np.zeros_like(when)
+    for i in range(1, n):
+        p = piece == i
+        share[p] = np.searchsorted(np.sort(when[p]), when[p]) / max(1, int(p.sum()))
+    share = cv2.inpaint((share * 255).astype(np.uint8), 1 - sm, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255
+    return cv2.GaussianBlur(cv2.resize(share, (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 2)
+
+
+def failao(a, b, m, soft: float = .07) -> tuple:
+    """(a function: the picture at ``s`` of the way, where what is new has come as far as ``s``; a function: that part as a mask). For what stays where it is and is eaten away, wetted, rusted, or spreads; ``m``: where the two are of other stuff. What else differs between the two goes over slowly."""
+    import cv2
+    import numpy as np
+    wide = cv2.dilate(m, _k(7))
+    when, edge = _kab(a, b, wide), cv2.GaussianBlur(wide.astype(np.float32), (0, 0), 2.5)
+    fa, fb = a.astype(np.float32), b.astype(np.float32)
+
+    def come(s: float):
+        v = np.clip((s * (1 + soft) - when) / soft, 0, 1)
+        return v * v * (3 - 2 * v)
+
+    def at(s: float):
+        v = (come(s) * edge + s * (1 - edge))[..., None]
+        return np.clip(fa * (1 - v) + fb * v, 0, 255).astype(np.uint8)
+    return at, lambda s: ((come(s) > .5) & (wide > 0)).astype(np.uint8)
+
+
 def _dis(a, b):
     import cv2
     f = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
